@@ -113,10 +113,11 @@ function isInsideJsonString(text: string, index: number): boolean {
 
 /**
  * Normalize a Markdown reference label for matching: collapse internal
- * whitespace, trim, and lowercase (per CommonMark label matching)
+ * whitespace, trim, and case-fold (upper then lower approximates CommonMark
+ * Unicode case folding, e.g. "Straße" and "STRASSE" both become "strasse")
  */
 function normalizeReferenceLabel(label: string): string {
-  return label.replace(/\s+/g, " ").trim().toLowerCase();
+  return label.replace(/\s+/g, " ").trim().toUpperCase().toLowerCase();
 }
 
 /**
@@ -140,24 +141,36 @@ function isMarkdownLinkSyntax(
   if (before === "!") return true;
   if (before === "]" && text[startIndex - 2] !== "]") return true;
   // Inline link `[text](url)` or reference link `[text][ref]` / `[text][]`
-  if (after === "(" || after === "[") return true;
-  // Reference definition `[ref]: url` at the start of a line
-  if (after === ":") {
-    const lineStart = text.lastIndexOf("\n", startIndex - 1) + 1;
-    if (/^ {0,3}$/.test(text.slice(lineStart, startIndex))) return true;
-  }
-  // Shortcut reference `[ref]` with a matching definition
+  // (a following `[[` opens a double-bracket placeholder, not a reference)
+  if (after === "(") return true;
+  if (after === "[" && text[endIndex + 1] !== "[") return true;
+  // Reference definition `[ref]: url` or shortcut reference `[ref]` with a
+  // matching definition (definitions are only collected when they have a
+  // destination, so a bare `[NAME]:` still converts)
   return referenceLabels.has(normalizeReferenceLabel(label));
 }
 
 /**
- * Collect labels of Markdown reference definitions (`[ref]: url`)
+ * Remove fenced code blocks, where CommonMark does not recognize reference
+ * definitions. An unclosed fence runs to the end of the text.
+ */
+function stripFencedCodeBlocks(text: string): string {
+  return text.replace(
+    /^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\1[^\n]*$|(?![\s\S]))/gm,
+    ""
+  );
+}
+
+/**
+ * Collect labels of Markdown reference definitions (`[ref]: url`). Labels may
+ * span lines (but not blank lines) and the destination may be on the next line.
  */
 function getMarkdownReferenceLabels(text: string): Set<string> {
   const labels = new Set<string>();
-  const definitionPattern = /^ {0,3}\[([^\]\n]+)\]:[ \t]*\S/gm;
+  const definitionPattern = /^ {0,3}\[((?:[^\]\n]|\n(?![ \t]*\n))+)\]:[ \t]*\n?[ \t]*\S/gm;
+  const searchable = stripFencedCodeBlocks(text);
   let match: RegExpExecArray | null;
-  while ((match = definitionPattern.exec(text)) !== null) {
+  while ((match = definitionPattern.exec(searchable)) !== null) {
     labels.add(normalizeReferenceLabel(match[1]));
   }
   return labels;

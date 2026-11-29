@@ -227,4 +227,30 @@ describe('Markdown link preservation', () => {
   it('should not detect Markdown link text as a variable', () => {
     expect(detectVariables('[documentation](https://example.com)')).toHaveLength(0);
   });
+  it("should convert a single-bracket placeholder right before a double-bracket one", () => {
+    expect(convertAllVariables("[FIRST][[LAST]]")).toBe("${first}${last}");
+  });
+
+  it("should convert a placeholder followed by a colon without a destination", () => {
+    expect(convertAllVariables("[NAME]:")).toBe("${name}:");
+  });
+
+  it("should ignore reference definitions inside fenced code blocks", () => {
+    expect(convertAllVariables("Fill [NAME].\n\n```\n[NAME]: /example\n```")).toMatch(/^Fill \$\{name\}\./);
+  });
+
+  it("should match reference labels using Unicode case folding", () => {
+    expect(convertAllVariables("[STRASSE]\n\n[Straße]: /docs")).toBe("[STRASSE]\n\n[Straße]: /docs");
+  });
+
+  it("should recognize reference labels spanning multiple lines", () => {
+    const text = "Read [My Long Docs].\n\n[My\nLong\nDocs]: /docs";
+    expect(convertAllVariables(text)).toBe(text);
+  });
+
+  it("should recognize a reference destination on the next line", () => {
+    const text = "Read [Docs].\n\n[Docs]:\n  /docs";
+    expect(convertAllVariables(text)).toBe(text);
+  });
+
 });
