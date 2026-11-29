@@ -264044,3 +264044,21 @@ style:
 
 </details>
 
+<details>
+<summary><strong>Hoshigaki Persimmons Drying Under a Wooden Farmhouse Eave in Late Autumn</strong></summary>
+
+## Hoshigaki Persimmons Drying Under a Wooden Farmhouse Eave in Late Autumn
+
+Contributed by [@f](https://github.com/f)
+
+```md
+A photorealistic photograph of hoshigaki, Japanese hand-dried persimmons, hanging in long rows under the deep wooden eave of an old farmhouse in late autumn. Dozens of peeled orange persimmons hang from thin straw ropes, tied by their small T-shaped stems in neat vertical strands like curtains of amber beads. The fruit nearest the camera is glossy and bright orange; the strands further back are darker and slightly wrinkled, showing the days of drying.
+
+Behind the persimmons, the weathered dark cedar boards of the farmhouse wall, a paper-paned sliding window glowing softly and a woven bamboo basket resting on the wooden veranda. Beyond the eave, slightly out of focus, a bare persimmon tree with a few last fruits against a pale blue sky and distant hills in soft autumn haze.
+
+Low golden afternoon sunlight comes from the side and shines through the persimmon flesh, making it glow like stained glass, with warm highlights and long soft shadows on the boards. 85 mm lens, shallow depth of field: the front strands tack-sharp, the background a gentle blur. Calm, quiet, seasonal mood with rich orange, brown and pale blue tones. No people, no animals, no readable text or logos. Portrait 3:4.
+
+```
+
+</details>
+
