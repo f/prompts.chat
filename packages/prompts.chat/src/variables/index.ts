@@ -119,6 +119,16 @@ function normalizeReferenceLabel(label: string): string {
 }
 
 /**
+ * Check if the character at `index` is backslash-escaped (preceded by an odd
+ * number of backslashes)
+ */
+function isEscaped(text: string, index: number): boolean {
+  let backslashes = 0;
+  for (let i = index - 1; i >= 0 && text[i] === "\\"; i--) backslashes++;
+  return backslashes % 2 === 1;
+}
+
+/**
  * Check if a single-bracket match is part of Markdown link/image syntax:
  * inline links/images `[text](url)`, `![alt](src)`, full/collapsed reference
  * links `[text][ref]`, `[text][]`, reference definitions `[ref]: url`, and
@@ -136,7 +146,8 @@ function isMarkdownLinkSyntax(
 
   // Image `![alt]` or second part of a reference link `[text][ref]`
   // (a `]]` before the match closes a double-bracket placeholder, not link text)
-  if (before === "!") return true;
+  // (an escaped `\!` is literal text, not an image opener)
+  if (before === "!" && !isEscaped(text, startIndex - 1)) return true;
   if (before === "]" && text[startIndex - 2] !== "]") return true;
   // Inline link `[text](url)` or reference link `[text][ref]` / `[text][]`
   // (a following `[[` opens a double-bracket placeholder, not a reference)
@@ -150,22 +161,26 @@ function isMarkdownLinkSyntax(
 
 /**
  * Remove fenced code blocks, where CommonMark does not recognize reference
- * definitions. An unclosed fence runs to the end of the text.
+ * definitions. A backtick fence's info string cannot contain a backtick; a
+ * closing fence uses the same character, is at least as long as the opening
+ * one and is followed only by spaces or tabs. An unclosed fence runs to the end
+ * of the text.
  */
 function stripFencedCodeBlocks(text: string): string {
   return text.replace(
-    /^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\1[^\n]*$|(?![\s\S]))/gm,
+    /^ {0,3}(?:(`{3,})[^`\n]*\n[\s\S]*?(?:^ {0,3}\1`*[ \t]*$|(?![\s\S]))|(~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\2~*[ \t]*$|(?![\s\S])))/gm,
     ""
   );
 }
 
 /**
  * Collect labels of Markdown reference definitions (`[ref]: url`). Labels may
- * span lines (but not blank lines) and the destination may be on the next line.
+ * span lines (but not blank lines) and cannot contain an unescaped `[`; the
+ * destination may be on the next line.
  */
 function getMarkdownReferenceLabels(text: string): Set<string> {
   const labels = new Set<string>();
-  const definitionPattern = /^ {0,3}\[((?:[^\]\n]|\n(?![ \t]*\n))+)\]:[ \t]*\n?[ \t]*\S/gm;
+  const definitionPattern = /^ {0,3}\[((?:[^[\]\\\n]|\\[^\n]|\n(?![ \t]*\n))+)\]:[ \t]*\n?[ \t]*\S/gm;
   const searchable = stripFencedCodeBlocks(text);
   let match: RegExpExecArray | null;
   while ((match = definitionPattern.exec(searchable)) !== null) {

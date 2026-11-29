@@ -434,4 +434,23 @@ describe("Markdown link preservation", () => {
     expect(convertAllVariables(text)).toBe(text);
   });
 
+  it("should not treat an escaped exclamation mark as an image opener", () => {
+    expect(convertAllVariables("Use \\![NAME] here.")).toBe("Use \\!${name} here.");
+  });
+
+  it("should still preserve a real image after the escape fix", () => {
+    expect(convertAllVariables("![Screenshot](https://example.com/a.png)")).toBe("![Screenshot](https://example.com/a.png)");
+  });
+
+  it("should not close a fence on a line with text after the fence", () => {
+    expect(convertAllVariables("Fill [NAME].\n\n```\n```example\n[NAME]: /example\n```")).toMatch(/^Fill \$\{name\}\./);
+  });
+
+  it("should not open a backtick fence whose info string contains a backtick", () => {
+    expect(convertAllVariables("```a`b\n[Docs]: /docs\n\nRead [Docs].")).toBe("```a`b\n[Docs]: /docs\n\nRead [Docs].");
+  });
+
+  it("should recognize tilde fenced code blocks", () => {
+    expect(convertAllVariables("Fill [NAME].\n\n~~~\n[NAME]: /example\n~~~")).toMatch(/^Fill \$\{name\}\./);
+  });
 });
