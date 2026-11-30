@@ -264701,3 +264701,28 @@ For each material gap, identify the requirement or concrete failure mode, what c
 
 </details>
 
+<details>
+<summary><strong>HTTP Access Log Latency and Error Analyzer</strong></summary>
+
+## HTTP Access Log Latency and Error Analyzer
+
+Contributed by [@f](https://github.com/f)
+
+```md
+---
+name: http-access-log-latency-and-error-analyzer
+description: Finds the slow and failing endpoints in Nginx, Apache or JSON access logs: groups requests into routes, computes p50/p95/p99 latency and 4xx/5xx rates per route, spots 5xx spike minutes and long tails, and flags routes that break a latency target or error budget. Stdlib Python.
+---
+
+# My Skill
+
+Describe what this skill does and how the agent should use it.
+
+## Instructions
+
+- Step 1: ...
+- Step 2: ...
+```
+
+</details>
+
