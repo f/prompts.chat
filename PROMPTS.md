@@ -264726,3 +264726,28 @@ Describe what this skill does and how the agent should use it.
 
 </details>
 
+<details>
+<summary><strong>NPS Survey Score and Comment Theme Analyzer</strong></summary>
+
+## NPS Survey Score and Comment Theme Analyzer
+
+Contributed by [@f](https://github.com/f)
+
+```md
+---
+name: nps-survey-score-and-comment-theme-analyzer
+description: Turns an NPS survey CSV into honest numbers: NPS with a 95% margin of error, period trend, segment gaps and changes tested against the noise, small-sample warnings, and keyword-coded comment themes showing what detractors mention far more than promoters. Stdlib Python.
+---
+
+# My Skill
+
+Describe what this skill does and how the agent should use it.
+
+## Instructions
+
+- Step 1: ...
+- Step 2: ...
+```
+
+</details>
+
