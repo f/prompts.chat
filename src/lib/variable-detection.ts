@@ -112,6 +112,86 @@ function isInsideJsonString(text: string, index: number): boolean {
 }
 
 /**
+ * Normalize a Markdown reference label for matching: collapse internal
+ * whitespace, trim, and case-fold (upper then lower approximates CommonMark
+ * Unicode case folding, e.g. "Straße" and "STRASSE" both become "strasse")
+ */
+function normalizeReferenceLabel(label: string): string {
+  return label.replace(/\s+/g, " ").trim().toUpperCase().toLowerCase();
+}
+
+/**
+ * Check if the character at `index` is backslash-escaped (preceded by an odd
+ * number of backslashes)
+ */
+function isEscaped(text: string, index: number): boolean {
+  let backslashes = 0;
+  for (let i = index - 1; i >= 0 && text[i] === "\\"; i--) backslashes++;
+  return backslashes % 2 === 1;
+}
+
+/**
+ * Check if a single-bracket match is part of Markdown link/image syntax:
+ * inline links/images `[text](url)`, `![alt](src)`, full/collapsed reference
+ * links `[text][ref]`, `[text][]`, reference definitions `[ref]: url`, and
+ * shortcut references `[ref]` that have a matching definition in the text.
+ */
+function isMarkdownLinkSyntax(
+  text: string,
+  startIndex: number,
+  endIndex: number,
+  label: string,
+  referenceLabels: Set<string>
+): boolean {
+  const before = startIndex > 0 ? text[startIndex - 1] : "";
+  const after = text[endIndex] ?? "";
+
+  // Image `![alt]` or second part of a reference link `[text][ref]`
+  // (a `]]` before the match closes a double-bracket placeholder, not link text)
+  // (an escaped `\!` is literal text, not an image opener)
+  if (before === "!" && !isEscaped(text, startIndex - 1)) return true;
+  if (before === "]" && text[startIndex - 2] !== "]") return true;
+  // Inline link `[text](url)` or reference link `[text][ref]` / `[text][]`
+  // (a following `[[` opens a double-bracket placeholder, not a reference)
+  if (after === "(") return true;
+  if (after === "[" && text[endIndex + 1] !== "[") return true;
+  // Reference definition `[ref]: url` or shortcut reference `[ref]` with a
+  // matching definition (definitions are only collected when they have a
+  // destination, so a bare `[NAME]:` still converts)
+  return referenceLabels.has(normalizeReferenceLabel(label));
+}
+
+/**
+ * Remove fenced code blocks, where CommonMark does not recognize reference
+ * definitions. A backtick fence's info string cannot contain a backtick; a
+ * closing fence uses the same character, is at least as long as the opening
+ * one and is followed only by spaces or tabs. An unclosed fence runs to the end
+ * of the text.
+ */
+function stripFencedCodeBlocks(text: string): string {
+  return text.replace(
+    /^ {0,3}(?:(`{3,})[^`\n]*\n[\s\S]*?(?:^ {0,3}\1`*[ \t]*$|(?![\s\S]))|(~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\2~*[ \t]*$|(?![\s\S])))/gm,
+    ""
+  );
+}
+
+/**
+ * Collect labels of Markdown reference definitions (`[ref]: url`). Labels may
+ * span lines (but not blank lines) and cannot contain an unescaped `[`; the
+ * destination may be on the next line.
+ */
+function getMarkdownReferenceLabels(text: string): Set<string> {
+  const labels = new Set<string>();
+  const definitionPattern = /^ {0,3}\[((?:[^[\]\\\n]|\\[^\n]|\n(?![ \t]*\n))+)\]:[ \t]*\n?[ \t]*\S/gm;
+  const searchable = stripFencedCodeBlocks(text);
+  let match: RegExpExecArray | null;
+  while ((match = definitionPattern.exec(searchable)) !== null) {
+    labels.add(normalizeReferenceLabel(match[1]));
+  }
+  return labels;
+}
+
+/**
  * Detect variable-like patterns in text
  * Returns detected variables that are NOT in our supported format
  */
@@ -123,6 +203,7 @@ export function detectVariables(text: string): DetectedVariable[] {
   const supportedVars = new Set<string>();
   const dollarCurlyPattern = /\$\{([a-zA-Z_][a-zA-Z0-9_\s]*?)(?::([^}]*))?\}/g;
   let match: RegExpExecArray | null;
+  const referenceLabels = getMarkdownReferenceLabels(text);
   
   while ((match = dollarCurlyPattern.exec(text)) !== null) {
     seenRanges.push([match.index, match.index + match[0].length]);
@@ -156,6 +237,14 @@ export function detectVariables(text: string): DetectedVariable[] {
       
       // Skip very short names (likely not variables)
       if (name.length < 2) continue;
+      
+      // Preserve Markdown links and images like [text](url) or ![alt](src)
+      if (
+        config.pattern === "single_bracket" &&
+        isMarkdownLinkSyntax(text, startIndex, endIndex, match[1], referenceLabels)
+      ) {
+        continue;
+      }
       
       // For angle brackets, be more strict - require uppercase or specific patterns
       if (config.pattern === "angle_bracket") {
