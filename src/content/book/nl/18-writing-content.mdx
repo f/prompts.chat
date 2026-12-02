@@ -1,134 +1,134 @@
-AI blinkt uit in schrijftaken wanneer het goed wordt aangestuurd. Dit hoofdstuk behandelt technieken voor verschillende contentcreatie-scenario's.
+AI blinkt uit in schrijftaken als je het goed aanstuurt. Dit hoofdstuk behandelt technieken voor uiteenlopende situaties waarin je content maakt.
 
-<Callout type="info" title="AI als Schrijfpartner">
-AI werkt het beste als een collaboratief schrijfhulpmiddel—gebruik het om concepten te genereren en verfijn deze vervolgens met je eigen expertise en stem.
+<Callout type="info" title="AI als schrijfpartner">
+AI werkt het beste als schrijfhulpmiddel waarmee je samenwerkt: gebruik het om concepten te genereren en verfijn die vervolgens met je eigen expertise en stem.
 </Callout>
 
-## Blogposts en Artikelen
+## Blogposts en artikelen
 
-### Do's en Don'ts: Schrijfprompts
+### Do's en don'ts: schrijfprompts
 
 <Compare 
   before={{ label: "❌ Vaag verzoek", content: "Schrijf een blogpost over productiviteit." }}
-  after={{ label: "✓ Specifieke briefing", content: "Schrijf een blogpost van 800 woorden over productiviteit voor thuiswerkers.\n\nDoelgroep: Tech-professionals die vanuit huis werken\nToon: Conversationeel maar actionabel\nIncludeer: 3 specifieke technieken met voorbeelden\nZoekwoord: 'thuiswerk productiviteitstips'" }}
+  after={{ label: "✓ Specifieke briefing", content: "Schrijf een blogpost van 800 woorden over productiviteit voor thuiswerkers.\n\nDoelgroep: techprofessionals die vanuit huis werken\nToon: informeel, maar praktisch toepasbaar\nBevat: 3 specifieke technieken met voorbeelden\nZoekwoord: 'productiviteitstips voor thuiswerkers'" }}
 />
 
-### Blogpost Framework
+### Framework voor blogposts
 
 <TryIt 
-  title="Blogpost Generator"
-  description="Genereer een gestructureerde blogpost met SEO-optimalisatie."
+  title="Blogpostgenerator"
+  description="Genereer een gestructureerde, SEO-geoptimaliseerde blogpost."
   prompt={`Schrijf een blogpost over \${topic}.
 
 Specificaties:
 - Lengte: \${wordCount:800-1000} woorden
 - Doelgroep: \${audience}
-- Toon: \${tone:conversationeel}
-- Doel: \${purpose:informeren en actionabel advies geven}
+- Toon: \${tone:informeel}
+- Doel: \${purpose:informeren en direct toepasbaar advies geven}
 
 Structuur:
 1. Pakkende opening (grijp de aandacht in de eerste 2 zinnen)
-2. Inleiding (beschrijf het probleem/de kans)
-3. Hoofdinhoud (3-4 kernpunten met voorbeelden)
-4. Praktische conclusies (actionabel advies)
-5. Conclusie met call-to-action
+2. Inleiding (beschrijf het probleem of de kans)
+3. Kern (3-4 hoofdpunten met voorbeelden)
+4. Praktische lessen (direct toepasbaar advies)
+5. Slot met call-to-action
 
-SEO-vereisten:
-- Verwerk zoekwoord "\${keyword}" op natuurlijke wijze 3-5 keer
-- Gebruik H2-koppen voor hoofdsecties
-- Voeg een meta-beschrijving toe (155 tekens)`}
+SEO-eisen:
+- Verwerk het zoekwoord "\${keyword}" op natuurlijke wijze 3-5 keer
+- Gebruik H2-koppen voor de hoofdsecties
+- Voeg een metabeschrijving toe (155 tekens)`}
 />
 
-### Artikeltypen
+### Soorten artikelen
 
 **Handleiding:**
 <TryIt compact prompt={`Schrijf een stapsgewijze handleiding over \${topic}.
 
-Vereisten:
-- Duidelijk genummerde stappen
+Eisen:
+- Duidelijke, genummerde stappen
 - Elke stap: actie + uitleg + tip
-- Voeg een "wat je nodig hebt" sectie toe
-- Voeg een probleemoplossing-sectie toe voor veelvoorkomende problemen
-- Geschatte tijd om te voltooien`} />
+- Voeg een sectie "Wat je nodig hebt" toe
+- Voeg een sectie toe met oplossingen voor veelvoorkomende problemen
+- Geschatte benodigde tijd`} />
 
 **Lijstartikel:**
-<TryIt compact prompt={`Schrijf een lijstartikel: "\${count} \${topic} Tips/Tools/Ideeën"
+<TryIt compact prompt={`Schrijf een lijstartikel: "\${count} \${topic} tips/tools/ideeën"
 
 Voor elk item:
-- Pakkende subkop
-- 2-3 zinnen uitleg
+- Pakkende tussenkop
+- Uitleg in 2-3 zinnen
 - Concreet voorbeeld of toepassing
-- Pro-tip of kanttekening
+- Tip van een pro of kanttekening
 
 Volgorde: \${ordering:belangrijkste eerst}`} />
 
 ## Marketingteksten
 
-<Callout type="tip" title="Marketingtekst Principe">
-Focus op **voordelen boven functies**. In plaats van "Onze software gebruikt AI-algoritmen," schrijf "Bespaar 10 uur per week met geautomatiseerde rapporten." Laat lezers zien hoe hun leven verbetert.
+<Callout type="tip" title="Principe voor marketingteksten">
+Focus op **voordelen in plaats van functies**. Schrijf niet "Onze software gebruikt AI-algoritmen", maar "Bespaar 10 uur per week met geautomatiseerde rapporten". Laat lezers zien hoe hun leven erop vooruitgaat.
 </Callout>
 
-### Landingspagina Tekst
+### Teksten voor landingspagina's
 
-<TryIt compact prompt={`Schrijf landingspagina-tekst voor \${product}.
+<TryIt compact prompt={`Schrijf de teksten voor een landingspagina voor \${product}.
 
 Benodigde secties:
-1. Hero: Kop (max 10 woorden) + subkop + CTA-knoptekst
-2. Probleem: Pijnpunten waar de doelgroep mee kampt (3 bulletpoints)
-3. Oplossing: Hoe jouw product dit oplost (met voordelen, niet functies)
-4. Sociaal bewijs: Placeholder voor testimonials
-5. Functies: 3 kernfuncties met voordeelgerichte beschrijvingen
-6. CTA: Laatste call-to-action met urgentie
+1. Hero: kop (max. 10 woorden) + subkop + tekst voor de CTA-knop
+2. Probleem: pijnpunten waar de doelgroep mee kampt (3 opsommingspunten)
+3. Oplossing: hoe jouw product die oplost (met voordelen, niet functies)
+4. Social proof: plaatshouder voor testimonials
+5. Functies: 3 kernfuncties met beschrijvingen die het voordeel centraal zetten
+6. CTA: afsluitende call-to-action met urgentie
 
-Stem: \${brandVoice}
+Merkstem: \${brandVoice}
 Doelgroep: \${targetAudience}
-Belangrijkste onderscheidend kenmerk: \${differentiator}`} />
+Belangrijkste onderscheidende kenmerk: \${differentiator}`} />
 
 ### E-mailreeksen
 
 <TryIt compact prompt={`Schrijf een welkomstreeks van 5 e-mails voor nieuwe abonnees.
 
 Merk: \${brand}
-Doel: \${goal:converteren naar betalend}
+Doel: \${goal:omzetten naar betalende klanten}
 
 Lever voor elke e-mail:
 - Onderwerpregel (+ 1 alternatief)
-- Preview-tekst
-- Body (150-200 woorden)
+- Previewtekst
+- Hoofdtekst (150-200 woorden)
 - CTA
 
-Reeksverloop:
-E-mail 1 (Dag 0): Welkom + directe waarde
-E-mail 2 (Dag 2): Deel verhaal/missie
-E-mail 3 (Dag 4): Educatieve content
-E-mail 4 (Dag 7): Sociaal bewijs + zachte pitch
-E-mail 5 (Dag 10): Directe aanbieding met urgentie`} />
+Verloop van de reeks:
+E-mail 1 (dag 0): welkom + direct iets waardevols
+E-mail 2 (dag 2): deel het verhaal/de missie
+E-mail 3 (dag 4): leerzame content
+E-mail 4 (dag 7): social proof + subtiele pitch
+E-mail 5 (dag 10): direct aanbod met urgentie`} />
 
-### Social Media Posts
+### Posts voor sociale media
 
-<TryIt compact prompt={`Creëer social media content voor \${topic}.
+<TryIt compact prompt={`Maak content voor sociale media over \${topic}.
 
-Platformspecifieke versies:
+Versies per platform:
 
 Twitter/X (280 tekens):
 - Hook + kernpunt + hashtags
-- Thread-optie (5 tweets) voor complexe onderwerpen
+- Optie voor een thread (5 tweets) bij complexe onderwerpen
 
 LinkedIn (1300 tekens):
 - Professionele invalshoek
 - Verhaalstructuur
-- Eindig met vraag voor engagement
+- Eindig met een vraag om interactie uit te lokken
 
-Instagram caption:
+Instagram-caption:
 - Openingshook (zichtbaar vóór "meer")
-- Waardevolle body
+- Inhoudsrijke hoofdtekst
 - CTA
-- Hashtags (20-30 relevant)`} />
+- Hashtags (maximaal 5, specifiek en relevant)`} />
 
-## Technisch Schrijven
+## Technisch schrijven
 
-<Callout type="info" title="Technisch Schrijven Principe">
-**Duidelijkheid boven slimheid.** Gebruik eenvoudige woorden, korte zinnen en actieve stem. Elke zin moet één taak hebben. Als lezers iets opnieuw moeten lezen, vereenvoudig het.
+<Callout type="info" title="Principe van technisch schrijven">
+**Duidelijkheid gaat boven vernuft.** Gebruik eenvoudige woorden, korte zinnen en de bedrijvende vorm. Elke zin moet één taak hebben. Als lezers iets twee keer moeten lezen, vereenvoudig het dan.
 </Callout>
 
 ### Documentatie
@@ -140,15 +140,15 @@ Structuur:
 Korte beschrijving van wat het doet en waarom je het zou gebruiken.
 
 ## Snelstart
-Minimaal voorbeeld om in minder dan 2 minuten te beginnen.
+Minimaal voorbeeld om binnen 2 minuten aan de slag te gaan.
 
-## Installatie/Setup
+## Installatie/setup
 Stapsgewijze installatie-instructies.
 
 ## Gebruik
 Gedetailleerd gebruik met voorbeelden.
 
-## API Referentie
+## API-referentie
 Parameters, returnwaarden, types.
 
 ## Voorbeelden
@@ -160,24 +160,24 @@ Veelvoorkomende problemen en oplossingen.
 Stijl: 
 - Tweede persoon ("je")
 - Tegenwoordige tijd
-- Actieve stem
-- Codevoorbeelden voor elk concept`} />
+- Bedrijvende vorm
+- Codevoorbeelden bij elk concept`} />
 
-### README Bestanden
+### README-bestanden
 
 <TryIt 
-  title="README Generator"
+  title="README-generator"
   description="Genereer een professionele README.md voor je project."
   prompt={`Schrijf een README.md voor \${project}.
 
 Neem deze secties op:
-# Projectnaam - Beschrijving in één regel
+# Projectnaam - beschrijving in één regel
 
 ## Functies
-- Bulletlijst van kernfuncties
+- Opsomming van de belangrijkste functies
 
 ## Installatie
-(bash installatie-commando's)
+(installatiecommando's voor bash)
 
 ## Snelstart
 (minimaal werkend voorbeeld)
@@ -186,83 +186,83 @@ Neem deze secties op:
 Belangrijke configuratie-opties
 
 ## Documentatie
-Link naar volledige docs
+Link naar de volledige docs
 
 ## Bijdragen
 Korte richtlijnen voor bijdragen
 
 ## Licentie
-Licentietype`}
+Type licentie`}
 />
 
-## Creatief Schrijven
+## Creatief schrijven
 
-### Do's en Don'ts: Creatieve Prompts
+### Do's en don'ts: creatieve prompts
 
 <Compare 
   before={{ label: "❌ Te open", content: "Schrijf me een verhaal." }}
-  after={{ label: "✓ Rijk aan beperkingen", content: "Schrijf een mysterieverhaal van 1000 woorden dat zich afspeelt in een klein kuststadje. De protagonist is een gepensioneerde detective. Voeg een plotwending toe waarbij het slachtoffer niet is wie we dachten. Toon: noir met donkere humor." }}
+  after={{ label: "✓ Met duidelijke kaders", content: "Schrijf een mysterieverhaal van 1000 woorden dat zich afspeelt in een klein kuststadje. De hoofdpersoon is een gepensioneerde rechercheur. Sluit af met een plotwending waarbij het slachtoffer niet blijkt te zijn wie we dachten. Toon: noir met zwarte humor." }}
 />
 
 ### Verhaalelementen
 
-<TryIt compact prompt={`Schrijf een \${genre} kort verhaal.
+<TryIt compact prompt={`Schrijf een kort verhaal in het genre \${genre}.
 
-Elementen om op te nemen:
-- Protagonist: \${protagonist}
+Op te nemen elementen:
+- Hoofdpersoon: \${protagonist}
 - Setting: \${setting}
 - Centraal conflict: \${conflict}
 - Thema: \${theme}
-- Woordenaantal: \${wordCount:1000}
+- Aantal woorden: \${wordCount:1000}
 
 Stijlvoorkeuren:
-- POV: \${pov:derde persoon}
-- Tijd: \${tense:verleden}
+- Vertelperspectief: \${pov:derde persoon}
+- Werkwoordstijd: \${tense:verleden tijd}
 - Toon: \${tone:spannend}
 
 Begin met: \${openingHook}`} />
 
-### Karakterontwikkeling
+### Personages ontwikkelen
 
-<TryIt compact prompt={`Creëer een gedetailleerd karakterprofiel voor \${characterName}.
+<TryIt compact prompt={`Maak een gedetailleerd personageprofiel voor \${characterName}.
 
 Basisinformatie:
 - Naam, leeftijd, beroep
-- Fysieke beschrijving
-- Achtergrond/geschiedenis
+- Uiterlijk
+- Achtergrond/voorgeschiedenis
 
 Persoonlijkheid:
-- 3 kernkenmerken
-- Sterktes en zwaktes
+- 3 kerneigenschappen
+- Sterke en zwakke kanten
 - Angsten en verlangens
-- Hoe ze spreken (verbale eigenaardigheden, woordenschatniveau)
+- Manier van praten (stopwoorden en eigenaardigheden, woordenschat)
 
 Relaties:
-- Belangrijke relaties
-- Hoe ze vreemden vs vrienden behandelen
+- Belangrijkste relaties
+- Hoe het personage met vreemden vs. vrienden omgaat
 
-Karakterontwikkeling:
-- Startsituatie
-- Wat ze moeten leren
-- Potentiële transformatie`} />
+Ontwikkelingsboog:
+- Beginsituatie
+- Wat het personage moet leren
+- Mogelijke transformatie`} />
 
-## Bewerken en Herschrijven
+## Redigeren en herschrijven
 
-### Uitgebreide Bewerking
+### Uitgebreide redactie
 
-<TryIt compact prompt={`Bewerk deze tekst voor \${purpose}.
+<TryIt compact prompt={`Redigeer deze tekst met het oog op \${purpose}.
 
 Controleer en verbeter:
 □ Grammatica en spelling
-□ Zinsbouw variatie
-□ Woordkeuze (elimineer zwakke woorden)
+□ Afwisseling in zinsbouw
+□ Woordkeuze (schrap zwakke woorden)
 □ Vloeiendheid en overgangen
 □ Duidelijkheid en beknoptheid
 □ Consistentie in toon
 
 Lever:
-1. Bewerkte versie
-2. Samenvatting van belangrijke wijzigingen
+1. Geredigeerde versie
+2. Samenvatting van de belangrijkste wijzigingen
 3. Suggesties voor verdere verbetering
 
 Originele tekst:
@@ -271,8 +271,8 @@ Originele tekst:
 ### Stijltransformatie
 
 <Compare 
-  before={{ label: "Technisch/Formeel", content: "De implementatie van het nieuwe algoritme resulteerde in een vermindering van 47% in computationele overhead, waardoor de systeemcapaciteit aanzienlijk werd verbeterd en latentiegegevens over alle gemeten eindpunten werden verminderd." }}
-  after={{ label: "Informeel/Toegankelijk", content: "We hebben het systeem veel sneller gemaakt! De nieuwe aanpak heeft de verwerkingstijd bijna gehalveerd, wat betekent dat alles sneller laadt voor jou." }}
+  before={{ label: "Technisch/formeel", content: "De implementatie van het nieuwe algoritme resulteerde in een reductie van de computationele overhead met 47%, waardoor de systeemdoorvoer aanzienlijk werd verhoogd en de latentiemetingen over alle gemeten eindpunten werden verlaagd." }}
+  after={{ label: "Informeel/toegankelijk", content: "We hebben het systeem veel sneller gemaakt! De nieuwe aanpak heeft de verwerkingstijd bijna gehalveerd. Alles laadt nu dus sneller voor je." }}
 />
 
 <TryIt compact prompt={`Herschrijf deze tekst in een andere stijl.
@@ -281,12 +281,12 @@ Originele stijl: \${originalStyle}
 Doelstijl: \${targetStyle}
 
 Behoud:
-- Kernbetekenis en informatie
+- Kernboodschap en informatie
 - Belangrijke terminologie
 - Eigennamen
 
 Wijzig:
-- Zinslengte en structuur
+- Zinslengte en -structuur
 - Woordenschatniveau
 - Toon en formaliteit
 - Retorische middelen
@@ -298,13 +298,13 @@ Origineel:
 
 <TryIt compact prompt={`Vereenvoudig deze tekst voor \${audience}.
 
-Doelleesniveau: \${readingLevel:groep 8}
+Beoogd leesniveau: \${readingLevel:groep 8}
 
 Richtlijnen:
 - Vervang jargon door gewone taal
-- Verkort zinnen (streef naar gemiddeld 15-20 woorden)
+- Maak zinnen korter (streef naar gemiddeld 15-20 woorden)
 - Gebruik gangbare woorden
-- Voeg uitleg toe voor noodzakelijke technische termen
+- Leg noodzakelijke vaktermen uit
 - Splits complexe ideeën op in stappen
 
 Origineel:
@@ -312,62 +312,62 @@ Origineel:
 
 ## Promptsjablonen van prompts.chat
 
-Hier zijn populaire schrijfprompts van de prompts.chat community:
+Dit zijn populaire schrijfprompts uit de prompts.chat-community:
 
-### Fungeer als Copywriter
+### Fungeer als copywriter
 
-<TryIt compact prompt={`Ik wil dat je fungeert als copywriter. Ik geef je een product of dienst, en jij creëert overtuigende tekst die de voordelen benadrukt en potentiële klanten aanzet tot actie. Je tekst moet creatief, aandachttrekkend en afgestemd op de doelgroep zijn.
+<TryIt compact prompt={`Ik wil dat je fungeert als copywriter. Ik geef je een product of dienst, en jij schrijft overtuigende teksten die de voordelen benadrukken en potentiële klanten aanzetten tot actie. Je teksten moeten creatief en opvallend zijn en afgestemd op de doelgroep.
 
-Product/Dienst: \${product}`} />
+Product/dienst: \${product}`} />
 
-### Fungeer als Technisch Schrijver
+### Fungeer als technisch schrijver
 
-<TryIt compact prompt={`Ik wil dat je fungeert als technisch schrijver. Je maakt duidelijke, beknopte documentatie voor softwareproducten. Ik geef je technische informatie, en jij transformeert dit naar gebruiksvriendelijke documentatie die gemakkelijk te begrijpen is voor zowel technische als niet-technische doelgroepen.
+<TryIt compact prompt={`Ik wil dat je fungeert als technisch schrijver. Je maakt duidelijke, beknopte documentatie voor softwareproducten. Ik geef je technische informatie, en jij zet die om in gebruiksvriendelijke documentatie die zowel voor technische als voor niet-technische doelgroepen goed te begrijpen is.
 
 Onderwerp: \${topic}`} />
 
-### Fungeer als Verhalenverteller
+### Fungeer als verhalenverteller
 
-<TryIt compact prompt={`Ik wil dat je fungeert als verhalenverteller. Je bedenkt vermakelijke verhalen die boeiend, fantasierijk en meeslepend zijn voor het publiek. Het kunnen sprookjes zijn, educatieve verhalen, of elk ander type verhaal dat het potentieel heeft om de aandacht en verbeelding van mensen te vangen.
+<TryIt compact prompt={`Ik wil dat je fungeert als verhalenverteller. Je bedenkt onderhoudende verhalen die boeiend en fantasierijk zijn en het publiek meeslepen. Dat kunnen sprookjes zijn, leerzame verhalen of elk ander soort verhaal dat de aandacht en verbeelding van mensen kan vangen.
 
-Verhaalthema: \${theme}`} />
+Thema van het verhaal: \${theme}`} />
 
-## Schrijfworkflow Tips
+## Tips voor je schrijfworkflow
 
-### 1. Eerst een Outline
+### 1. Eerst een opzet
 
-<TryIt compact prompt={`Voordat je gaat schrijven, maak een outline:
+<TryIt compact prompt={`Maak een opzet voordat je gaat schrijven:
 
 Onderwerp: \${topic}
 
 1. Genereer 5 mogelijke invalshoeken
 2. Kies de beste invalshoek en leg uit waarom
-3. Maak een gedetailleerde outline met:
+3. Maak een gedetailleerde opzet met:
    - Hoofdsecties
    - Kernpunten per sectie
-   - Benodigde ondersteunende bewijzen/voorbeelden
-4. Identificeer hiaten die onderzoek nodig hebben`} />
+   - Benodigd ondersteunend bewijs/voorbeelden
+4. Wijs hiaten aan waarvoor nog onderzoek nodig is`} />
 
-### 2. Concept en Dan Verfijnen
+### 2. Eerst een concept, dan verfijnen
 
 <TryIt compact prompt={`Fase 1 - Concept:
-"Schrijf een ruwe versie gericht op het vastleggen van ideeën. Maak je geen zorgen over perfectie. Leg gewoon de kernpunten vast."
+"Schrijf een ruwe eerste versie; het gaat erom de ideeën vast te leggen. Perfectie is nog niet nodig. Leg gewoon de kernpunten vast."
 
 Fase 2 - Verfijnen:
-"Verbeter nu dit concept: verscherp zinnen, voeg overgangen toe, versterk de opening en afsluiting."
+"Verbeter nu dit concept: maak de zinnen strakker, voeg overgangen toe, versterk de opening en het slot."
 
-Fase 3 - Polijsten:
-"Laatste ronde: controleer grammatica, varieer zinsstructuur, zorg voor consistente toon."
+Fase 3 - Afwerken:
+"Laatste ronde: controleer de grammatica, varieer de zinsbouw, zorg voor een consistente toon."
 
 Onderwerp: \${topic}`} />
 
-### 3. Stem Afstemmen
+### 3. De stem treffen
 
-<TryIt compact prompt={`Analyseer dit schrijfvoorbeeld op stemkenmerken:
+<TryIt compact prompt={`Analyseer de kenmerkende stem van dit schrijfvoorbeeld:
 \${sample}
 
-Schrijf vervolgens \${newContent} met overeenkomende:
-- Zinslengtepatronen
+Schrijf vervolgens \${newContent} en neem daarbij over:
+- Patronen in zinslengte
 - Woordenschatniveau
 - Gebruikte retorische middelen
 - Toon en persoonlijkheid`} />
@@ -375,19 +375,19 @@ Schrijf vervolgens \${newContent} met overeenkomende:
 ## Samenvatting
 
 <Callout type="tip" title="Kerntechnieken">
-Specificeer doelgroep en doel duidelijk, definieer structuur en format, voeg stijlrichtlijnen toe, geef waar mogelijk voorbeelden, en vraag om specifieke deliverables.
+Benoem doelgroep en doel duidelijk, leg structuur en formaat vast, geef stijlrichtlijnen mee, geef waar mogelijk voorbeelden en vraag om concrete resultaten.
 </Callout>
 
 <Quiz 
   question="Wat is de meest effectieve manier om AI te gebruiken voor schrijftaken?"
   options={[
-    "Laat AI de definitieve versie schrijven zonder te bewerken",
-    "Gebruik AI om concepten te genereren, verfijn dan met je eigen expertise",
-    "Gebruik AI alleen voor grammaticacontrole",
-    "Vermijd AI volledig voor creatief schrijven"
+    "AI de definitieve versie laten schrijven zonder die te redigeren",
+    "AI concepten laten genereren en die daarna verfijnen met je eigen expertise",
+    "AI alleen gebruiken voor grammaticacontrole",
+    "AI helemaal vermijden bij creatief schrijven"
   ]}
   correctIndex={1}
-  explanation="AI werkt het beste als een collaboratief schrijfhulpmiddel. Gebruik het om concepten en ideeën te genereren, pas dan je expertise, stem en oordeel toe om de output te verfijnen."
+  explanation="AI werkt het beste als schrijfhulpmiddel waarmee je samenwerkt. Gebruik het om concepten en ideeën te genereren en zet daarna je expertise, je stem en je oordeel in om de output te verfijnen."
 />
 
-Schrijven met AI werkt het beste als samenwerking—laat AI concepten genereren en verfijn deze vervolgens met je eigen expertise en stem.
+Schrijven met AI werkt het beste als samenwerking: laat AI concepten genereren en verfijn die vervolgens met je eigen expertise en stem.
