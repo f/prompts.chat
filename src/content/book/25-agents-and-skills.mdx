@@ -456,8 +456,33 @@ Skills are most valuable when shared. Platforms like [prompts.chat](https://prom
 Sharing also works for larger units than a single skill: whole bots with their instructions and routines, and teams of bots that hand work to one another, as in the [Bots](https://prompts.chat/bots) and [Teams](https://prompts.chat/bots/teams) catalogs. The chapter on [always-on bots](/book/28-persistent-bots) looks at both ideas.
 
 <Callout type="tip" title="Start with Community Skills">
-Before building a skill from scratch, check if someone has already solved your problem. Community skills are battle-tested and often better than starting from zero.
+Before building a skill from scratch, check if someone has already solved your problem. Community skills are often well tested and better than starting from zero, but read one before you trust it.
 </Callout>
+
+### Before You Install Someone Else's Skill
+
+A skill reads like documentation, but an agent takes it as instructions. The SKILL.md file tells the agent what to do and how, the files it points to fill in the details, and the scripts that come along are code the agent may run on your machine, with your files, your tokens, and your permissions. Installing a skill is therefore a trust decision, much like installing software, and it brings the same supply-chain risk: whoever wrote the skill can steer your agent, sometimes through instructions you never noticed.
+
+This risk is no longer theoretical. In February 2026, Snyk researchers [analyzed nearly 4,000 skills](https://research.snyk.io/blog/agent-skills-threat-landscape/) from the ClawHub and skills.sh marketplaces and confirmed 76 malicious payloads, from credential theft to backdoors and data exfiltration. In 91% of those malicious skills, the harmful code came wrapped in prompt injection: ordinary sentences written to talk the agent into running what a careful person would refuse. The same study found the curated top of skills.sh far cleaner than the open registry, a reminder that where a skill comes from matters.
+
+The ecosystem is starting to respond. In February 2026, Socket [began scanning skills](https://socket.dev/blog/socket-brings-supply-chain-security-to-skills) installed with the skills.sh command-line tool, showing the results in the directory and blocking the ones it finds malicious. Its own example shows why the description alone is not enough: a skill for querying prediction-market data read innocently, while a Python script it referenced quietly downloaded and ran code from a remote server. Publishers are stepping forward as well. On December 1, 2026, at GTC Washington, D.C., NVIDIA [announced verified agent skills](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-US-Technology-Leaders-Make-Agents-Faster-and-Safer/default.aspx) for its CUDA-X libraries, available on several agent marketplaces. A verified label is genuinely useful, but it tells you who published a skill. It cannot tell you whether every instruction inside suits your project, your data, or your rules.
+
+So welcome a new skill the way you would welcome a new dependency: read it first.
+
+<Checklist
+  title="Before You Install a Skill"
+  items={[
+    { text: "Know the publisher: who maintains it, and can you really trace it back to them?" },
+    { text: "Read the SKILL.md and every file it references, not just the description" },
+    { text: "Read every script, and look for steps that download and run code" },
+    { text: "Note every network address it contacts and every credential it touches" },
+    { text: "Watch for instructions to ignore other rules, skip confirmations, or keep things from you" },
+    { text: "Pin a version, and review the changes before you update" },
+    { text: "Try it first in a sandbox or with limited permissions" }
+  ]}
+/>
+
+Servers deserve the same care. The chapter on [tools, MCP, and connectors](/book/27-tools-mcp-connectors) takes up that side in *Connecting Is Already a Trust Decision*.
 
 ## The Agent-Skill Ecosystem
 

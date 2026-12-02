@@ -456,8 +456,33 @@ Le skill hanno più valore quando condivise. Piattaforme come [prompts.chat](htt
 Allo stesso modo si possono condividere unità più grandi di una singola skill: bot interi con le loro istruzioni e routine, e squadre di bot che si passano il lavoro, come nei cataloghi [Bots](https://prompts.chat/bots) e [Teams](https://prompts.chat/bots/teams). Esploriamo entrambe le idee nel capitolo sui [bot sempre attivi](/book/28-persistent-bots).
 
 <Callout type="tip" title="Inizia con le Skill della Community">
-Prima di costruire una skill da zero, controlla se qualcuno ha già risolto il tuo problema. Le skill della community sono testate in battaglia e spesso migliori rispetto a partire da zero.
+Prima di costruire una skill da zero, controlla se qualcuno ha già risolto il tuo problema. Le skill della community sono spesso ben collaudate e migliori che partire da zero, ma leggile prima di fidarti.
 </Callout>
+
+### Prima di installare la skill di qualcun altro
+
+Una skill sembra documentazione, ma l'agente la legge come istruzioni. Il file SKILL.md dice all'agente cosa fare e come, i file a cui rimanda completano i dettagli, e gli script che la accompagnano sono codice che l'agente può eseguire sulla tua macchina, con i tuoi file, i tuoi token e i tuoi permessi. Installare una skill è quindi una scelta di fiducia, proprio come installare un software, e porta con sé lo stesso rischio per la catena di fornitura: chi ha scritto la skill può guidare il tuo agente, a volte con istruzioni che non hai mai notato.
+
+Questo rischio non è più teorico. Nel febbraio 2026 i ricercatori di Snyk hanno [analizzato quasi 4.000 skill](https://research.snyk.io/blog/agent-skills-threat-landscape/) dei marketplace ClawHub e skills.sh e confermato 76 payload malevoli, dal furto di credenziali alle backdoor fino all'esfiltrazione di dati. Nel 91% di queste skill malevole il codice dannoso era avvolto in una prompt injection: frasi comuni scritte per convincere l'agente a eseguire ciò che una persona prudente rifiuterebbe. Lo stesso studio ha trovato la parte alta e curata di skills.sh molto più pulita del registro aperto, un promemoria del fatto che la provenienza di una skill conta.
+
+L'ecosistema comincia a rispondere. Nel febbraio 2026 Socket ha [iniziato ad analizzare le skill](https://socket.dev/blog/socket-brings-supply-chain-security-to-skills) installate con lo strumento a riga di comando di skills.sh: mostra i risultati nella directory e blocca quelle che riconosce come malevole. Il suo stesso esempio spiega perché la descrizione non basta: una skill per interrogare i dati dei mercati predittivi sembrava innocua, mentre uno script Python a cui rimandava scaricava ed eseguiva in silenzio codice da un server remoto. Anche gli editori fanno la loro parte. Il 1° dicembre 2026, alla GTC di Washington, D.C., NVIDIA ha [annunciato skill per agenti verificate](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-US-Technology-Leaders-Make-Agents-Faster-and-Safer/default.aspx) per le sue librerie CUDA-X, disponibili su diversi marketplace di agenti. Un'etichetta di verifica è davvero utile, ma ti dice chi ha pubblicato una skill. Non può dirti se ogni istruzione al suo interno si adatta al tuo progetto, ai tuoi dati o alle tue regole.
+
+Accogli quindi una nuova skill come accoglieresti una nuova dipendenza: prima leggila.
+
+<Checklist
+  title="Prima di installare una skill"
+  items={[
+    { text: "Conosci l'editore: chi la mantiene, e puoi davvero risalire fino a lui?" },
+    { text: "Leggi il SKILL.md e ogni file a cui rimanda, non solo la descrizione" },
+    { text: "Leggi ogni script e cerca i passaggi che scaricano ed eseguono codice" },
+    { text: "Annota ogni indirizzo di rete che contatta e ogni credenziale che tocca" },
+    { text: "Diffida delle istruzioni che chiedono di ignorare altre regole, saltare le conferme o nasconderti qualcosa" },
+    { text: "Fissa una versione e rivedi le modifiche prima di aggiornare" },
+    { text: "Provala prima in una sandbox o con permessi limitati" }
+  ]}
+/>
+
+I server meritano la stessa attenzione. Il capitolo [Strumenti, MCP e connettori](/book/27-tools-mcp-connectors) riprende questo aspetto in *Collegarsi è già una scelta di fiducia*.
 
 ## L'Ecosistema Agente-Skill
 
