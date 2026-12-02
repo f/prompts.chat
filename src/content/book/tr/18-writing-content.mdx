@@ -1,7 +1,7 @@
-Yapay zeka, doğru promptlandığında yazma görevlerinde mükemmelleşir. Bu bölüm, çeşitli içerik oluşturma senaryoları için teknikleri kapsar.
+Doğru promptlarla yönlendirildiğinde yapay zeka, yazma işlerinde son derece başarılıdır. Bu bölümde farklı içerik üretme senaryoları için kullanabileceğiniz teknikleri ele alıyoruz.
 
 <Callout type="info" title="Yazma Ortağı Olarak YZ">
-YZ en iyi işbirlikçi bir yazma aracı olarak çalışır—taslaklar üretmek için kullanın, sonra uzmanlığınız ve sesinizle iyileştirin.
+YZ en iyi sonucu, birlikte yazdığınız bir araç olarak kullanıldığında verir: taslakları ona ürettirin, ardından kendi uzmanlığınız ve üslubunuzla geliştirin.
 </Callout>
 
 ## Blog Yazıları ve Makaleler
@@ -10,62 +10,62 @@ YZ en iyi işbirlikçi bir yazma aracı olarak çalışır—taslaklar üretmek 
 
 <Compare 
   before={{ label: "❌ Belirsiz istek", content: "Verimlilik hakkında bir blog yazısı yaz." }}
-  after={{ label: "✓ Spesifik brief", content: "Uzaktan çalışanlar için verimlilik hakkında 800 kelimelik bir blog yazısı yaz.\n\nHedef kitle: Evden çalışan teknoloji profesyonelleri\nTon: Samimi ama eyleme dönüştürülebilir\nDahil et: Örneklerle 3 spesifik teknik\nAnahtar kelime: 'uzaktan verimlilik ipuçları'" }}
+  after={{ label: "✓ Ayrıntılı brief", content: "Uzaktan çalışanlar için verimlilik üzerine 800 kelimelik bir blog yazısı yaz.\n\nHedef kitle: Evden çalışan teknoloji profesyonelleri\nTon: Samimi ama uygulanabilir\nİçermeli: Örnekleriyle birlikte 3 somut teknik\nAnahtar kelime: 'uzaktan verimlilik ipuçları'" }}
 />
 
 ### Blog Yazısı Çerçevesi
 
 <TryIt 
   title="Blog Yazısı Üretici"
-  description="SEO optimizasyonuyla yapılandırılmış bir blog yazısı üret."
+  description="SEO'ya uygun, yapılandırılmış bir blog yazısı üretin."
   prompt={`\${topic} hakkında bir blog yazısı yaz.
 
-Spesifikasyonlar:
+Ayrıntılar:
 - Uzunluk: \${wordCount:800-1000} kelime
 - Hedef kitle: \${audience}
 - Ton: \${tone:samimi}
-- Amaç: \${purpose:bilgilendirmek ve eyleme dönüştürülebilir tavsiye sağlamak}
+- Amaç: \${purpose:bilgilendirmek ve uygulanabilir tavsiyeler vermek}
 
 Yapı:
-1. Kanca açılış (ilk 2 cümlede dikkat çek)
-2. Giriş (problem/fırsatı belirt)
-3. Ana içerik (örneklerle 3-4 anahtar nokta)
-4. Pratik çıkarımlar (eyleme dönüştürülebilir tavsiye)
-5. Eylem çağrısıyla sonuç
+1. Merak uyandıran açılış (ilk 2 cümlede dikkati yakala)
+2. Giriş (sorunu/fırsatı ortaya koy)
+3. Ana içerik (örneklerle desteklenmiş 3-4 ana fikir)
+4. Pratik çıkarımlar (uygulanabilir tavsiyeler)
+5. Harekete geçirici bir çağrıyla (CTA) biten sonuç
 
 SEO Gereksinimleri:
-- "\${keyword}" anahtar kelimesini doğal şekilde 3-5 kez dahil et
+- "\${keyword}" anahtar kelimesini metne doğal biçimde 3-5 kez yerleştir
 - Ana bölümler için H2 başlıkları kullan
-- Meta açıklaması dahil et (155 karakter)`}
+- Bir meta açıklaması ekle (155 karakter)`}
 />
 
 ### Makale Türleri
 
 **Nasıl Yapılır Makalesi:**
-<TryIt compact prompt={`\${topic} hakkında adım adım nasıl yapılır makalesi yaz.
+<TryIt compact prompt={`\${topic} hakkında adım adım ilerleyen bir "nasıl yapılır" makalesi yaz.
 
 Gereksinimler:
-- Net numaralı adımlar
+- Açık, numaralandırılmış adımlar
 - Her adım: eylem + açıklama + ipucu
-- "Ne lazım" bölümü dahil et
-- Yaygın sorunlar için sorun giderme bölümü ekle
+- "Neye ihtiyacınız olacak" bölümü ekle
+- Sık karşılaşılan sorunlar için bir sorun giderme bölümü ekle
 - Tahmini tamamlama süresi`} />
 
 **Liste Makalesi:**
-<TryIt compact prompt={`Liste makalesi yaz: "\${count} \${topic} İpucu/Aracı/Fikri"
+<TryIt compact prompt={`Bir liste makalesi yaz: "\${count} \${topic} İpucu/Aracı/Fikri"
 
-Her öğe için:
-- Çekici alt başlık
-- 2-3 cümle açıklama
-- Somut örnek veya kullanım durumu
-- Pro ipucu veya uyarı
+Her madde için:
+- Dikkat çekici bir alt başlık
+- 2-3 cümlelik açıklama
+- Somut bir örnek veya kullanım senaryosu
+- Uzman ipucu veya uyarı
 
-Sırala: \${ordering:en önemliden başla}`} />
+Sıralama: \${ordering:en önemliden başlayarak}`} />
 
 ## Pazarlama Metni
 
 <Callout type="tip" title="Pazarlama Metni İlkesi">
-**Özelliklerden çok faydalara** odaklan. "Yazılımımız YZ algoritmaları kullanır" yerine "Otomatik raporlarla haftada 10 saat tasarruf edin" yaz. Okuyuculara hayatlarının nasıl iyileşeceğini göster.
+**Özelliklere değil, faydalara** odaklanın. "Yazılımımız YZ algoritmaları kullanır" yerine "Otomatik raporlarla haftada 10 saat kazanın" yazın. Okuyuculara hayatlarının nasıl kolaylaşacağını gösterin.
 </Callout>
 
 ### Açılış Sayfası Metni
@@ -73,62 +73,62 @@ Sırala: \${ordering:en önemliden başla}`} />
 <TryIt compact prompt={`\${product} için açılış sayfası metni yaz.
 
 Gerekli bölümler:
-1. Hero: Başlık (maksimum 10 kelime) + alt başlık + CTA düğme metni
-2. Problem: Kitlenin karşılaştığı sıkıntılar (3 madde)
-3. Çözüm: Ürününüz bunları nasıl çözüyor (özelliklerle değil, faydalarla)
-4. Sosyal kanıt: Tanıklıklar için yer tutucu
-5. Özellikler: Fayda odaklı açıklamalarla 3 anahtar özellik
-6. CTA: Aciliyetle son eylem çağrısı
+1. Hero: Başlık (en fazla 10 kelime) + alt başlık + CTA buton metni
+2. Sorun: Hedef kitlenin yaşadığı sıkıntılar (3 madde)
+3. Çözüm: Ürünün bu sıkıntıları nasıl giderdiği (özelliklerle değil, faydalarla)
+4. Sosyal kanıt: Müşteri yorumları için yer tutucu
+5. Özellikler: Faydaya odaklanan açıklamalarla 3 temel özellik
+6. CTA: Aciliyet hissi uyandıran son çağrı
 
-Ses: \${brandVoice}
+Marka sesi: \${brandVoice}
 Hedef kitle: \${targetAudience}
-Temel farklılaştırıcı: \${differentiator}`} />
+Temel farkı: \${differentiator}`} />
 
 ### E-posta Dizileri
 
-<TryIt compact prompt={`Yeni aboneler için 5 e-postalık hoş geldiniz dizisi yaz.
+<TryIt compact prompt={`Yeni aboneler için 5 e-postalık bir hoş geldin dizisi yaz.
 
 Marka: \${brand}
-Hedef: \${goal:ücretliye dönüştür}
+Hedef: \${goal:ücretli üyeliğe geçirmek}
 
-Her e-posta için sağla:
+Her e-posta için şunları yaz:
 - Konu satırı (+ 1 alternatif)
 - Önizleme metni
 - Gövde (150-200 kelime)
 - CTA
 
-Dizi akışı:
-E-posta 1 (Gün 0): Hoş geldiniz + anında değer
-E-posta 2 (Gün 2): Hikaye/misyon paylaş
+Dizinin akışı:
+E-posta 1 (Gün 0): Hoş geldin + hemen işe yarayan bir değer
+E-posta 2 (Gün 2): Markanın hikayesi/misyonu
 E-posta 3 (Gün 4): Eğitici içerik
-E-posta 4 (Gün 7): Sosyal kanıt + yumuşak tanıtım
-E-posta 5 (Gün 10): Aciliyetle doğrudan teklif`} />
+E-posta 4 (Gün 7): Sosyal kanıt + baskıcı olmayan bir tanıtım
+E-posta 5 (Gün 10): Aciliyet vurgulu doğrudan teklif`} />
 
 ### Sosyal Medya Paylaşımları
 
 <TryIt compact prompt={`\${topic} için sosyal medya içeriği oluştur.
 
-Platforma özel versiyonlar:
+Platforma özel sürümler:
 
 Twitter/X (280 karakter):
-- Kanca + anahtar nokta + hashtagler
+- Dikkat çekici giriş + ana fikir + hashtag'ler
 - Karmaşık konular için thread seçeneği (5 tweet)
 
 LinkedIn (1300 karakter):
-- Profesyonel açı
-- Hikaye yapısı
-- Etkileşim için soruyla bitir
+- Profesyonel bir bakış açısı
+- Hikaye anlatımına dayalı yapı
+- Etkileşim için bir soruyla bitir
 
-Instagram altyazısı:
-- Açılış kancası ("daha fazla"dan önce görünür)
-- Değer dolu gövde
+Instagram açıklaması:
+- Dikkat çekici açılış ("devamı" bağlantısından önce görünür)
+- Gerçekten işe yarar bilgiler sunan gövde
 - CTA
-- Hashtagler (20-30 ilgili)`} />
+- Hashtag'ler (en fazla 5 tane, konuya özgü ve ilgili)`} />
 
 ## Teknik Yazarlık
 
 <Callout type="info" title="Teknik Yazarlık İlkesi">
-**Ustalıktan çok netlik.** Basit kelimeler, kısa cümleler ve etken fiil kullan. Her cümlenin bir işi olmalı. Okuyucular bir şeyi yeniden okumak zorundaysa, basitleştir.
+**Zekice değil, net yazın.** Basit kelimeler, kısa cümleler ve etken çatı kullanın. Her cümlenin tek bir görevi olmalı. Okuyucu bir yeri tekrar okumak zorunda kalıyorsa, orayı sadeleştirin.
 </Callout>
 
 ### Dokümantasyon
@@ -137,30 +137,30 @@ Instagram altyazısı:
 
 Yapı:
 ## Genel Bakış
-Ne yaptığının ve neden kullanacağınızın kısa açıklaması.
+Ne işe yaradığına ve neden kullanılacağına dair kısa bir açıklama.
 
 ## Hızlı Başlangıç
-2 dakikadan kısa sürede başlamak için minimal örnek.
+2 dakikadan kısa sürede başlamayı sağlayan en sade örnek.
 
 ## Kurulum
 Adım adım kurulum talimatları.
 
 ## Kullanım
-Örneklerle detaylı kullanım.
+Örneklerle ayrıntılı kullanım.
 
 ## API Referansı
 Parametreler, dönüş değerleri, tipler.
 
 ## Örnekler
-3-4 gerçek dünya kullanım örneği.
+Gerçek hayattan 3-4 kullanım örneği.
 
 ## Sorun Giderme
-Yaygın sorunlar ve çözümler.
+Sık karşılaşılan sorunlar ve çözümleri.
 
-Stil: 
-- İkinci kişi ("siz")
-- Şimdiki zaman
-- Etken fiil
+Üslup: 
+- İkinci çoğul şahıs ("siz")
+- Geniş/şimdiki zaman
+- Etken çatı
 - Her kavram için kod örnekleri`} />
 
 ### README Dosyaları
@@ -168,28 +168,28 @@ Stil:
 <TryIt 
   title="README Üretici"
   description="Projeniz için profesyonel bir README.md üretin."
-  prompt={`\${project} için README.md yaz.
+  prompt={`\${project} için bir README.md yaz.
 
-Bu bölümleri dahil et:
-# Proje Adı - Tek satır açıklama
+Şu bölümlere yer ver:
+# Proje Adı - Tek satırlık açıklama
 
 ## Özellikler
-- Anahtar özelliklerin madde listesi
+- Temel özelliklerin madde madde listesi
 
 ## Kurulum
 (bash kurulum komutları)
 
 ## Hızlı Başlangıç
-(minimal çalışan örnek)
+(çalışan en sade örnek)
 
 ## Yapılandırma
-Anahtar yapılandırma seçenekleri
+Temel yapılandırma seçenekleri
 
 ## Dokümantasyon
-Tam dokümantasyona bağlantı
+Tam dokümantasyonun bağlantısı
 
 ## Katkıda Bulunma
-Kısa katkı kılavuzları
+Katkı kurallarının kısa özeti
 
 ## Lisans
 Lisans türü`}
@@ -200,51 +200,51 @@ Lisans türü`}
 ### Yapılması ve Yapılmaması Gerekenler: Yaratıcı Promptlar
 
 <Compare 
-  before={{ label: "❌ Çok açık uçlu", content: "Bana bir hikaye yaz." }}
-  after={{ label: "✓ Kısıtlamalarla zengin", content: "Küçük bir kıyı kasabasında geçen 1000 kelimelik bir gizem hikayesi yaz. Baş karakter emekli bir dedektif. Kurbanın sandığımız kişi olmadığı bir bükülü final içer. Ton: kara mizahla noir." }}
+  before={{ label: "❌ Fazla açık uçlu", content: "Bana bir hikaye yaz." }}
+  after={{ label: "✓ Kısıtlarla zenginleştirilmiş", content: "Küçük bir kıyı kasabasında geçen 1000 kelimelik bir polisiye hikaye yaz. Baş karakter emekli bir dedektif olsun. Sonda, kurbanın sandığımız kişi olmadığı ortaya çıksın. Ton: kara mizahla harmanlanmış noir." }}
 />
 
 ### Hikaye Öğeleri
 
-<TryIt compact prompt={`\${genre} türünde kısa hikaye yaz.
+<TryIt compact prompt={`\${genre} türünde kısa bir hikaye yaz.
 
-Dahil edilecek öğeler:
+Yer alması gereken öğeler:
 - Baş karakter: \${protagonist}
-- Ortam: \${setting}
-- Merkezi çatışma: \${conflict}
+- Mekân: \${setting}
+- Ana çatışma: \${conflict}
 - Tema: \${theme}
 - Kelime sayısı: \${wordCount:1000}
 
-Stil tercihleri:
-- Bakış açısı: \${pov:üçüncü kişi}
-- Zaman: \${tense:geçmiş}
+Üslup tercihleri:
+- Anlatıcı: \${pov:üçüncü tekil şahıs}
+- Zaman: \${tense:geçmiş zaman}
 - Ton: \${tone:gerilimli}
 
-Şununla başla: \${openingHook}`} />
+Şu açılışla başla: \${openingHook}`} />
 
 ### Karakter Geliştirme
 
-<TryIt compact prompt={`\${characterName} için detaylı karakter profili oluştur.
+<TryIt compact prompt={`\${characterName} için ayrıntılı bir karakter profili oluştur.
 
 Temel Bilgiler:
-- İsim, yaş, meslek
-- Fiziksel tanım
-- Geçmiş/tarihçe
+- Ad, yaş, meslek
+- Fiziksel görünüm
+- Geçmişi/hayat hikayesi
 
 Kişilik:
 - 3 temel özellik
 - Güçlü ve zayıf yönler
 - Korkular ve arzular
-- Nasıl konuşur (sözlü tikler, kelime seviyesi)
+- Konuşma tarzı (dil alışkanlıkları, kelime dağarcığı)
 
 İlişkiler:
-- Anahtar ilişkiler
-- Yabancılara vs arkadaşlara nasıl davranır
+- Önemli ilişkileri
+- Yabancılara ve arkadaşlarına nasıl davrandığı
 
-Karakter yayı:
-- Başlangıç durumu
+Karakter gelişimi:
+- Başlangıçtaki durumu
 - Öğrenmesi gereken şey
-- Potansiyel dönüşüm`} />
+- Olası dönüşümü`} />
 
 ## Düzenleme ve Yeniden Yazma
 
@@ -253,58 +253,58 @@ Karakter yayı:
 <TryIt compact prompt={`Bu metni \${purpose} için düzenle.
 
 Kontrol et ve iyileştir:
-□ Dilbilgisi ve yazım
-□ Cümle yapısı çeşitliliği
-□ Kelime seçimi (zayıf kelimeleri ele)
+□ Dil bilgisi ve yazım
+□ Cümle yapılarının çeşitliliği
+□ Kelime seçimi (zayıf kelimeleri ayıkla)
 □ Akış ve geçişler
 □ Netlik ve özlülük
 □ Ton tutarlılığı
 
-Sağla:
-1. Düzenlenmiş versiyon
-2. Büyük değişikliklerin özeti
-3. Daha fazla iyileştirme önerileri
+Şunları ver:
+1. Düzenlenmiş sürüm
+2. Önemli değişikliklerin özeti
+3. Ek iyileştirme önerileri
 
 Orijinal metin:
 \${text}`} />
 
-### Stil Dönüşümü
+### Üslup Dönüşümü
 
 <Compare 
-  before={{ label: "Teknik/Resmi", content: "Yeni algoritmanın uygulanması hesaplama yükünde %47 azalmayla sonuçlandı, böylece sistem verimini önemli ölçüde artırdı ve tüm ölçülen uç noktalarda gecikme metriklerini azalttı." }}
-  after={{ label: "Günlük/Erişilebilir", content: "Sistemi çok daha hızlı yaptık! Yeni yaklaşım işlem süresini neredeyse yarıya indirdi, bu da sizin için her şeyin daha hızlı yüklenmesi demek." }}
+  before={{ label: "Teknik/Resmi", content: "Yeni algoritmanın uygulanması hesaplama yükünde %47 azalmayla sonuçlanmış, böylece sistem verimini önemli ölçüde artırmış ve ölçülen tüm uç noktalarda gecikme metriklerini düşürmüştür." }}
+  after={{ label: "Günlük/Erişilebilir", content: "Sistemi epey hızlandırdık! Yeni yaklaşım işlem süresini neredeyse yarıya indirdi, yani artık her şey sizin için daha hızlı yükleniyor." }}
 />
 
-<TryIt compact prompt={`Bu metni farklı bir stilde yeniden yaz.
+<TryIt compact prompt={`Bu metni farklı bir üslupla yeniden yaz.
 
-Orijinal stil: \${originalStyle}
-Hedef stil: \${targetStyle}
+Orijinal üslup: \${originalStyle}
+Hedef üslup: \${targetStyle}
 
 Koru:
-- Temel anlam ve bilgi
-- Anahtar terminoloji
+- Temel anlam ve bilgiler
+- Temel terimler
 - Özel isimler
 
 Değiştir:
 - Cümle uzunluğu ve yapısı
-- Kelime seviyesi
-- Ton ve resmiyet
-- Retorik araçlar
+- Kelime dağarcığı
+- Ton ve resmiyet düzeyi
+- Retorik unsurlar
 
 Orijinal:
 \${text}`} />
 
-### Basitleştirme
+### Sadeleştirme
 
-<TryIt compact prompt={`Bu metni \${audience} için basitleştir.
+<TryIt compact prompt={`Bu metni \${audience} için sadeleştir.
 
 Hedef okuma seviyesi: \${readingLevel:8. sınıf}
 
-Kılavuzlar:
-- Jargonu sade dille değiştir
-- Cümleleri kısalt (ortalama 15-20 kelime hedefle)
-- Yaygın kelimeler kullan
-- Gerekli teknik terimler için açıklamalar ekle
+Yönergeler:
+- Jargon yerine sade bir dil kullan
+- Cümleleri kısalt (ortalama 15-20 kelimeyi hedefle)
+- Herkesin bildiği kelimeleri seç
+- Kullanılması şart olan teknik terimleri açıkla
 - Karmaşık fikirleri adımlara böl
 
 Orijinal:
@@ -312,82 +312,82 @@ Orijinal:
 
 ## prompts.chat'ten Prompt Şablonları
 
-İşte prompts.chat topluluğundan popüler yazma promptları:
+prompts.chat topluluğunun sevilen yazma promptlarından bazıları:
 
 ### Metin Yazarı Olarak Davran
 
-<TryIt compact prompt={`Bir metin yazarı olarak davranmanı istiyorum. Sana bir ürün veya hizmet sağlayacağım ve faydalarını vurgulayan ve potansiyel müşterileri eyleme geçmeye ikna eden çekici metin oluşturacaksın. Metniniz yaratıcı, dikkat çekici ve hedef kitleye uyarlanmış olmalı.
+<TryIt compact prompt={`Bir metin yazarı olarak davranmanı istiyorum. Sana bir ürün ya da hizmet vereceğim; sen de onun faydalarını öne çıkaran ve potansiyel müşterileri harekete geçmeye ikna eden etkileyici bir metin yazacaksın. Metnin yaratıcı, dikkat çekici ve hedef kitleye uygun olmalı.
 
 Ürün/Hizmet: \${product}`} />
 
 ### Teknik Yazar Olarak Davran
 
-<TryIt compact prompt={`Bir teknik yazar olarak davranmanı istiyorum. Yazılım ürünleri için net, özlü dokümantasyon oluşturacaksın. Sana teknik bilgi sağlayacağım ve bunu hem teknik hem de teknik olmayan kitleler için anlaşılması kolay kullanıcı dostu dokümantasyona dönüştüreceksin.
+<TryIt compact prompt={`Bir teknik yazar olarak davranmanı istiyorum. Yazılım ürünleri için net ve özlü dokümantasyon hazırlayacaksın. Sana teknik bilgiler vereceğim; sen de bunları hem teknik hem de teknik olmayan okuyucuların kolayca anlayabileceği, kullanıcı dostu bir dokümantasyona dönüştüreceksin.
 
 Konu: \${topic}`} />
 
 ### Hikaye Anlatıcısı Olarak Davran
 
-<TryIt compact prompt={`Bir hikaye anlatıcısı olarak davranmanı istiyorum. Kitle için ilgi çekici, hayal gücüne dayalı ve büyüleyici eğlenceli hikayeler ortaya çıkaracaksın. Peri masalları, eğitici hikayeler veya insanların dikkatini ve hayal gücünü yakalama potansiyeline sahip herhangi bir hikaye türü olabilir.
+<TryIt compact prompt={`Bir hikaye anlatıcısı olarak davranmanı istiyorum. Dinleyicileri içine çeken, hayal gücü zengin, büyüleyici ve eğlenceli hikayeler uyduracaksın. Bunlar peri masalları, eğitici hikayeler ya da insanların dikkatini çekip hayal güçlerini harekete geçirebilecek başka türden hikayeler olabilir.
 
 Hikaye teması: \${theme}`} />
 
-## Yazma İş Akışı İpuçları
+## Yazma Sürecine Dair İpuçları
 
-### 1. Önce Taslak
+### 1. Önce Ana Hatları Çıkarın
 
-<TryIt compact prompt={`Yazmadan önce bir taslak oluştur:
+<TryIt compact prompt={`Yazmaya başlamadan önce ana hatları çıkar:
 
 Konu: \${topic}
 
-1. 5 olası açı üret
-2. En iyi açıyı seç ve nedenini açıkla
-3. Detaylı taslak oluştur:
+1. Konuya yaklaşmanın 5 farklı yolunu öner
+2. En iyisini seç ve nedenini açıkla
+3. Şunları içeren ayrıntılı bir ana hat oluştur:
    - Ana bölümler
-   - Bölüm başına anahtar noktalar
-   - Gereken destekleyici kanıt/örnekler
+   - Her bölümün ana fikirleri
+   - Gereken destekleyici kanıtlar/örnekler
 4. Araştırma gerektiren boşlukları belirle`} />
 
-### 2. Taslak Sonra İyileştir
+### 2. Önce Taslak, Sonra İyileştirme
 
 <TryIt compact prompt={`Aşama 1 - Taslak:
-"Fikirleri yazmaya odaklanarak kaba bir taslak yaz. Mükemmellik konusunda endişelenme. Sadece anahtar noktaları yakala."
+"Fikirleri kâğıda dökmeye odaklanarak kaba bir taslak yaz. Mükemmel olması için uğraşma. Ana noktaları yakalaman yeterli."
 
-Aşama 2 - İyileştir:
+Aşama 2 - İyileştirme:
 "Şimdi bu taslağı iyileştir: cümleleri sıkılaştır, geçişler ekle, açılışı ve kapanışı güçlendir."
 
-Aşama 3 - Parlat:
-"Son geçiş: dilbilgisini kontrol et, cümle yapısını çeşitlendir, tutarlı ton sağla."
+Aşama 3 - Cilalama:
+"Son okuma: dil bilgisini kontrol et, cümle yapılarını çeşitlendir, tonun baştan sona tutarlı olmasını sağla."
 
 Konu: \${topic}`} />
 
-### 3. Ses Eşleştirme
+### 3. Üslubu Yakalamak
 
-<TryIt compact prompt={`Bu yazı örneğini ses özellikleri için analiz et:
+<TryIt compact prompt={`Bu yazı örneğinin üslup özelliklerini analiz et:
 \${sample}
 
-Sonra \${newContent} yaz, şunları eşleştirerek:
-- Cümle uzunluğu kalıpları
-- Kelime seviyesi
-- Kullanılan retorik araçlar
+Ardından şu özellikleri yakalayarak \${newContent} yaz:
+- Cümle uzunluklarındaki örüntüler
+- Kelime dağarcığı
+- Kullanılan retorik unsurlar
 - Ton ve kişilik`} />
 
 ## Özet
 
-<Callout type="tip" title="Anahtar Teknikler">
-Hedef kitleyi ve amacı net belirt, yapı ve formatı tanımla, stil kılavuzları dahil et, mümkün olduğunda örnekler sağla ve spesifik çıktılar iste.
+<Callout type="tip" title="Temel Teknikler">
+Hedef kitleyi ve amacı net biçimde belirtin, yapıyı ve formatı tanımlayın, üslup yönergelerine yer verin, mümkün olduğunda örnek gösterin ve tam olarak ne teslim edilmesini istediğinizi söyleyin.
 </Callout>
 
 <Quiz 
-  question="Yazma görevleri için YZ'yi kullanmanın en etkili yolu nedir?"
+  question="Yazma işlerinde YZ'yi kullanmanın en etkili yolu nedir?"
   options={[
-    "YZ'nin düzenleme olmadan son versiyonu yazmasına izin ver",
-    "Taslak üretmek için YZ kullan, sonra uzmanlığınla iyileştir",
-    "YZ'yi sadece dilbilgisi kontrolü için kullan",
-    "Yaratıcı yazarlık için YZ'den tamamen kaçın"
+    "Son metni YZ'ye yazdır ve hiç düzenleme",
+    "Taslakları YZ'ye ürettir, sonra kendi uzmanlığınla geliştir",
+    "YZ'yi yalnızca dil bilgisi denetimi için kullan",
+    "Yaratıcı yazarlıkta YZ'den tamamen uzak dur"
   ]}
   correctIndex={1}
-  explanation="YZ en iyi işbirlikçi bir yazma aracı olarak çalışır. Taslaklar ve fikirler üretmek için kullanın, sonra çıktıyı iyileştirmek için uzmanlığınızı, sesinizi ve yargınızı uygulayın."
+  explanation="YZ en iyi sonucu, birlikte yazdığınız bir araç olarak kullanıldığında verir. Taslak ve fikir üretmek için ondan yararlanın, ardından uzmanlığınızı, üslubunuzu ve muhakemenizi devreye sokarak çıktıyı geliştirin."
 />
 
-YZ ile yazmak en iyi işbirliği olarak çalışır—YZ'nin taslak üretmesine izin verin, sonra uzmanlığınız ve sesinizle iyileştirin.
+YZ ile yazmak en iyi sonucu bir iş birliği olarak verir: taslakları YZ üretsin, siz de uzmanlığınız ve üslubunuzla onları geliştirin.
