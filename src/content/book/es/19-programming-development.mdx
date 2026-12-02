@@ -1,7 +1,7 @@
-La IA ha transformado el desarrollo de software. Este capítulo cubre técnicas de prompting para generación de código, depuración, revisión y flujos de trabajo de desarrollo.
+La IA ha transformado el desarrollo de software. Este capítulo reúne técnicas de prompting para la generación de código, la depuración, la revisión y los flujos de trabajo de desarrollo.
 
 <Callout type="info" title="IA como Compañera de Código">
-La IA destaca en generación de código, depuración y documentación—pero siempre revisa el código generado por seguridad, corrección y mantenibilidad. Nunca despliegues código de IA sin probar.
+La IA destaca en la generación de código, la depuración y la documentación, pero revisa siempre el código generado en cuanto a seguridad, corrección y mantenibilidad. Nunca despliegues código generado por IA sin probarlo.
 </Callout>
 
 ## Generación de Código
@@ -10,7 +10,7 @@ La IA destaca en generación de código, depuración y documentación—pero sie
 
 <Compare 
   before={{ label: "❌ Solicitud vaga", content: "Escribe una función para validar emails." }}
-  after={{ label: "✓ Especificación completa", content: "Escribe una función Python que valide direcciones de email.\n\nEntrada: string (email potencial)\nSalida: tuple[bool, str | None] - (is_valid, error_message)\nManejar: string vacío, None, caracteres unicode\nUsa regex, incluye type hints y docstring." }}
+  after={{ label: "✓ Especificación completa", content: "Escribe una función en Python que valide direcciones de email.\n\nEntrada: string (posible email)\nSalida: tuple[bool, str | None] - (is_valid, error_message)\nManejar: string vacío, None, caracteres unicode\nUsa regex, incluye type hints y docstring." }}
 />
 
 ### Generación de Funciones
@@ -18,7 +18,7 @@ La IA destaca en generación de código, depuración y documentación—pero sie
 <TryIt compact prompt={`Escribe una función \${language:Python} que \${description:valide direcciones de email}.
 
 Requisitos:
-- Entrada: \${inputTypes:string (email potencial)}
+- Entrada: \${inputTypes:string (posible email)}
 - Salida: \${outputType:booleano y mensaje de error opcional}
 - Manejar casos límite: \${edgeCases:string vacío, None, caracteres unicode}
 - Rendimiento: \${performance:estándar}
@@ -33,16 +33,16 @@ Incluir:
 
 <TryIt compact prompt={`Crea una clase \${language:Python} para \${purpose:gestionar sesiones de usuario}.
 
-Diseño de clase:
+Diseño de la clase:
 - Nombre: \${className:SessionManager}
-- Responsabilidad: \${responsibility:manejar ciclo de vida de sesiones de usuario}
+- Responsabilidad: \${responsibility:gestionar el ciclo de vida de las sesiones de usuario}
 - Propiedades: \${properties:session_id, user_id, created_at, expires_at}
 - Métodos: \${methods:create(), validate(), refresh(), destroy()}
 
 Requisitos:
-- Seguir patrón \${designPattern:Singleton}
-- Incluir encapsulamiento adecuado
-- Agregar docstrings comprehensivos
+- Seguir el patrón \${designPattern:Singleton}
+- Incluir un encapsulamiento adecuado
+- Agregar docstrings completos
 - Incluir ejemplo de uso
 
 Pruebas:
@@ -69,12 +69,12 @@ Incluir:
 - Validación de entrada
 - Verificación de autenticación
 - Manejo de errores
-- Consideración de rate limiting`} />
+- Consideraciones sobre rate limiting`} />
 
 ## Depuración
 
 <Callout type="tip" title="Principio de Depuración">
-Siempre incluye el **comportamiento esperado**, **comportamiento actual**, y **mensaje de error** (si hay alguno). Cuanto más contexto proporciones, más rápido la IA puede identificar la causa raíz.
+Incluye siempre el **comportamiento esperado**, el **comportamiento real** y el **mensaje de error** (si lo hay). Cuanto más contexto aportes, más rápido podrá la IA identificar la causa raíz.
 </Callout>
 
 ### Análisis de Bugs
@@ -84,13 +84,13 @@ Siempre incluye el **comportamiento esperado**, **comportamiento actual**, y **m
 Código:
 \${code:pega tu código aquí}
 
-Mensaje de error (si hay):
+Mensaje de error (si lo hay):
 \${error:ninguno}
 
 Pasos para depurar:
 1. Identificar qué intenta hacer el código
-2. Trazar la ejecución con la entrada dada
-3. Encontrar donde divergen comportamiento esperado y actual
+2. Seguir la ejecución con la entrada dada
+3. Encontrar dónde divergen el comportamiento esperado y el real
 4. Explicar la causa raíz
 5. Proporcionar la corrección con explicación`} />
 
@@ -99,18 +99,18 @@ Pasos para depurar:
 <TryIt compact prompt={`Explica este error y cómo corregirlo:
 
 Error:
-\${errorMessage:pega mensaje de error o stack trace aquí}
+\${errorMessage:pega aquí el mensaje de error o el stack trace}
 
 Contexto:
 - Lenguaje/Framework: \${framework:Python 3.11}
 - Lo que intentaba hacer: \${action:leer un archivo JSON}
-- Código relevante: \${codeSnippet:pega código relevante}
+- Código relevante: \${codeSnippet:pega el código relevante}
 
 Proporciona:
-1. Explicación en español simple del error
-2. Causa raíz
-3. Corrección paso a paso
-4. Cómo prevenir esto en el futuro`} />
+1. Una explicación del error en lenguaje sencillo
+2. La causa raíz
+3. La corrección paso a paso
+4. Cómo evitarlo en el futuro`} />
 
 ### Depuración de Rendimiento
 
@@ -119,16 +119,16 @@ Proporciona:
 Código:
 \${code:pega tu código aquí}
 
-Rendimiento actual: \${currentPerformance:toma 30 segundos para 1000 items}
+Rendimiento actual: \${currentPerformance:tarda 30 segundos con 1000 elementos}
 Rendimiento objetivo: \${targetPerformance:menos de 5 segundos}
-Restricciones: \${constraints:límite de memoria 512MB}
+Restricciones: \${constraints:límite de memoria de 512 MB}
 
 Proporciona:
-1. Identificar cuellos de botella
-2. Explicar por qué cada uno es lento
-3. Sugerir optimizaciones (ordenadas por impacto)
-4. Mostrar código optimizado
-5. Estimar mejora`} />
+1. Los cuellos de botella identificados
+2. Por qué cada uno es lento
+3. Optimizaciones sugeridas (ordenadas por impacto)
+4. El código optimizado
+5. Una estimación de la mejora`} />
 
 ## Revisión de Código
 
@@ -139,24 +139,24 @@ Proporciona:
   after={{ label: "✓ Criterios específicos", content: "Revisa este código para un pull request.\n\nVerifica:\n1. Corrección: bugs, errores lógicos, casos límite\n2. Seguridad: riesgos de inyección, problemas de auth\n3. Rendimiento: consultas N+1, fugas de memoria\n4. Mantenibilidad: nombrado, complejidad\n\nFormato: 🔴 Crítico / 🟡 Importante / 🟢 Sugerencia" }}
 />
 
-### Revisión Comprehensiva
+### Revisión Exhaustiva
 
 <TryIt compact prompt={`Revisa este código para un pull request.
 
 Código:
 \${code:pega tu código aquí}
 
-Revisar por:
+Revisa:
 1. **Corrección**: Bugs, errores lógicos, casos límite
 2. **Seguridad**: Vulnerabilidades, riesgos de inyección, problemas de auth
 3. **Rendimiento**: Ineficiencias, consultas N+1, fugas de memoria
 4. **Mantenibilidad**: Legibilidad, nombrado, complejidad
 5. **Mejores prácticas**: convenciones de \${framework:Python/Django}
 
-Formatea tu revisión como:
-🔴 Crítico: debe corregirse antes de merge
+Da formato a tu revisión así:
+🔴 Crítico: debe corregirse antes del merge
 🟡 Importante: debería corregirse
-🟢 Sugerencia: bueno tener
+🟢 Sugerencia: sería un buen añadido
 💭 Pregunta: necesita aclaración`} />
 
 ### Revisión de Seguridad
@@ -166,39 +166,39 @@ Formatea tu revisión como:
 Código:
 \${code:pega tu código aquí}
 
-Verificar:
-- [ ] Vulnerabilidades de inyección (SQL, XSS, comando)
-- [ ] Fallas de autenticación/autorización
+Comprueba:
+- [ ] Vulnerabilidades de inyección (SQL, XSS, comandos)
+- [ ] Fallos de autenticación/autorización
 - [ ] Exposición de datos sensibles
 - [ ] Dependencias inseguras
 - [ ] Problemas criptográficos
-- [ ] Vacíos en validación de entrada
-- [ ] Manejo de errores que filtra info
+- [ ] Huecos en la validación de entrada
+- [ ] Manejo de errores que filtra información
 
 Para cada hallazgo:
-- Severidad: Crítico/Alto/Medio/Bajo
+- Gravedad: Crítica/Alta/Media/Baja
 - Ubicación: Número de línea o función
 - Problema: Descripción
-- Exploit: Cómo podría ser atacado
+- Exploit: Cómo podría atacarse
 - Corrección: Remediación recomendada`} />
 
 ## Refactorización
 
 ### Detección de Code Smells
 
-<TryIt compact prompt={`Analiza este código por code smells y oportunidades de refactorización:
+<TryIt compact prompt={`Analiza este código en busca de code smells y oportunidades de refactorización:
 
 Código:
 \${code:pega tu código aquí}
 
-Identificar:
-1. Métodos largos (sugerir extracción)
-2. Código duplicado (sugerir mejoras DRY)
-3. Condicionales complejos (sugerir simplificación)
-4. Nombrado pobre (sugerir mejores nombres)
-5. Acoplamiento fuerte (sugerir desacoplamiento)
+Identifica:
+1. Métodos largos (sugiere extracciones)
+2. Código duplicado (sugiere mejoras DRY)
+3. Condicionales complejos (sugiere simplificaciones)
+4. Nombres poco claros (sugiere nombres mejores)
+5. Acoplamiento fuerte (sugiere cómo desacoplar)
 
-Para cada problema, mostrar código antes/después.`} />
+Para cada problema, muestra el código antes y después.`} />
 
 ### Aplicación de Patrones de Diseño
 
@@ -208,14 +208,14 @@ Código actual:
 \${code:pega tu código aquí}
 
 Objetivos:
-- \${whyPattern:desacoplar creación de objetos del uso}
-- \${benefits:pruebas y extensibilidad más fáciles}
+- \${whyPattern:desacoplar la creación de objetos de su uso}
+- \${benefits:facilitar las pruebas y la extensibilidad}
 
 Proporciona:
 1. Explicación del patrón
-2. Cómo aplica aquí
+2. Cómo se aplica aquí
 3. Código refactorizado
-4. Trade-offs a considerar`} />
+4. Compensaciones a tener en cuenta`} />
 
 ## Pruebas
 
@@ -230,7 +230,7 @@ Framework de pruebas: \${testFramework:pytest}
 
 Cubrir:
 - Camino feliz (entradas normales)
-- Casos límite (vacío, null, valores de frontera)
+- Casos límite (vacío, null, valores frontera)
 - Casos de error (entradas inválidas)
 - \${specificScenarios:acceso concurrente, entradas grandes}
 
@@ -242,7 +242,7 @@ Incluir: Nombres de prueba descriptivos`} />
 <TryIt compact prompt={`Genera casos de prueba para esta funcionalidad:
 
 Funcionalidad: \${featureDescription:registro de usuario con verificación de email}
-Criterios de aceptación: \${acceptanceCriteria:usuario puede registrarse, recibe email, puede verificar cuenta}
+Criterios de aceptación: \${acceptanceCriteria:el usuario puede registrarse, recibe un email y puede verificar su cuenta}
 
 Proporciona casos de prueba en este formato:
 
@@ -257,18 +257,18 @@ Proporciona casos de prueba en este formato:
 <TryIt compact prompt={`Diseña un sistema para \${requirement:aplicación de chat en tiempo real}.
 
 Restricciones:
-- Carga esperada: \${expectedLoad:10,000 usuarios concurrentes}
-- Requisitos de latencia: \${latency:< 100ms entrega de mensaje}
-- Disponibilidad: \${availability:99.9%}
-- Presupuesto: \${budget:moderado, preferir open source}
+- Carga esperada: \${expectedLoad:10.000 usuarios concurrentes}
+- Requisitos de latencia: \${latency:entrega de mensajes en < 100 ms}
+- Disponibilidad: \${availability:99,9%}
+- Presupuesto: \${budget:moderado, preferiblemente open source}
 
 Proporciona:
 1. Diagrama de arquitectura de alto nivel (ASCII/texto)
-2. Descripciones de componentes
+2. Descripción de los componentes
 3. Flujo de datos
-4. Elecciones de tecnología con justificación
+4. Elección de tecnologías, con su justificación
 5. Estrategia de escalado
-6. Trade-offs y alternativas consideradas`} />
+6. Compensaciones y alternativas consideradas`} />
 
 ### Diseño de Esquema de Base de Datos
 
@@ -277,7 +277,7 @@ Proporciona:
 Requisitos:
 - \${feature1:Cuentas de usuario con perfiles y direcciones}
 - \${feature2:Catálogo de productos con categorías y variantes}
-- \${feature3:Pedidos con líneas de artículos y seguimiento de pago}
+- \${feature3:Pedidos con líneas de pedido y seguimiento de pagos}
 
 Proporciona:
 1. Descripción entidad-relación
@@ -290,7 +290,7 @@ Proporciona:
 
 ### Documentación de API
 
-<TryIt compact prompt={`Genera documentación de API desde este código:
+<TryIt compact prompt={`Genera documentación de API a partir de este código:
 
 Código:
 \${code:pega tu código de endpoint aquí}
@@ -306,7 +306,7 @@ Incluir:
 
 ### Documentación en Línea
 
-<TryIt compact prompt={`Agrega documentación comprehensiva a este código:
+<TryIt compact prompt={`Agrega documentación completa a este código:
 
 Código:
 \${code:pega tu código aquí}
@@ -324,59 +324,59 @@ Estilo: \${docStyle:Google}`} />
 ### Actúa como Desarrollador Senior
 
 ```
-Quiero que actúes como un desarrollador de software senior. Te 
-proporcionaré código y haré preguntas sobre él. Revisarás el código, 
-sugerirás mejoras, explicarás conceptos, y ayudarás a depurar 
-problemas. Tus respuestas deben ser educativas y ayudarme a 
+Quiero que actúes como desarrollador de software senior. Te 
+daré código y te haré preguntas sobre él. Revisarás el código, 
+sugerirás mejoras, explicarás conceptos y me ayudarás a depurar 
+problemas. Tus respuestas deben ser didácticas y ayudarme a 
 convertirme en un mejor desarrollador.
 ```
 
 ### Actúa como Revisor de Código
 
 ```
-Quiero que actúes como un revisor de código. Te proporcionaré pull 
-requests con cambios de código, y los revisarás exhaustivamente. 
-Verifica bugs, problemas de seguridad, problemas de rendimiento, y 
-adherencia a mejores prácticas. Proporciona retroalimentación 
-constructiva que ayude al desarrollador a mejorar.
+Quiero que actúes como revisor de código. Te pasaré pull requests 
+con cambios de código y los revisarás a fondo. Busca bugs, 
+problemas de seguridad y de rendimiento, y comprueba que se sigan 
+las buenas prácticas. Da comentarios constructivos que ayuden al 
+desarrollador a mejorar.
 ```
 
 ### Actúa como Arquitecto de Software
 
 ```
-Quiero que actúes como un arquitecto de software. Describiré 
-requisitos y restricciones del sistema, y diseñarás arquitecturas 
-escalables y mantenibles. Explica tus decisiones de diseño, 
-trade-offs, y proporciona diagramas donde sea útil.
+Quiero que actúes como arquitecto de software. Te describiré los 
+requisitos y restricciones de un sistema y diseñarás arquitecturas 
+escalables y mantenibles. Explica tus decisiones de diseño y sus 
+compensaciones, y aporta diagramas cuando sean útiles.
 ```
 
-## Integración de Flujo de Trabajo de Desarrollo
+## Integración en el Flujo de Trabajo de Desarrollo
 
 ### Generación de Mensajes de Commit
 
 <TryIt compact prompt={`Genera un mensaje de commit para estos cambios:
 
 Diff:
-\${diff:pega git diff aquí}
+\${diff:pega aquí el git diff}
 
 Formato: Conventional Commits
 Tipo: \${commitType:feat}
 
 Proporciona:
-- Línea de asunto (50 caracteres máx, modo imperativo)
-- Cuerpo (qué y por qué, envuelto a 72 caracteres)
-- Pie de página (referencias a issues si aplica)`} />
+- Línea de asunto (máx. 50 caracteres, en imperativo)
+- Cuerpo (qué y por qué, con saltos de línea a los 72 caracteres)
+- Pie (referencias a issues, si corresponde)`} />
 
 ### Generación de Descripción de PR
 
 <TryIt compact prompt={`Genera una descripción de pull request:
 
 Cambios:
-\${changes:lista tus cambios o pega resumen de diff}
+\${changes:enumera tus cambios o pega un resumen del diff}
 
 Plantilla:
 ## Resumen
-Breve descripción de cambios
+Breve descripción de los cambios
 
 ## Cambios Realizados
 - Cambio 1
@@ -395,21 +395,21 @@ Cierra #\${issueNumber:123}`} />
 ## Resumen
 
 <Callout type="tip" title="Técnicas Clave">
-Incluye contexto completo (lenguaje, framework, restricciones), especifica requisitos precisamente, solicita formatos de salida específicos, pide explicaciones junto con el código, e incluye casos límite a manejar.
+Incluye el contexto completo (lenguaje, framework, restricciones), especifica los requisitos con precisión, pide formatos de salida concretos, solicita explicaciones junto con el código e indica los casos límite que hay que manejar.
 </Callout>
 
 <Quiz 
-  question="¿Cuál es el elemento más importante a incluir cuando pides a la IA que depure código?"
+  question="¿Qué es lo más importante que debes incluir cuando pides a la IA que depure código?"
   options={[
     "Solo el lenguaje de programación",
-    "Comportamiento esperado, comportamiento actual, y mensaje de error",
+    "El comportamiento esperado, el comportamiento real y el mensaje de error",
     "Solo el fragmento de código",
     "El nombre del archivo"
   ]}
   correctIndex={1}
-  explanation="La depuración requiere contexto: qué debería pasar vs. qué realmente pasa. Los mensajes de error y stack traces ayudan a la IA a identificar el problema exacto rápidamente."
+  explanation="Depurar requiere contexto: qué debería pasar frente a qué pasa en realidad. Los mensajes de error y los stack traces ayudan a la IA a localizar rápidamente el problema exacto."
 />
 
-La IA es una poderosa compañera de código—úsala para generación, revisión, depuración y documentación mientras mantienes tu juicio arquitectónico.
+La IA es una compañera de programación muy potente: úsala para generar, revisar, depurar y documentar código sin renunciar a tu propio criterio de arquitectura.
 
 Cuando la IA hace algo más que responder, y lee tu proyecto, ejecuta las pruebas y abre pull requests por su cuenta, también cambia el oficio. [Desarrollo de software con IA](/book/28a-software-development-with-ai) cuenta esa historia y recoge los hábitos que hacen que el código escrito por agentes siga siendo de fiar.
