@@ -23,6 +23,7 @@ describe("widget placements", () => {
     expect(widgetHasPlacement(widget, "prompts")).toBe(true);
     expect(widgetHasPlacement(widget, "bots")).toBe(false);
     expect(widgetHasPlacement(widget, "teams")).toBe(false);
+    expect(widgetHasPlacement(widget, "categories")).toBe(false);
   });
 
   it("keeps the existing widgets on prompts only", () => {
@@ -32,6 +33,7 @@ describe("widget placements", () => {
         expect(widgetHasPlacement(widget, "prompts")).toBe(true);
         expect(widgetHasPlacement(widget, "bots")).toBe(false);
         expect(widgetHasPlacement(widget, "teams")).toBe(false);
+        expect(widgetHasPlacement(widget, "categories")).toBe(false);
       }
     }
   });
@@ -39,13 +41,15 @@ describe("widget placements", () => {
   it("returns only the widgets declared for a surface", () => {
     const bots = getWidgetPromptsForPlacement("bots").map((widget) => widget.id);
     const prompts = getWidgetPromptsForPlacement("prompts").map((widget) => widget.id);
+    const categories = getWidgetPromptsForPlacement("categories").map((widget) => widget.id);
     expect(bots).toEqual(["spacefast-bots-publish"]);
     expect(prompts).not.toContain("spacefast-bots-publish");
     expect(prompts).toEqual(
       getWidgetPrompts()
-        .filter((widget) => !widget.placements)
+        .filter((widget) => !widget.placements || widget.placements.includes("prompts"))
         .map((widget) => widget.id)
     );
+    expect(categories).toEqual(["soundboost-music-video"]);
   });
 });
 
@@ -137,10 +141,34 @@ describe("SoundBoost widget", () => {
     expect(widgetIds(injectWidgets(items(24), { filters: { ...videoGeneration, type: "TASTE" } }))).not.toContain("soundboost-music-video");
   });
 
-  it("is a prompts-only widget", () => {
+  it("shows on the prompts feed and category pages, not on bots or teams", () => {
     const widget = getWidgetPlugin("soundboost")!.prompts[0];
     expect(widgetHasPlacement(widget, "prompts")).toBe(true);
+    expect(widgetHasPlacement(widget, "categories")).toBe(true);
     expect(widgetHasPlacement(widget, "bots")).toBe(false);
     expect(widgetHasPlacement(widget, "teams")).toBe(false);
+  });
+
+  describe("on the /categories/video-generation landing page", () => {
+    // Category pages list 30 prompts per page
+    const categoryPage = (number: number, total: number, filters: Record<string, string>) => {
+      const offset = (number - 1) * 30;
+      return injectWidgets(
+        items(Math.min(30, total - offset), offset),
+        { placement: "categories", filters, page: number, offset },
+        { totalItems: total }
+      );
+    };
+
+    it("is the only widget, the third card of the first page", () => {
+      const result = categoryPage(1, 200, videoGeneration);
+      expect(widgetIds(result)).toEqual(["soundboost-music-video"]);
+      expect(widgetSlots(result, "soundboost-music-video")).toEqual([2]);
+    });
+
+    it("stays off later pages and other categories", () => {
+      expect(widgetIds(categoryPage(2, 200, videoGeneration))).toEqual([]);
+      expect(widgetIds(categoryPage(1, 200, { category: "cat-image", categorySlug: "image-generation" }))).toEqual([]);
+    });
   });
 });
