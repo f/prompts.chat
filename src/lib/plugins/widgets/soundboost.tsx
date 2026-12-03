@@ -25,7 +25,9 @@ export const soundboostWidget: WidgetPlugin = {
       category: "Video Generation",
       actionUrl: SOUNDBOOST_URL,
       actionLabel: "Try a free storyboard",
-      // The third card of the video generation category
+      // The third card of the video generation category, on /prompts?category=video-generation
+      // and on its landing page /categories/video-generation (where search visitors arrive)
+      placements: ["prompts", "categories"],
       positioning: {
         position: 2,
         mode: "once",
