@@ -143,6 +143,8 @@ All variables are prefixed with `PCHAT_` to avoid conflicts.
 | `DIRECT_URL` | Direct PostgreSQL URL (bypasses poolers) | Same as DATABASE_URL |
 | `PORT` | Host port mapping | `4444` |
 
+Error reporting to Sentry is off in the published image (`NEXT_PUBLIC_SENTRY_ENABLED=false` in `docker/Dockerfile`), so your instance sends nothing to prompts.chat's Sentry project. Next.js fixes this value when it builds the app, so setting it at runtime has no effect.
+
 ## Production Setup
 
 For production, always set `AUTH_SECRET` explicitly:

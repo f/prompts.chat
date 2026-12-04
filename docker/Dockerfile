@@ -40,6 +40,9 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
+# Self-hosted instances don't report to prompts.chat's Sentry project.
+# Next.js fixes this value into the build, so it can't be switched back at runtime.
+ENV NEXT_PUBLIC_SENTRY_ENABLED=false
 
 RUN npm run build
 

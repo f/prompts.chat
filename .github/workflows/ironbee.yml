@@ -1,0 +1,77 @@
+name: IronBee Verification
+
+on:
+  push:
+    branches: [main]
+    # Prompt-only commits change these data files, not the app
+    paths-ignore: [prompts.csv, PROMPTS.md]
+  pull_request:
+    types: [opened, synchronize]
+    paths-ignore: [prompts.csv, PROMPTS.md]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ironbee-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # The app needs PostgreSQL; this database exists only for the run
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: prompts
+          POSTGRES_PASSWORD: prompts
+          POSTGRES_DB: prompts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U prompts -d prompts"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://prompts:prompts@localhost:5432/prompts?schema=public
+      DIRECT_URL: postgresql://prompts:prompts@localhost:5432/prompts?schema=public
+      # The production server is reached through IronBee's tunnel, so Auth.js
+      # has to accept the tunnel's host
+      AUTH_TRUST_HOST: "true"
+      # Keep these runs out of prompts.chat's Sentry project (fixed at build time)
+      NEXT_PUBLIC_SENTRY_ENABLED: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Puppeteer is only used by the book PDF scripts
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      # Email sign-in for these runs only, so the verifier can use the seeded test accounts
+      PCHAT_AUTH_PROVIDERS: github,google,apple,credentials
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate a session secret for this run
+        run: |
+          secret="$(openssl rand -base64 32)"
+          echo "::add-mask::$secret"
+          echo "AUTH_SECRET=$secret" >> "$GITHUB_ENV"
+      - uses: ironbee-ai/ironbee-action@v1
+        with:
+          ironbee_api_key: ${{ secrets.IRONBEE_API_KEY }}
+          verification_mode: platform
+          verification_apply_fix: false
+          # Test accounts from prisma/seed.ts, in a database thrown away after each run
+          verification_prompt: >-
+            When a check needs a signed-in user, sign in on /login with the email
+            form as f@prompts.chat, a regular user who owns many prompts. For admin
+            pages, use admin@prompts.chat instead. Both accounts use the password
+            "password123". The GitHub, Google and Apple buttons can't sign in here.
+          # Where the app runs during the workflow: on this runner ...
+          app_install_command: npm ci
+          app_build_command: npm run db:deploy && npm run db:seed && npm run build
+          app_start_command: npm run start
+          app_port: 3000
+          # ... or at a preview URL instead of the four lines above:
+          # app_url: https://preview.example.com
