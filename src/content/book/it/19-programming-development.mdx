@@ -1,25 +1,25 @@
-L'IA ha trasformato lo sviluppo software. Questo capitolo copre tecniche di prompting per generazione codice, debugging, review e workflow di sviluppo.
+L'IA ha trasformato lo sviluppo software. Questo capitolo presenta tecniche di prompting per la generazione di codice, il debugging, la code review e i flussi di lavoro di sviluppo.
 
-<Callout type="info" title="L'IA come Partner di Coding">
-L'IA eccelle nella generazione codice, debugging e documentazione—ma rivedi sempre il codice generato per sicurezza, correttezza e manutenibilità. Mai deployare codice IA senza testing.
+<Callout type="info" title="L'IA come Partner di Programmazione">
+L'IA eccelle nella generazione di codice, nel debugging e nella documentazione, ma controlla sempre sicurezza, correttezza e manutenibilità del codice generato. Non mettere mai in produzione codice scritto dall'IA senza averlo testato.
 </Callout>
 
-## Generazione Codice
+## Generazione di Codice
 
-### Do's e Don'ts: Prompt di Codice
+### Cosa Fare e Cosa Evitare: Prompt per il Codice
 
 <Compare 
-  before={{ label: "❌ Richiesta vaga", content: "Scrivi una funzione per validare email." }}
-  after={{ label: "✓ Specifica completa", content: "Scrivi una funzione Python che valida indirizzi email.\n\nInput: string (potenziale email)\nOutput: tuple[bool, str | None] - (is_valid, error_message)\nGestisci: stringa vuota, None, caratteri unicode\nUsa regex, includi type hint e docstring." }}
+  before={{ label: "❌ Richiesta vaga", content: "Scrivi una funzione per validare le email." }}
+  after={{ label: "✓ Specifica completa", content: "Scrivi una funzione Python che validi gli indirizzi email.\n\nInput: string (potenziale email)\nOutput: tuple[bool, str | None] - (is_valid, error_message)\nGestisci: stringa vuota, None, caratteri unicode\nUsa regex, includi type hint e docstring." }}
 />
 
-### Generazione Funzione
+### Generazione di Funzioni
 
-<TryIt compact prompt={`Scrivi una funzione \${language:Python} che \${description:valida indirizzi email}.
+<TryIt compact prompt={`Scrivi una funzione \${language:Python} che \${description:validi gli indirizzi email}.
 
 Requisiti:
 - Input: \${inputTypes:string (potenziale email)}
-- Output: \${outputType:boolean e messaggio errore opzionale}
+- Output: \${outputType:boolean e messaggio di errore opzionale}
 - Gestisci casi limite: \${edgeCases:stringa vuota, None, caratteri unicode}
 - Performance: \${performance:standard}
 
@@ -29,26 +29,26 @@ Includi:
 - Validazione input
 - Gestione errori`} />
 
-### Generazione Classe/Modulo
+### Generazione di Classi/Moduli
 
-<TryIt compact prompt={`Crea una classe \${language:Python} per \${purpose:gestire sessioni utente}.
+<TryIt compact prompt={`Crea una classe \${language:Python} per \${purpose:gestire le sessioni utente}.
 
-Design classe:
+Progettazione della classe:
 - Nome: \${className:SessionManager}
-- Responsabilità: \${responsibility:gestire ciclo di vita sessione utente}
+- Responsabilità: \${responsibility:gestire il ciclo di vita della sessione utente}
 - Proprietà: \${properties:session_id, user_id, created_at, expires_at}
 - Metodi: \${methods:create(), validate(), refresh(), destroy()}
 
 Requisiti:
-- Segui pattern \${designPattern:Singleton}
-- Includi incapsulamento appropriato
+- Segui il pattern \${designPattern:Singleton}
+- Applica un incapsulamento adeguato
 - Aggiungi docstring complete
-- Includi esempio d'uso
+- Includi un esempio d'uso
 
 Testing:
-- Includi scheletro unit test`} />
+- Includi lo scheletro degli unit test`} />
 
-### Generazione Endpoint API
+### Generazione di Endpoint API
 
 <TryIt compact prompt={`Crea un endpoint API REST per \${resource:profili utente}.
 
@@ -69,17 +69,17 @@ Includi:
 - Validazione input
 - Controllo autenticazione
 - Gestione errori
-- Considerazione rate limiting`} />
+- Considerazioni sul rate limiting`} />
 
 ## Debugging
 
 <Callout type="tip" title="Principio di Debugging">
-Includi sempre il **comportamento atteso**, il **comportamento effettivo**, e il **messaggio di errore** (se presente). Più contesto fornisci, più velocemente l'IA può identificare la causa radice.
+Includi sempre il **comportamento atteso**, il **comportamento effettivo** e il **messaggio di errore** (se presente). Più contesto fornisci, più velocemente l'IA può identificare la causa radice.
 </Callout>
 
-### Analisi Bug
+### Analisi dei Bug
 
-<TryIt compact prompt={`Debug questo codice. Dovrebbe \${expectedBehavior:restituire la somma di tutti i numeri} ma invece \${actualBehavior:restituisce 0 per tutti gli input}.
+<TryIt compact prompt={`Esegui il debug di questo codice. Dovrebbe \${expectedBehavior:restituire la somma di tutti i numeri} ma invece \${actualBehavior:restituisce 0 per tutti gli input}.
 
 Codice:
 \${code:incolla il tuo codice qui}
@@ -87,56 +87,56 @@ Codice:
 Messaggio di errore (se presente):
 \${error:nessuno}
 
-Step per debug:
+Passaggi per il debug:
 1. Identifica cosa sta cercando di fare il codice
 2. Traccia l'esecuzione con l'input dato
 3. Trova dove comportamento atteso ed effettivo divergono
 4. Spiega la causa radice
 5. Fornisci la correzione con spiegazione`} />
 
-### Interpretazione Messaggio di Errore
+### Interpretare i Messaggi di Errore
 
 <TryIt compact prompt={`Spiega questo errore e come correggerlo:
 
 Errore:
-\${errorMessage:incolla messaggio errore o stack trace qui}
+\${errorMessage:incolla qui il messaggio di errore o lo stack trace}
 
 Contesto:
 - Linguaggio/Framework: \${framework:Python 3.11}
 - Cosa stavo cercando di fare: \${action:leggere un file JSON}
-- Codice rilevante: \${codeSnippet:incolla codice rilevante}
+- Codice pertinente: \${codeSnippet:incolla il codice pertinente}
 
 Fornisci:
-1. Spiegazione in italiano semplice dell'errore
+1. Spiegazione dell'errore in parole semplici
 2. Causa radice
-3. Correzione passo-passo
-4. Come prevenire questo in futuro`} />
+3. Correzione passo dopo passo
+4. Come evitarlo in futuro`} />
 
-### Debugging Performance
+### Debugging delle Prestazioni
 
 <TryIt compact prompt={`Questo codice è lento. Analizza e ottimizza:
 
 Codice:
 \${code:incolla il tuo codice qui}
 
-Performance attuale: \${currentPerformance:impiega 30 secondi per 1000 elementi}
-Performance target: \${targetPerformance:sotto 5 secondi}
-Vincoli: \${constraints:limite memoria 512MB}
+Prestazioni attuali: \${currentPerformance:impiega 30 secondi per 1000 elementi}
+Prestazioni obiettivo: \${targetPerformance:sotto 5 secondi}
+Vincoli: \${constraints:limite di memoria 512MB}
 
 Fornisci:
-1. Identifica colli di bottiglia
+1. Individua i colli di bottiglia
 2. Spiega perché ognuno è lento
 3. Suggerisci ottimizzazioni (ordinate per impatto)
-4. Mostra codice ottimizzato
-5. Stima miglioramento`} />
+4. Mostra il codice ottimizzato
+5. Stima il miglioramento`} />
 
 ## Code Review
 
-### Do's e Don'ts: Prompt Code Review
+### Cosa Fare e Cosa Evitare: Prompt per la Code Review
 
 <Compare 
   before={{ label: "❌ Richiesta generica", content: "Rivedi questo codice." }}
-  after={{ label: "✓ Criteri specifici", content: "Rivedi questo codice per una pull request.\n\nControlla per:\n1. Correttezza: bug, errori logici, casi limite\n2. Sicurezza: rischi injection, problemi auth\n3. Performance: query N+1, memory leak\n4. Manutenibilità: naming, complessità\n\nFormato: 🔴 Critico / 🟡 Importante / 🟢 Suggerimento" }}
+  after={{ label: "✓ Criteri specifici", content: "Rivedi questo codice per una pull request.\n\nControlla:\n1. Correttezza: bug, errori logici, casi limite\n2. Sicurezza: rischi di injection, problemi di autenticazione\n3. Prestazioni: query N+1, memory leak\n4. Manutenibilità: nomi, complessità\n\nFormato: 🔴 Critico / 🟡 Importante / 🟢 Suggerimento" }}
 />
 
 ### Review Completa
@@ -146,80 +146,80 @@ Fornisci:
 Codice:
 \${code:incolla il tuo codice qui}
 
-Rivedi per:
+Valuta:
 1. **Correttezza**: Bug, errori logici, casi limite
-2. **Sicurezza**: Vulnerabilità, rischi injection, problemi auth
-3. **Performance**: Inefficienze, query N+1, memory leak
-4. **Manutenibilità**: Leggibilità, naming, complessità
+2. **Sicurezza**: Vulnerabilità, rischi di injection, problemi di autenticazione
+3. **Prestazioni**: Inefficienze, query N+1, memory leak
+4. **Manutenibilità**: Leggibilità, nomi, complessità
 5. **Best practice**: convenzioni \${framework:Python/Django}
 
-Formatta la tua review come:
+Organizza la review così:
 🔴 Critico: deve essere corretto prima del merge
 🟡 Importante: dovrebbe essere corretto
-🟢 Suggerimento: nice to have
-💭 Domanda: serve chiarimento`} />
+🟢 Suggerimento: utile ma non indispensabile
+💭 Domanda: serve un chiarimento`} />
 
-### Review Sicurezza
+### Review di Sicurezza
 
 <TryIt compact prompt={`Esegui una review di sicurezza di questo codice:
 
 Codice:
 \${code:incolla il tuo codice qui}
 
-Controlla per:
-- [ ] Vulnerabilità injection (SQL, XSS, command)
-- [ ] Falle autenticazione/autorizzazione
-- [ ] Esposizione dati sensibili
+Controlla:
+- [ ] Vulnerabilità di injection (SQL, XSS, comandi)
+- [ ] Falle di autenticazione/autorizzazione
+- [ ] Esposizione di dati sensibili
 - [ ] Dipendenze insicure
 - [ ] Problemi crittografici
-- [ ] Lacune validazione input
-- [ ] Gestione errori che espone info
+- [ ] Lacune nella validazione degli input
+- [ ] Gestione degli errori che lascia trapelare informazioni
 
-Per ogni finding:
+Per ogni problema rilevato:
 - Severità: Critico/Alto/Medio/Basso
-- Posizione: Numero riga o funzione
+- Posizione: Numero di riga o funzione
 - Problema: Descrizione
 - Exploit: Come potrebbe essere attaccato
-- Fix: Rimedio raccomandato`} />
+- Correzione: Rimedio consigliato`} />
 
 ## Refactoring
 
-### Rilevazione Code Smell
+### Individuare i Code Smell
 
-<TryIt compact prompt={`Analizza questo codice per code smell e opportunità di refactoring:
+<TryIt compact prompt={`Analizza questo codice alla ricerca di code smell e opportunità di refactoring:
 
 Codice:
 \${code:incolla il tuo codice qui}
 
 Identifica:
-1. Metodi lunghi (suggerisci estrazione)
+1. Metodi lunghi (suggerisci un'estrazione)
 2. Codice duplicato (suggerisci miglioramenti DRY)
-3. Condizionali complessi (suggerisci semplificazione)
-4. Naming povero (suggerisci nomi migliori)
-5. Coupling stretto (suggerisci decoupling)
+3. Condizioni complesse (suggerisci una semplificazione)
+4. Nomi poco chiari (suggerisci nomi migliori)
+5. Accoppiamento stretto (suggerisci come disaccoppiare)
 
-Per ogni problema, mostra codice prima/dopo.`} />
+Per ogni problema, mostra il codice prima e dopo.`} />
 
-### Applicazione Design Pattern
+### Applicare un Design Pattern
 
-<TryIt compact prompt={`Refactora questo codice usando il pattern \${patternName:Factory}.
+<TryIt compact prompt={`Esegui il refactoring di questo codice usando il pattern \${patternName:Factory}.
 
 Codice attuale:
 \${code:incolla il tuo codice qui}
 
 Obiettivi:
-- \${whyPattern:disaccoppiare creazione oggetti dall'uso}
-- \${benefits:testing ed estensibilità più facili}
+- \${whyPattern:disaccoppiare la creazione degli oggetti dal loro uso}
+- \${benefits:test più semplici e maggiore estensibilità}
 
 Fornisci:
 1. Spiegazione del pattern
 2. Come si applica qui
-3. Codice refactorato
-4. Trade-off da considerare`} />
+3. Codice dopo il refactoring
+4. Compromessi da considerare`} />
 
 ## Testing
 
-### Generazione Unit Test
+### Generazione di Unit Test
 
 <TryIt compact prompt={`Scrivi unit test per questa funzione:
 
@@ -230,21 +230,21 @@ Framework di testing: \${testFramework:pytest}
 
 Copri:
 - Happy path (input normali)
-- Casi limite (vuoti, null, valori boundary)
-- Casi di errore (input invalidi)
+- Casi limite (vuoti, null, valori di confine)
+- Casi di errore (input non validi)
 - \${specificScenarios:accesso concorrente, input grandi}
 
 Formato: pattern Arrange-Act-Assert
-Includi: Nomi test descrittivi`} />
+Includi: Nomi dei test descrittivi`} />
 
-### Generazione Casi di Test
+### Generazione di Casi di Test
 
-<TryIt compact prompt={`Genera casi di test per questa feature:
+<TryIt compact prompt={`Genera casi di test per questa funzionalità:
 
-Feature: \${featureDescription:registrazione utente con verifica email}
-Criteri di accettazione: \${acceptanceCriteria:utente può registrarsi, riceve email, può verificare account}
+Funzionalità: \${featureDescription:registrazione utente con verifica email}
+Criteri di accettazione: \${acceptanceCriteria:l'utente può registrarsi, riceve l'email, può verificare l'account}
 
-Fornisci casi di test in questo formato:
+Fornisci i casi di test in questo formato:
 
 | ID | Scenario | Given | When | Then | Priorità |
 |----|----------|-------|------|------|----------|
@@ -254,55 +254,55 @@ Fornisci casi di test in questo formato:
 
 ### Design di Sistema
 
-<TryIt compact prompt={`Progetta un sistema per \${requirement:applicazione chat real-time}.
+<TryIt compact prompt={`Progetta un sistema per \${requirement:applicazione di chat in tempo reale}.
 
 Vincoli:
 - Carico atteso: \${expectedLoad:10.000 utenti concorrenti}
-- Requisiti latenza: \${latency:< 100ms consegna messaggio}
+- Requisiti di latenza: \${latency:consegna dei messaggi < 100ms}
 - Disponibilità: \${availability:99.9%}
-- Budget: \${budget:moderato, preferisci open source}
+- Budget: \${budget:moderato, preferibilmente open source}
 
 Fornisci:
-1. Diagramma architettura alto livello (ASCII/testo)
-2. Descrizioni componenti
-3. Flusso dati
+1. Diagramma dell'architettura ad alto livello (ASCII/testo)
+2. Descrizione dei componenti
+3. Flusso dei dati
 4. Scelte tecnologiche con motivazione
 5. Strategia di scaling
-6. Trade-off e alternative considerate`} />
+6. Compromessi e alternative considerate`} />
 
-### Design Schema Database
+### Progettazione dello Schema del Database
 
-<TryIt compact prompt={`Progetta uno schema database per \${application:piattaforma e-commerce}.
+<TryIt compact prompt={`Progetta uno schema di database per \${application:piattaforma e-commerce}.
 
 Requisiti:
 - \${feature1:Account utente con profili e indirizzi}
 - \${feature2:Catalogo prodotti con categorie e varianti}
-- \${feature3:Ordini con righe e tracking pagamenti}
+- \${feature3:Ordini con righe d'ordine e tracciamento dei pagamenti}
 
 Fornisci:
 1. Descrizione entity-relationship
-2. Definizioni tabelle con colonne e tipi
-3. Indici per query comuni
-4. Relazioni foreign key
+2. Definizioni delle tabelle con colonne e tipi
+3. Indici per le query più comuni
+4. Relazioni di foreign key
 5. Query di esempio per operazioni chiave`} />
 
-## Generazione Documentazione
+## Generazione di Documentazione
 
 ### Documentazione API
 
 <TryIt compact prompt={`Genera documentazione API da questo codice:
 
 Codice:
-\${code:incolla il tuo codice endpoint qui}
+\${code:incolla qui il codice dell'endpoint}
 
 Formato: \${format:OpenAPI/Swagger YAML}
 
 Includi:
-- Descrizione endpoint
-- Schemi request/response
-- Esempi request/response
-- Codici errore
-- Requisiti autenticazione`} />
+- Descrizione dell'endpoint
+- Schemi di request/response
+- Esempi di request/response
+- Codici di errore
+- Requisiti di autenticazione`} />
 
 ### Documentazione Inline
 
@@ -314,20 +314,20 @@ Codice:
 Aggiungi:
 - Docstring file/modulo (scopo, utilizzo)
 - Docstring funzione/metodo (parametri, return, raises, esempi)
-- Commenti inline solo per logica complessa
+- Commenti inline solo per la logica complessa
 - Type hint se mancanti
 
 Stile: \${docStyle:Google}`} />
 
-## Template Prompt da prompts.chat
+## Template di Prompt da prompts.chat
 
 ### Agisci come Senior Developer
 
 ```
 Voglio che tu agisca come senior software developer. Fornirò 
 codice e farò domande su di esso. Revisionerai il codice, suggerirai 
-miglioramenti, spiegherai concetti e aiuterai a debuggare problemi. 
-Le tue risposte dovrebbero essere educative e aiutarmi a diventare 
+miglioramenti, spiegherai concetti e mi aiuterai a risolvere i bug. 
+Le tue risposte dovrebbero essere formative e aiutarmi a diventare 
 un developer migliore.
 ```
 
@@ -335,7 +335,7 @@ un developer migliore.
 
 ```
 Voglio che tu agisca come code reviewer. Fornirò pull request 
-con modifiche al codice, e tu le revisionerai a fondo. Controlla per 
+con modifiche al codice e tu le revisionerai a fondo. Cerca 
 bug, problemi di sicurezza, problemi di performance e aderenza alle 
 best practice. Fornisci feedback costruttivo che aiuti il developer 
 a migliorare.
@@ -345,14 +345,14 @@ a migliorare.
 
 ```
 Voglio che tu agisca come software architect. Descriverò requisiti 
-di sistema e vincoli, e tu progetterai architetture scalabili e 
+di sistema e vincoli e tu progetterai architetture scalabili e 
 manutenibili. Spiega le tue decisioni di design, i trade-off, 
 e fornisci diagrammi dove utile.
 ```
 
-## Integrazione Workflow di Sviluppo
+## Integrazione nel Flusso di Sviluppo
 
-### Generazione Messaggio Commit
+### Generazione di Messaggi di Commit
 
 <TryIt compact prompt={`Genera un messaggio di commit per queste modifiche:
 
@@ -363,16 +363,16 @@ Formato: Conventional Commits
 Tipo: \${commitType:feat}
 
 Fornisci:
-- Riga oggetto (max 50 caratteri, modo imperativo)
-- Body (cosa e perché, wrappato a 72 caratteri)
-- Footer (riferimenti issue se applicabile)`} />
+- Riga dell'oggetto (max 50 caratteri, modo imperativo)
+- Corpo (cosa e perché, a capo ogni 72 caratteri)
+- Footer (riferimenti alle issue, se presenti)`} />
 
-### Generazione Descrizione PR
+### Generazione della Descrizione di una PR
 
-<TryIt compact prompt={`Genera una descrizione pull request:
+<TryIt compact prompt={`Genera la descrizione di una pull request:
 
 Modifiche:
-\${changes:elenca le tue modifiche o incolla riepilogo diff}
+\${changes:elenca le modifiche o incolla un riepilogo del diff}
 
 Template:
 ## Riepilogo
@@ -386,7 +386,7 @@ Breve descrizione delle modifiche
 - [ ] Unit test aggiunti/aggiornati
 - [ ] Testing manuale completato
 
-## Screenshot (se modifiche UI)
+## Screenshot (se ci sono modifiche alla UI)
 placeholder
 
 ## Issue Correlate
@@ -395,11 +395,11 @@ Chiude #\${issueNumber:123}`} />
 ## Riepilogo
 
 <Callout type="tip" title="Tecniche Chiave">
-Includi contesto completo (linguaggio, framework, vincoli), specifica requisiti precisamente, richiedi formati output specifici, chiedi spiegazioni insieme al codice, e includi casi limite da gestire.
+Fornisci il contesto completo (linguaggio, framework, vincoli), specifica i requisiti con precisione, richiedi formati di output specifici, chiedi spiegazioni insieme al codice e indica i casi limite da gestire.
 </Callout>
 
 <Quiz 
-  question="Qual è l'elemento più importante da includere quando chiedi all'IA di debuggare codice?"
+  question="Qual è l'elemento più importante da includere quando chiedi all'IA di fare il debug del codice?"
   options={[
     "Solo il linguaggio di programmazione",
     "Comportamento atteso, comportamento effettivo e messaggio di errore",
@@ -407,9 +407,9 @@ Includi contesto completo (linguaggio, framework, vincoli), specifica requisiti 
     "Il nome del file"
   ]}
   correctIndex={1}
-  explanation="Il debugging richiede contesto: cosa dovrebbe succedere vs. cosa succede effettivamente. Messaggi di errore e stack trace aiutano l'IA a individuare il problema esatto velocemente."
+  explanation="Il debugging richiede contesto: cosa dovrebbe succedere vs. cosa succede effettivamente. Messaggi di errore e stack trace aiutano l'IA a individuare rapidamente il problema esatto."
 />
 
-L'IA è un potente partner di coding—usala per generazione, review, debugging e documentazione mantenendo il tuo giudizio architetturale.
+L'IA è un potente alleato nella programmazione: usala per generare, rivedere, correggere e documentare il codice, senza mai rinunciare al tuo giudizio architetturale.
 
-Quando l'IA fa più che rispondere, e legge il tuo progetto, esegue i test e apre pull request da sola, cambia anche il mestiere. [Sviluppo software con l'IA](/book/28a-software-development-with-ai) segue questa storia e le abitudini che rendono affidabile il codice scritto dagli agenti.
+Quando l'IA non si limita a rispondere, ma legge il tuo progetto, esegue i test e apre pull request da sola, cambia anche il mestiere. [Sviluppo software con l'IA](/book/28a-software-development-with-ai) segue questa storia e le abitudini che rendono affidabile il codice scritto dagli agenti.

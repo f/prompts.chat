@@ -1,4 +1,4 @@
-AI는 소프트웨어 개발을 혁신적으로 변화시켰습니다. 이 장에서는 코드 생성, 디버깅, 리뷰 및 개발 워크플로우를 위한 프롬프팅 기법을 다룹니다.
+AI는 소프트웨어 개발의 모습을 크게 바꾸어 놓았습니다. 이 장에서는 코드 생성, 디버깅, 리뷰 및 개발 워크플로우를 위한 프롬프팅 기법을 다룹니다.
 
 <Callout type="info" title="코딩 파트너로서의 AI">
 AI는 코드 생성, 디버깅, 문서화에 탁월하지만, 생성된 코드는 항상 보안성, 정확성, 유지보수성을 검토해야 합니다. 테스트 없이 AI 코드를 배포하지 마세요.
@@ -10,66 +10,66 @@ AI는 코드 생성, 디버깅, 문서화에 탁월하지만, 생성된 코드�
 
 <Compare 
   before={{ label: "❌ 모호한 요청", content: "이메일을 검증하는 함수를 작성해줘." }}
-  after={{ label: "✓ 완전한 명세", content: "이메일 주소를 검증하는 Python 함수를 작성해주세요.\n\n입력: string (잠재적 이메일)\n출력: tuple[bool, str | None] - (is_valid, error_message)\n처리 항목: 빈 문자열, None, 유니코드 문자\n정규식 사용, 타입 힌트와 docstring 포함." }}
+  after={{ label: "✓ 완전한 명세", content: "이메일 주소를 검증하는 Python 함수를 작성해주세요.\n\n입력: string (이메일로 추정되는 값)\n출력: tuple[bool, str | None] - (is_valid, error_message)\n처리 항목: 빈 문자열, None, 유니코드 문자\n정규식 사용, 타입 힌트와 docstring 포함." }}
 />
 
 ### 함수 생성
 
-<TryIt compact prompt={`Write a \${language:Python} function that \${description:validates email addresses}.
+<TryIt compact prompt={`\${language:Python}으로 \${description:이메일 주소를 검증하는} 함수를 작성하세요.
 
-Requirements:
-- Input: \${inputTypes:string (potential email)}
-- Output: \${outputType:boolean and optional error message}
-- Handle edge cases: \${edgeCases:empty string, None, unicode characters}
-- Performance: \${performance:standard}
+요구 사항:
+- 입력: \${inputTypes:string (이메일로 추정되는 값)}
+- 출력: \${outputType:boolean과 선택적 오류 메시지}
+- 처리할 엣지 케이스: \${edgeCases:빈 문자열, None, 유니코드 문자}
+- 성능: \${performance:표준}
 
-Include:
-- Type hints/annotations
-- Docstring with examples
-- Input validation
-- Error handling`} />
+포함할 것:
+- 타입 힌트/어노테이션
+- 예시가 포함된 docstring
+- 입력 검증
+- 오류 처리`} />
 
 ### 클래스/모듈 생성
 
-<TryIt compact prompt={`Create a \${language:Python} class for \${purpose:managing user sessions}.
+<TryIt compact prompt={`\${language:Python}으로 \${purpose:사용자 세션 관리}를 위한 클래스를 만드세요.
 
-Class design:
-- Name: \${className:SessionManager}
-- Responsibility: \${responsibility:handle user session lifecycle}
-- Properties: \${properties:session_id, user_id, created_at, expires_at}
-- Methods: \${methods:create(), validate(), refresh(), destroy()}
+클래스 설계:
+- 이름: \${className:SessionManager}
+- 책임: \${responsibility:사용자 세션 생명주기 처리}
+- 속성: \${properties:session_id, user_id, created_at, expires_at}
+- 메서드: \${methods:create(), validate(), refresh(), destroy()}
 
-Requirements:
-- Follow \${designPattern:Singleton} pattern
-- Include proper encapsulation
-- Add comprehensive docstrings
-- Include usage example
+요구 사항:
+- \${designPattern:Singleton} 패턴을 따를 것
+- 적절한 캡슐화 적용
+- 충실한 docstring 추가
+- 사용 예시 포함
 
-Testing:
-- Include unit test skeleton`} />
+테스트:
+- 단위 테스트 골격 포함`} />
 
 ### API 엔드포인트 생성
 
-<TryIt compact prompt={`Create a REST API endpoint for \${resource:user profiles}.
+<TryIt compact prompt={`\${resource:사용자 프로필}을 위한 REST API 엔드포인트를 만드세요.
 
-Framework: \${framework:FastAPI}
-Method: \${method:GET}
-Path: \${path:/api/users/{id}}
+프레임워크: \${framework:FastAPI}
+메서드: \${method:GET}
+경로: \${path:/api/users/{id}}
 
-Request:
-- Headers: \${headers:Authorization Bearer token}
-- Body schema: \${bodySchema:N/A for GET}
-- Query params: \${queryParams:include_posts (boolean)}
+요청:
+- 헤더: \${headers:Authorization Bearer token}
+- 본문 스키마: \${bodySchema:GET이므로 해당 없음}
+- 쿼리 파라미터: \${queryParams:include_posts (boolean)}
 
-Response:
-- Success: \${successResponse:200 with user object}
-- Errors: \${errorResponses:401 Unauthorized, 404 Not Found}
+응답:
+- 성공: \${successResponse:사용자 객체와 함께 200}
+- 오류: \${errorResponses:401 Unauthorized, 404 Not Found}
 
-Include:
-- Input validation
-- Authentication check
-- Error handling
-- Rate limiting consideration`} />
+포함할 것:
+- 입력 검증
+- 인증 확인
+- 오류 처리
+- 요청 속도 제한(rate limiting) 고려`} />
 
 ## 디버깅
 
@@ -79,56 +79,56 @@ Include:
 
 ### 버그 분석
 
-<TryIt compact prompt={`Debug this code. It should \${expectedBehavior:return the sum of all numbers} but instead \${actualBehavior:returns 0 for all inputs}.
+<TryIt compact prompt={`이 코드를 디버깅해 주세요. 이 코드는 \${expectedBehavior:모든 숫자의 합을 반환}해야 하는데, 실제로는 \${actualBehavior:모든 입력에 대해 0을 반환}합니다.
 
-Code:
-\${code:paste your code here}
+코드:
+\${code:여기에 코드를 붙여넣으세요}
 
-Error message (if any):
-\${error:none}
+오류 메시지 (있는 경우):
+\${error:없음}
 
-Steps to debug:
-1. Identify what the code is trying to do
-2. Trace through execution with the given input
-3. Find where expected and actual behavior diverge
-4. Explain the root cause
-5. Provide the fix with explanation`} />
+디버깅 단계:
+1. 코드가 무엇을 하려는지 파악
+2. 주어진 입력으로 실행 흐름 추적
+3. 예상 동작과 실제 동작이 갈라지는 지점 찾기
+4. 근본 원인 설명
+5. 설명과 함께 수정 방법 제시`} />
 
 ### 오류 메시지 해석
 
-<TryIt compact prompt={`Explain this error and how to fix it:
+<TryIt compact prompt={`이 오류가 무엇이며 어떻게 고치는지 설명해 주세요:
 
-Error:
-\${errorMessage:paste error message or stack trace here}
+오류:
+\${errorMessage:오류 메시지나 스택 트레이스를 여기에 붙여넣으세요}
 
-Context:
-- Language/Framework: \${framework:Python 3.11}
-- What I was trying to do: \${action:reading a JSON file}
-- Relevant code: \${codeSnippet:paste relevant code}
+맥락:
+- 언어/프레임워크: \${framework:Python 3.11}
+- 하려던 작업: \${action:JSON 파일 읽기}
+- 관련 코드: \${codeSnippet:관련 코드를 붙여넣으세요}
 
-Provide:
-1. Plain English explanation of the error
-2. Root cause
-3. Step-by-step fix
-4. How to prevent this in the future`} />
+제공할 내용:
+1. 오류에 대한 쉬운 말 설명
+2. 근본 원인
+3. 단계별 수정 방법
+4. 앞으로 이런 오류를 예방하는 방법`} />
 
 ### 성능 디버깅
 
-<TryIt compact prompt={`This code is slow. Analyze and optimize:
+<TryIt compact prompt={`이 코드가 느립니다. 분석하고 최적화해 주세요:
 
-Code:
-\${code:paste your code here}
+코드:
+\${code:여기에 코드를 붙여넣으세요}
 
-Current performance: \${currentPerformance:takes 30 seconds for 1000 items}
-Target performance: \${targetPerformance:under 5 seconds}
-Constraints: \${constraints:memory limit 512MB}
+현재 성능: \${currentPerformance:항목 1000개에 30초 소요}
+목표 성능: \${targetPerformance:5초 이내}
+제약 조건: \${constraints:메모리 한도 512MB}
 
-Provide:
-1. Identify bottlenecks
-2. Explain why each is slow
-3. Suggest optimizations (ranked by impact)
-4. Show optimized code
-5. Estimate improvement`} />
+제공할 내용:
+1. 병목 지점 식별
+2. 각 지점이 느린 이유 설명
+3. 최적화 방안 제안 (효과가 큰 순서대로)
+4. 최적화된 코드 제시
+5. 예상 개선 정도`} />
 
 ## 코드 리뷰
 
@@ -141,183 +141,183 @@ Provide:
 
 ### 종합 리뷰
 
-<TryIt compact prompt={`Review this code for a pull request.
+<TryIt compact prompt={`풀 리퀘스트를 위해 이 코드를 리뷰해 주세요.
 
-Code:
-\${code:paste your code here}
+코드:
+\${code:여기에 코드를 붙여넣으세요}
 
-Review for:
-1. **Correctness**: Bugs, logic errors, edge cases
-2. **Security**: Vulnerabilities, injection risks, auth issues
-3. **Performance**: Inefficiencies, N+1 queries, memory leaks
-4. **Maintainability**: Readability, naming, complexity
-5. **Best practices**: \${framework:Python/Django} conventions
+리뷰 항목:
+1. **정확성**: 버그, 로직 오류, 엣지 케이스
+2. **보안**: 취약점, 인젝션 위험, 인증 문제
+3. **성능**: 비효율, N+1 쿼리, 메모리 누수
+4. **유지보수성**: 가독성, 네이밍, 복잡도
+5. **모범 사례**: \${framework:Python/Django} 관례
 
-Format your review as:
-🔴 Critical: must fix before merge
-🟡 Important: should fix
-🟢 Suggestion: nice to have
-💭 Question: clarification needed`} />
+리뷰는 다음 형식으로 작성하세요:
+🔴 치명적: 머지 전에 반드시 수정
+🟡 중요: 수정 권장
+🟢 제안: 하면 좋음
+💭 질문: 확인이 필요함`} />
 
 ### 보안 리뷰
 
-<TryIt compact prompt={`Perform a security review of this code:
+<TryIt compact prompt={`이 코드의 보안 리뷰를 수행해 주세요:
 
-Code:
-\${code:paste your code here}
+코드:
+\${code:여기에 코드를 붙여넣으세요}
 
-Check for:
-- [ ] Injection vulnerabilities (SQL, XSS, command)
-- [ ] Authentication/authorization flaws
-- [ ] Sensitive data exposure
-- [ ] Insecure dependencies
-- [ ] Cryptographic issues
-- [ ] Input validation gaps
-- [ ] Error handling that leaks info
+확인 항목:
+- [ ] 인젝션 취약점 (SQL, XSS, 명령어)
+- [ ] 인증/인가 결함
+- [ ] 민감한 데이터 노출
+- [ ] 안전하지 않은 의존성
+- [ ] 암호화 관련 문제
+- [ ] 입력 검증 누락
+- [ ] 정보를 유출하는 오류 처리
 
-For each finding:
-- Severity: Critical/High/Medium/Low
-- Location: Line number or function
-- Issue: Description
-- Exploit: How it could be attacked
-- Fix: Recommended remediation`} />
+각 발견 사항에 대해:
+- 심각도: Critical/High/Medium/Low
+- 위치: 줄 번호 또는 함수
+- 문제: 설명
+- 악용 방식: 어떻게 공격받을 수 있는지
+- 수정: 권장 조치`} />
 
 ## 리팩토링
 
 ### 코드 스멜 탐지
 
-<TryIt compact prompt={`Analyze this code for code smells and refactoring opportunities:
+<TryIt compact prompt={`이 코드에서 코드 스멜과 리팩토링할 부분을 분석해 주세요:
 
-Code:
-\${code:paste your code here}
+코드:
+\${code:여기에 코드를 붙여넣으세요}
 
-Identify:
-1. Long methods (suggest extraction)
-2. Duplicate code (suggest DRY improvements)
-3. Complex conditionals (suggest simplification)
-4. Poor naming (suggest better names)
-5. Tight coupling (suggest decoupling)
+찾아낼 것:
+1. 긴 메서드 (추출 제안)
+2. 중복 코드 (DRY 개선 제안)
+3. 복잡한 조건문 (단순화 제안)
+4. 부적절한 이름 (더 나은 이름 제안)
+5. 강한 결합 (결합도 낮추기 제안)
 
-For each issue, show before/after code.`} />
+각 문제마다 수정 전/후 코드를 보여 주세요.`} />
 
 ### 디자인 패턴 적용
 
-<TryIt compact prompt={`Refactor this code using the \${patternName:Factory} pattern.
+<TryIt compact prompt={`\${patternName:Factory} 패턴을 사용해 이 코드를 리팩토링해 주세요.
 
-Current code:
-\${code:paste your code here}
+현재 코드:
+\${code:여기에 코드를 붙여넣으세요}
 
-Goals:
-- \${whyPattern:decouple object creation from usage}
-- \${benefits:easier testing and extensibility}
+목표:
+- \${whyPattern:객체 생성과 사용을 분리}
+- \${benefits:테스트와 확장이 쉬워짐}
 
-Provide:
-1. Explanation of the pattern
-2. How it applies here
-3. Refactored code
-4. Trade-offs to consider`} />
+제공할 내용:
+1. 패턴 설명
+2. 여기에 어떻게 적용되는지
+3. 리팩토링된 코드
+4. 고려해야 할 트레이드오프`} />
 
 ## 테스팅
 
 ### 단위 테스트 생성
 
-<TryIt compact prompt={`Write unit tests for this function:
+<TryIt compact prompt={`이 함수에 대한 단위 테스트를 작성해 주세요:
 
-Function:
-\${code:paste your function here}
+함수:
+\${code:여기에 함수를 붙여넣으세요}
 
-Testing framework: \${testFramework:pytest}
+테스트 프레임워크: \${testFramework:pytest}
 
-Cover:
-- Happy path (normal inputs)
-- Edge cases (empty, null, boundary values)
-- Error cases (invalid inputs)
-- \${specificScenarios:concurrent access, large inputs}
+다룰 범위:
+- 정상 경로 (일반적인 입력)
+- 엣지 케이스 (빈 값, null, 경계값)
+- 오류 케이스 (잘못된 입력)
+- \${specificScenarios:동시 접근, 대용량 입력}
 
-Format: Arrange-Act-Assert pattern
-Include: Descriptive test names`} />
+형식: Arrange-Act-Assert 패턴
+포함: 의미가 드러나는 테스트 이름`} />
 
 ### 테스트 케이스 생성
 
-<TryIt compact prompt={`Generate test cases for this feature:
+<TryIt compact prompt={`이 기능에 대한 테스트 케이스를 생성해 주세요:
 
-Feature: \${featureDescription:user registration with email verification}
-Acceptance criteria: \${acceptanceCriteria:user can sign up, receives email, can verify account}
+기능: \${featureDescription:이메일 인증을 포함한 사용자 회원가입}
+인수 조건: \${acceptanceCriteria:사용자가 가입하고, 이메일을 받고, 계정을 인증할 수 있음}
 
-Provide test cases in this format:
+다음 형식으로 테스트 케이스를 제공하세요:
 
-| ID | Scenario | Given | When | Then | Priority |
+| ID | 시나리오 | Given | When | Then | 우선순위 |
 |----|----------|-------|------|------|----------|
-| TC01 | ... | ... | ... | ... | High |`} />
+| TC01 | ... | ... | ... | ... | 높음 |`} />
 
 ## 아키텍처 및 설계
 
 ### 시스템 설계
 
-<TryIt compact prompt={`Design a system for \${requirement:real-time chat application}.
+<TryIt compact prompt={`\${requirement:실시간 채팅 애플리케이션}을 위한 시스템을 설계해 주세요.
 
-Constraints:
-- Expected load: \${expectedLoad:10,000 concurrent users}
-- Latency requirements: \${latency:< 100ms message delivery}
-- Availability: \${availability:99.9%}
-- Budget: \${budget:moderate, prefer open source}
+제약 조건:
+- 예상 부하: \${expectedLoad:동시 사용자 10,000명}
+- 지연 시간 요구 사항: \${latency:메시지 전달 100ms 미만}
+- 가용성: \${availability:99.9%}
+- 예산: \${budget:중간 수준, 오픈 소스 선호}
 
-Provide:
-1. High-level architecture diagram (ASCII/text)
-2. Component descriptions
-3. Data flow
-4. Technology choices with rationale
-5. Scaling strategy
-6. Trade-offs and alternatives considered`} />
+제공할 내용:
+1. 상위 수준 아키텍처 다이어그램 (ASCII/텍스트)
+2. 구성 요소 설명
+3. 데이터 흐름
+4. 근거를 포함한 기술 선택
+5. 확장 전략
+6. 검토한 트레이드오프와 대안`} />
 
 ### 데이터베이스 스키마 설계
 
-<TryIt compact prompt={`Design a database schema for \${application:e-commerce platform}.
+<TryIt compact prompt={`\${application:전자상거래 플랫폼}을 위한 데이터베이스 스키마를 설계해 주세요.
 
-Requirements:
-- \${feature1:User accounts with profiles and addresses}
-- \${feature2:Product catalog with categories and variants}
-- \${feature3:Orders with line items and payment tracking}
+요구 사항:
+- \${feature1:프로필과 주소를 포함한 사용자 계정}
+- \${feature2:카테고리와 옵션을 포함한 상품 카탈로그}
+- \${feature3:주문 항목과 결제 추적을 포함한 주문}
 
-Provide:
-1. Entity-relationship description
-2. Table definitions with columns and types
-3. Indexes for common queries
-4. Foreign key relationships
-5. Sample queries for key operations`} />
+제공할 내용:
+1. 엔티티 관계 설명
+2. 컬럼과 타입을 포함한 테이블 정의
+3. 자주 쓰는 쿼리를 위한 인덱스
+4. 외래 키 관계
+5. 핵심 작업을 위한 샘플 쿼리`} />
 
 ## 문서화 생성
 
 ### API 문서화
 
-<TryIt compact prompt={`Generate API documentation from this code:
+<TryIt compact prompt={`이 코드로부터 API 문서를 생성해 주세요:
 
-Code:
-\${code:paste your endpoint code here}
+코드:
+\${code:여기에 엔드포인트 코드를 붙여넣으세요}
 
-Format: \${format:OpenAPI/Swagger YAML}
+형식: \${format:OpenAPI/Swagger YAML}
 
-Include:
-- Endpoint description
-- Request/response schemas
-- Example requests/responses
-- Error codes
-- Authentication requirements`} />
+포함할 것:
+- 엔드포인트 설명
+- 요청/응답 스키마
+- 요청/응답 예시
+- 오류 코드
+- 인증 요구 사항`} />
 
 ### 인라인 문서화
 
-<TryIt compact prompt={`Add comprehensive documentation to this code:
+<TryIt compact prompt={`이 코드에 충실한 문서를 추가해 주세요:
 
-Code:
-\${code:paste your code here}
+코드:
+\${code:여기에 코드를 붙여넣으세요}
 
-Add:
-- File/module docstring (purpose, usage)
-- Function/method docstrings (params, returns, raises, examples)
-- Inline comments for complex logic only
-- Type hints if missing
+추가할 것:
+- 파일/모듈 docstring (목적, 사용법)
+- 함수/메서드 docstring (매개변수, 반환값, 발생 예외, 예시)
+- 복잡한 로직에만 인라인 주석
+- 누락된 타입 힌트
 
-Style: \${docStyle:Google}`} />
+스타일: \${docStyle:Google}`} />
 
 ## prompts.chat의 프롬프트 템플릿
 
@@ -352,42 +352,42 @@ Style: \${docStyle:Google}`} />
 
 ### 커밋 메시지 생성
 
-<TryIt compact prompt={`Generate a commit message for these changes:
+<TryIt compact prompt={`이 변경 사항에 대한 커밋 메시지를 생성해 주세요:
 
 Diff:
-\${diff:paste git diff here}
+\${diff:여기에 git diff를 붙여넣으세요}
 
-Format: Conventional Commits
-Type: \${commitType:feat}
+형식: Conventional Commits
+타입: \${commitType:feat}
 
-Provide:
-- Subject line (50 chars max, imperative mood)
-- Body (what and why, wrapped at 72 chars)
-- Footer (references issues if applicable)`} />
+제공할 내용:
+- 제목 줄 (최대 50자, 명령형)
+- 본문 (무엇을 왜 바꿨는지, 72자에서 줄바꿈)
+- 꼬리말 (해당하는 경우 이슈 참조)`} />
 
 ### PR 설명 생성
 
-<TryIt compact prompt={`Generate a pull request description:
+<TryIt compact prompt={`풀 리퀘스트 설명을 생성해 주세요:
 
-Changes:
-\${changes:list your changes or paste diff summary}
+변경 사항:
+\${changes:변경 사항을 나열하거나 diff 요약을 붙여넣으세요}
 
-Template:
-## Summary
-Brief description of changes
+템플릿:
+## 요약
+변경 사항에 대한 간단한 설명
 
-## Changes Made
-- Change 1
-- Change 2
+## 변경 내용
+- 변경 1
+- 변경 2
 
-## Testing
-- [ ] Unit tests added/updated
-- [ ] Manual testing completed
+## 테스트
+- [ ] 단위 테스트 추가/수정
+- [ ] 수동 테스트 완료
 
-## Screenshots (if UI changes)
-placeholder
+## 스크린샷 (UI 변경 시)
+플레이스홀더
 
-## Related Issues
+## 관련 이슈
 Closes #\${issueNumber:123}`} />
 
 ## 요약
@@ -405,7 +405,7 @@ Closes #\${issueNumber:123}`} />
     "파일 이름"
   ]}
   correctIndex={1}
-  explanation="디버깅에는 맥락이 필요합니다: 무엇이 일어나야 하는지 vs. 실제로 무엇이 일어나는지. 오류 메시지와 스택 트레이스는 AI가 정확한 문제를 빠르게 파악하는 데 도움이 됩니다."
+  explanation="디버깅에는 맥락이 필요합니다. 무엇이 일어나야 하는지, 그리고 실제로 무엇이 일어나는지를 알려 주세요. 오류 메시지와 스택 트레이스는 AI가 정확한 문제를 빠르게 짚어내는 데 도움이 됩니다."
 />
 
 AI는 강력한 코딩 파트너입니다—코드 생성, 리뷰, 디버깅, 문서화에 활용하되 아키텍처적 판단은 직접 유지하세요.

@@ -1,56 +1,56 @@
-AI heeft softwareontwikkeling getransformeerd. Dit hoofdstuk behandelt prompttechnieken voor codegeneratie, debugging, review en ontwikkelworkflows.
+AI heeft softwareontwikkeling ingrijpend veranderd. Dit hoofdstuk behandelt prompttechnieken voor codegeneratie, debugging, review en ontwikkelworkflows.
 
-<Callout type="info" title="AI als Programmeerpartner">
-AI blinkt uit in codegeneratie, debugging en documentatie—maar controleer gegenereerde code altijd op beveiliging, correctheid en onderhoudbaarheid. Zet AI-code nooit in productie zonder testen.
+<Callout type="info" title="AI als programmeerpartner">
+AI blinkt uit in codegeneratie, debugging en documentatie, maar controleer gegenereerde code altijd op veiligheid, correctheid en onderhoudbaarheid. Zet AI-code nooit in productie zonder die te testen.
 </Callout>
 
 ## Codegeneratie
 
-### Do's en Don'ts: Code Prompts
+### Do's en don'ts: codeprompts
 
 <Compare 
   before={{ label: "❌ Vaag verzoek", content: "Schrijf een functie om e-mails te valideren." }}
-  after={{ label: "✓ Volledige specificatie", content: "Schrijf een Python-functie die e-mailadressen valideert.\n\nInput: string (potentiële e-mail)\nOutput: tuple[bool, str | None] - (is_geldig, foutmelding)\nVerwerk: lege string, None, unicode-tekens\nGebruik regex, inclusief type hints en docstring." }}
+  after={{ label: "✓ Volledige specificatie", content: "Schrijf een Python-functie die e-mailadressen valideert.\n\nInput: string (mogelijk e-mailadres)\nOutput: tuple[bool, str | None] - (is_valid, error_message)\nAfhandelen: lege string, None, unicode-tekens\nGebruik regex, met type hints en een docstring." }}
 />
 
-### Functiegeneratie
+### Functies genereren
 
-<TryIt compact prompt={`Schrijf een \${language:Python} functie die \${description:e-mailadressen valideert}.
+<TryIt compact prompt={`Schrijf een \${language:Python}-functie die \${description:e-mailadressen valideert}.
 
-Vereisten:
-- Input: \${inputTypes:string (potentiële e-mail)}
+Eisen:
+- Input: \${inputTypes:string (mogelijk e-mailadres)}
 - Output: \${outputType:boolean en optionele foutmelding}
-- Verwerk randgevallen: \${edgeCases:lege string, None, unicode-tekens}
+- Af te handelen randgevallen: \${edgeCases:lege string, None, unicode-tekens}
 - Prestaties: \${performance:standaard}
 
-Inclusief:
+Neem op:
 - Type hints/annotaties
 - Docstring met voorbeelden
 - Inputvalidatie
 - Foutafhandeling`} />
 
-### Klasse/Module Generatie
+### Klassen en modules genereren
 
-<TryIt compact prompt={`Maak een \${language:Python} klasse voor \${purpose:het beheren van gebruikerssessies}.
+<TryIt compact prompt={`Maak een \${language:Python}-klasse voor \${purpose:het beheren van gebruikerssessies}.
 
 Klasseontwerp:
 - Naam: \${className:SessionManager}
-- Verantwoordelijkheid: \${responsibility:gebruikerssessie-levenscyclus afhandelen}
+- Verantwoordelijkheid: \${responsibility:de levenscyclus van gebruikerssessies afhandelen}
 - Eigenschappen: \${properties:session_id, user_id, created_at, expires_at}
 - Methoden: \${methods:create(), validate(), refresh(), destroy()}
 
-Vereisten:
-- Volg het \${designPattern:Singleton} patroon
-- Inclusief juiste encapsulatie
+Eisen:
+- Volg het \${designPattern:Singleton}-patroon
+- Zorg voor goede encapsulatie
 - Voeg uitgebreide docstrings toe
-- Inclusief gebruiksvoorbeeld
+- Voeg een gebruiksvoorbeeld toe
 
 Testen:
-- Inclusief unit test skelet`} />
+- Voeg een opzet voor unittests toe`} />
 
-### API Endpoint Generatie
+### API-endpoints genereren
 
-<TryIt compact prompt={`Maak een REST API endpoint voor \${resource:gebruikersprofielen}.
+<TryIt compact prompt={`Maak een REST API-endpoint voor \${resource:gebruikersprofielen}.
 
 Framework: \${framework:FastAPI}
 Methode: \${method:GET}
@@ -58,28 +58,28 @@ Pad: \${path:/api/users/{id}}
 
 Request:
 - Headers: \${headers:Authorization Bearer token}
-- Body schema: \${bodySchema:N.v.t. voor GET}
-- Query params: \${queryParams:include_posts (boolean)}
+- Body-schema: \${bodySchema:n.v.t. voor GET}
+- Queryparameters: \${queryParams:include_posts (boolean)}
 
 Response:
 - Succes: \${successResponse:200 met gebruikersobject}
 - Fouten: \${errorResponses:401 Unauthorized, 404 Not Found}
 
-Inclusief:
+Neem op:
 - Inputvalidatie
 - Authenticatiecontrole
 - Foutafhandeling
-- Rate limiting overweging`} />
+- Aandacht voor rate limiting`} />
 
 ## Debugging
 
-<Callout type="tip" title="Debugging Principe">
-Voeg altijd het **verwachte gedrag**, **werkelijke gedrag** en **foutmelding** (indien aanwezig) toe. Hoe meer context je geeft, hoe sneller AI de hoofdoorzaak kan identificeren.
+<Callout type="tip" title="Principe bij debugging">
+Vermeld altijd het **verwachte gedrag**, het **werkelijke gedrag** en de **foutmelding** (indien aanwezig). Hoe meer context je geeft, hoe sneller AI de hoofdoorzaak kan vinden.
 </Callout>
 
-### Bug Analyse
+### Bugs analyseren
 
-<TryIt compact prompt={`Debug deze code. Het zou \${expectedBehavior:de som van alle getallen moeten retourneren} maar in plaats daarvan \${actualBehavior:retourneert het 0 voor alle inputs}.
+<TryIt compact prompt={`Debug deze code. Hij zou \${expectedBehavior:de som van alle getallen moeten retourneren}, maar in plaats daarvan \${actualBehavior:retourneert hij 0 voor alle inputs}.
 
 Code:
 \${code:plak hier je code}
@@ -88,58 +88,58 @@ Foutmelding (indien aanwezig):
 \${error:geen}
 
 Stappen om te debuggen:
-1. Identificeer wat de code probeert te doen
-2. Traceer de uitvoering met de gegeven input
-3. Vind waar verwacht en werkelijk gedrag afwijken
+1. Stel vast wat de code probeert te doen
+2. Volg de uitvoering met de gegeven input
+3. Zoek waar verwacht en werkelijk gedrag uiteenlopen
 4. Leg de hoofdoorzaak uit
-5. Geef de fix met uitleg`} />
+5. Geef de fix, met uitleg`} />
 
-### Foutmelding Interpretatie
+### Foutmeldingen interpreteren
 
-<TryIt compact prompt={`Leg deze fout uit en hoe je het kunt oplossen:
+<TryIt compact prompt={`Leg deze fout uit en hoe ik hem kan oplossen:
 
 Fout:
 \${errorMessage:plak hier de foutmelding of stack trace}
 
 Context:
-- Taal/Framework: \${framework:Python 3.11}
+- Taal/framework: \${framework:Python 3.11}
 - Wat ik probeerde te doen: \${action:een JSON-bestand lezen}
 - Relevante code: \${codeSnippet:plak relevante code}
 
 Lever:
 1. Uitleg van de fout in gewone taal
 2. Hoofdoorzaak
-3. Stap-voor-stap oplossing
-4. Hoe dit in de toekomst te voorkomen`} />
+3. Stapsgewijze oplossing
+4. Hoe ik dit in de toekomst voorkom`} />
 
-### Prestatie Debugging
+### Prestatieproblemen debuggen
 
-<TryIt compact prompt={`Deze code is traag. Analyseer en optimaliseer:
+<TryIt compact prompt={`Deze code is traag. Analyseer en optimaliseer hem:
 
 Code:
 \${code:plak hier je code}
 
 Huidige prestaties: \${currentPerformance:duurt 30 seconden voor 1000 items}
-Doelprestaties: \${targetPerformance:onder 5 seconden}
+Beoogde prestaties: \${targetPerformance:onder 5 seconden}
 Beperkingen: \${constraints:geheugenlimiet 512MB}
 
 Lever:
 1. Identificeer knelpunten
-2. Leg uit waarom elk traag is
+2. Leg per knelpunt uit waarom het traag is
 3. Stel optimalisaties voor (gerangschikt op impact)
-4. Toon geoptimaliseerde code
-5. Schat verbetering in`} />
+4. Toon de geoptimaliseerde code
+5. Schat de verbetering in`} />
 
-## Code Review
+## Code review
 
-### Do's en Don'ts: Code Review Prompts
+### Do's en don'ts: prompts voor code review
 
 <Compare 
-  before={{ label: "❌ Generiek verzoek", content: "Review deze code." }}
-  after={{ label: "✓ Specifieke criteria", content: "Review deze code voor een pull request.\n\nControleer op:\n1. Correctheid: bugs, logicafouten, randgevallen\n2. Beveiliging: injectierisico's, auth-problemen\n3. Prestaties: N+1 queries, geheugenlekken\n4. Onderhoudbaarheid: naamgeving, complexiteit\n\nFormaat: 🔴 Kritiek / 🟡 Belangrijk / 🟢 Suggestie" }}
+  before={{ label: "❌ Algemeen verzoek", content: "Review deze code." }}
+  after={{ label: "✓ Specifieke criteria", content: "Review deze code voor een pull request.\n\nControleer op:\n1. Correctheid: bugs, logicafouten, randgevallen\n2. Beveiliging: injectierisico's, auth-problemen\n3. Prestaties: N+1-queries, geheugenlekken\n4. Onderhoudbaarheid: naamgeving, complexiteit\n\nFormaat: 🔴 Kritiek / 🟡 Belangrijk / 🟢 Suggestie" }}
 />
 
-### Uitgebreide Review
+### Uitgebreide review
 
 <TryIt compact prompt={`Review deze code voor een pull request.
 
@@ -147,16 +147,16 @@ Code:
 \${code:plak hier je code}
 
 Review op:
-1. **Correctheid**: Bugs, logicafouten, randgevallen
-2. **Beveiliging**: Kwetsbaarheden, injectierisico's, auth-problemen
-3. **Prestaties**: Inefficiënties, N+1 queries, geheugenlekken
-4. **Onderhoudbaarheid**: Leesbaarheid, naamgeving, complexiteit
-5. **Best practices**: \${framework:Python/Django} conventies
+1. **Correctheid**: bugs, logicafouten, randgevallen
+2. **Beveiliging**: kwetsbaarheden, injectierisico's, auth-problemen
+3. **Prestaties**: inefficiënties, N+1-queries, geheugenlekken
+4. **Onderhoudbaarheid**: leesbaarheid, naamgeving, complexiteit
+5. **Best practices**: conventies van \${framework:Python/Django}
 
-Formatteer je review als:
-🔴 Kritiek: moet opgelost worden voor merge
+Formatteer je review zo:
+🔴 Kritiek: moet opgelost worden vóór de merge
 🟡 Belangrijk: zou opgelost moeten worden
-🟢 Suggestie: nice to have
+🟢 Suggestie: mooi meegenomen
 💭 Vraag: verduidelijking nodig`} />
 
 ### Beveiligingsreview
@@ -168,81 +168,81 @@ Code:
 
 Controleer op:
 - [ ] Injectiekwetsbaarheden (SQL, XSS, command)
-- [ ] Authenticatie/autorisatie-fouten
+- [ ] Fouten in authenticatie/autorisatie
 - [ ] Blootstelling van gevoelige gegevens
 - [ ] Onveilige dependencies
 - [ ] Cryptografische problemen
 - [ ] Hiaten in inputvalidatie
-- [ ] Foutafhandeling die info lekt
+- [ ] Foutafhandeling die informatie lekt
 
 Voor elke bevinding:
 - Ernst: Kritiek/Hoog/Gemiddeld/Laag
-- Locatie: Regelnummer of functie
-- Probleem: Beschrijving
-- Exploit: Hoe het aangevallen kan worden
-- Fix: Aanbevolen oplossing`} />
+- Locatie: regelnummer of functie
+- Probleem: beschrijving
+- Exploit: hoe het aangevallen kan worden
+- Fix: aanbevolen oplossing`} />
 
 ## Refactoring
 
-### Code Smell Detectie
+### Code smells opsporen
 
-<TryIt compact prompt={`Analyseer deze code op code smells en refactoring-mogelijkheden:
+<TryIt compact prompt={`Analyseer deze code op code smells en mogelijkheden voor refactoring:
 
 Code:
 \${code:plak hier je code}
 
 Identificeer:
 1. Lange methoden (stel extractie voor)
-2. Dubbele code (stel DRY-verbeteringen voor)
-3. Complexe conditionals (stel vereenvoudiging voor)
+2. Gedupliceerde code (stel DRY-verbeteringen voor)
+3. Complexe condities (stel vereenvoudiging voor)
 4. Slechte naamgeving (stel betere namen voor)
 5. Sterke koppeling (stel ontkoppeling voor)
 
-Toon voor elk probleem de code voor/na.`} />
+Toon voor elk probleem de code vóór en na.`} />
 
-### Design Pattern Toepassing
+### Design patterns toepassen
 
-<TryIt compact prompt={`Refactor deze code met het \${patternName:Factory} patroon.
+<TryIt compact prompt={`Refactor deze code met het \${patternName:Factory}-patroon.
 
 Huidige code:
 \${code:plak hier je code}
 
 Doelen:
-- \${whyPattern:objectcreatie ontkoppelen van gebruik}
-- \${benefits:eenvoudiger testen en uitbreidbaarheid}
+- \${whyPattern:het aanmaken van objecten loskoppelen van het gebruik ervan}
+- \${benefits:eenvoudiger testen en betere uitbreidbaarheid}
 
 Lever:
 1. Uitleg van het patroon
 2. Hoe het hier van toepassing is
 3. Gerefactorde code
-4. Te overwegen afwegingen`} />
+4. Afwegingen om rekening mee te houden`} />
 
 ## Testen
 
-### Unit Test Generatie
+### Unittests genereren
 
-<TryIt compact prompt={`Schrijf unit tests voor deze functie:
+<TryIt compact prompt={`Schrijf unittests voor deze functie:
 
 Functie:
 \${code:plak hier je functie}
 
 Testframework: \${testFramework:pytest}
 
-Dek:
+Dek af:
 - Happy path (normale inputs)
 - Randgevallen (leeg, null, grenswaarden)
 - Foutgevallen (ongeldige inputs)
 - \${specificScenarios:gelijktijdige toegang, grote inputs}
 
-Formaat: Arrange-Act-Assert patroon
-Inclusief: Beschrijvende testnamen`} />
+Formaat: Arrange-Act-Assert-patroon
+Neem op: beschrijvende testnamen`} />
 
-### Testcase Generatie
+### Testcases genereren
 
 <TryIt compact prompt={`Genereer testcases voor deze feature:
 
 Feature: \${featureDescription:gebruikersregistratie met e-mailverificatie}
-Acceptatiecriteria: \${acceptanceCriteria:gebruiker kan zich aanmelden, ontvangt e-mail, kan account verifiëren}
+Acceptatiecriteria: \${acceptanceCriteria:gebruiker kan zich registreren, ontvangt een e-mail, kan het account verifiëren}
 
 Lever testcases in dit formaat:
 
@@ -250,61 +250,61 @@ Lever testcases in dit formaat:
 |----|----------|---------|---------|-----|------------|
 | TC01 | ... | ... | ... | ... | Hoog |`} />
 
-## Architectuur & Ontwerp
+## Architectuur en ontwerp
 
 ### Systeemontwerp
 
-<TryIt compact prompt={`Ontwerp een systeem voor \${requirement:real-time chatapplicatie}.
+<TryIt compact prompt={`Ontwerp een systeem voor \${requirement:een realtime chatapplicatie}.
 
-Beperkingen:
+Randvoorwaarden:
 - Verwachte belasting: \${expectedLoad:10.000 gelijktijdige gebruikers}
-- Latentievereisten: \${latency:< 100ms berichtaflevering}
+- Latentie-eisen: \${latency:< 100ms voor berichtaflevering}
 - Beschikbaarheid: \${availability:99,9%}
 - Budget: \${budget:gemiddeld, voorkeur voor open source}
 
 Lever:
-1. High-level architectuurdiagram (ASCII/tekst)
-2. Componentbeschrijvingen
+1. Architectuurdiagram op hoofdlijnen (ASCII/tekst)
+2. Beschrijving van de componenten
 3. Gegevensstroom
 4. Technologiekeuzes met onderbouwing
 5. Schaalstrategie
 6. Afwegingen en overwogen alternatieven`} />
 
-### Database Schema Ontwerp
+### Databaseschema ontwerpen
 
-<TryIt compact prompt={`Ontwerp een databaseschema voor \${application:e-commerce platform}.
+<TryIt compact prompt={`Ontwerp een databaseschema voor \${application:een e-commerceplatform}.
 
-Vereisten:
+Eisen:
 - \${feature1:Gebruikersaccounts met profielen en adressen}
 - \${feature2:Productcatalogus met categorieën en varianten}
-- \${feature3:Bestellingen met regelitems en betalingstracking}
+- \${feature3:Bestellingen met orderregels en betalingsstatus}
 
 Lever:
-1. Entity-relationship beschrijving
+1. Beschrijving van entiteiten en relaties
 2. Tabeldefinities met kolommen en types
-3. Indexes voor veelvoorkomende queries
-4. Foreign key relaties
-5. Voorbeeldqueries voor belangrijke operaties`} />
+3. Indexen voor veelvoorkomende queries
+4. Foreign-keyrelaties
+5. Voorbeeldqueries voor de belangrijkste bewerkingen`} />
 
-## Documentatiegeneratie
+## Documentatie genereren
 
-### API Documentatie
+### API-documentatie
 
-<TryIt compact prompt={`Genereer API-documentatie van deze code:
+<TryIt compact prompt={`Genereer API-documentatie op basis van deze code:
 
 Code:
-\${code:plak hier je endpoint-code}
+\${code:plak hier je endpointcode}
 
 Formaat: \${format:OpenAPI/Swagger YAML}
 
-Inclusief:
-- Endpoint-beschrijving
-- Request/response schema's
-- Voorbeeld requests/responses
+Neem op:
+- Beschrijving van het endpoint
+- Request- en responseschema's
+- Voorbeelden van requests/responses
 - Foutcodes
-- Authenticatievereisten`} />
+- Authenticatie-eisen`} />
 
-### Inline Documentatie
+### Inline documentatie
 
 <TryIt compact prompt={`Voeg uitgebreide documentatie toe aan deze code:
 
@@ -312,94 +312,94 @@ Code:
 \${code:plak hier je code}
 
 Voeg toe:
-- Bestand/module docstring (doel, gebruik)
-- Functie/methode docstrings (params, returns, raises, voorbeelden)
-- Inline commentaar alleen voor complexe logica
-- Type hints indien ontbrekend
+- Docstring voor bestand/module (doel, gebruik)
+- Docstrings voor functies/methoden (params, returns, raises, voorbeelden)
+- Inline commentaar, alleen bij complexe logica
+- Type hints, als die ontbreken
 
 Stijl: \${docStyle:Google}`} />
 
 ## Promptsjablonen van prompts.chat
 
-### Optreden als Senior Developer
+### Fungeer als senior developer
 
 ```
-Ik wil dat je optreedt als senior softwareontwikkelaar. Ik zal code 
-verstrekken en er vragen over stellen. Je zult de code reviewen, 
-verbeteringen voorstellen, concepten uitleggen en helpen bij het 
-debuggen van problemen. Je antwoorden moeten educatief zijn en me 
-helpen een betere ontwikkelaar te worden.
+Ik wil dat je fungeert als senior softwareontwikkelaar. Ik geef je 
+code en stel er vragen over. Jij reviewt de code, stelt 
+verbeteringen voor, legt concepten uit en helpt bij het debuggen 
+van problemen. Je antwoorden moeten leerzaam zijn en me helpen 
+een betere ontwikkelaar te worden.
 ```
 
-### Optreden als Code Reviewer
+### Fungeer als code reviewer
 
 ```
-Ik wil dat je optreedt als code reviewer. Ik zal pull requests 
-met codewijzigingen verstrekken, en je zult ze grondig reviewen. 
-Controleer op bugs, beveiligingsproblemen, prestatieproblemen en 
-naleving van best practices. Geef constructieve feedback die de 
-ontwikkelaar helpt te verbeteren.
+Ik wil dat je fungeert als code reviewer. Ik geef je pull requests 
+met codewijzigingen, en jij reviewt ze grondig. Controleer op bugs, 
+beveiligingsproblemen, prestatieproblemen en naleving van best 
+practices. Geef constructieve feedback waarmee de ontwikkelaar 
+beter wordt.
 ```
 
-### Optreden als Software Architect
+### Fungeer als software architect
 
 ```
-Ik wil dat je optreedt als software architect. Ik zal 
-systeemvereisten en beperkingen beschrijven, en je zult schaalbare, 
-onderhoudbare architecturen ontwerpen. Leg je ontwerpbeslissingen 
-uit, de afwegingen, en geef waar nuttig diagrammen.
+Ik wil dat je fungeert als software architect. Ik beschrijf 
+systeemeisen en randvoorwaarden, en jij ontwerpt schaalbare, 
+onderhoudbare architecturen. Licht je ontwerpbeslissingen en de 
+afwegingen toe, en geef waar nuttig diagrammen.
 ```
 
-## Ontwikkelworkflow Integratie
+## Integratie in je ontwikkelworkflow
 
-### Commit Message Generatie
+### Commitberichten genereren
 
-<TryIt compact prompt={`Genereer een commit message voor deze wijzigingen:
+<TryIt compact prompt={`Genereer een commitbericht voor deze wijzigingen:
 
 Diff:
-\${diff:plak hier git diff}
+\${diff:plak hier de git diff}
 
 Formaat: Conventional Commits
 Type: \${commitType:feat}
 
 Lever:
-- Onderwerpregel (max 50 tekens, gebiedende wijs)
-- Body (wat en waarom, afgebroken op 72 tekens)
-- Footer (verwijst naar issues indien van toepassing)`} />
+- Onderwerpregel (max. 50 tekens, gebiedende wijs)
+- Body (wat en waarom, regels afgebroken op 72 tekens)
+- Footer (verwijst naar issues, indien van toepassing)`} />
 
-### PR Beschrijving Generatie
+### Beschrijvingen voor pull requests genereren
 
-<TryIt compact prompt={`Genereer een pull request beschrijving:
+<TryIt compact prompt={`Genereer een beschrijving voor een pull request:
 
 Wijzigingen:
-\${changes:som je wijzigingen op of plak diff samenvatting}
+\${changes:som je wijzigingen op of plak een samenvatting van de diff}
 
 Sjabloon:
 ## Samenvatting
-Korte beschrijving van wijzigingen
+Korte beschrijving van de wijzigingen
 
-## Aangebrachte Wijzigingen
+## Doorgevoerde wijzigingen
 - Wijziging 1
 - Wijziging 2
 
 ## Testen
-- [ ] Unit tests toegevoegd/bijgewerkt
-- [ ] Handmatig testen voltooid
+- [ ] Unittests toegevoegd/bijgewerkt
+- [ ] Handmatig getest
 
 ## Screenshots (bij UI-wijzigingen)
-placeholder
+plaatshouder
 
-## Gerelateerde Issues
+## Gerelateerde issues
 Sluit #\${issueNumber:123}`} />
 
 ## Samenvatting
 
-<Callout type="tip" title="Belangrijke Technieken">
-Voeg volledige context toe (taal, framework, beperkingen), specificeer vereisten nauwkeurig, vraag om specifieke outputformaten, vraag om uitleg naast code, en neem randgevallen op om te verwerken.
+<Callout type="tip" title="Belangrijke technieken">
+Geef volledige context (taal, framework, beperkingen), formuleer je eisen nauwkeurig, vraag om specifieke outputformaten, vraag naast code ook om uitleg en noem de randgevallen die afgehandeld moeten worden.
 </Callout>
 
 <Quiz 
-  question="Wat is het belangrijkste element om toe te voegen wanneer je AI vraagt om code te debuggen?"
+  question="Wat moet je vooral vermelden als je AI vraagt om code te debuggen?"
   options={[
     "Alleen de programmeertaal",
     "Verwacht gedrag, werkelijk gedrag en foutmelding",
@@ -407,9 +407,9 @@ Voeg volledige context toe (taal, framework, beperkingen), specificeer vereisten
     "De bestandsnaam"
   ]}
   correctIndex={1}
-  explanation="Debugging vereist context: wat zou er moeten gebeuren versus wat er werkelijk gebeurt. Foutmeldingen en stack traces helpen AI het exacte probleem snel te lokaliseren."
+  explanation="Debuggen vereist context: wat er zou moeten gebeuren versus wat er werkelijk gebeurt. Foutmeldingen en stack traces helpen AI om het precieze probleem snel te lokaliseren."
 />
 
-AI is een krachtige programmeerpartner—gebruik het voor generatie, review, debugging en documentatie terwijl je je architectonische oordeelsvermogen behoudt.
+AI is een krachtige programmeerpartner: gebruik het voor generatie, review, debugging en documentatie, maar blijf zelf de architectuurbeslissingen beoordelen.
 
 Als de AI meer doet dan antwoorden, en zelf je project leest, de tests draait en pull requests opent, verandert ook het vak. [Softwareontwikkeling met AI](/book/28a-software-development-with-ai) volgt dat verhaal en de gewoonten die door agents geschreven code betrouwbaar houden.

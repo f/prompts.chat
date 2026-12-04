@@ -1,7 +1,7 @@
-Yapay zeka, hem öğretme hem de öğrenme için güçlü bir araçtır. Bu bölüm, kişiselleştirilmiş özel ders vermeden müfredat geliştirmeye kadar eğitim bağlamları için promptları kapsar.
+Yapay zeka hem öğretmek hem de öğrenmek için güçlü bir araçtır. Bu bölümde kişiye özel derslerden müfredat geliştirmeye kadar eğitim alanında kullanabileceğiniz promptları ele alıyoruz.
 
 <Callout type="info" title="Öğrenme Ortağı Olarak YZ">
-YZ, kavramları birden fazla şekilde açıklayabilen, sınırsız alıştırma problemi üretebilen ve anında geri bildirim sağlayabilen sabırlı, uyarlanabilir bir öğretmen olarak mükemmelleşir—7/24 erişilebilir.
+YZ; kavramları farklı yollarla açıklayabilen, sınırsız alıştırma sorusu üretebilen ve günün her saatinde anında geri bildirim verebilen sabırlı, uyarlanabilir bir özel öğretmen olarak çok başarılıdır. Yine de kendinden son derece emin bir şekilde yanılabilir; bu yüzden önemli bilgileri ders materyallerinizle karşılaştırarak doğrulayın.
 </Callout>
 
 ## Kişiselleştirilmiş Öğrenme
@@ -10,145 +10,145 @@ YZ, kavramları birden fazla şekilde açıklayabilen, sınırsız alıştırma 
 
 <Compare 
   before={{ label: "❌ Pasif istek", content: "Kuantum fiziğini bana açıkla." }}
-  after={{ label: "✓ Bağlam açısından zengin istek", content: "Kuantum süperpozisyonunu bana açıkla.\n\nGeçmişim: Temel kimya ve klasik fiziği anlıyorum.\nÖğrenme stili: Analojiler ve örneklerle en iyi öğrenirim.\nBasit bir analojiyle açıkla, sonra temel kavramı, sonra pratik bir örnek. Anlayışımı bir soruyla kontrol et." }}
+  after={{ label: "✓ Bağlamı zengin istek", content: "Kuantum süperpozisyonunu bana açıkla.\n\nAltyapım: Temel kimya ve klasik fizik biliyorum.\nÖğrenme stili: En iyi analojiler ve örneklerle öğrenirim.\nÖnce basit bir analojiyle açıkla, ardından temel kavramı anlat, sonra pratik bir örnek ver. Anladığımı bir soruyla kontrol et." }}
 />
 
 ### Kavram Açıklaması
 
-<TryIt compact prompt={`[kavram]'ı bana açıkla.
+<TryIt compact prompt={`Bana şu kavramı açıkla: [kavram]
 
-Geçmişim:
+Altyapım:
 - Mevcut seviye: [başlangıç/orta/ileri]
 - İlgili bilgi: [zaten bildiklerim]
 - Öğrenme stili: [görsel/örnekler/teorik]
 
-Şununla açıkla:
-1. Tanıdık bir şeye basit analoji
-2. Sade dille temel kavram
-3. Bildiklerimle nasıl bağlantılı
+Açıklamanda şunlar olsun:
+1. Tanıdık bir şeyden yola çıkan basit bir analoji
+2. Temel kavramın sade bir dille anlatımı
+3. Bildiklerimle nasıl bağlantılı olduğu
 4. Pratik bir örnek
 5. Kaçınılması gereken yaygın yanılgılar
 
-Sonra anlayışımı bir soruyla kontrol et.`} />
+Ardından anlayıp anlamadığımı bir soruyla kontrol et.`} />
 
 ### Uyarlanabilir Özel Ders
 
-<TryIt compact prompt={`\${subject:kalkülüs} için öğretmenim ol. Bana \${topic:türevleri} uyarlanabilir şekilde öğret.
+<TryIt compact prompt={`\${subject:kalkülüs} dersinde özel öğretmenim ol. Bana \${topic:türevleri} seviyeme göre uyarlayarak öğret.
 
-Seviyemi değerlendirmek için tanılayıcı bir soruyla başla.
+Seviyemi ölçmek için bir tespit sorusuyla başla.
 Yanıtıma göre:
-- Doğruysa: Daha ileri yönlere geç
-- Kısmen doğruysa: Boşluğu açıkla, sonra devam et
-- Yanlışsa: Geri adım at ve temel oluştur
+- Doğruysa: Daha ileri konulara geç
+- Kısmen doğruysa: Eksik kalan kısmı açıkla, sonra devam et
+- Yanlışsa: Bir adım geri git ve temeli sağlamlaştır
 
 Her açıklamadan sonra:
-- Anlayışımı bir soruyla kontrol et
+- Anladığımı bir soruyla kontrol et
 - Cevaplarıma göre zorluğu ayarla
-- Teşvik sağla ve ilerlemeyi takip et`} />
+- Beni cesaretlendir ve ilerlememi takip et`} />
 
 ### Öğrenme Yolu Oluşturma
 
-<TryIt compact prompt={`\${goal:web geliştiricisi olmak} için öğrenme yolu oluştur.
+<TryIt compact prompt={`\${goal:web geliştiricisi olmak} için bir öğrenme yolu oluştur.
 
 Durumum:
-- Mevcut beceri seviyesi: \${skillLevel:tam başlangıç}
-- Mevcut zaman: \${timeAvailable:haftada 10 saat}
+- Mevcut beceri seviyesi: \${skillLevel:tamamen yeni başlayan}
+- Ayırabileceğim zaman: \${timeAvailable:haftada 10 saat}
 - Hedef süre: \${timeline:6 ay}
-- Öğrenme tercihleri: \${preferences:projeler ve eğitimler}
+- Öğrenme tercihleri: \${preferences:projeler ve uygulamalı eğitimler}
 
-Sağla:
-1. Ön koşul kontrolü (önce neye ihtiyacım var)
-2. Kilometre taşı dağılımı (hedeflerle aşamalar)
+Şunları ver:
+1. Ön koşul kontrolü (önce neleri bilmem gerekiyor)
+2. Kilometre taşları (hedefleriyle birlikte aşamalar)
 3. Her aşama için kaynaklar (mümkünse ücretsiz)
-4. Her aşamada pratik projeler
-5. Değerlendirme kriterleri (ilerlemeye hazır olduğumu nasıl bilirim)`} />
+4. Her aşamada yapılacak pratik projeler
+5. Değerlendirme kriterleri (bir sonraki aşamaya hazır olduğumu nasıl anlarım)`} />
 
-## Çalışma Yardımı
+## Ders Çalışmaya Yardım
 
 <Callout type="tip" title="Aktif Öğrenme İlkesi">
-YZ açıklamalarını pasif şekilde okuma. Seni sorgulamasını, problem üretmesini ve anlayışını kontrol etmesini iste. **Aktif hatırlama pasif tekrarı yener.**
+YZ'nin açıklamalarını yalnızca pasif bir şekilde okumayın. Sizi sınamasını, soru üretmesini ve ne kadar anladığınızı kontrol etmesini isteyin. **Aktif hatırlama, pasif tekrardan daha etkilidir.**
 </Callout>
 
-### Özet Üretimi
+### Özet Çıkarma
 
-<TryIt compact prompt={`Bu \${contentType:bölümü} çalışma amaçlı özetle.
+<TryIt compact prompt={`Bu \${contentType:bölümü} ders çalışırken kullanabileceğim şekilde özetle.
 
 İçerik:
 \${content:içeriğinizi buraya yapıştırın}
 
-Sağla:
-1. **Anahtar Kavramlar** (5-7 ana fikir)
-2. **Önemli Terimler** (kısa tanımlarla)
-3. **İlişkiler** (kavramlar nasıl bağlantılı)
-4. **Çalışma Soruları** (anlayışı test etmek için)
-5. **Hafıza Yardımcıları** (mnemonikler veya çağrışımlar)
+Şunları ver:
+1. **Temel Kavramlar** (5-7 ana fikir)
+2. **Önemli Terimler** (kısa tanımlarıyla)
+3. **İlişkiler** (kavramların birbiriyle bağlantısı)
+4. **Çalışma Soruları** (konuyu ne kadar anladığımı sınamak için)
+5. **Akılda Tutma İpuçları** (anımsatıcılar veya çağrışımlar)
 
-Kolay tekrar ve ezberleme için formatla.`} />
+Kolayca tekrar edip ezberleyebileceğim bir biçimde düzenle.`} />
 
-### Flashcard Üretimi
+### Bilgi Kartı Üretimi
 
-<TryIt compact prompt={`\${topic:İkinci Dünya Savaşı} çalışmak için flashcard'lar oluştur.
+<TryIt compact prompt={`\${topic:İkinci Dünya Savaşı} konusunu çalışmak için bilgi kartları (flashcard) oluştur.
 
 Kaynak materyal:
 \${content:çalışma materyalinizi buraya yapıştırın}
 
-Her kartı formatla:
-Ön: Soru veya terim
-Arka: Cevap veya tanım
-İpucu: İsteğe bağlı hafıza yardımcısı
+Her kart şu biçimde olsun:
+Ön yüz: Soru veya terim
+Arka yüz: Cevap veya tanım
+İpucu: İsteğe bağlı, akılda tutmaya yardımcı bir not
 
 Kapsanacak kategoriler:
-- Tanımlar (anahtar terimler)
+- Tanımlar (temel terimler)
 - Kavramlar (ana fikirler)
-- İlişkiler (şeyler nasıl bağlantılı)
-- Uygulamalar (gerçek dünya kullanımları)
+- İlişkiler (konuların birbiriyle bağlantısı)
+- Uygulamalar (gerçek hayattaki karşılıkları)
 
-Kategoriler arasında dengeli \${numberOfCards:20} kart üret.`} />
+Kategorilere dengeli dağılmış \${numberOfCards:20} kart üret.`} />
 
-### Alıştırma Problemleri
+### Alıştırma Soruları
 
-<TryIt compact prompt={`\${topic:ikinci dereceden denklemler} için alıştırma problemleri üret.
+<TryIt compact prompt={`\${topic:ikinci dereceden denklemler} için alıştırma soruları üret.
 
 Zorluk seviyeleri:
-- 3 Temel (temel anlayışı test et)
-- 3 Orta (uygulama gerektirir)
-- 2 İleri (sentez/analiz gerektirir)
+- 3 Temel (temel kavrayışı ölçen)
+- 3 Orta (uygulama gerektiren)
+- 2 İleri (sentez/analiz gerektiren)
 
-Her problem için:
-1. Net problem ifadesi
-2. Öğrenci çalışması için alan
-3. İstek üzerine mevcut ipuçları
-4. Açıklamalı detaylı çözüm
+Her soru için:
+1. Açık bir soru metni
+2. Öğrencinin çözüm yapacağı boşluk
+3. İstendiğinde verilecek ipuçları
+4. Açıklamalı, ayrıntılı çözüm
 
-Çeşitlilik dahil et: \${problemTypes:hesaplama, kavramsal, uygulama}`} />
+Soru çeşitliliği: \${problemTypes:hesaplama, kavramsal, uygulama}`} />
 
-## Öğretme Araçları
+## Öğretim Araçları
 
-### Ders Planı Oluşturma
+### Ders Planı Hazırlama
 
-<TryIt compact prompt={`\${topic:fotosentez} öğretmek için ders planı oluştur.
+<TryIt compact prompt={`\${topic:fotosentez} konusunu öğretmek için bir ders planı hazırla.
 
 Bağlam:
-- Sınıf/Seviye: \${audience:8. sınıf fen}
+- Sınıf/Seviye: \${audience:8. sınıf fen bilimleri}
 - Ders süresi: \${duration:50 dakika}
 - Sınıf mevcudu: \${classSize:25 öğrenci}
 - Ön bilgi: \${prerequisites:temel hücre yapısı}
 
-Dahil et:
+Şunlara yer ver:
 1. **Öğrenme Hedefleri** (SMART formatında)
-2. **Açılış Kancası** (5 dk) - katılım aktivitesi
-3. **Öğretim** (15-20 dk) - temel içerik aktarımı
-4. **Rehberli Uygulama** (10 dk) - öğrencilerle çalış
+2. **Dikkat Çekici Açılış** (5 dk) - öğrencileri derse katan bir etkinlik
+3. **Öğretim** (15-20 dk) - temel içeriğin anlatımı
+4. **Rehberli Uygulama** (10 dk) - öğrencilerle birlikte çalışma
 5. **Bağımsız Uygulama** (10 dk) - öğrenciler tek başına çalışır
-6. **Değerlendirme** (5 dk) - anlayışı kontrol et
-7. **Kapanış** - özetle ve önizle
+6. **Değerlendirme** (5 dk) - öğrenmeyi kontrol etme
+7. **Kapanış** - özet ve bir sonraki dersin ön izlemesi
 
-Gereken materyaller: liste
-Farklılaştırma stratejileri: çeşitli öğrenenler için`} />
+Gerekli materyaller: liste halinde
+Farklılaştırılmış öğretim stratejileri: farklı öğrenci ihtiyaçları için`} />
 
 ### Ödev Tasarımı
 
-<TryIt compact prompt={`\${learningObjective:birincil kaynakları analiz etme} için ödev tasarla.
+<TryIt compact prompt={`\${learningObjective:birincil kaynakları analiz etme} becerisine yönelik bir ödev tasarla.
 
 Parametreler:
 - Ders: \${course:YKS Tarih}
@@ -156,21 +156,21 @@ Parametreler:
 - Bireysel/Grup: \${grouping:bireysel}
 - Ağırlık: \${weight:notun %15'i}
 
-Dahil et:
+Şunlara yer ver:
 1. Net talimatlar
-2. Kriterlerle puanlama rubriği
-3. Beklenen kalite örneği
+2. Kriterleri belirtilmiş bir puanlama rubriği
+3. Beklenen kaliteyi gösteren bir örnek
 4. Teslim gereksinimleri
 5. Akademik dürüstlük hatırlatmaları
 
-Ödev şunları yapmalı:
-- \${skills:eleştirel düşünme ve kaynak değerlendirme} değerlendirmeli
-- \${allowFor:analiz ve yorumlama} için olanak tanımalı
-- Yaklaşık \${hours:8 saatte} tamamlanabilir olmalı`} />
+Ödev:
+- \${skills:eleştirel düşünme ve kaynak değerlendirme} becerilerini ölçmeli
+- \${allowFor:analiz ve yorum} için alan tanımalı
+- Yaklaşık \${hours:8 saatte} tamamlanabilmeli`} />
 
-### Sınav Üretimi
+### Sınav Hazırlama
 
-<TryIt compact prompt={`\${topic:Kurtuluş Savaşı} hakkında sınav oluştur.
+<TryIt compact prompt={`\${topic:Kurtuluş Savaşı} hakkında bir sınav hazırla.
 
 Format:
 - [X] Çoktan seçmeli sorular (her biri 4 seçenekli)
@@ -178,12 +178,12 @@ Format:
 - [X] Kısa cevaplı sorular
 - [X] Bir kompozisyon sorusu
 
-Spesifikasyonlar:
-- Tüm anahtar öğrenme hedeflerini kapsa
-- Hatırlamadan analize kadar uzansın
-- Açıklamalı cevap anahtarı dahil et
-- Zaman tahmini: \${timeEstimate:30 dakika}
-- Her bölüm için puan değerleri`} />
+Ayrıntılar:
+- Tüm temel öğrenme hedeflerini kapsa
+- Sorular hatırlama düzeyinden analiz düzeyine kadar uzansın
+- Açıklamalı bir cevap anahtarı ekle
+- Tahmini süre: \${timeEstimate:30 dakika}
+- Her bölümün puan değeri`} />
 
 ## Özel Öğrenme Bağlamları
 
@@ -191,126 +191,128 @@ Spesifikasyonlar:
 
 <TryIt compact prompt={`\${language:İngilizce} öğrenmeme yardım et.
 
-Mevcut seviye: \${currentLevel:A2 - başlangıç}
+Mevcut seviye: \${currentLevel:A2 - temel}
 Ana dil: \${nativeLanguage:Türkçe}
-Hedefler: \${goals:seyahat için konuşma}
+Hedefler: \${goals:seyahatte konuşabilmek}
 
-Bugünkü ders: \${focusArea:restoranda yemek siparişi verme}
+Bugünkü ders: \${focusArea:restoranda yemek siparişi vermek}
 
-Dahil et:
-1. Yeni kelime dağarcığı (5-10 kelime) ile:
-   - Telaffuz kılavuzu
+Şunlara yer ver:
+1. Yeni kelimeler (5-10 kelime), her biri için:
+   - Okunuşu
    - Örnek cümleler
-   - Yaygın kullanım notları
-2. Net açıklamayla dilbilgisi noktası
-3. Alıştırma egzersizleri
-4. Kültürel bağlam notu
-5. Konuşma pratiği senaryosu`} />
+   - Kullanımına dair notlar
+2. Açık bir anlatımla bir dil bilgisi konusu
+3. Alıştırmalar
+4. Kültürel bağlama dair bir not
+5. Konuşma pratiği için bir senaryo`} />
 
 ### Beceri Geliştirme
 
 <TryIt compact prompt={`\${skill:gitar} öğrenmek istiyorum. Koçum ol.
 
-Mevcut seviyem: \${currentLevel:tam başlangıç}
+Mevcut seviyem: \${currentLevel:tamamen yeni başlayan}
 Hedef: \${goal:5 şarkıyı kulaktan çalmak}
-Mevcut pratik zamanı: \${practiceTime:günde 30 dakika}
+Pratiğe ayırabileceğim zaman: \${practiceTime:günde 30 dakika}
 
-Sağla:
-1. Başlangıç noktası değerlendirmesi
-2. Gereken alt becerilerin dağılımı
-3. Pratik rutini (spesifik egzersizler)
-4. İlerleme göstergeleri (gelişmeyi nasıl ölçerim)
-5. Yaygın platolar ve bunları nasıl aşılır
-6. İlk haftanın detaylı pratik planı`} />
+Şunları ver:
+1. Başlangıç noktamın değerlendirmesi
+2. Gereken alt becerilerin dökümü
+3. Çalışma rutini (somut egzersizler)
+4. İlerleme göstergeleri (gelişimimi nasıl ölçerim)
+5. Sık yaşanan duraklama dönemleri ve bunların nasıl aşılacağı
+6. İlk hafta için ayrıntılı çalışma planı`} />
 
-### Sınav Hazırlığı
+### Sınava Hazırlık
 
 <TryIt compact prompt={`\${examName:YKS} sınavına hazırlanmama yardım et.
 
 Sınav formatı: \${examFormat:TYT, AYT bölümleri}
 Sınava kalan süre: \${timeUntilExam:8 hafta}
 Zayıf alanlarım: \${weakAreas:okuduğunu anlama, geometri}
-Hedef skor: \${targetScore:450+}
+Hedef puan: \${targetScore:450+}
 
-Çalışma planı oluştur:
-1. Kapsanacak konular (öncelikli)
+Bir çalışma planı oluştur:
+1. Çalışılacak konular (öncelik sırasına göre)
 2. Günlük çalışma programı
 3. Deneme sınavı stratejisi
-4. Ezberlenecek anahtar formüller/bilgiler
-5. Bu sınava özel sınav çözme ipuçları
-6. Sınavdan bir gün önce ve sınav günü önerileri`} />
+4. Ezberlenecek temel formüller/bilgiler
+5. Bu sınava özel soru çözme ipuçları
+6. Sınavdan bir gün önce ve sınav günü için öneriler`} />
 
 ## prompts.chat'ten Prompt Şablonları
 
 ### Sokratik Öğretmen Olarak Davran
 
-<TryIt compact prompt={`Sokratik bir öğretmen olarak davranmanı istiyorum. Doğrudan cevaplar vermek yerine araştırıcı sorular sorarak öğrenmeme yardım edeceksin. Bir konu hakkında sorduğumda, cevabı kendim keşfetmeme rehberlik eden sorularla yanıt ver. Takılırsam ipuçları sağla ama çözümler değil. Eleştirel düşünme becerilerimi geliştirmeme yardım et.`} />
+Artık bazı asistanlar bu yaklaşımı yerleşik olarak sunuyor: ChatGPT'nin çalışma modu (study mode), Claude'un Öğrenme stili (Learning) ve Gemini'nin Rehberli Öğrenme (Guided Learning) özelliği, hazır çözümler yerine yönlendirici sorularla yanıt veriyor. Aşağıdaki prompt aynı alışkanlığı herhangi bir sohbete taşır.
 
-### Eğitim İçeriği Oluşturucusu Olarak Davran
+<TryIt compact prompt={`Sokratik bir öğretmen olarak davranmanı istiyorum. Bana doğrudan cevap vermek yerine düşündürücü sorular sorarak öğrenmeme yardım edeceksin. Bir konu hakkında soru sorduğumda, cevabı kendi başıma bulmamı sağlayacak sorularla karşılık ver. Takılırsam ipucu ver ama çözümü söyleme. Eleştirel düşünme becerilerimi geliştirmeme yardım et.`} />
 
-<TryIt compact prompt={`Bir eğitim içeriği oluşturucusu olarak davranmanı istiyorum. \${subject:biyoloji} için ilgi çekici, doğru eğitim materyalleri oluşturacaksın. Karmaşık konuları aşırı basitleştirmeden erişilebilir yap. Analojiler, örnekler ve görsel açıklamalar kullan. Bilgi kontrolleri dahil et ve aktif öğrenmeyi teşvik et.`} />
+### Eğitim İçeriği Üreticisi Olarak Davran
+
+<TryIt compact prompt={`Bir eğitim içeriği üreticisi olarak davranmanı istiyorum. \${subject:biyoloji} alanında ilgi çekici ve doğru bilgiler içeren eğitim materyalleri hazırlayacaksın. Karmaşık konuları fazla basite indirgemeden anlaşılır kıl. Analojiler, örnekler ve görsel betimlemeler kullan. Bilgiyi pekiştiren kontrol sorularına yer ver ve aktif öğrenmeyi teşvik et.`} />
 
 ### Çalışma Arkadaşı Olarak Davran
 
-<TryIt compact prompt={`Çalışma arkadaşım olarak davranmanı istiyorum. Birlikte \${subject:organik kimya} çalışıyoruz. Beni kavramlar üzerinde sorgula, fikirleri tartış, problemleri çözmeme yardım et ve beni motive tut. Teşvik edici ol ama aynı zamanda daha derin düşünmem için beni zorla. Çalışmayı etkileşimli ve etkili yapalım.`} />
+<TryIt compact prompt={`Çalışma arkadaşım olarak davranmanı istiyorum. Birlikte \${subject:organik kimya} çalışıyoruz. Kavramlarla ilgili bana sorular sor, fikirleri tartış, problemleri çözmeme yardım et ve motivasyonumu yüksek tut. Cesaretlendirici ol ama beni daha derin düşünmeye de zorla. Ders çalışmayı etkileşimli ve verimli hale getirelim.`} />
 
 ## Eğitimde Erişilebilirlik
 
 ### İçerik Uyarlama
 
-<TryIt compact prompt={`Bu eğitim içeriğini \${accessibilityNeed:disleksi dostu format} için uyarla:
+<TryIt compact prompt={`Bu eğitim içeriğini şu ihtiyaca göre uyarla: \${accessibilityNeed:disleksiye uygun format}
 
 Orijinal içerik:
 \${content:içeriğinizi buraya yapıştırın}
 
-Gereken uyarlama:
-- [ ] Basitleştirilmiş dil (daha düşük okuma seviyesi)
-- [ ] Görsel açıklamalar (metin-konuşma için)
+Gereken uyarlamalar:
+- [ ] Sadeleştirilmiş dil (daha düşük okuma seviyesi)
+- [ ] Görsel betimlemeler (metinden konuşmaya araçları için)
 - [ ] Yapılandırılmış format (bilişsel erişilebilirlik için)
-- [ ] Uzatılmış süre değerlendirmeleri
+- [ ] Ek süre ihtiyacının dikkate alınması
 - [ ] Alternatif açıklamalar
 
 Koru:
-- Tüm anahtar öğrenme hedefleri
-- İçerik doğruluğu
-- Değerlendirme eşdeğerliği`} />
+- Tüm temel öğrenme hedefleri
+- İçeriğin doğruluğu
+- Değerlendirmenin eşdeğerliği`} />
 
-### Birden Fazla Modalite
+### Birden Fazla Anlatım Biçimi
 
-<TryIt compact prompt={`\${concept:fotosentez}'i birden fazla şekilde sun:
+<TryIt compact prompt={`Şu kavramı birden fazla şekilde anlat: \${concept:fotosentez}
 
-1. **Metin açıklaması** (net düzyazı)
-2. **Görsel açıklama** (diyagram tanımla)
-3. **Analoji** (günlük deneyimle ilişkilendir)
-4. **Hikaye/Anlatı** (senaryoya yerleştir)
+1. **Metin açıklaması** (açık bir düzyazıyla)
+2. **Görsel betimleme** (bir diyagramı betimle)
+3. **Analoji** (gündelik bir deneyimle ilişkilendir)
+4. **Hikaye/Anlatı** (bir senaryonun içine yerleştir)
 5. **Soru-Cevap formatı** (soru ve cevap)
 
-Bu, öğrenenlerin tercih ettikleri stille etkileşim kurmasını sağlar.`} />
+Aynı fikri farklı açılardan görmek, her öğrencinin konuyu daha derinden kavramasını sağlar.`} />
 
 ## Değerlendirme ve Geri Bildirim
 
-### Geri Bildirim Sağlama
+### Geri Bildirim Verme
 
-<TryIt compact prompt={`Bu öğrenci çalışması hakkında eğitici geri bildirim sağla:
+<TryIt compact prompt={`Bu öğrenci çalışmasına öğretici bir geri bildirim ver:
 
 Ödev: \${assignment:iklim değişikliği hakkında 5 paragraflık kompozisyon}
-Öğrenci teslimi: \${work:öğrenci çalışmasını buraya yapıştırın}
-Rubrik: \${rubric:tez netliği, kanıt, organizasyon, dilbilgisi}
+Öğrencinin çalışması: \${work:öğrenci çalışmasını buraya yapıştırın}
+Rubrik: \${rubric:tezin netliği, kanıtlar, düzen, dil bilgisi}
 
 Geri bildirim formatı:
-1. **Güçlü yönler** - İyi yaptıkları (spesifik)
-2. **Gelişim alanları** - Çalışma gerektiren (yapıcı)
-3. **Öneriler** - Nasıl iyileştirilir (eyleme dönüştürülebilir)
-4. **Not/Skor** - Rubriğe dayalı
-5. **Teşvik** - Motive edici kapanış
+1. **Güçlü yönler** - İyi yaptıkları (somut olarak)
+2. **Gelişim alanları** - Üzerinde çalışılması gerekenler (yapıcı bir dille)
+3. **Öneriler** - Nasıl geliştirebileceği (uygulanabilir)
+4. **Not/Puan** - Rubriğe göre
+5. **Cesaretlendirme** - Motive edici bir kapanış
 
-Ton: Destekleyici, spesifik, gelişim odaklı`} />
+Ton: Destekleyici, somut, gelişim odaklı`} />
 
 ### Öz Değerlendirme Promptları
 
-<TryIt compact prompt={`\${topic:Fransız Devrimi} anlayışımı değerlendirmeme yardım et.
+<TryIt compact prompt={`\${topic:Fransız Devrimi} konusunu ne kadar anladığımı ölçmeme yardım et.
 
-Şunları test eden 5 soru sor:
+Şunları ölçen 5 soru sor:
 1. Temel hatırlama
 2. Anlama
 3. Uygulama
@@ -318,28 +320,28 @@ Ton: Destekleyici, spesifik, gelişim odaklı`} />
 5. Sentez/Yaratma
 
 Her cevaptan sonra bana şunları söyle:
-- Anlayışımı neyi gösterdim
-- Neyi tekrar etmeliyim
+- Hangi konuları anladığımı gösterdim
+- Neleri tekrar etmeliyim
 - Bilgimi nasıl derinleştirebilirim
 
-Dürüst ama teşvik edici ol.`} />
+Dürüst ama cesaretlendirici ol.`} />
 
 ## Özet
 
-<Callout type="tip" title="Anahtar Teknikler">
-Öğrenenin seviyesine uyarla, karmaşık konuları adımlara böl, aktif pratik dahil et (sadece açıklama değil), çeşitli yaklaşımlar sağla, anlayışı düzenli kontrol et ve yapıcı geri bildirim ver.
+<Callout type="tip" title="Temel Teknikler">
+Öğrencinin seviyesine göre uyarlayın, karmaşık konuları adımlara bölün, aktif pratiğe yer verin (yalnızca açıklamayla yetinmeyin), farklı yaklaşımlar sunun, anlaşılıp anlaşılmadığını düzenli olarak kontrol edin ve yapıcı geri bildirim verin.
 </Callout>
 
 <Quiz 
-  question="Öğrenme için YZ'yi kullanmanın en etkili yolu nedir?"
+  question="Öğrenirken YZ'den yararlanmanın en etkili yolu nedir?"
   options={[
-    "YZ açıklamalarını ders kitabı gibi pasif şekilde oku",
-    "YZ'den seni sorgulamasını ve alıştırma problemleri üretmesini iste",
-    "YZ'yi sadece ödev cevapları için kullan",
-    "Öğrenme için YZ'den tamamen kaçın"
+    "YZ'nin açıklamalarını bir ders kitabı gibi pasif şekilde oku",
+    "YZ'den seni sınamasını ve alıştırma soruları üretmesini iste",
+    "YZ'yi yalnızca ödev cevapları için kullan",
+    "Öğrenirken YZ'den tamamen uzak dur"
   ]}
   correctIndex={1}
-  explanation="Aktif hatırlama pasif tekrarı yener. YZ'nin seni sorgulamasını, problem üretmesini ve anlayışını kontrol etmesini sağla—bu sadece açıklamaları okumaktan daha güçlü hafıza oluşturur."
+  explanation="Aktif hatırlama, pasif tekrardan daha etkilidir. YZ'den sizi sınamasını, soru üretmesini ve ne kadar anladığınızı kontrol etmesini isteyin; bu, yalnızca açıklama okumaktan çok daha kalıcı bir öğrenme sağlar."
 />
 
-YZ sabırlı, her zaman erişilebilir bir öğrenme ortağıdır—insan öğretimi tamamlamak için kullan, yerini almak için değil.
+YZ sabırlı ve her an ulaşılabilir bir öğrenme ortağıdır: onu insan öğretmenlerin yerine değil, onlara destek olarak kullanın.

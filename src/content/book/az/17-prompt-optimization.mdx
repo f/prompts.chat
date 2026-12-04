@@ -1,269 +1,273 @@
-Yaxşı bir prompt işi görür. Optimallaşdırılmış bir prompt işi səmərəli görür—daha sürətli, daha ucuz, daha ardıcıl. Bu bölmə sizə promptları bir neçə ölçüdə sistematik olaraq yaxşılaşdırmağı öyrədir.
+Yaxşı prompt işi görür. Optimallaşdırılmış prompt isə işi səmərəli görür: daha sürətli, daha ucuz və daha sabit nəticə ilə. Bu bölmə promptları bir neçə istiqamətdə sistemli şəkildə yaxşılaşdırmağı öyrədir.
 
 <Callout type="tip" title="Prompt Təkmilləşdiricini Sınayın">
-Promptlarınızı avtomatik olaraq optimallaşdırmaq istəyirsiniz? [Prompt Təkmilləşdirici](/developers#enhancer) alətimizi istifadə edin. Promptunuzu təhlil edir, optimallaşdırma texnikalarını tətbiq edir və ilham üçün oxşar icma promptlarını göstərir.
+Promptlarınızı avtomatik optimallaşdırmaq istəyirsiniz? [Prompt Təkmilləşdirici](/developers#enhancer) alətimizdən istifadə edin. O, promptunuzu təhlil edir, optimallaşdırma texnikalarını tətbiq edir və ilham üçün icmanın oxşar promptlarını göstərir.
 </Callout>
 
-## Optimallaşdırma Tarazlaşmaları
+## Optimallaşdırmanın Kompromisləri
 
-Hər optimallaşdırma tarazlaşmalar ehtiva edir. Bunları anlamaq şüurlu seçimlər etməyinizə kömək edir:
+Hər optimallaşdırma müəyyən kompromis tələb edir. Onları anlamaq şüurlu seçim etməyə kömək edir:
 
 <InfoGrid items={[
-  { label: "Keyfiyyət vs. Xərc", description: "Daha yüksək keyfiyyət çox vaxt daha çox token və ya daha yaxşı modellər tələb edir", example: "Nümunə əlavə etmək dəqiqliyi artırır amma token sayını artırır", exampleType: "text", color: "blue" },
-  { label: "Sürət vs. Keyfiyyət", description: "Daha sürətli modellər bəzi qabiliyyətlərdən imtina edə bilər", example: "GPT-4 daha ağıllıdır amma GPT-4o-mini-dən daha yavaşdır", exampleType: "text", color: "purple" },
-  { label: "Ardıcıllıq vs. Yaradıcılıq", description: "Aşağı temperatur = daha proqnozlaşdırıla bilən amma daha az yaradıcı", example: "Faktlar üçün temperatur 0.2, beyin fırtınası üçün 0.8", exampleType: "text", color: "green" },
-  { label: "Sadəlik vs. Möhkəmlik", description: "Uç hal idarəetməsi mürəkkəblik əlavə edir", example: "Sadə promptlar qeyri-adi girişlərdə uğursuz olur", exampleType: "text", color: "amber" }
+  { label: "Keyfiyyət vs. Xərc", description: "Daha yüksək keyfiyyət çox vaxt daha çox token və ya daha güclü model tələb edir", example: "Nümunə əlavə etmək dəqiqliyi artırır, amma token sayını da artırır", exampleType: "text", color: "blue" },
+  { label: "Sürət vs. Keyfiyyət", description: "Daha sürətli modellər bəzi imkanlardan güzəştə gedə bilər", example: "Flaqman model (GPT-6.2 Astra, Claude Opus 5.5) kiçik modeldən (GPT-6 Luna, Claude Haiku 5.5) daha dərin mühakimə yürüdür, amma daha gec cavab verir", exampleType: "text", color: "purple" },
+  { label: "Sabitlik vs. Yaradıcılıq", description: "Aşağı temperatur = daha proqnozlaşdırılan, amma daha az yaradıcı nəticə", example: "Faktlar üçün temperatur 0.2, beyin fırtınası üçün 0.8", exampleType: "text", color: "green" },
+  { label: "Sadəlik vs. Dayanıqlıq", description: "Kənar halları nəzərə almaq mürəkkəblik əlavə edir", example: "Sadə promptlar qeyri-adi girişlərdə uğursuz olur", exampleType: "text", color: "amber" }
 ]} />
 
-## Vacib Olanı Ölçmə
+## Vacib Olanı Ölçmək
 
-Optimallaşdırmazdan əvvəl uğuru müəyyən edin. İstifadə halınız üçün "daha yaxşı" nə deməkdir?
+Optimallaşdırmadan əvvəl uğurun nə olduğunu müəyyən edin. Sizin istifadə halınızda "daha yaxşı" nə deməkdir?
 
 <InfoGrid items={[
-  { label: "Dəqiqlik", description: "Çıxış nə qədər tez-tez düzgündür?", example: "Kod təkliflərinin %90-ı xətasız dərlənir", exampleType: "text", color: "blue" },
-  { label: "Əlaqəlilik", description: "Həqiqətən soruşulanı həll edir mi?", example: "Cavab birbaşa sualı cavablayır vs. mövzudan sapır", exampleType: "text", color: "blue" },
-  { label: "Tamlıq", description: "Bütün tələblər yerinə yetirildi mi?", example: "İstənilən 5 bölmənin hamısı çıxışda mövcuddur", exampleType: "text", color: "blue" },
-  { label: "Gecikmə", description: "Cavab nə qədər vaxt alır?", example: "Söhbət tətbiqləri üçün p50 < 2s, p95 < 5s", exampleType: "text", color: "purple" },
-  { label: "Token Səmərəliliyi", description: "Eyni nəticə üçün neçə token?", example: "Ekvivalent çıxış üçün 500 token vs. 1500 token", exampleType: "text", color: "purple" },
-  { label: "Ardıcıllıq", description: "Oxşar girişlər üçün çıxışlar nə qədər oxşardır?", example: "Eyni sual struktural olaraq oxşar cavablar alır", exampleType: "text", color: "green" }
+  { label: "Dəqiqlik", description: "Çıxış nə qədər tez-tez düzgün olur?", example: "Kod təkliflərinin 90%-i xətasız kompilyasiya olunur", exampleType: "text", color: "blue" },
+  { label: "Uyğunluq", description: "Cavab həqiqətən soruşulan suala aiddirmi?", example: "Cavab mövzudan yayınmadan birbaşa suala cavab verir", exampleType: "text", color: "blue" },
+  { label: "Tamlıq", description: "Bütün tələblər yerinə yetirilibmi?", example: "İstənilən 5 bölmənin hamısı çıxışda var", exampleType: "text", color: "blue" },
+  { label: "Gecikmə", description: "Cavabın gəlməsi nə qədər vaxt aparır?", example: "Söhbət tətbiqləri üçün p50 < 2s, p95 < 5s", exampleType: "text", color: "purple" },
+  { label: "Token Səmərəliliyi", description: "Eyni nəticə üçün neçə token lazımdır?", example: "Eyni dəyərli çıxış üçün 500 token vs. 1500 token", exampleType: "text", color: "purple" },
+  { label: "Sabitlik", description: "Oxşar girişlərə verilən çıxışlar nə qədər oxşardır?", example: "Eyni suala quruluşca oxşar cavablar gəlir", exampleType: "text", color: "green" }
 ]} />
 
 <Callout type="info" title="p50 və p95 Nə Deməkdir?">
-Faizlik metriklər cavab vaxtı paylanmasını göstərir. **p50** (median) istəklərin %50-nin bu dəyərdən daha sürətli olduğu deməkdir. **p95** %95-nin daha sürətli olduğu deməkdir—yavaş kənar dəyərləri tutur. p50-niz 1s amma p95-iniz 10s-dirsə, əksər istifadəçi məmnundur amma %5-i sinir bozucu gecikmələr yaşayır.
+Persentil göstəriciləri cavab müddətlərinin necə paylandığını göstərir. **p50** (median) o deməkdir ki, sorğuların 50%-i bu dəyərdən tez cavablanır. **p95** isə sorğuların 95%-inin daha tez cavablandığını bildirir. Bu göstərici gecikən istisnaları üzə çıxarır. p50 1s, p95 isə 10s-dirsə, istifadəçilərin çoxu razıdır, amma 5%-i əsəbiləşdirən gecikmələrlə üzləşir.
 </Callout>
 
 <TryIt 
   title="Uğur Metriklərinizi Müəyyən Edin"
   description="Dəyişiklik etməzdən əvvəl nəyi optimallaşdırdığınızı aydınlaşdırmaq üçün bu şablondan istifadə edin."
-  prompt={`Prompt optimallaşdırmam üçün uğur metriklərini müəyyən etməyə kömək et.
+  prompt={`Promptumu optimallaşdırmaq üçün uğur metriklərini müəyyən etməyə kömək et.
 
 **İstifadə halım**: \${useCase}
-**Cari problemlər**: \${painPoints}
+**Hazırkı problemlər**: \${painPoints}
 
-Bu istifadə halı üçün müəyyən etməyə kömək et:
+Bu istifadə halı üçün aşağıdakıları müəyyən etməyə kömək et:
 
-1. **Birincil metrik**: Hansı tək metrik ən çox vacibdir?
-2. **İkincil metriklər**: Başqa nə izləməliyəm?
-3. **Qəbul edilə bilən tarazlaşmalar**: Birincil metrik üçün nədən imtina edə bilərəm?
-4. **Qırmızı xətlər**: Hansı keyfiyyət səviyyəsi qəbul edilməzdir?
-5. **Necə ölçülür**: Hər metrikin qiymətləndirilməsinin praktik yolları`}
+1. **Əsas metrik**: Ən vacib olan tək metrik hansıdır?
+2. **Köməkçi metriklər**: Başqa nələri izləməliyəm?
+3. **Məqbul kompromislər**: Əsas metrik naminə nədən güzəştə gedə bilərəm?
+4. **Qırmızı xətlər**: Hansı keyfiyyət səviyyəsi qəbuledilməzdir?
+5. **Necə ölçmək olar**: Hər metriki qiymətləndirməyin praktik yolları`}
 />
 
 ## Token Optimallaşdırması
 
-Tokenlər pul və gecikmə xərci daşıyır. Budur eyni şeyi daha az tokenlə demək.
+Tokenlər həm pul aparır, həm də gecikməni artırır. Eyni fikri daha az tokenlə belə ifadə etmək olar.
 
-### Sıxışdırma Prinsipi
+### Yığcamlıq Prinsipi
 
 <Compare 
-  before={{ label: "Uzun (67 token)", content: "Zəhmət olmasa aşağıdakı tapşırıqda mənə kömək edə bilərsiniz mi. Aşağıda təmin edəcəyim mətni almanızı və onun bir xülasəsini yaratmanızı istəyirəm. Xülasə əsas nöqtələri tutmalı və qısa olmalıdır. Zəhmət olmasa bütün vacib məlumatları daxil etdiyinizdən əmin olun. Budur mətn:\n\n[mətn]" }}
-  after={{ label: "Qısa (12 token)", content: "Bu mətni xülasə et, əsas nöqtələri qısa şəkildə tut:\n\n[mətn]" }}
+  before={{ label: "Uzun (~60 token)", content: "Zəhmət olmasa, aşağıdakı tapşırıqda mənə kömək edin. Aşağıda verəcəyim mətni götürüb onun xülasəsini hazırlamağınızı istəyirəm. Xülasə əsas məqamları əhatə etməli və yığcam olmalıdır. Zəhmət olmasa, bütün vacib məlumatların daxil edildiyinə əmin olun. Mətn budur:\n\n[mətn]" }}
+  after={{ label: "Yığcam (~15 token)", content: "Bu mətni xülasə et, əsas məqamları yığcam ver:\n\n[mətn]" }}
 />
 
-**Eyni nəticə, %82 daha az token.**
+**Nəticə eynidir, tokenlər isə təxminən 75% azdır.**
 
-### Token Qənaət Texnikaları
+### Token Qənaəti Texnikaları
 
 <InfoGrid items={[
-  { label: "Nəzakət İfadələrini Kəs", description: "\"Zəhmət olmasa\" və \"Təşəkkürlər\" çıxışı yaxşılaşdırmadan token əlavə edir", example: "\"Zəhmət olmasa xülasə et\" → \"Xülasə et\"", color: "green" },
-  { label: "Təkrarı Aradan Qaldır", description: "Özünü təkrarlamaq və ya aşkar olanı bildirmək", example: "\"Xülasələyən bir xülasə yaz\" → \"Xülasə et\"", color: "green" },
-  { label: "Qısaltmalar İstifadə Et", description: "Məna aydın olduqda qısalt", example: "\"məsələn\" → \"məs.\"", color: "green" },
-  { label: "Mövqe ilə İstinad Et", description: "Təkrarlamaq əvəzinə məzmuna işarə et", example: "Yenidən sitat gətirmək əvəzinə \"yuxarıdakı mətn\"", color: "green" }
+  { label: "Nəzakət İfadələrini Atın", description: "\"Zəhmət olmasa\" və \"Təşəkkürlər\" çıxışı yaxşılaşdırmadan token əlavə edir", example: "\"Zəhmət olmasa xülasə et\" → \"Xülasə et\"", color: "green" },
+  { label: "Təkrarı Aradan Qaldırın", description: "Eyni şeyi təkrarlamayın, aydın olanı ayrıca demeyin", example: "\"Xülasə edən bir xülasə yaz\" → \"Xülasə et\"", color: "green" },
+  { label: "İxtisarlardan İstifadə Edin", description: "Məna aydın olduqda ixtisar edin", example: "\"məsələn\" → \"məs.\"", color: "green" },
+  { label: "Yerinə İstinad Edin", description: "Məzmunu təkrarlamaq əvəzinə ona işarə edin", example: "Yenidən sitat gətirmək əvəzinə \"yuxarıdakı mətn\"", color: "green" }
 ]} />
 
 <TryIt 
-  title="Prompt Sıxışdırıcı"
-  description="Token optimallaşdırılmış versiya almaq üçün uzun bir prompt yapışdırın."
-  prompt={`Bu promptu mənasını və effektivliyini qoruyaraq sıxışdır:
+  title="Prompt Yığcamlaşdırıcı"
+  description="Token baxımından optimallaşdırılmış versiya almaq üçün uzun bir promptu yapışdırın."
+  prompt={`Bu promptu mənasını və effektivliyini qoruyaraq yığcamlaşdır:
 
 Orijinal prompt:
 "\${verbosePrompt}"
 
 Təlimatlar:
-1. Lazımsız nəzakət ifadələrini və doldurucu sözləri çıxar
-2. Təkrarı aradan qaldır
-3. Qısa ifadə istifadə et
-4. Bütün əsas təlimatları və məhdudiyyətləri qoru
-5. Aydınlığı qoru—qısalıq üçün anlaşılırlıqdan imtina etmə
+1. Lazımsız nəzakət ifadələrini və boş sözləri çıxar
+2. Təkrarları aradan qaldır
+3. Yığcam ifadələr işlət
+4. Bütün əsas təlimatları və məhdudiyyətləri saxla
+5. Aydınlığı qoru: qısalıq naminə anlaşıqlığı qurban vermə
 
-Təmin et:
-- **Sıxışdırılmış versiya**: Optimallaşdırılmış prompt
+Təqdim et:
+- **Yığcam versiya**: Optimallaşdırılmış prompt
 - **Token azalması**: Təxmini qənaət faizi
-- **Nə kəsildi**: Nəyin çıxarıldığının və niyə təhlükəsiz olduğunun qısa izahı`}
+- **Nə çıxarıldı**: Nəyin çıxarıldığını və bunun niyə zərərsiz olduğunu qısaca izah et`}
 />
 
 ## Keyfiyyət Optimallaşdırması
 
-Bəzən daha ucuz deyil, daha yaxşı çıxışlara ehtiyacınız var. Budur keyfiyyəti necə yaxşılaşdırmaq.
+Bəzən sizə daha ucuz deyil, daha yaxşı çıxış lazımdır. Keyfiyyəti belə yüksəltmək olar.
 
-### Dəqiqlik Artırıcılar
-
-<InfoGrid items={[
-  { label: "Doğrulama Əlavə Et", description: "Modeldən öz işini yoxlamasını istə", example: "\"...sonra cavabının düzgün olduğunu doğrula\"", color: "blue" },
-  { label: "Güvən İstə", description: "Qeyri-müəyyənliyi açıq et", example: "\"Güvənini 1-10 şkalasında qiymətləndir və qeyri-müəyyənlikləri izah et\"", color: "blue" },
-  { label: "Bir Neçə Yanaşma", description: "Fərqli perspektivlər al, sonra seç", example: "\"3 yanaşma təmin et və ən yaxşısını tövsiyə et\"", color: "blue" },
-  { label: "Açıq Mühakimə", description: "Addım-addım düşünməni məcbur et", example: "\"Addım-addım düşün və mühakiməni göstər\"", color: "blue" }
-]} />
-
-### Ardıcıllıq Artırıcılar
+### Dəqiqliyi Artıranlar
 
 <InfoGrid items={[
-  { label: "Ətraflı Format Spesifikasiyaları", description: "Çıxışın tam olaraq necə görünməsi lazım olduğunu göstər", example: "Bir şablon və ya sxem daxil et", exampleType: "text", color: "purple" },
-  { label: "Few-Shot Nümunələr", description: "İdeal çıxışın 2-3 nümunəsini təmin et", example: "\"Yaxşı olan belə görünür: [nümunələr]\"", color: "purple" },
-  { label: "Aşağı Temperatur", description: "Daha proqnozlaşdırıla bilən çıxış üçün təsadüfiliyi azalt", example: "Ardıcıl nəticələr üçün temperatur 0.3-0.5", exampleType: "text", color: "purple" },
-  { label: "Çıxış Doğrulaması", description: "Kritik sahələr üçün doğrulama addımı əlavə et", example: "\"Bütün məcburi sahələrin mövcud olduğunu doğrula\"", color: "purple" }
+  { label: "Yoxlama Əlavə Edin", description: "Modeldən öz işini yoxlamasını istəyin", example: "\"...sonra cavabının düzgün olduğunu yoxla\"", color: "blue" },
+  { label: "Əminlik Dərəcəsini Soruşun", description: "Qeyri-müəyyənliyi açıq göstərin", example: "\"Nə dərəcədə əmin olduğunu 1-10 şkalası ilə qiymətləndir və şübhəli məqamları izah et\"", color: "blue" },
+  { label: "Bir Neçə Yanaşma", description: "Fərqli baxış bucaqları alın, sonra seçin", example: "\"3 yanaşma təklif et və ən yaxşısını tövsiyə et\"", color: "blue" },
+  { label: "Açıq Mühakimə", description: "Addım-addım düşünməyə məcbur edin", example: "\"Addım-addım düşün və mühakimənin gedişatını göstər\"", color: "blue" }
 ]} />
+
+### Sabitliyi Artıranlar
+
+<InfoGrid items={[
+  { label: "Ətraflı Format Tələbləri", description: "Çıxışın necə görünməli olduğunu dəqiq göstərin", example: "Şablon və ya sxem əlavə edin", exampleType: "text", color: "purple" },
+  { label: "Az Nümunə ilə Öyrətmə (Few-Shot)", description: "İdeal çıxışın 2-3 nümunəsini verin", example: "\"Yaxşı nəticə belə görünür: [nümunələr]\"", color: "purple" },
+  { label: "Aşağı Temperatur", description: "Hələ də buna imkan verən modellərdə təsadüfiliyi azaldın", example: "Sabit nəticələr üçün temperatur 0.3-0.5", exampleType: "text", color: "purple" },
+  { label: "Çıxışın Yoxlanması", description: "Kritik sahələr üçün yoxlama addımı əlavə edin", example: "\"Bütün məcburi sahələrin mövcud olduğunu yoxla\"", color: "purple" }
+]} />
+
+<Callout type="info" title="Temperatur Seçim Olmayanda">
+Bir çox müasir mühakimə (reasoning) modelləri artıq temperaturu təyin etməyə imkan vermir. OpenAI-ın GPT-6.2 modelləri onu qəbul etmir, Anthropic API-nin son versiyasında bu parametr ləğv olunub, Google-un Gemini 4 modelləri isə onu nəzərə almır. Belə modellərdə sabitlik promptun özündən gəlir: dəqiq format tələbləri, bir neçə yaxşı nümunə və yoxlama addımı. Temperatur hələ əlçatan olan yerlərdə isə aşağı dəyərlər çıxışı daha proqnozlaşdırılan edir.
+</Callout>
 
 <TryIt 
   title="Keyfiyyət Təkmilləşdiricisi"
-  description="Promptunuza keyfiyyət artırıcı elementlər əlavə edin."
-  prompt={`Daha yüksək keyfiyyətli çıxışlar üçün bu promptu təkmilləşdir:
+  description="Promptunuza keyfiyyəti artıran elementlər əlavə edin."
+  prompt={`Daha keyfiyyətli çıxışlar üçün bu promptu təkmilləşdir:
 
 Orijinal prompt:
 "\${originalPrompt}"
 
 **Gördüyüm keyfiyyət problemi**: \${qualityIssue}
 
-Müvafiq keyfiyyət artırıcılar əlavə et:
-1. Problem dəqiqlikdirsə → doğrulama addımları əlavə et
-2. Problem ardıcıllıqdırsa → format spesifikasiyaları və ya nümunələr əlavə et
-3. Problem əlaqəlilikdirsə → kontekst və məhdudiyyətlər əlavə et
-4. Problem tamlıqdırsa → açıq tələblər əlavə et
+Uyğun keyfiyyət artırıcıları əlavə et:
+1. Problem dəqiqlikdədirsə → yoxlama addımları əlavə et
+2. Problem sabitlikdədirsə → format tələbləri və ya nümunələr əlavə et
+3. Problem uyğunluqdadırsa → kontekst və məhdudiyyətlər əlavə et
+4. Problem tamlıqdadırsa → açıq tələblər əlavə et
 
-Hər əlavə üçün izahlarla təkmilləşdirilmiş promptu təmin et.`}
+Təkmilləşdirilmiş promptu hər əlavənin izahı ilə birlikdə təqdim et.`}
 />
 
 ## Gecikmə Optimallaşdırması
 
-Sürət vacib olduqda, hər millisaniyə əhəmiyyətlidir.
+Sürət vacib olanda hər millisaniyənin dəyəri var.
 
 ### Sürət Ehtiyacına Görə Model Seçimi
 
 <InfoGrid items={[
-  { label: "Real Vaxt (< 500ms)", description: "Ən kiçik effektiv model + aqressiv keş istifadə et", example: "GPT-4o-mini, Claude Haiku, keşlənmiş cavablar", exampleType: "text", color: "red" },
-  { label: "İnteraktiv (< 2s)", description: "Sürətli modellər, axın aktiv", example: "Axın ilə GPT-4o-mini", exampleType: "text", color: "amber" },
-  { label: "Tolerantlı (< 10s)", description: "Orta səviyyə modellər, keyfiyyət/sürət balansı", example: "GPT-4o, Claude Sonnet", exampleType: "text", color: "green" },
-  { label: "Asinxron/Toplu", description: "Ən yaxşı modeli istifadə et, arxa planda işlə", example: "Offlayn işləmə üçün GPT-4, Claude Opus", exampleType: "text", color: "blue" }
+  { label: "Real vaxt (< 500ms)", description: "İşi görən ən kiçik model + intensiv keşləmə", example: "GPT-6 Luna, Claude Haiku 5.5, keşlənmiş cavablar", exampleType: "text", color: "red" },
+  { label: "İnteraktiv (< 2s)", description: "Sürətli modellər, axın (streaming) aktivdir", example: "Axınla və aşağı mühakimə səyi ilə Gemini 3.5 Flash-Lite", exampleType: "text", color: "amber" },
+  { label: "Dözümlü (< 10s)", description: "Orta səviyyəli modellər, keyfiyyət və sürət balansı", example: "GPT-6.2 Sol, Claude Sonnet 5.5", exampleType: "text", color: "green" },
+  { label: "Asinxron/Toplu", description: "Ən yaxşı modeli işlədin, arxa planda emal edin", example: "Toplu (batch) API vasitəsilə Gemini 4 Carbon, Claude Opus 5.5", exampleType: "text", color: "blue" }
 ]} />
 
 ### Sürət Texnikaları
 
 <InfoGrid items={[
-  { label: "Daha Qısa Promptlar", description: "Daha az giriş tokeni = daha sürətli işləmə", example: "Promptları sıxışdır, lazımsız konteksti çıxar", exampleType: "text", color: "cyan" },
-  { label: "Çıxışı Məhdudlaşdır", description: "Qaçaq cavabları qarşısını almaq üçün max_tokens təyin et", example: "Xülasələr üçün max_tokens: 500", exampleType: "text", color: "cyan" },
-  { label: "Axın İstifadə Et", description: "İlk tokenləri daha sürətli al, daha yaxşı UX", example: "> 100 token cavablar üçün axın", exampleType: "text", color: "cyan" },
-  { label: "Aqressiv Keş", description: "Eyni sorğuları yenidən hesablama", example: "Geniş yayılmış sualları, şablon çıxışları keşlə", exampleType: "text", color: "cyan" }
+  { label: "Daha Qısa Promptlar", description: "Daha az giriş tokeni = daha sürətli emal", example: "Promptları yığcamlaşdırın, lazımsız konteksti çıxarın", exampleType: "text", color: "cyan" },
+  { label: "Çıxışı Məhdudlaşdırın", description: "Cavabın nəzarətsiz uzanmasının qarşısını almaq üçün çıxış tokenlərinə limit qoyun", example: "Xülasələr üçün 500 token; mühakimə modellərində düşünmə üçün yer saxlayın, çünki o adətən limitə daxil edilir", exampleType: "text", color: "cyan" },
+  { label: "Axından İstifadə Edin", description: "İlk tokenlər daha tez gəlir, istifadəçi təcrübəsi yaxşılaşır", example: "100 tokendən uzun istənilən cavab üçün axın", exampleType: "text", color: "cyan" },
+  { label: "İntensiv Keşləyin", description: "Eyni sorğuları yenidən hesablamayın", example: "Tez-tez verilən cavabları keşləyin, dəyişməyən təlimatları isə əvvələ qoyun ki, provayderin prompt keşi onlardan təkrar istifadə edə bilsin", exampleType: "text", color: "cyan" }
 ]} />
 
 ## Xərc Optimallaşdırması
 
-Miqyasda, kiçik qənaətlər əhəmiyyətli büdcə təsirinə çoxalır.
+Böyük miqyasda kiçik qənaətlər toplanaraq büdcəyə ciddi təsir göstərir.
 
 ### Xərcləri Anlamaq
 
-Fərqli modellər arasında API xərclərinizi təxmin etmək üçün bu kalkulyatordan istifadə edin:
+Müxtəlif modellər üzrə API xərclərinizi təxmin etmək üçün bu kalkulyatordan istifadə edin:
 
 <CostCalculatorDemo />
 
-### Xərc Azaltma Strategiyaları
+### Xərcləri Azaltma Strategiyaları
 
 <InfoGrid items={[
-  { label: "Model Yönləndirmə", description: "Bahalı modelləri yalnız lazım olduqda istifadə et", example: "Sadə suallar → GPT-4o-mini, Mürəkkəb → GPT-4", exampleType: "text", color: "green" },
-  { label: "Prompt Səmərəliliyi", description: "Daha qısa promptlar = istək başına daha aşağı xərc", example: "Tokenlərin %50-ni kəs = %50 giriş xərci qənaəti", exampleType: "text", color: "green" },
-  { label: "Çıxış Nəzarəti", description: "Tam detal lazım olmadıqda cavab uzunluğunu məhdudlaşdır", example: "\"2-3 cümlə ilə cavab ver\" vs. məhdudiyyətsiz", color: "green" },
-  { label: "Qruplaşdırma", description: "Əlaqəli sorğuları tək istəklərə birləşdir", example: "10 elementi tək promptda təhlil et vs. 10 ayrı çağırış", exampleType: "text", color: "green" },
-  { label: "Ön Filtrasiya", description: "Sİ tələb etməyən istəkləri göndərmə", example: "Bahalı təsnifatdan əvvəl açar söz uyğunlaşdırma", exampleType: "text", color: "green" }
+  { label: "Modellər Arası Yönləndirmə", description: "Bahalı modelləri yalnız lazım olanda işlədin", example: "Sadə suallar → kiçik model, mürəkkəb suallar → flaqman model", exampleType: "text", color: "green" },
+  { label: "Prompt Səmərəliliyi", description: "Daha qısa promptlar = hər sorğuya daha az xərc", example: "Tokenlərin 50%-ni ixtisar etmək = giriş xərcində 50% qənaət", exampleType: "text", color: "green" },
+  { label: "Çıxışa Nəzarət", description: "Tam təfərrüat lazım olmayanda cavabın uzunluğunu məhdudlaşdırın", example: "\"2-3 cümlə ilə cavab ver\" vs. limitsiz", color: "green" },
+  { label: "Qruplaşdırma", description: "Əlaqəli sorğuları bir sorğuda birləşdirin", example: "10 elementi bir promptda təhlil etmək vs. 10 ayrı çağırış; toplu (batch) API-lər gözləyə bilən işlər üçün təxminən yarı qiymət alır", exampleType: "text", color: "green" },
+  { label: "İlkin Filtrləmə", description: "Sİ tələb etməyən sorğuları göndərməyin", example: "Bahalı təsnifatdan əvvəl açar söz uyğunluğu yoxlaması", exampleType: "text", color: "green" }
 ]} />
 
 ## Optimallaşdırma Dövrü
 
-Optimallaşdırma iterativdir. Budur sistematik bir proses:
+Optimallaşdırma iterativ prosesdir. Sistemli yanaşma belədir:
 
-### Addım 1: Baza Xəttini Müəyyən Et
+### Addım 1: İlkin Vəziyyəti Qeydə Alın
 
-Ölçmədiyinizi yaxşılaşdıra bilməzsiniz. Hər hansı bir şeyi dəyişdirməzdən əvvəl, başlanğıc nöqtənizi dəqiq sənədləşdirin.
+Ölçmədiyiniz şeyi yaxşılaşdıra bilməzsiniz. Nəyisə dəyişməzdən əvvəl başlanğıc nöqtənizi dəqiq sənədləşdirin.
 
 <InfoGrid items={[
-  { label: "Prompt Sənədləşdirməsi", description: "Tam prompt mətnini qeyd et, sistem promptları və şablonlar daxil", example: "Promptlarınızı kod kimi versiya idarəsi edin", exampleType: "text", color: "blue" },
-  { label: "Test Dəsti", description: "Geniş yayılmış halları və uç halları əhatə edən 20-50 nümayəndə giriş yarat", example: "Asan, orta və çətin nümunələr daxil et", exampleType: "text", color: "blue" },
-  { label: "Keyfiyyət Metrikləri", description: "Hər çıxışı uğur meyarlarına görə puanla", example: "Dəqiqlik %, əlaqəlilik puanı, format uyğunluğu", exampleType: "text", color: "purple" },
-  { label: "Performans Metrikləri", description: "Hər test halı üçün tokenləri və vaxtı ölç", example: "Ort. giriş: 450 token, Ort. çıxış: 200 token, p50 gecikmə: 1.2s", exampleType: "text", color: "purple" }
+  { label: "Promptun Sənədləşdirilməsi", description: "Sistem promptları və şablonlar da daxil olmaqla promptun dəqiq mətnini saxlayın", example: "Promptlarınızı kod kimi versiya nəzarətində saxlayın", exampleType: "text", color: "blue" },
+  { label: "Test Dəsti", description: "Tipik və kənar halları əhatə edən 20-50 reprezentativ giriş hazırlayın", example: "Asan, orta və çətin nümunələr daxil edin", exampleType: "text", color: "blue" },
+  { label: "Keyfiyyət Metrikləri", description: "Hər çıxışı uğur meyarlarınıza görə qiymətləndirin", example: "Dəqiqlik %-i, uyğunluq balı, formata uyğunluq", exampleType: "text", color: "purple" },
+  { label: "Performans Metrikləri", description: "Hər test halı üçün tokenləri və vaxtı ölçün", example: "Orta giriş: 450 token, orta çıxış: 200 token, p50 gecikmə: 1.2s", exampleType: "text", color: "purple" }
 ]} />
 
 <TryIt 
-  title="Baza Xətti Sənədləşdirmə Şablonu"
-  description="Optimallaşdırmazdan əvvəl əhatəli bir baza xətti yaratmaq üçün bunu istifadə edin."
-  prompt={`Prompt optimallaşdırma layihəm üçün baza xətti sənədləşdirməsi yarat.
+  title="İlkin Vəziyyətin Sənədləşdirilməsi Şablonu"
+  description="Optimallaşdırmadan əvvəl ilkin vəziyyəti hərtərəfli qeydə almaq üçün bundan istifadə edin."
+  prompt={`Prompt optimallaşdırma layihəm üçün ilkin vəziyyətin sənədini hazırla.
 
-**Cari prompt**:
+**Hazırkı prompt**:
 "\${currentPrompt}"
 
-**Promptun etdiyi**: \${promptPurpose}
+**Promptun gördüyü iş**: \${promptPurpose}
 
-**Gördüyüm cari problemlər**: \${currentIssues}
+**Hazırda gördüyüm problemlər**: \${currentIssues}
 
-Bunlarla bir baza xətti sənədləşdirmə şablonu yarat:
+Aşağıdakıları ehtiva edən ilkin vəziyyət şablonu hazırla:
 
-1. **Prompt Anlıq Görüntüsü**: Tam prompt mətni (versiya idarəsi üçün)
+1. **Promptun Surəti**: Promptun dəqiq mətni (versiya nəzarəti üçün)
 
-2. **Test Halları**: İstifadə etməli olduğum 10 nümayəndə test girişi təklif et, bunları əhatə edən:
+2. **Test Halları**: İstifadə etməli olduğum 10 reprezentativ test girişi təklif et; bunlar əhatə etsin:
    - 3 tipik/asan hal
-   - 4 orta mürəkkəblikdə hal  
-   - 3 uç hal və ya çətin giriş
+   - 4 orta mürəkkəblikli hal  
+   - 3 kənar hal və ya çətin giriş
 
 3. **İzləniləcək Metriklər**:
    - Bu istifadə halına xas keyfiyyət metrikləri
    - Səmərəlilik metrikləri (tokenlər, gecikmə)
-   - Hər metrik necə puanlanır
+   - Hər metriki necə qiymətləndirmək
 
-4. **Baza Xətti Hipotezi**: Cari performansın nə olmasını gözləyirəm?
+4. **İlkin Fərziyyə**: Hazırkı performansın necə olacağını gözləyirəm?
 
-5. **Uğur Meyarları**: Hansı rəqəmlər optimallaşdırmadan məmnun olmağıma səbəb olacaq?`}
+5. **Uğur Meyarları**: Hansı rəqəmlər optimallaşdırmanın nəticəsindən razı qalmağım üçün kifayət edər?`}
 />
 
-### Addım 2: Hipotez Formalaşdır
+### Addım 2: Fərziyyə Qurun
 
 <Compare 
-  before={{ label: "Qeyri-müəyyən hədəf", content: "Promptumu daha yaxşı etmək istəyirəm." }}
-  after={{ label: "Test edilə bilən hipotez", content: "2 few-shot nümunə əlavə etsəm, dəqiqlik %75-dən %85-ə yüksələcək çünki model gözlənilən nümunəni öyrənəcək." }}
+  before={{ label: "Qeyri-müəyyən məqsəd", content: "Promptumu daha yaxşı etmək istəyirəm." }}
+  after={{ label: "Yoxlanıla bilən fərziyyə", content: "Promptda 2 nümunə (few-shot) versəm, dəqiqlik 75%-dən 85%-ə qalxacaq, çünki model gözlənilən qəlibi öyrənəcək." }}
 />
 
-### Addım 3: Tək Dəyişiklik Test Et
+### Addım 3: Bir Dəyişikliyi Sınaqdan Keçirin
 
-Eyni anda bir şeyi dəyişdirin. Hər iki versiyanı eyni test girişləri üzərində işlədin. Vacib olan metrikləri ölçün.
+Hər dəfə yalnız bir şeyi dəyişin. Hər iki versiyanı eyni test girişləri ilə işlədin. Vacib olan metrikləri ölçün.
 
-### Addım 4: Təhlil Et və Qərar Ver
+### Addım 4: Təhlil Edin və Qərar Verin
 
-İşə yaradı mı? Dəyişikliyi saxla. Zərər verdi mi? Geri al. Neytral idi mi? Geri al (sadə olan daha yaxşıdır).
+İşə yaradımı? Dəyişikliyi saxlayın. Zərər verdimi? Geri qaytarın. Heç nə dəyişmədimi? Yenə geri qaytarın (sadə olan daha yaxşıdır).
 
-### Addım 5: Təkrarla
+### Addım 5: Təkrarlayın
 
-Öyrəndiklərinizə əsaslanaraq yeni hipotezlər yaradın. Hədəflərinizə çatana və ya azalan gəlirə çatana qədər iterasiyaya davam edin.
+Öyrəndiklərinizə əsasən yeni fərziyyələr qurun. Hədəflərinizə çatana və ya əlavə səylər demək olar ki, fayda verməyənə qədər iterasiyanı davam etdirin.
 
 ## Optimallaşdırma Yoxlama Siyahısı
 
 <Checklist 
-  title="Optimallaşdırılmış Promptu Yerləşdirməzdən Əvvəl"
+  title="Optimallaşdırılmış Promptu İstifadəyə Verməzdən Əvvəl"
   items={[
-    { text: "Aydın uğur metrikləri müəyyən edildi" },
-    { text: "Baza xətti performansı ölçüldü" },
-    { text: "Dəyişikliklər nümayəndə girişlər üzərində test edildi" },
-    { text: "Keyfiyyət geriləmədiyi doğrulandı" },
-    { text: "Uç hal idarəetməsi yoxlanıldı" },
-    { text: "Gözlənilən miqyasda xərc hesablandı" },
-    { text: "Yük altında gecikmə test edildi" },
-    { text: "Nəyin dəyişdiyi və niyə sənədləşdirildi" }
+    { text: "Aydın uğur metrikləri müəyyən edilib" },
+    { text: "İlkin performans ölçülüb" },
+    { text: "Dəyişikliklər reprezentativ girişlər üzərində sınaqdan keçirilib" },
+    { text: "Keyfiyyətin geriləmədiyi yoxlanılıb" },
+    { text: "Kənar hallarda davranış yoxlanılıb" },
+    { text: "Gözlənilən miqyasda xərc hesablanıb" },
+    { text: "Yük altında gecikmə sınaqdan keçirilib" },
+    { text: "Nəyin və niyə dəyişdiyi sənədləşdirilib" }
   ]}
 />
 
 <Quiz 
-  question="Yaxşı işləyən amma miqyasda çox bahalı olan bir promptunuz var. Etməli olduğunuz İLK şey nədir?"
+  question="Yaxşı işləyən, amma böyük miqyasda çox baha başa gələn bir promptunuz var. İLK növbədə nə etməlisiniz?"
   options={[
-    "Dərhal daha ucuz bir modelə keç",
-    "Token azaltmaq üçün promptdan sözlər çıxar",
-    "Promptun hansı hissəsinin ən çox token istifadə etdiyini ölç",
-    "Bütün istəklər üçün keş əlavə et"
+    "Dərhal daha ucuz modelə keçmək",
+    "Tokenləri azaltmaq üçün promptdan sözləri çıxarmaq",
+    "Promptun hansı hissəsinin ən çox token sərf etdiyini ölçmək",
+    "Bütün sorğular üçün keşləmə əlavə etmək"
   ]}
   correctIndex={2}
-  explanation="Optimallaşdırmazdan əvvəl ölçün. Tokenlərin hara getdiyini anlamalısınız, yalnız o zaman effektiv şəkildə azalda bilərsiniz. Prompt lazımsız kontekst, uzun təlimatlar ehtiva edə bilər və ya lazım olandan daha uzun çıxışlar istehsal edə bilər. Ölçmə sizə optimallaşdırma səylərini hara fokuslamağı söyləyir."
+  explanation="Optimallaşdırmadan əvvəl ölçün. Tokenləri effektiv azaltmaq üçün əvvəlcə onların hara getdiyini anlamalısınız. Promptda lazımsız kontekst, uzun-uzadı təlimatlar ola bilər və ya o, lazım olandan uzun çıxışlar yarada bilər. Ölçmə optimallaşdırma səylərinizi hara yönəltməli olduğunuzu göstərir."
 />
