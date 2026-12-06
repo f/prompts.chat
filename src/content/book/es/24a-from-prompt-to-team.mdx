@@ -363,6 +363,25 @@ Así que el hábito sensato es el que ya tienen los buenos cocineros: usar la he
   ]}
 />
 
+### Cuando un equipo resulta ser una receta
+
+De todos los «equipos de agentes» de los que oímos hablar, ¿cuántos son equipos de verdad? Meriem Mastouri, Emna Ksontini y Amine Barrak, de la University of North Carolina Wilmington y la Oakland University, fueron a comprobarlo. En su artículo [*Are They Really Multi-Agent?*](https://arxiv.org/abs/2612.05071) («¿De verdad son multiagente?»), enviado el 3 de diciembre de 2026, leyeron el código fuente de 443 sistemas de código abierto construidos con LangGraph, una caja de herramientas para encadenar pasos de IA. Solo eligieron proyectos que incluyen los archivos necesarios para ponerlos en marcha de verdad.
+
+Su criterio para decidir qué cuenta como agente merece la pena llevárselo a casa. Un paso de IA es un **agente** cuando su propia respuesta elige el siguiente paso que ejecuta el sistema. Si solo produce algo, como un borrador o una puntuación, y luego una regla escrita por quien desarrolló el sistema decide qué hacer con ello, no es un agente. Los autores se apoyan en una distinción que hace Anthropic: en un flujo de trabajo, los pasos siguen caminos escritos de antemano en el código, mientras que un agente dirige su propio proceso. Así que varias llamadas a una IA, o varios prompts con distintos títulos de puesto, no son automáticamente varios agentes. Una cocina donde cada cocinero sigue los mismos pasos impresos y el plato recorre siempre el mismo camino está siguiendo una receta, por muchos gorros de chef que haya en la sala.
+
+Esto es lo que encontraron. El 34,3 % de los sistemas eran flujos de trabajo, en los que el modelo nunca elige el camino, y el 33,0 % eran un solo agente: entre ambos, el 67,3 %. Solo el 21,0 % tenía un equipo fijo de varios agentes, y el 11,7 % montaba sus agentes mientras se ejecutaba. De los proyectos que afirmaban algo sobre su propio diseño, el 40,7 % decía tener más agentes de los que tenía en realidad. Y los sistemas con varios agentes ejecutaban con bastante más frecuencia código escrito por el propio modelo, a menudo sin nada que lo aislara.
+
+Nada de esto es un fracaso. Es la escalera funcionando como debe: la mayoría de los trabajos reales se hacen bien en un peldaño bajo, y elegir ese peldaño suele ser la decisión sensata. Una caja llamada «Investigador» y otra llamada «Redactor», unidas por flechas que nunca cambian, son una receta, no un equipo. Y una buena receta siempre tiene sitio en la cocina.
+
+Así que hazle a cualquier sistema, también al tuyo, una pregunta sencilla: **¿quién decide qué pasa después, el modelo o el código?** Cuando algo se anuncie como un equipo de agentes, fíjate en lo que hace de verdad, no en las etiquetas de sus cajas. Y recuerda que cuantas más decisiones dejes en manos del modelo, y cuanto más código le permitas ejecutar, más importa la lista de comprobación de arriba: lo que ejecute debe quedarse dentro de un sandbox, y todo lo que sea difícil de deshacer debe esperar a que una persona lo apruebe. El capítulo [Los harnesses](/book/26-the-harnesses) mira esta misma frontera entre flujos de trabajo y agentes desde el lado de quien los construye.
+
+<Quiz
+  question="Una aplicación de deberes tiene tres cajas llamadas Planificador, Redactor y Revisor, unidas por flechas fijas. El Planificador hace un esquema, el Redactor lo convierte en un párrafo y el Revisor le pone al párrafo una nota del 1 al 10. Una regla escrita por quien desarrolló la aplicación devuelve al Redactor todo lo que baje de 7. ¿Cuántos agentes tiene esta aplicación?"
+  options={["Tres, uno por caja", "Dos, el Redactor y el Revisor", "Uno, el Revisor", "Ninguno, es una receta (un flujo de trabajo)"]}
+  correctIndex={3}
+  explanation="Cada caja usa la IA para producir algo, pero ninguna elige qué pasa después. Las flechas se dibujaron de antemano, e incluso la vuelta al Redactor la decide la regla del desarrollador que compara la nota con 7. Decide el código, así que es un flujo de trabajo: una receta que se sigue paso a paso. Para un trabajo como este, eso suele ser justo lo adecuado."
+/>
+
 Si no tienes claro qué peldaño necesitas, puedes pedirle a una IA que te ayude a pensarlo. El prompt de abajo es, en sí mismo, un buen ejemplo del primer peldaño:
 
 <TryIt compact prompt={`Quiero ayuda con esta tarea: \${task:planificar cada semana comidas sanas para el colegio de mis dos hijos}.

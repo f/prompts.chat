@@ -363,6 +363,25 @@ Então, o hábito sensato é aquele que os bons cozinheiros já têm: usar a fer
   ]}
 />
 
+### Quando uma equipe é, na verdade, uma receita
+
+De todas as "equipes de agentes" de que ouvimos falar, quantas são equipes de verdade? Meriem Mastouri, Emna Ksontini e Amine Barrak, da University of North Carolina Wilmington e da Oakland University, foram conferir. No artigo [*Are They Really Multi-Agent?*](https://arxiv.org/abs/2612.05071) ("Eles são mesmo multiagentes?"), enviado em 3 de dezembro de 2026, eles leram o código-fonte de 443 sistemas de código aberto construídos com LangGraph, uma caixa de ferramentas para encadear etapas de IA. Escolheram apenas projetos que vêm com os arquivos necessários para serem colocados em funcionamento de verdade.
+
+O critério deles para decidir o que conta como agente vale a pena ser guardado. Uma etapa de IA é um **agente** quando a própria resposta dela escolhe o próximo passo que o sistema executa. Se ela só produz alguma coisa, como um rascunho ou uma nota, e depois uma regra escrita por quem desenvolveu o sistema decide o que fazer com isso, ela não é um agente. Os autores se apoiam numa distinção feita pela Anthropic: num workflow, as etapas seguem caminhos escritos com antecedência no código, enquanto um agente conduz o próprio processo. Então várias chamadas a uma IA, ou vários prompts com cargos diferentes, não são automaticamente vários agentes. Uma cozinha em que cada cozinheiro segue os mesmos passos impressos, e o prato faz sempre o mesmo caminho, está seguindo uma receita, não importa quantos chapéus de chef haja no ambiente.
+
+Veja o que eles encontraram. 34,3% dos sistemas eram workflows, em que o modelo nunca escolhe o caminho, e 33,0% eram um único agente: juntos, 67,3%. Só 21,0% tinham uma equipe fixa de vários agentes, e 11,7% montavam seus agentes durante a execução. Entre os projetos que afirmavam algo sobre a própria arquitetura, 40,7% diziam ter mais agentes do que realmente tinham. E os sistemas com vários agentes executavam com bem mais frequência código escrito pelo próprio modelo, muitas vezes sem nada que o isolasse.
+
+Nada disso é um fracasso. É a escada funcionando como deve: a maioria dos trabalhos reais é bem feita num degrau mais baixo, e escolher esse degrau costuma ser a decisão sensata. Uma caixa chamada "Pesquisador" e outra chamada "Redator", ligadas por setas que nunca mudam, são uma receita, não uma equipe. E uma boa receita sempre tem lugar na cozinha.
+
+Por isso, faça a qualquer sistema, inclusive ao seu, uma pergunta simples: **quem decide o que acontece em seguida, o modelo ou o código?** Quando algo for anunciado como uma equipe de agentes, observe o que ele realmente faz, e não as etiquetas nas caixas. E lembre-se: quanto mais decisões você entrega ao modelo, e quanto mais código deixa que ele execute, mais importa a lista de verificação acima. O que ele executa deve ficar dentro de um sandbox, e tudo o que for difícil de desfazer deve esperar a aprovação de uma pessoa. O capítulo [Os harnesses](/book/26-the-harnesses) olha para essa mesma fronteira entre workflows e agentes do lado de quem os constrói.
+
+<Quiz
+  question="Um aplicativo de lição de casa tem três caixas chamadas Planejador, Redator e Revisor, ligadas por setas fixas. O Planejador faz um roteiro, o Redator transforma o roteiro em um parágrafo e o Revisor dá ao parágrafo uma nota de 1 a 10. Uma regra escrita por quem desenvolveu o aplicativo manda de volta ao Redator tudo o que ficar abaixo de 7. Quantos agentes esse aplicativo tem?"
+  options={["Três, um para cada caixa", "Dois, o Redator e o Revisor", "Um, o Revisor", "Nenhum, é uma receita (um workflow)"]}
+  correctIndex={3}
+  explanation="Cada caixa usa IA para produzir algo, mas nenhuma escolhe o que acontece em seguida. As setas foram desenhadas com antecedência, e até a volta para o Redator é decidida pela regra do desenvolvedor que compara a nota com 7. Quem decide é o código, então isso é um workflow: uma receita seguida passo a passo. Para um trabalho como esse, muitas vezes é exatamente o certo."
+/>
+
 Se você não tem certeza de qual degrau precisa, pode pedir a uma IA que ajude a pensar nisso. O prompt abaixo é, ele mesmo, um bom exemplo do primeiro degrau:
 
 <TryIt compact prompt={`Quero ajuda com esta tarefa: \${task:planejar toda semana lanches saudáveis para os meus dois filhos levarem à escola}.

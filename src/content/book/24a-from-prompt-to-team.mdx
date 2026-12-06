@@ -363,6 +363,25 @@ So the wise habit is the one good cooks already have: use the simplest tool that
   ]}
 />
 
+### When a Team Turns Out to Be a Recipe
+
+How many of the "teams of agents" we hear about are really teams? In a paper called [*Are They Really Multi-Agent?*](https://arxiv.org/abs/2612.05071), submitted on December 3, 2026, Meriem Mastouri, Emna Ksontini and Amine Barrak of the University of North Carolina Wilmington and Oakland University went and looked. They read the source code of 443 open-source systems built with LangGraph, a toolkit for connecting AI steps, choosing only projects that ship the files needed to actually deploy them.
+
+Their test for what counts as an agent is worth borrowing. An AI step is an **agent** when its own answer picks the next step the system runs. If it only produces something, such as a draft or a score, and a rule the developer wrote then decides what happens with it, it is not an agent. The authors build on a distinction Anthropic draws: in a workflow, the steps follow paths written in code ahead of time, while an agent directs its own process. So several AI calls, or several prompts with different job titles, are not automatically several agents. A kitchen where every cook follows the same printed steps, passing the plate along a line that never changes, is following a recipe, however many chef's hats are in the room.
+
+Here is what they found. 34.3% of the systems were workflows, where the model never chooses the path, and 33.0% were a single agent: together, 67.3%. Only 21.0% had a fixed team of several agents, and 11.7% assembled their agents while running. Of the projects that made a claim about their own design, 40.7% said they had more agents than they really did. And the systems with several agents were noticeably more likely to run code the model had written, often with nothing walling it off.
+
+None of this is a failure. It is the ladder working as it should: most real jobs are done well on a lower rung, and choosing that rung is often the wise decision. A box called "Researcher" and another called "Writer", joined by arrows that never change, is a recipe, not a team, and a good recipe is a fine thing to have in any kitchen.
+
+So of any system, your own included, ask one plain question: **who decides what happens next, the model or the code?** When something is advertised as a team of agents, look at what it actually does, not at the labels on its boxes. And remember that the more decisions you hand to the model, and the more code you let it run, the more the checklist above matters: keep what it runs inside a sandbox, and put a person's approval in front of anything hard to undo. The chapter on [The Harnesses](/book/26-the-harnesses) looks at this same line between workflows and agents from the builder's side.
+
+<Quiz
+  question="A homework app has three boxes called Planner, Writer and Checker, joined by fixed arrows. The Planner makes an outline, the Writer turns it into a paragraph, and the Checker gives the paragraph a score from 1 to 10. A rule the developer wrote sends anything below 7 back to the Writer. How many agents does this app have?"
+  options={["Three, one for each box", "Two, the Writer and the Checker", "One, the Checker", "None, it is a recipe (a workflow)"]}
+  correctIndex={3}
+  explanation="Each box uses AI to make something, but none of them chooses what happens next. The arrows were drawn in advance, and even the trip back to the Writer is decided by the developer's rule comparing the score with 7. The code decides, so this is a workflow: a recipe followed step by step. For a job like this, that is often exactly right."
+/>
+
 If you are not sure which rung you need, you can ask an AI to help you think it through. The prompt below is itself a good example of the first rung:
 
 <TryIt compact prompt={`I want help with this task: \${task:planning healthy school lunches for my two children every week}.

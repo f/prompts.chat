@@ -363,6 +363,25 @@ De verstandige gewoonte is dus dezelfde die goede koks al hebben: gebruik het ee
   ]}
 />
 
+### Als een team eigenlijk een recept blijkt
+
+Van alle 'agentteams' waar we over horen: hoeveel zijn er echt een team? Meriem Mastouri, Emna Ksontini en Amine Barrak van de University of North Carolina Wilmington en de Oakland University gingen het na. In hun artikel [*Are They Really Multi-Agent?*](https://arxiv.org/abs/2612.05071) ('Zijn ze echt multi-agent?'), ingediend op 3 december 2026, lazen ze de broncode van 443 opensourcesystemen die gebouwd zijn met LangGraph, een gereedschapskist om AI-stappen aan elkaar te koppelen. Ze kozen alleen projecten die de bestanden meeleveren om ze ook echt in gebruik te nemen.
+
+Hun maatstaf voor wat als agent telt, is de moeite waard om te onthouden. Een AI-stap is een **agent** als zijn eigen antwoord de volgende stap kiest die het systeem uitvoert. Levert hij alleen iets op, zoals een concept of een score, en beslist daarna een regel die de ontwikkelaar heeft geschreven wat ermee gebeurt, dan is het geen agent. De auteurs bouwen voort op een onderscheid dat Anthropic maakt: in een workflow volgen de stappen paden die vooraf in code zijn vastgelegd, terwijl een agent zijn eigen werkwijze stuurt. Een paar AI-aanroepen, of een paar prompts met verschillende functietitels, zijn dus niet vanzelf een paar agents. Een keuken waarin elke kok dezelfde gedrukte stappen volgt en het bord altijd dezelfde route aflegt, volgt een recept, hoeveel koksmutsen er ook rondlopen.
+
+Dit is wat ze vonden. 34,3% van de systemen was een workflow, waarin het model nooit de route kiest, en 33,0% bestond uit één agent: samen 67,3%. Slechts 21,0% had een vast team van meerdere agents, en 11,7% stelde zijn agents pas tijdens het draaien samen. Van de projecten die iets beweerden over hun eigen opbouw, zei 40,7% meer agents te hebben dan er werkelijk waren. En systemen met meerdere agents voerden duidelijk vaker code uit die het model zelf had geschreven, vaak zonder dat er iets omheen stond om die af te schermen.
+
+Niets hiervan is een mislukking. Het is de ladder die werkt zoals bedoeld: het meeste echte werk gaat prima op een lagere sport, en die sport kiezen is vaak de verstandige beslissing. Een vakje met de naam 'Onderzoeker' en een ander met de naam 'Schrijver', verbonden door pijlen die nooit veranderen, zijn een recept, geen team. En een goed recept is in elke keuken welkom.
+
+Stel dus elk systeem, ook je eigen, één eenvoudige vraag: **wie beslist wat er daarna gebeurt, het model of de code?** Als iets wordt aangeprezen als een team van agents, kijk dan naar wat het echt doet, niet naar de etiketten op de vakjes. En onthoud: hoe meer beslissingen je aan het model overlaat, en hoe meer code je het laat uitvoeren, hoe belangrijker de checklist hierboven wordt. Wat het uitvoert, hoort in een sandbox, en alles wat moeilijk terug te draaien is, wacht tot een mens het goedkeurt. Het hoofdstuk [De harnesses](/book/26-the-harnesses) bekijkt dezelfde grens tussen workflows en agents vanuit de kant van wie ze bouwt.
+
+<Quiz
+  question="Een huiswerkapp heeft drie vakjes met de namen Planner, Schrijver en Controleur, verbonden door vaste pijlen. De Planner maakt een opzet, de Schrijver maakt daar een alinea van en de Controleur geeft de alinea een score van 1 tot 10. Een regel die de ontwikkelaar heeft geschreven, stuurt alles onder de 7 terug naar de Schrijver. Hoeveel agents heeft deze app?"
+  options={["Drie, één per vakje", "Twee, de Schrijver en de Controleur", "Eén, de Controleur", "Geen, het is een recept (een workflow)"]}
+  correctIndex={3}
+  explanation="Elk vakje maakt met AI iets, maar geen enkel vakje kiest wat er daarna gebeurt. De pijlen zijn vooraf getekend, en zelfs de weg terug naar de Schrijver wordt bepaald door de regel van de ontwikkelaar die de score met 7 vergelijkt. De code beslist, dus dit is een workflow: een recept dat stap voor stap wordt gevolgd. Voor een klus als deze is dat vaak precies goed."
+/>
+
 Weet je niet zeker welke sport je nodig hebt? Dan kun je een AI vragen om met je mee te denken. De prompt hieronder is zelf een mooi voorbeeld van de eerste sport:
 
 <TryIt compact prompt={`Ik wil hulp bij deze taak: \${task:elke week gezonde lunches voor school plannen voor mijn twee kinderen}.
