@@ -70,8 +70,9 @@ jobs:
       )
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # In the job, after its `if`: a comment that starts no run cancels none. One
-    # key per pull request, whether a push or a comment started the run.
+    # In the job, after its `if`: a comment that starts no run cancels none. A pull
+    # request's own runs and its comment runs share its number as the key; a push to
+    # main and a dispatch key on their ref.
     concurrency:
       group: ironbee-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
       cancel-in-progress: true
