@@ -23,6 +23,7 @@
   <a href="https://github.com/sindresorhus/awesome"><img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome"></a>
   <a href="https://huggingface.co/datasets/fka/prompts.chat"><img src="https://img.shields.io/badge/🤗-Hugging_Face-yellow?style=flat-square" alt="Hugging Face"></a>
   <a href="https://deepwiki.com/f/prompts.chat"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
+  <a href="https://ironbee.ai/?utm_source=github&utm_medium=badge&utm_campaign=opensource&utm_content=f/prompts.chat"><img src="https://console.ironbee.ai/badges/sponsored-by-ironbee.svg" alt="Sponsored by IronBee"></a>
 </p>
 
 <p align="center">
@@ -221,6 +222,14 @@ Tools cover prompts and skills, plus bots (`search_bots`, `get_bot`, `save_bot`,
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition.svg">
       <img height="35" alt="Cognition" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition.svg">
+    </picture>
+  </a>&nbsp;&nbsp;
+  <!-- IronBee (py-1) -->
+  <a href="https://ironbee.ai/?utm_source=prompts.chat">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
+      <img height="30" alt="IronBee" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
     </picture>
   </a>&nbsp;&nbsp;
   <!-- CodeRabbit (py-1) -->
