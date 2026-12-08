@@ -210,7 +210,9 @@ jobs:
           app_port: '3000'
           # The build is done: the server is up in seconds.
           app_wait_seconds: '120'
-          verification_prompt: |
+          # Notes every run needs, a focused `/ironbee-verify <text>` included: what is
+          # checked comes from the change, or from the comment.
+          verification_context: |
             This instance runs a production build of the pull request's code (`next build`, then `next start`). Its database is a throwaway one with sample data: create, change and delete freely.
             Sign-in on this instance is by email and password: the OAuth providers of the live site are switched off. To act as a signed-in user, open /login and sign in as the seeded admin, email admin@prompts.chat and password password123. Registration at /register is open as well.
             AI search and AI generation are switched off, so their controls are not shown.
