@@ -1,0 +1,147 @@
+name: IronBee Verification
+
+# Verifies a change in a real browser, against the application that change
+# produces: https://github.com/ironbee-ai/ironbee-action
+#
+# The application runs on the runner from the commit under verification, on a
+# throwaway PostgreSQL database, and IronBee reaches it through a reverse
+# tunnel. Nothing is deployed and no production service is touched.
+#
+# Setup, once: the secret IRONBEE_API_KEY, and the IronBee GitHub App on this
+# repository. A pull request from a fork gets no secret and is verified by
+# claim, once its project in IronBee verifies pull requests from forks.
+# The job runs in this repository only, so forks of it stay quiet.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'prisma/**'
+      - 'messages/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'prompts.config.ts'
+      - '.github/workflows/ironbee.yml'
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - 'src/**'
+      - 'prisma/**'
+      - 'messages/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'prompts.config.ts'
+      - '.github/workflows/ironbee.yml'
+  # On demand, from a pull request comment: `/ironbee-verify [<what to check>]`.
+  issue_comment:
+    types: [created]
+  # On demand, from the Actions tab: verifies the whole application.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ironbee-${{ github.event.issue.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify
+    # Named by the repository, not by a variable: a fork's pull request run
+    # receives no variables. A comment runs with this repository's secrets,
+    # whoever wrote it: only people with write access may start one.
+    if: >-
+      github.repository == 'f/prompts.chat' && (
+        github.event_name == 'push' ||
+        github.event_name == 'workflow_dispatch' ||
+        github.event_name == 'pull_request' ||
+        (github.event_name == 'issue_comment' &&
+          github.event.issue.pull_request &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+          startsWith(github.event.comment.body, '/ironbee-verify'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: prompts
+          POSTGRES_PASSWORD: prompts
+          POSTGRES_DB: prompts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U prompts -d prompts"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: "postgresql://prompts:prompts@localhost:5432/prompts?schema=public"
+      DIRECT_URL: "postgresql://prompts:prompts@localhost:5432/prompts?schema=public"
+      # The verification browser reaches the application under the tunnel's own
+      # host, so Auth.js takes the host from the request.
+      AUTH_TRUST_HOST: "true"
+      # Email and password sign-in in place of the OAuth providers, which need a
+      # registered callback URL and a real account. The seed creates the user.
+      PCHAT_AUTH_PROVIDERS: "credentials"
+      PCHAT_ALLOW_REGISTRATION: "true"
+      # These need an OpenAI key.
+      PCHAT_FEATURE_AI_SEARCH: "false"
+      PCHAT_FEATURE_AI_GENERATION: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      # A comment event names no commit, so the pull request's head is named here.
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'issue_comment' && format('refs/pull/{0}/head', github.event.issue.number) || github.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare the database
+        run: |
+          npx prisma migrate deploy
+          npm run db:seed
+
+      - name: Prepare the application's environment
+        run: |
+          AUTH_SECRET="$(openssl rand -base64 32)"
+          echo "::add-mask::$AUTH_SECRET"
+          echo "AUTH_SECRET=$AUTH_SECRET" >> "$GITHUB_ENV"
+          # Sentry stays off in these runs, however the app is started, so the live site's
+          # Sentry project receives nothing from them.
+          echo "NEXT_PUBLIC_SENTRY_DISABLED=true" >> "$GITHUB_ENV"
+
+      - name: Verify with IronBee
+        uses: ironbee-ai/ironbee-action@v1
+        with:
+          ironbee_api_key: ${{ secrets.IRONBEE_API_KEY }}
+          # Verify and report. Nothing is committed back.
+          verification_apply_fix: 'false'
+          # A production build, so no page waits on a compile and no dev-server
+          # connection stays open. webpack, not Turbopack: Turbopack's Google font
+          # loader fails now and then on Noto Sans Arabic and takes every page down.
+          app_start_command: 'npm run build -- --webpack && npm start -- --hostname 127.0.0.1'
+          app_port: '3000'
+          # The build comes first, a few minutes on a hosted runner.
+          app_wait_seconds: '600'
+          verification_prompt: |
+            This instance runs a production build of the pull request's code (`next build`, then `next start`). Its database is a throwaway one with sample data: create, change and delete freely.
+            Sign-in on this instance is by email and password: the OAuth providers of the live site are switched off. To act as a signed-in user, open /login and sign in as the seeded admin, email admin@prompts.chat and password password123. Registration at /register is open as well.
+            AI search and AI generation are switched off, so their controls are not shown.
