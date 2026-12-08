@@ -73,7 +73,8 @@ jobs:
     # repository's secrets, so it is taken only from the repository's owner, its
     # organization's members and its collaborators, and only on a pull request one
     # of them opened. Anyone else's pull request is verified by its own run when
-    # it changes the application, and a fork's run gets no secret.
+    # it changes the application, and a fork's run gets no secret. The command is
+    # `/ironbee-verify` alone or followed by a space or a new line, not a longer word.
     if: >-
       github.repository == 'f/prompts.chat' && (
         github.event_name == 'push' ||
@@ -83,7 +84,10 @@ jobs:
           github.event.issue.pull_request &&
           contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
           contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
-          startsWith(github.event.comment.body, '/ironbee-verify'))
+          (github.event.comment.body == '/ironbee-verify' ||
+            startsWith(github.event.comment.body, '/ironbee-verify ') ||
+            startsWith(github.event.comment.body, format('/ironbee-verify{0}', fromJSON('"\n"'))) ||
+            startsWith(github.event.comment.body, format('/ironbee-verify{0}', fromJSON('"\r"')))))
       )
     runs-on: ubuntu-latest
     permissions: {}
