@@ -53,9 +53,10 @@ jobs:
     name: Verify
     # Named by the repository, not by a variable: a fork's pull request run
     # receives no variables. A comment runs the pull request's code with this
-    # repository's secrets, so it is taken only from someone with write access,
-    # on a pull request whose author has write access too. Anyone else's pull
-    # request is verified by its own run, which from a fork gets no secret.
+    # repository's secrets, so it is taken only from the repository's owner, its
+    # organization's members and its collaborators, and only on a pull request one
+    # of them opened. Anyone else's pull request is verified by its own run when
+    # it changes the application, and a fork's run gets no secret.
     if: >-
       github.repository == 'f/prompts.chat' && (
         github.event_name == 'push' ||
@@ -69,9 +70,10 @@ jobs:
       )
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # In the job, after its `if`: a comment that starts no run cancels none.
+    # In the job, after its `if`: a comment that starts no run cancels none. One
+    # key per pull request, whether a push or a comment started the run.
     concurrency:
-      group: ironbee-${{ github.event.issue.number || github.ref }}
+      group: ironbee-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
       cancel-in-progress: true
     services:
       postgres:
