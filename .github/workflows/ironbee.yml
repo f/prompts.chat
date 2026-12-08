@@ -5,11 +5,14 @@ name: IronBee Verification
 #
 # The application runs on the runner from the commit under verification, on a
 # throwaway PostgreSQL database, and IronBee reaches it through a reverse
-# tunnel. Nothing is deployed and no production service is touched.
+# tunnel. Nothing is deployed and nothing is written outside that database: the
+# seed reads the public prompt list from prompts.chat, as it does locally.
 #
-# Setup, once: the secret IRONBEE_API_KEY, and the IronBee GitHub App on this
-# repository. A pull request from a fork gets no secret and is verified by
-# claim, once its project in IronBee verifies pull requests from forks.
+# Setup, once: the IronBee GitHub App on this repository. A pull request from a
+# fork gets no secret and is verified by claim, once its project in IronBee
+# verifies pull requests from forks. Every other run (a push to main, a pull
+# request from a branch here, a comment, a dispatch) needs the secret
+# IRONBEE_API_KEY, and is skipped with a notice without it.
 # The job runs in this repository only, so forks of it stay quiet.
 
 on:
@@ -24,6 +27,9 @@ on:
       - 'package-lock.json'
       - 'next.config.ts'
       - 'prompts.config.ts'
+      - 'prisma.config.ts'
+      - 'sentry.server.config.ts'
+      - 'sentry.edge.config.ts'
       - '.github/workflows/ironbee.yml'
   pull_request:
     types: [opened, synchronize]
@@ -36,6 +42,9 @@ on:
       - 'package-lock.json'
       - 'next.config.ts'
       - 'prompts.config.ts'
+      - 'prisma.config.ts'
+      - 'sentry.server.config.ts'
+      - 'sentry.edge.config.ts'
       - '.github/workflows/ironbee.yml'
   # On demand, from a pull request comment: `/ironbee-verify [<what to check>]`.
   issue_comment:
@@ -49,8 +58,10 @@ permissions:
   issues: write
 
 jobs:
-  verify:
-    name: Verify
+  # Decides whether the run goes ahead, before any install or build: a fork's
+  # pull request runs by claim, and every other run needs IRONBEE_API_KEY.
+  plan:
+    name: Plan
     # Named by the repository, not by a variable: a fork's pull request run
     # receives no variables. A comment runs the pull request's code with this
     # repository's secrets, so it is taken only from the repository's owner, its
@@ -68,6 +79,27 @@ jobs:
           contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
           startsWith(github.event.comment.body, '/ironbee-verify'))
       )
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+    steps:
+      - id: plan
+        env:
+          HAS_KEY: ${{ secrets.IRONBEE_API_KEY != '' }}
+          FROM_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [ "$HAS_KEY" = true ] || [ "$FROM_FORK" = true ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::IronBee verification skipped: this run needs the repository secret IRONBEE_API_KEY."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: Verify
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # In the job, after its `if`: a comment that starts no run cancels none. A pull
@@ -106,10 +138,11 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       # A comment event names no commit, so the pull request's head is named here.
+      # Every other run checks out its own event's commit, a rerun included.
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event_name == 'issue_comment' && format('refs/pull/{0}/head', github.event.issue.number) || github.ref }}
+          ref: ${{ github.event_name == 'issue_comment' && format('refs/pull/{0}/head', github.event.issue.number) || '' }}
           # Nothing is pushed back, and the pull request's own scripts run next.
           persist-credentials: false
 
