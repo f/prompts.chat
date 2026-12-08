@@ -74,7 +74,7 @@ jobs:
     # organization's members and its collaborators, and only on a pull request one
     # of them opened. Anyone else's pull request is verified by its own run when
     # it changes the application, and a fork's run gets no secret. The command is
-    # `/ironbee-verify` alone or followed by a space or a new line, not a longer word.
+    # `/ironbee-verify` alone or followed by white space (a space, a tab or a new line).
     if: >-
       github.repository == 'f/prompts.chat' && (
         github.event_name == 'push' ||
@@ -87,7 +87,8 @@ jobs:
           (github.event.comment.body == '/ironbee-verify' ||
             startsWith(github.event.comment.body, '/ironbee-verify ') ||
             startsWith(github.event.comment.body, format('/ironbee-verify{0}', fromJSON('"\n"'))) ||
-            startsWith(github.event.comment.body, format('/ironbee-verify{0}', fromJSON('"\r"')))))
+            startsWith(github.event.comment.body, format('/ironbee-verify{0}', fromJSON('"\r"'))) ||
+            startsWith(github.event.comment.body, format('/ironbee-verify{0}', fromJSON('"\t"')))))
       )
     runs-on: ubuntu-latest
     permissions: {}
