@@ -22,7 +22,6 @@
   <a href="https://prompts.chat"><img src="https://img.shields.io/badge/Website-prompts.chat-blue?style=flat-square" alt="Website"></a>
   <a href="https://github.com/sindresorhus/awesome"><img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome"></a>
   <a href="https://huggingface.co/datasets/fka/prompts.chat"><img src="https://img.shields.io/badge/🤗-Hugging_Face-yellow?style=flat-square" alt="Hugging Face"></a>
-  <a href="https://deepwiki.com/f/prompts.chat"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
   <a href="https://console.ironbee.ai/share/code-wiki/e86a0383-d1e9-420d-8e8c-9a381618296e"><img src="https://img.shields.io/badge/Code_Wiki-IronBee-black?style=flat-square" alt="IronBee Code Wiki"></a>
 </p>
 <p align="center">
