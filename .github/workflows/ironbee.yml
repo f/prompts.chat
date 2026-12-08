@@ -23,13 +23,11 @@ on:
       - 'prisma/**'
       - 'messages/**'
       - 'public/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'next.config.ts'
-      - 'prompts.config.ts'
-      - 'prisma.config.ts'
-      - 'sentry.server.config.ts'
-      - 'sentry.edge.config.ts'
+      # Every root-level code and config file, since the build reads them.
+      - '*.ts'
+      - '*.tsx'
+      - '*.mjs'
+      - '*.json'
       - '.github/workflows/ironbee.yml'
   pull_request:
     types: [opened, synchronize]
@@ -38,13 +36,11 @@ on:
       - 'prisma/**'
       - 'messages/**'
       - 'public/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'next.config.ts'
-      - 'prompts.config.ts'
-      - 'prisma.config.ts'
-      - 'sentry.server.config.ts'
-      - 'sentry.edge.config.ts'
+      # Every root-level code and config file, since the build reads them.
+      - '*.ts'
+      - '*.tsx'
+      - '*.mjs'
+      - '*.json'
       - '.github/workflows/ironbee.yml'
   # On demand, from a pull request comment: `/ironbee-verify [<what to check>]`.
   issue_comment:
