@@ -48,16 +48,14 @@ permissions:
   pull-requests: write
   issues: write
 
-concurrency:
-  group: ironbee-${{ github.event.issue.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
   verify:
     name: Verify
     # Named by the repository, not by a variable: a fork's pull request run
-    # receives no variables. A comment runs with this repository's secrets,
-    # whoever wrote it: only people with write access may start one.
+    # receives no variables. A comment runs the pull request's code with this
+    # repository's secrets, so it is taken only from someone with write access,
+    # on a pull request whose author has write access too. Anyone else's pull
+    # request is verified by its own run, which from a fork gets no secret.
     if: >-
       github.repository == 'f/prompts.chat' && (
         github.event_name == 'push' ||
@@ -66,10 +64,15 @@ jobs:
         (github.event_name == 'issue_comment' &&
           github.event.issue.pull_request &&
           contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
           startsWith(github.event.comment.body, '/ironbee-verify'))
       )
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # In the job, after its `if`: a comment that starts no run cancels none.
+    concurrency:
+      group: ironbee-${{ github.event.issue.number || github.ref }}
+      cancel-in-progress: true
     services:
       postgres:
         image: postgres:17
@@ -104,6 +107,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event_name == 'issue_comment' && format('refs/pull/{0}/head', github.event.issue.number) || github.ref }}
+          # Nothing is pushed back, and the pull request's own scripts run next.
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -124,8 +129,9 @@ jobs:
           AUTH_SECRET="$(openssl rand -base64 32)"
           echo "::add-mask::$AUTH_SECRET"
           echo "AUTH_SECRET=$AUTH_SECRET" >> "$GITHUB_ENV"
-          # Sentry stays off in these runs, however the app is started, so the live site's
-          # Sentry project receives nothing from them.
+          # Sentry stays off in these runs, so the live site's Sentry project receives
+          # nothing from them. Next writes a NEXT_PUBLIC_ value into the build, so it is
+          # set here, before the build.
           echo "NEXT_PUBLIC_SENTRY_DISABLED=true" >> "$GITHUB_ENV"
 
       - name: Build the application
