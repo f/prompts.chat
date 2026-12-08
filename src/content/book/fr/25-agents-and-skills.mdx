@@ -498,6 +498,25 @@ L'agent fournit le framework d'exécution—planification, utilisation d'outils 
 - **Les agents sont extensibles** - Ajoutez de nouvelles capacités en ajoutant des skills
 - **L'expertise est partageable** - Les experts du domaine peuvent contribuer des skills sans construire des agents complets
 
+## Quand votre contexte déménage vers un nouvel agent
+
+Les skills sont portables, mais un agent qui travaille bien ne repose pas sur ses seuls skills. Au fil des semaines, il accumule un savoir plus discret : vos habitudes et vos préférences, les sources auxquelles vous faites confiance, la façon de travailler de votre équipe, ce à quoi ressemble un bon e-mail écrit par vous. Tout cela forme le *contexte* de l'agent, et c'est souvent lui qui fait d'un modèle compétent un collègue vraiment utile. Longtemps, ce contexte est resté enfermé dans l'outil que vous utilisiez à ce moment-là. Changer d'agent voulait dire repartir de zéro, comme un nouveau collègue à son premier jour qui n'a jamais vu vos notes.
+
+Des signes montrent que cela commence à changer. Le 7 décembre 2026, OpenAI, Microsoft, NVIDIA et Notion ont publié une lettre commune intitulée [Interoperable Context](https://interoperable-context.org/en/letter) et invité d'autres entreprises à rejoindre un groupe de travail. Cette lettre est un engagement et une invitation, pas une norme aboutie. Les signataires s'engagent à adopter et à étendre les standards existants et à en développer de nouveaux ensemble, et ils désignent ceux qui existent déjà comme fondation : [MCP](/book/27-tools-mcp-connectors) pour relier les agents aux outils et aux données, `AGENTS.md` pour les instructions d'un projet (voir [Les harnesses](/book/26-the-harnesses)), les Agent Skills comme ceux de ce chapitre et les Agent Plugins qui les regroupent. Selon la lettre, ce n'est qu'un début. Ses exemples se laissent facilement imaginer : une équipe d'ingénierie qui adopte un nouvel agent de code sachant déjà travailler avec sa base de code, une équipe de support qui fait tourner plusieurs agents à partir de la même base de connaissances et des mêmes skills, ou une personne qui essaie un nouvel agent en apportant ses documents, ses instructions et ses skills.
+
+La lettre est tout aussi claire sur un point : tout n'a pas besoin de déménager. Les historiques de conversation, les mémoires, la personnalisation et d'autres états internes peuvent légitimement rester privés au sein d'un agent ou d'une plateforme, et les fournisseurs peuvent protéger ce qui leur est propre dans leurs modèles et leurs systèmes. On en tire une distinction utile à garder en tête chaque fois que vous vous appuyez sur un agent :
+
+<Compare
+  before={{ label: "Le contexte qui reste sur place", content: "Votre historique de conversation, les souvenirs que l'agent a retenus de lui-même, sa personnalisation et le fonctionnement interne du fournisseur. Tout cela vit généralement dans un seul agent ou une seule plateforme, souvent pour de bonnes raisons comme la confidentialité." }}
+  after={{ label: "Le contexte qui voyage avec vous", content: "Les instructions d'un fichier AGENTS.md, un dossier de skills, une base de connaissances partagée, et les documents et résultats qu'un agent crée pour qu'un autre les utilise. Ce sont des fichiers et des sources que vous pouvez confier à n'importe quel agent." }}
+/>
+
+La leçon pratique est simple. Gardez le contexte important dans des fichiers simples et ouverts dont vous avez la maîtrise : un `AGENTS.md` pour votre façon de travailler, un dossier de skills pour vos méthodes, une base de connaissances partagée pour ce que vous savez. Ce qui ne vit que dans les réglages ou la mémoire d'un seul produit risque de ne pas partir avec vous. Avant d'adopter un nouvel agent, posez-vous une question toute simple : de tout ce que je lui apprends, qu'est-ce que je pourrai emporter ? Et quand vous déménagez pour de bon, considérez chaque fichier d'instructions et chaque skill comme une chose à revérifier, pas comme une chose qui marchera d'elle-même. Le nouvel agent peut avoir d'autres outils et un autre harness, et lire les mêmes mots autrement. Confiez-lui quelques vraies tâches, comparez les résultats à ce que vous attendiez, puis ajustez.
+
+<Callout type="tip" title="Écrivez-le là où vous pourrez l'emporter">
+Quand vous vous surprenez à corriger un agent pour la troisième fois sur le même point, sortez cette leçon de la conversation et mettez-la dans un fichier : une ligne dans `AGENTS.md` ou une étape dans un skill. Une correction dans une conversation aide une session. Une correction dans un fichier aide chaque agent qui viendra après.
+</Callout>
+
 ## Bonnes Pratiques
 
 ### Pour Construire des Skills

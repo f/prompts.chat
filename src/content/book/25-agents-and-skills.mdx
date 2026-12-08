@@ -498,6 +498,25 @@ The agent provides the execution framework—planning, tool use, and memory—wh
 - **Agents are extensible** - Add new capabilities by adding skills
 - **Expertise is shareable** - Domain experts can contribute skills without building full agents
 
+## When Your Context Moves to a New Agent
+
+Skills are portable, but a working agent depends on more than its skills. Over weeks of use it gathers a quieter kind of knowledge: your habits and preferences, the sources you trust, the way your team works, what a good email from you looks like. Together this is the agent's *context*, and it is often what turns a capable model into a useful colleague. For a long time that context lived inside whichever tool you happened to use, so switching to a new agent meant starting over, like a new colleague on their first day who has never seen your notes.
+
+There are signs that this is starting to change. On December 7, 2026, OpenAI, Microsoft, NVIDIA and Notion published a joint letter, [Interoperable Context](https://interoperable-context.org/en/letter), and invited other companies to join a working group. It is a commitment and an invitation rather than a finished standard. The signers promise to adopt and extend the standards that already exist and to develop new ones together, and they name those existing standards as the foundation: [MCP](/book/27-tools-mcp-connectors) for connecting agents to tools and data, `AGENTS.md` for project instructions (covered in [The Harnesses](/book/26-the-harnesses)), Agent Skills like the ones in this chapter, and Agent Plugins that bundle them. The letter calls these only the start. Its examples are easy to picture: an engineering team adopting a new coding agent that already knows how to work with its codebase, a support team running several agents from the same knowledge base and skills, or one person trying a new agent and bringing their documents, instructions and skills along.
+
+The letter is just as clear that not everything needs to move. Conversation histories, memories, personalization and other internal states may reasonably stay private inside an agent or platform, and providers may protect what is proprietary about their own models and systems. That leaves a useful line to keep in mind whenever you rely on an agent:
+
+<Compare
+  before={{ label: "Context that stays behind", content: "Your conversation history, the memories the agent learned on its own, its personalization, and the provider's internal workings. These usually live inside one agent or platform, often for good reasons such as privacy." }}
+  after={{ label: "Context that travels", content: "Instructions in an AGENTS.md file, a folder of skills, a shared knowledge base, and the documents and artifacts one agent creates for another to use. These are files and sources you can hand to any agent." }}
+/>
+
+The practical lesson is simple. Keep the context that matters in plain, open files you control: an `AGENTS.md` for how you work, a skills folder for your methods, a shared knowledge base for what you know. If it lives only in one product's settings or memory, it may not leave with you. Before you adopt a new agent, ask a plain question: of everything I teach it, what can I take with me? And when you do move, treat each instruction file and skill as something to check again rather than something that simply works. The new agent may have different tools and a different harness, and it may read the same words in a different way. Give it a few real tasks, compare the results with what you expected, and adjust.
+
+<Callout type="tip" title="Write It Down Where You Can Carry It">
+When you find yourself correcting an agent about the same thing for the third time, move that lesson out of the chat and into a file: a line in `AGENTS.md`, or a step in a skill. A correction in a conversation helps one session. A correction in a file helps every agent that comes after.
+</Callout>
+
 ## Best Practices
 
 ### For Building Skills

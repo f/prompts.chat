@@ -375,6 +375,25 @@ Aynı yolla tek bir beceriden daha büyük birimler de paylaşılabilir: talimat
 Sıfırdan beceri oluşturmadan önce, birinin probleminizi zaten çözüp çözmediğini kontrol edin. Topluluk becerileri savaşta test edilmiştir ve genellikle sıfırdan başlamaktan daha iyidir.
 </Callout>
 
+## Bağlamınız Yeni Bir Ajana Taşındığında
+
+Beceriler taşınabilir, ama iyi çalışan bir ajanı ayakta tutan yalnızca becerileri değildir. Haftalarca kullandıkça ajan daha sessiz bir bilgi biriktirir: alışkanlıklarınızı ve tercihlerinizi, güvendiğiniz kaynakları, ekibinizin çalışma biçimini, sizden çıkmış iyi bir e-postanın neye benzediğini. Bunların toplamı ajanın *bağlamıdır* ve yetenekli bir modeli gerçekten işe yarayan bir çalışma arkadaşına dönüştüren de çoğu zaman budur. Uzun süre bu bağlam, o sırada hangi aracı kullanıyorsanız onun içinde kaldı. Yeni bir ajana geçmek her şeye sıfırdan başlamak demekti; tıpkı notlarınızı hiç görmemiş, işteki ilk gününü yaşayan yeni bir iş arkadaşı gibi.
+
+Bunun değişmeye başladığına dair işaretler var. 7 Aralık 2026'da OpenAI, Microsoft, NVIDIA ve Notion, [Interoperable Context](https://interoperable-context.org/en/letter) ("Birlikte Çalışabilir Bağlam") başlıklı ortak bir mektup yayımladı ve başka şirketleri de bir çalışma grubuna davet etti. Ortada bitmiş bir standart yok; bu bir taahhüt ve bir davet. İmzacılar mevcut standartları benimseyip genişletmeye ve yenilerini birlikte geliştirmeye söz veriyor. Temel olarak da bugün zaten var olanları gösteriyor: ajanları araçlara ve verilere bağlayan [MCP](/book/27-tools-mcp-connectors), proje talimatları için `AGENTS.md` ([Harness'lar](/book/26-the-harnesses) bölümünde anlatılıyor), bu bölümde gördüklerimize benzeyen Agent Skills ve bunları bir pakette toplayan Agent Plugins. Mektuba göre bunlar yalnızca bir başlangıç. Verdiği örnekleri gözünüzün önüne getirmek zor değil: kod tabanında nasıl çalışılacağını ilk günden bilen yeni bir kodlama ajanına geçen bir mühendislik ekibi, birkaç ajanı aynı bilgi tabanı ve aynı becerilerle çalıştıran bir destek ekibi ya da yeni bir ajanı denerken belgelerini, talimatlarını ve becerilerini yanında getiren tek bir kişi.
+
+Mektup, her şeyin taşınması gerekmediğini de aynı açıklıkla söylüyor. Sohbet geçmişleri, ajanın hafızası, kişiselleştirme ve benzeri iç durumlar pekâlâ bir ajanın ya da platformun içinde, kimseyle paylaşılmadan kalabilir; sağlayıcılar da kendi modellerine ve sistemlerine ait özel bilgileri korumak isteyebilir. Bir ajana her güvendiğinizde aklınızda tutmaya değer bir ayrım bu:
+
+<Compare
+  before={{ label: "Geride kalan bağlam", content: "Sohbet geçmişiniz, ajanın kendi kendine öğrenip hafızasına yazdıkları, kişiselleştirme ayarları ve sağlayıcının iç işleyişi. Bunlar genellikle tek bir ajanın ya da platformun içinde yaşar; çoğu zaman da gizlilik gibi haklı nedenlerle." }}
+  after={{ label: "Yanınızda gelen bağlam", content: "Bir AGENTS.md dosyasındaki talimatlar, bir beceri klasörü, ortak bir bilgi tabanı ve bir ajanın üretip başka bir ajanın kullanabileceği belgeler ve çıktılar. Bunlar, istediğiniz ajana verebileceğiniz dosyalar ve kaynaklardır." }}
+/>
+
+Buradan çıkan pratik ders basit. Önemli bağlamınızı, kontrolü sizde olan sade ve açık dosyalarda tutun: nasıl çalıştığınızı anlatan bir `AGENTS.md`, yöntemleriniz için bir beceri klasörü, bildikleriniz için ortak bir bilgi tabanı. Yalnızca tek bir ürünün ayarlarında ya da hafızasında duran bir şey, siz ayrılırken sizinle gelmeyebilir. Yeni bir ajanı benimsemeden önce kendinize basit bir soru sorun: Ona öğrettiklerimin hangisini yanımda götürebilirim? Taşındığınızda da her talimat dosyasına ve beceriye "nasılsa çalışır" diye değil, yeniden gözden geçirilmesi gereken bir şey olarak bakın. Yeni ajanın araçları ve harness'ı farklı olabilir; aynı cümleleri başka türlü okuyabilir. Ona birkaç gerçek görev verin, sonuçları beklediğinizle karşılaştırın ve gereken yerde düzeltin.
+
+<Callout type="tip" title="Yanınızda Taşıyabileceğiniz Bir Yere Yazın">
+Bir ajanı aynı konuda üçüncü kez düzelttiğinizi fark ettiğinizde, o dersi sohbetten çıkarıp bir dosyaya taşıyın: `AGENTS.md` içine bir satır ya da bir beceriye yeni bir adım. Sohbette yapılan bir düzeltme tek bir oturumun işine yarar. Dosyaya yazılan bir düzeltme ise sonra gelen her ajanın.
+</Callout>
+
 ## En İyi Uygulamalar
 
 ### Beceri Oluşturmak İçin
