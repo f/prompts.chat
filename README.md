@@ -231,7 +231,7 @@ Tools cover prompts and skills, plus bots (`search_bots`, `get_bot`, `save_bot`,
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
-      <img height="30" alt="IronBee" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
+      <img height="35" alt="IronBee" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
     </picture>
   </a>&nbsp;&nbsp;
   <!-- CodeRabbit (py-1) -->
