@@ -129,9 +129,11 @@ jobs:
           echo "NEXT_PUBLIC_SENTRY_DISABLED=true" >> "$GITHUB_ENV"
 
       - name: Build the application
-        # Its own step, before the action: a failed build fails the job here, with its
-        # output in the log. next/font downloads the Google fonts during the build, and
-        # Google's answer fails it now and then, so a failed build is tried again.
+        # A production build, so what is verified is the application as it is deployed
+        # to production, not a development server. Its own step, before the action: a
+        # failed build fails the job here, with its output in the log. next/font
+        # downloads the Google fonts during the build, and Google's answer fails it now
+        # and then, so a failed build is tried again.
         run: |
           for attempt in 1 2 3; do
             npm run build -- --webpack && exit 0
@@ -146,9 +148,11 @@ jobs:
           ironbee_api_key: ${{ secrets.IRONBEE_API_KEY }}
           # Verify and report. Nothing is committed back.
           verification_apply_fix: 'false'
-          # The production build of the step above, so no page waits on a compile and no
-          # dev-server connection stays open. webpack, not Turbopack: Turbopack's Google
-          # font loader fails now and then on Noto Sans Arabic and takes every page down.
+          # The production build of the step above, started as production runs it: the
+          # change is verified as it will be deployed. It also means no page waits on a
+          # compile and no dev-server connection stays open. webpack, not Turbopack:
+          # Turbopack's Google font loader fails now and then on Noto Sans Arabic and
+          # takes every page down.
           app_start_command: 'npm start -- --hostname 127.0.0.1'
           app_port: '3000'
           # The build is done: the server is up in seconds.
