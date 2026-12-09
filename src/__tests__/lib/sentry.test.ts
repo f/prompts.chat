@@ -21,6 +21,20 @@ describe("isSentryEnabled", () => {
     expect(isSentryEnabled()).toBe(true);
   });
 
+  it("honors the disable flag even when the enabled flag is set", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DISABLED", "true");
+    expect(isSentryEnabled()).toBe(false);
+  });
+
+  it("does not disable reporting for other disable flag values", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_ENABLED", undefined);
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DISABLED", "false");
+    expect(isSentryEnabled()).toBe(true);
+  });
+
   it("treats an empty flag as not set", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("NEXT_PUBLIC_SENTRY_ENABLED", "");

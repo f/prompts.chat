@@ -8,7 +8,7 @@ import { isSentryEnabled } from "@/lib/sentry";
 Sentry.init({
   dsn: "https://9c2eb3b4441745efad28a908001c30bf@o4510673866063872.ingest.de.sentry.io/4510673871306832",
 
-  // Off in development, and in builds made with NEXT_PUBLIC_SENTRY_ENABLED=false
+  // Off in development and when either build-time Sentry switch disables it
   enabled: isSentryEnabled(),
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.

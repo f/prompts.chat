@@ -12,11 +12,13 @@ import { textreamWidget } from "./textream";
 import { commandcodeWidget } from "./commandcode";
 import { spacefastWidget } from "./spacefast";
 import { soundboostWidget } from "./soundboost";
+import { ironbeeWidget } from "./ironbee";
 
 export * from "./types";
 
-// Registry of all widget plugins
+// Registry of all widget plugins; widgets on the same slot go in this order, so IronBee's card comes before CodeRabbit's on Vibe Coding
 const widgetPlugins: WidgetPlugin[] = [
+  ironbeeWidget,
   coderabbitWidget,
   bookWidget,
   textreamWidget,
