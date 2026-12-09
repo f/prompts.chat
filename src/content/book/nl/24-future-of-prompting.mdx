@@ -1,6 +1,6 @@
-Naarmate AI zich in een ongekend tempo blijft ontwikkelen, zal ook de kunst en wetenschap van prompting evolueren. Dit laatste hoofdstuk verkent opkomende trends, het veranderende landschap van mens-AI samenwerking, en hoe je voorop kunt blijven terwijl het vakgebied transformeert.
+AI ontwikkelt zich in een ongekend tempo, en de kunst en wetenschap van het prompten ontwikkelen mee. Dit laatste hoofdstuk verkent opkomende trends, het veranderende landschap van de samenwerking tussen mens en AI, en hoe je voorop blijft in een vakgebied dat volop in beweging is.
 
-<Callout type="info" title="Een Bewegend Doel">
+<Callout type="info" title="Een Bewegend Doelwit">
 De technieken in dit boek vertegenwoordigen de huidige best practices, maar AI-mogelijkheden veranderen snel. De principes van duidelijke communicatie, gestructureerd denken en iteratieve verfijning blijven waardevol, zelfs als specifieke tactieken evolueren.
 </Callout>
 
@@ -10,58 +10,60 @@ De technieken in dit boek vertegenwoordigen de huidige best practices, maar AI-m
 
 Vroege prompting was transactioneel—een enkele invoer die een enkele uitvoer opleverde. Moderne AI-interactie is steeds meer **conversationeel en collaboratief**:
 
-- **Multi-turn verfijning** - Begrip opbouwen door uitwisselingen
+- **Verfijning over meerdere beurten** - Begrip opbouwen over meerdere uitwisselingen heen
 - **Persistente context** - Systemen die onthouden en leren van interacties
 - **Agentische workflows** - AI die autonoom kan plannen, uitvoeren en itereren
 - **Tool-gebruik** - Modellen die kunnen zoeken, berekenen en interacteren met externe systemen
 
-<TryIt compact prompt={`Laten we samen werken aan \${task:het schrijven van een technische blogpost}.
+<TryIt compact prompt={`Laten we samenwerken aan \${task:het schrijven van een technische blogpost}.
 
 Ik wil dit iteratief ontwikkelen:
 1. Help me eerst met het brainstormen over invalshoeken
 2. Dan maken we samen een outline
-3. Ik schrijf secties en krijg je feedback
+3. Ik schrijf secties en vraag jouw feedback
 4. Tot slot polijsten we de definitieve versie
 
-Begin door me te vragen over mijn doelgroep en kernboodschap.`} />
+Begin met me te vragen naar mijn doelgroep en kernboodschap.`} />
 
 ### De Opkomst van Context Engineering
 
-Zoals behandeld in Hoofdstuk 14, breidt prompting zich uit voorbij enkele instructies naar **context engineering**—het strategisch beheren van welke informatie een AI kan benaderen:
+Zoals besproken in hoofdstuk 14, reikt prompting steeds verder dan losse instructies en omvat het ook **context engineering**, oftewel het doelbewust beheren van de informatie waar een AI bij kan:
 
 - **RAG (Retrieval-Augmented Generation)** - Dynamische kennisophaling
 - **Function calling** - Gestructureerde tool-integratie
-- **MCP (Model Context Protocol)** - Gestandaardiseerde context-deling
+- **MCP (Model Context Protocol)** - Een open standaard om AI te verbinden met tools en data
 - **Geheugensystemen** - Persistente kennis over sessies heen
 
-De toekomstige prompt engineer denkt niet alleen na over *wat te zeggen* maar ook *welke context te bieden*.
+De prompt engineer van de toekomst denkt niet alleen na over *wat hij zegt*, maar ook over *welke context hij meegeeft*.
 
 ### Multimodaal als Standaard
 
-Alleen-tekst interactie wordt de uitzondering. Toekomstige AI-systemen zullen naadloos omgaan met:
+Interactie met alleen tekst wordt nu al de uitzondering. Toonaangevende AI-systemen werken inmiddels met:
 
 - **Afbeeldingen en video** - Visuele content begrijpen en genereren
 - **Audio en spraak** - Natuurlijke spraakinteractie
 - **Documenten en bestanden** - Directe verwerking van complexe materialen
-- **Real-world interactie** - Robotica en fysieke systemen
+- **Interactie met de echte wereld** - Robotica en fysieke systemen, nog in een vroeg stadium
 
-Prompting-vaardigheden zullen zich uitbreiden naar het begeleiden van AI-perceptie en fysieke actie.
+Promptvaardigheden zullen ook gaan over het sturen van wat AI waarneemt en hoe het fysiek handelt.
 
 ## De Agentische Toekomst
 
-De meest significante verschuiving in AI is de opkomst van **agents**—AI-systemen die niet alleen reageren op prompts maar actief doelen nastreven, beslissingen nemen en acties ondernemen in de wereld.
+De belangrijkste verschuiving in AI is de opkomst van **agents**: AI-systemen die niet alleen reageren op prompts, maar actief doelen nastreven, beslissingen nemen en in de wereld handelen.
 
-### Wat Zijn AI Agents?
+Eerdere hoofdstukken lieten zien hoe agents worden gebouwd, van [skills](/book/25-agents-and-skills) tot [harnesses](/book/26-the-harnesses). Hier doen we een stap terug en kijken we hoe de toekomst zich aftekent.
 
-Een AI agent is een systeem dat:
+### Wat Zijn AI-agents?
 
-- **Waarneemt** zijn omgeving via invoer (tekst, afbeeldingen, data, API's)
-- **Redeneert** over wat te doen met een LLM als zijn "brein"
-- **Handelt** door tools aan te roepen, code te schrijven of te interacteren met systemen
-- **Leert** van feedback en past zijn aanpak aan
+Een AI-agent is een systeem dat:
+
+- zijn omgeving **waarneemt** via invoer (tekst, afbeeldingen, data, API's)
+- met een LLM als "brein" **redeneert** over wat het moet doen
+- **handelt** door tools aan te roepen, code te schrijven of met systemen te interacteren
+- **leert** van feedback en zijn aanpak bijstelt
 
 <Callout type="info" title="Van Chatbots naar Agents">
-Traditionele chatbots wachten op invoer en reageren. Agents nemen initiatief—ze plannen meerstaps-taken, gebruiken tools autonoom, herstellen van fouten en volharden totdat doelen bereikt zijn.
+Traditionele chatbots wachten op invoer en reageren. Agents nemen initiatief: ze plannen taken in meerdere stappen, gebruiken zelfstandig tools, herstellen zich na fouten en houden vol tot het doel bereikt is.
 </Callout>
 
 ### De Rol van Prompts in Agents
@@ -70,26 +72,26 @@ In een agentische wereld worden prompts nog belangrijker—maar ze dienen andere
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
   <div className="border rounded-lg bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900 p-4">
-    <p className="text-sm font-semibold text-blue-700 dark:text-blue-400 m-0!">Systeem Prompts</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Definiëren de identiteit, mogelijkheden, beperkingen en gedragsrichtlijnen van de agent. Dit zijn de "grondwet" van de agent.</p>
+    <p className="text-sm font-semibold text-blue-700 dark:text-blue-400 m-0!">Systeemprompts</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Definiëren de identiteit, mogelijkheden, beperkingen en gedragsrichtlijnen van de agent. Ze vormen de "grondwet" van de agent.</p>
   </div>
   <div className="border rounded-lg bg-purple-50/50 dark:bg-purple-950/20 border-purple-200 dark:border-purple-900 p-4">
-    <p className="text-sm font-semibold text-purple-700 dark:text-purple-400 m-0!">Planning Prompts</p>
+    <p className="text-sm font-semibold text-purple-700 dark:text-purple-400 m-0!">Planningsprompts</p>
     <p className="text-sm text-muted-foreground mt-2 m-0!">Begeleiden hoe agents complexe doelen opsplitsen in uitvoerbare stappen. Cruciaal voor meerstaps-redeneren.</p>
   </div>
   <div className="border rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900 p-4">
-    <p className="text-sm font-semibold text-amber-700 dark:text-amber-400 m-0!">Tool-Gebruik Prompts</p>
+    <p className="text-sm font-semibold text-amber-700 dark:text-amber-400 m-0!">Prompts voor Toolgebruik</p>
     <p className="text-sm text-muted-foreground mt-2 m-0!">Beschrijven beschikbare tools en wanneer/hoe ze te gebruiken. Agents moeten hun mogelijkheden begrijpen.</p>
   </div>
   <div className="border rounded-lg bg-green-50/50 dark:bg-green-950/20 border-green-200 dark:border-green-900 p-4">
-    <p className="text-sm font-semibold text-green-700 dark:text-green-400 m-0!">Reflectie Prompts</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Stellen agents in staat hun eigen output te evalueren, fouten op te vangen en iteratief te verbeteren.</p>
+    <p className="text-sm font-semibold text-green-700 dark:text-green-400 m-0!">Reflectieprompts</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Stellen agents in staat hun eigen output te evalueren, fouten op te vangen en zichzelf iteratief te verbeteren.</p>
   </div>
 </div>
 
-### Agent Architectuur Patronen
+### Architectuurpatronen voor Agents
 
-Moderne agents volgen herkenbare patronen. Het begrijpen hiervan helpt je effectieve agent-systemen te ontwerpen:
+Moderne agents volgen herkenbare patronen. Als je ze begrijpt, kun je effectieve agent-systemen ontwerpen:
 
 **ReAct (Reasoning + Acting)**
 
@@ -147,12 +149,12 @@ De agent maakt eerst een volledig plan en voert dan de stappen uit:
 
 ### Prompting voor Agents
 
-Bij het ontwerpen van prompts voor agent-systemen, overweeg:
+Houd bij het ontwerpen van prompts voor agent-systemen rekening met het volgende:
 
-<TryIt compact prompt={`Je bent een autonome onderzoeksagent. Je doel is om \${goal:de laatste statistieken over adoptie van hernieuwbare energie te vinden}.
+<TryIt compact prompt={`Je bent een autonome onderzoeksagent. Je doel is om \${goal:de nieuwste statistieken over de groei van hernieuwbare energie te vinden}.
 
 **Je mogelijkheden:**
-- Het web doorzoeken voor informatie
+- Het web doorzoeken naar informatie
 - Documenten lezen en analyseren
 - Notities maken en bevindingen samenvatten
 - Verduidelijkende vragen stellen indien nodig
@@ -172,9 +174,9 @@ Bij het ontwerpen van prompts voor agent-systemen, overweeg:
 
 Begin met het schetsen van je onderzoeksplan.`} />
 
-### Multi-Agent Systemen
+### Multi-agentsystemen
 
-De toekomst omvat teams van gespecialiseerde agents die samenwerken:
+De toekomst is aan teams van gespecialiseerde agents die samenwerken:
 
 <div className="my-6 p-6 bg-muted/30 rounded-lg">
   <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -203,9 +205,9 @@ De toekomst omvat teams van gespecialiseerde agents die samenwerken:
   </div>
 </div>
 
-Elke agent heeft zijn eigen systeem prompt die zijn rol definieert, en ze communiceren via gestructureerde berichten. De taak van de prompt engineer wordt **het ontwerpen van het team**—het definiëren van rollen, communicatieprotocollen en coördinatiestrategieën.
+Elke agent heeft zijn eigen systeemprompt die zijn rol definieert, en ze communiceren via gestructureerde berichten. De taak van de prompt engineer wordt **het ontwerpen van het team**: rollen, communicatieprotocollen en coördinatiestrategieën vastleggen.
 
-Een deel van die toekomst is er al. Het hoofdstuk over [bots die altijd aan staan](/book/28-persistent-bots) bekijkt teams van bots van dichterbij in het deel over rollen en overdrachten: waarom expliciete overdrachten met een label makkelijker na te kijken en te vertrouwen zijn dan een zelforganiserende zwerm, en hoe je bepaalt wat elk lid aan het volgende doorgeeft.
+Een deel van die toekomst is er al. Het hoofdstuk over [altijd-aan-bots](/book/28-persistent-bots) bekijkt teams van bots van dichterbij in het deel over rollen en overdrachten: waarom expliciete overdrachten met een label makkelijker na te kijken en te vertrouwen zijn dan een zelforganiserende zwerm, en hoe je bepaalt wat elk lid aan het volgende doorgeeft.
 
 <Callout type="tip" title="De Prompt Engineer als Architect">
 In een agentische toekomst worden prompt engineers systeemarchitecten. Je schrijft niet alleen instructies—je ontwerpt autonome systemen die kunnen redeneren, plannen en handelen. De vaardigheden die je in dit boek hebt geleerd zijn de basis voor deze nieuwe discipline.
@@ -213,7 +215,7 @@ In een agentische toekomst worden prompt engineers systeemarchitecten. Je schrij
 
 ## Opkomende Patronen
 
-### Prompt Orchestratie
+### Promptorkestratie
 
 Enkele prompts maken plaats voor **georkestreerde systemen**:
 
@@ -223,22 +225,22 @@ Enkele prompts maken plaats voor **georkestreerde systemen**:
   </div>
   <div className="text-slate-400 dark:text-slate-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-blue-100 dark:bg-blue-900/50 border border-blue-200 dark:border-blue-800 rounded-lg text-center">
-    <p className="text-sm font-medium text-blue-700 dark:text-blue-300 m-0!">Planner Agent</p>
+    <p className="text-sm font-medium text-blue-700 dark:text-blue-300 m-0!">Planner-agent</p>
     <p className="text-xs text-blue-600 dark:text-blue-400 m-0!">Splitst taak op</p>
   </div>
   <div className="text-blue-400 dark:text-blue-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-purple-100 dark:bg-purple-900/50 border border-purple-200 dark:border-purple-800 rounded-lg text-center">
-    <p className="text-sm font-medium text-purple-700 dark:text-purple-300 m-0!">Onderzoeker Agent</p>
+    <p className="text-sm font-medium text-purple-700 dark:text-purple-300 m-0!">Onderzoeksagent</p>
     <p className="text-xs text-purple-600 dark:text-purple-400 m-0!">Verzamelt informatie</p>
   </div>
   <div className="text-purple-400 dark:text-purple-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-amber-100 dark:bg-amber-900/50 border border-amber-200 dark:border-amber-800 rounded-lg text-center">
-    <p className="text-sm font-medium text-amber-700 dark:text-amber-300 m-0!">Schrijver Agent</p>
+    <p className="text-sm font-medium text-amber-700 dark:text-amber-300 m-0!">Schrijfagent</p>
     <p className="text-xs text-amber-600 dark:text-amber-400 m-0!">Creëert content</p>
   </div>
   <div className="text-amber-400 dark:text-amber-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-green-100 dark:bg-green-900/50 border border-green-200 dark:border-green-800 rounded-lg text-center">
-    <p className="text-sm font-medium text-green-700 dark:text-green-300 m-0!">Reviewer Agent</p>
+    <p className="text-sm font-medium text-green-700 dark:text-green-300 m-0!">Reviewer-agent</p>
     <p className="text-xs text-green-600 dark:text-green-400 m-0!">Kwaliteitscontroles</p>
   </div>
   <div className="text-green-400 dark:text-green-500 text-lg">↓</div>
@@ -247,7 +249,7 @@ Enkele prompts maken plaats voor **georkestreerde systemen**:
   </div>
 </div>
 
-Toekomstige beoefenaars zullen prompt *systemen* ontwerpen in plaats van individuele prompts.
+In de toekomst ontwerpen beoefenaars hele *systemen* van prompts in plaats van losse prompts.
 
 ### Zelfverbeterende Prompts
 
@@ -270,11 +272,11 @@ Overweeg:
 
 Geef: Verbeterde versie met uitleg van wijzigingen`} />
 
-### Natural Language Programming
+### Programmeren in Natuurlijke Taal
 
 De grens tussen prompting en programmeren vervaagt:
 
-- **Prompts als code** - Versiebeheerd, getest, gedeployed
+- **Prompts als code** - Onder versiebeheer, getest, uitgerold
 - **LLM's als interpreters** - Natuurlijke taal als uitvoerbare instructies
 - **Hybride systemen** - Traditionele code combineren met AI-redeneren
 - **AI-ondersteunde ontwikkeling** - Modellen die code schrijven en debuggen
@@ -289,13 +291,13 @@ Bepaalde vaardigheden blijven essentieel, ongeacht hoe AI evolueert:
 
 1. **Helder denken** - Weten wat je daadwerkelijk wilt
 2. **Domeinexpertise** - Het probleemgebied begrijpen
-3. **Kritische evaluatie** - AI-output kwaliteit beoordelen
+3. **Kritische evaluatie** - De kwaliteit van AI-output beoordelen
 4. **Ethisch oordeel** - Weten wat *zou moeten* worden gedaan
-5. **Iteratieve verfijning** - Continu verbeterende mindset
+5. **Iteratieve verfijning** - Een mindset van voortdurende verbetering
 
 ### Wat Zal Veranderen
 
-Andere aspecten zullen significant verschuiven:
+Andere aspecten zullen sterk veranderen:
 
 <div className="my-6 overflow-x-auto">
   <table className="w-full border-collapse text-sm">
@@ -316,7 +318,7 @@ Andere aspecten zullen significant verschuiven:
       </tr>
       <tr className="border-b border-border/50">
         <td className="py-3 px-4">Expertise in één model</td>
-        <td className="py-3 px-4 text-primary font-medium">Multi-model orchestratie</td>
+        <td className="py-3 px-4 text-primary font-medium">Orkestratie van meerdere modellen</td>
       </tr>
       <tr className="border-b border-border/50">
         <td className="py-3 px-4">Tekstgerichte interactie</td>
@@ -324,7 +326,7 @@ Andere aspecten zullen significant verschuiven:
       </tr>
       <tr>
         <td className="py-3 px-4">Individuele productiviteit</td>
-        <td className="py-3 px-4 text-primary font-medium">Team-AI samenwerking</td>
+        <td className="py-3 px-4 text-primary font-medium">Samenwerking tussen team en AI</td>
       </tr>
     </tbody>
   </table>
@@ -346,16 +348,16 @@ Om je vaardigheden relevant te houden:
 
 Op zijn best versterkt AI menselijke capaciteiten in plaats van deze te vervangen:
 
-- **Experts worden meer expert** - AI handelt routinewerk af, mensen focussen op inzicht
-- **Creativiteit breidt uit** - Meer ideeën verkend, meer mogelijkheden getest
+- **Experts worden nog deskundiger** - AI handelt routinewerk af, mensen richten zich op inzicht
+- **Creativiteit groeit** - Meer ideeën verkend, meer mogelijkheden getest
 - **Toegang democratiseert** - Capaciteiten die ooit specialisten vereisten worden beschikbaar voor iedereen
-- **Samenwerking verdiept** - Mens-AI teams overtreffen beide alleen
+- **Samenwerking verdiept** - Teams van mens en AI overtreffen elk van beide afzonderlijk
 
 ### De Onvervangbare Mens
 
 Bepaalde kwaliteiten blijven uitgesproken menselijk:
 
-- **Originele ervaring** - Leven in de wereld, emoties en relaties hebben
+- **Eigen ervaring** - Leven in de wereld, emoties en relaties hebben
 - **Waarden en ethiek** - Beslissen wat ertoe doet en wat juist is
 - **Verantwoordelijkheid** - Verantwoordelijk zijn voor resultaten
 - **Betekenisgeving** - Begrijpen *waarom* iets ertoe doet
@@ -373,7 +375,8 @@ Door dit boek heen hebben we verkend:
 
 - **Fundamenten** - Hoe AI-modellen werken en wat prompts effectief maakt
 - **Technieken** - Rolgebaseerde prompting, chain-of-thought, few-shot learning, en meer
-- **Geavanceerde strategieën** - Systeem prompts, prompt chaining, multimodale interactie
+- **Geavanceerde strategieën** - Systeemprompts, prompt chaining, multimodale interactie, context engineering en loop engineering
+- **Agents en hun tools** - Skills, tools en MCP, harnesses en altijd-aan-bots
 - **Best practices** - Valkuilen vermijden, ethische overwegingen, optimalisatie
 - **Toepassingen** - Schrijven, programmeren, onderwijs, business, creativiteit, onderzoek
 
@@ -390,13 +393,13 @@ Deze technieken delen gemeenschappelijke draden:
 Prompting is zowel **kunst als wetenschap**:
 
 - **Wetenschap**: Testbare hypotheses, meetbare resultaten, reproduceerbare technieken
-- **Kunst**: Intuïtie, creativiteit, weten wanneer de regels te breken
+- **Kunst**: Intuïtie, creativiteit, weten wanneer je de regels moet breken
 
-De beste beoefenaars combineren rigoureuze methodologie met creatieve experimentatie. Ze testen systematisch maar vertrouwen ook op hun instinct. Ze volgen best practices maar weten wanneer af te wijken.
+De beste beoefenaars combineren rigoureuze methodologie met creatieve experimentatie. Ze testen systematisch maar vertrouwen ook op hun instinct. Ze volgen best practices, maar weten wanneer ze ervan moeten afwijken.
 
 ### Een Oproep om te Creëren
 
-Dit boek heeft je gereedschappen gegeven. Wat je ermee bouwt is aan jou.
+Dit boek heeft je gereedschappen gegeven. Wat je ermee bouwt, is aan jou.
 
 - **Los problemen op** die ertoe doen voor jou en anderen
 - **Creëer dingen** die eerder niet bestonden
@@ -410,11 +413,11 @@ Het AI-tijdperk is nog maar net begonnen. De belangrijkste toepassingen zijn nog
 
 <TryIt compact prompt={`Ik heb net "Het Interactieve Boek over Prompting" uitgelezen en wil een persoonlijk oefenplan ontwikkelen.
 
-Mijn achtergrond: \${background:beschrijf je ervaringsniveau en primaire use case}
+Mijn achtergrond: \${background:beschrijf je ervaringsniveau en je belangrijkste toepassing}
 Mijn doelen: \${goals:wat wil je bereiken met AI?}
 Beschikbare tijd: \${time:hoeveel tijd kun je wekelijks besteden?}
 
-Maak een 30-dagen oefenplan dat:
+Maak een oefenplan van 30 dagen dat:
 1. Vaardigheden progressief opbouwt
 2. Specifieke oefeningen bevat
 3. Van toepassing is op mijn daadwerkelijke werk
@@ -423,13 +426,13 @@ Maak een 30-dagen oefenplan dat:
 Inclusief: Mijlpalen, bronnen en succescriteria`} />
 
 <Callout type="tip" title="Blijf Leren">
-Bezoek [prompts.chat](https://prompts.chat) voor community prompts, nieuwe technieken en om je eigen ontdekkingen te delen. Het beste leren gebeurt in gemeenschap.
+Bezoek [prompts.chat](https://prompts.chat) voor communityprompts, nieuwe technieken en om je eigen ontdekkingen te delen. Je leert het best samen met anderen.
 </Callout>
 
 ## Samenvatting
 
 <Callout type="info" title="Belangrijkste Inzichten">
-AI zal zich snel blijven ontwikkelen, maar kernvaardigheden van duidelijke communicatie, kritisch denken en iteratieve verfijning blijven waardevol. Focus op wat jou onvervangbaar maakt: oordeelsvermogen, creativiteit, ethiek en echte menselijke verbinding. De toekomst van prompting is collaboratief, multimodaal en geïntegreerd in grotere systemen. Blijf nieuwsgierig, blijf experimenteren en bouw dingen die ertoe doen.
+AI zal zich snel blijven ontwikkelen, maar kernvaardigheden van duidelijke communicatie, kritisch denken en iteratieve verfijning blijven waardevol. Richt je op wat jou onvervangbaar maakt: oordeelsvermogen, creativiteit, ethiek en echte menselijke verbinding. De toekomst van prompting is collaboratief, multimodaal en geïntegreerd in grotere systemen. Blijf nieuwsgierig, blijf experimenteren en bouw dingen die ertoe doen.
 </Callout>
 
 <Quiz 
