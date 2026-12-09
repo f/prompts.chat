@@ -1,89 +1,91 @@
-À medida que IA continua evoluindo em ritmo sem precedentes, também evoluirá a arte e ciência do prompting. Este capítulo final explora tendências emergentes, o cenário em mudança da colaboração humano-IA, e como se manter à frente conforme o campo se transforma.
+À medida que a IA continua evoluindo em um ritmo sem precedentes, também evoluirão a arte e a ciência do prompting. Este capítulo final explora tendências emergentes, o cenário em transformação da colaboração entre humanos e IA e como se manter à frente enquanto o campo muda.
 
 <Callout type="info" title="Um Alvo em Movimento">
-As técnicas neste livro representam melhores práticas atuais, mas capacidades de IA mudam rapidamente. Os princípios de comunicação clara, pensamento estruturado e refinamento iterativo permanecerão valiosos mesmo que táticas específicas evoluam.
+As técnicas deste livro representam as melhores práticas atuais, mas as capacidades da IA mudam rapidamente. Os princípios de comunicação clara, pensamento estruturado e refinamento iterativo permanecerão valiosos mesmo que as táticas específicas evoluam.
 </Callout>
 
 ## O Cenário em Evolução
 
 ### De Prompts a Conversas
 
-Prompting inicial era transacional—uma única entrada gerando uma única saída. Interação moderna com IA é cada vez mais **conversacional e colaborativa**:
+No início, o prompting era transacional: uma única entrada gerava uma única saída. A interação moderna com a IA é cada vez mais **conversacional e colaborativa**:
 
-- **Refinamento multi-turno** - Construindo entendimento através de trocas
-- **Contexto persistente** - Sistemas que lembram e aprendem de interações
-- **Workflows agênticos** - IA que pode planejar, executar e iterar autonomamente
+- **Refinamento em vários turnos** - Construir entendimento ao longo das trocas
+- **Contexto persistente** - Sistemas que lembram e aprendem com as interações
+- **Fluxos de trabalho agênticos** - IA que pode planejar, executar e iterar autonomamente
 - **Uso de ferramentas** - Modelos que podem pesquisar, computar e interagir com sistemas externos
 
 <TryIt compact prompt={`Vamos trabalhar juntos em \${tarefa:escrever um post técnico de blog}.
 
 Gostaria de desenvolver isso iterativamente:
-1. Primeiro, me ajude a fazer brainstorm de ângulos
-2. Depois faremos outline juntos
-3. Vou rascunhar seções e obter seu feedback
+1. Primeiro, me ajude a levantar possíveis abordagens
+2. Depois montaremos o roteiro juntos
+3. Vou rascunhar seções e receber seu feedback
 4. Finalmente, poliremos a versão final
 
-Comece perguntando sobre minha audiência alvo e mensagem-chave.`} />
+Comece me perguntando sobre meu público-alvo e minha mensagem principal.`} />
 
 ### A Ascensão da Engenharia de Contexto
 
-Como coberto no Capítulo 14, prompting está se expandindo além de instruções únicas para abranger **engenharia de contexto**—a gestão estratégica de qual informação uma IA pode acessar:
+Como vimos no Capítulo 14, o prompting está se expandindo além de instruções isoladas para abranger a **engenharia de contexto**: a gestão estratégica de quais informações uma IA pode acessar:
 
 - **RAG (Retrieval-Augmented Generation)** - Recuperação dinâmica de conhecimento
 - **Function calling** - Integração estruturada de ferramentas
-- **MCP (Model Context Protocol)** - Compartilhamento padronizado de contexto
+- **MCP (Model Context Protocol)** - Um padrão aberto para conectar a IA a ferramentas e dados
 - **Sistemas de memória** - Conhecimento persistente entre sessões
 
-O futuro engenheiro de prompt pensa não apenas sobre *o que dizer* mas *qual contexto fornecer*.
+O engenheiro de prompt do futuro pensa não apenas em *o que dizer*, mas em *qual contexto fornecer*.
 
 ### Multimodal por Padrão
 
-Interação apenas por texto está se tornando a exceção. Sistemas de IA futuros lidarão perfeitamente com:
+A interação apenas por texto já está se tornando a exceção. Os principais sistemas de IA hoje trabalham com:
 
-- **Imagens e vídeo** - Entendendo e gerando conteúdo visual
+- **Imagens e vídeo** - Compreensão e geração de conteúdo visual
 - **Áudio e voz** - Interação por fala natural
 - **Documentos e arquivos** - Processamento direto de materiais complexos
-- **Interação com mundo real** - Robótica e sistemas físicos
+- **Interação com o mundo real** - Robótica e sistemas físicos, ainda em estágio inicial
 
-Habilidades de prompting se estenderão a guiar percepção e ação física de IA.
+As habilidades de prompting passarão a orientar também a percepção e a ação física da IA.
 
 ## O Futuro Agêntico
 
-A mudança mais significativa em IA é a ascensão de **agentes**—sistemas de IA que não apenas respondem a prompts mas ativamente perseguem objetivos, tomam decisões e agem no mundo.
+A mudança mais significativa na IA é a ascensão dos **agentes**: sistemas de IA que não apenas respondem a prompts, mas perseguem ativamente objetivos, tomam decisões e agem no mundo.
+
+Os capítulos anteriores mostraram como os agentes são construídos, das [skills](/book/25-agents-and-skills) aos [harnesses](/book/26-the-harnesses). Aqui damos um passo atrás para observar a forma do que está por vir.
 
 ### O Que São Agentes de IA?
 
 Um agente de IA é um sistema que:
 
-- **Percebe** seu ambiente através de inputs (texto, imagens, dados, APIs)
+- **Percebe** seu ambiente por meio de entradas (texto, imagens, dados, APIs)
 - **Raciocina** sobre o que fazer usando um LLM como seu "cérebro"
 - **Age** chamando ferramentas, escrevendo código ou interagindo com sistemas
-- **Aprende** de feedback e ajusta sua abordagem
+- **Aprende** com o feedback e ajusta sua abordagem
 
 <Callout type="info" title="De Chatbots a Agentes">
-Chatbots tradicionais esperam input e respondem. Agentes tomam iniciativa—planejam tarefas multi-passo, usam ferramentas autonomamente, recuperam de erros e persistem até objetivos serem alcançados.
+Chatbots tradicionais esperam uma entrada e respondem. Agentes tomam a iniciativa: planejam tarefas de várias etapas, usam ferramentas de forma autônoma, se recuperam de erros e persistem até alcançar seus objetivos.
 </Callout>
 
 ### O Papel dos Prompts em Agentes
 
-Em um mundo agêntico, prompts se tornam ainda mais críticos—mas servem propósitos diferentes:
+Em um mundo agêntico, os prompts se tornam ainda mais importantes, mas cumprem funções diferentes:
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
   <div className="border rounded-lg bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900 p-4">
     <p className="text-sm font-semibold text-blue-700 dark:text-blue-400 m-0!">Prompts de Sistema</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Definem a identidade, capacidades, restrições e diretrizes comportamentais do agente. Estas são a "constituição" do agente.</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Definem a identidade, capacidades, restrições e diretrizes comportamentais do agente. Eles são a "constituição" do agente.</p>
   </div>
   <div className="border rounded-lg bg-purple-50/50 dark:bg-purple-950/20 border-purple-200 dark:border-purple-900 p-4">
     <p className="text-sm font-semibold text-purple-700 dark:text-purple-400 m-0!">Prompts de Planejamento</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Guiam como agentes quebram objetivos complexos em passos acionáveis. Críticos para raciocínio multi-passo.</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Orientam como os agentes dividem objetivos complexos em passos concretos. Essenciais para o raciocínio em várias etapas.</p>
   </div>
   <div className="border rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900 p-4">
     <p className="text-sm font-semibold text-amber-700 dark:text-amber-400 m-0!">Prompts de Uso de Ferramentas</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Descrevem ferramentas disponíveis e quando/como usá-las. Agentes devem entender suas capacidades.</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Descrevem as ferramentas disponíveis e quando/como usá-las. Agentes devem entender suas capacidades.</p>
   </div>
   <div className="border rounded-lg bg-green-50/50 dark:bg-green-950/20 border-green-200 dark:border-green-900 p-4">
     <p className="text-sm font-semibold text-green-700 dark:text-green-400 m-0!">Prompts de Reflexão</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Permitem agentes avaliar suas próprias saídas, capturar erros e melhorar iterativamente.</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Permitem que os agentes avaliem suas próprias saídas, identifiquem erros e melhorem de forma iterativa.</p>
   </div>
 </div>
 
@@ -113,14 +115,14 @@ O agente alterna entre raciocinar sobre o que fazer e tomar ações:
   </div>
 </div>
 
-**Planejar-e-Executar**
+**Planejar e Executar**
 
-O agente cria um plano completo primeiro, depois executa passos:
+O agente primeiro cria um plano completo e depois executa os passos:
 
 <div className="my-6 flex flex-col items-center gap-2 p-6 bg-muted/30 rounded-lg">
   <div className="px-6 py-3 bg-blue-100 dark:bg-blue-900/50 border border-blue-200 dark:border-blue-800 rounded-lg text-center">
     <p className="text-sm font-medium text-blue-700 dark:text-blue-300 m-0!">Criar Plano</p>
-    <p className="text-xs text-blue-600 dark:text-blue-400 m-0!">Quebrar objetivo em passos</p>
+    <p className="text-xs text-blue-600 dark:text-blue-400 m-0!">Dividir o objetivo em passos</p>
   </div>
   <div className="text-blue-400 dark:text-blue-500 text-lg">↓</div>
   <div className="flex items-center gap-3">
@@ -141,7 +143,7 @@ O agente cria um plano completo primeiro, depois executa passos:
   <div className="text-green-400 dark:text-green-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-amber-100 dark:bg-amber-900/50 border border-amber-200 dark:border-amber-800 rounded-lg text-center">
     <p className="text-sm font-medium text-amber-700 dark:text-amber-300 m-0!">Revisar se Necessário</p>
-    <p className="text-xs text-amber-600 dark:text-amber-400 m-0!">Adaptar plano baseado em resultados</p>
+    <p className="text-xs text-amber-600 dark:text-amber-400 m-0!">Adaptar o plano com base nos resultados</p>
   </div>
 </div>
 
@@ -152,7 +154,7 @@ Ao projetar prompts para sistemas de agentes, considere:
 <TryIt compact prompt={`Você é um agente de pesquisa autônomo. Seu objetivo é \${objetivo:encontrar as últimas estatísticas sobre adoção de energia renovável}.
 
 **Suas capacidades:**
-- Pesquisar na web por informação
+- Pesquisar informações na web
 - Ler e analisar documentos
 - Fazer anotações e sintetizar descobertas
 - Fazer perguntas esclarecedoras se necessário
@@ -160,28 +162,28 @@ Ao projetar prompts para sistemas de agentes, considere:
 **Sua abordagem:**
 1. Primeiro, planeje sua estratégia de pesquisa
 2. Execute buscas sistematicamente
-3. Avalie credibilidade das fontes
-4. Sintetize descobertas em um relatório coerente
+3. Avalie a credibilidade das fontes
+4. Sintetize as descobertas em um relatório coerente
 5. Cite todas as fontes
 
 **Restrições:**
-- Mantenha foco no objetivo
-- Reconheça incerteza
+- Mantenha o foco no objetivo
+- Reconheça a incerteza
 - Nunca fabrique informação
 - Pare e pergunte se estiver travado
 
-Comece delineando seu plano de pesquisa.`} />
+Comece esboçando seu plano de pesquisa.`} />
 
-### Sistemas Multi-Agente
+### Sistemas Multiagente
 
-O futuro envolve times de agentes especializados trabalhando juntos:
+O futuro envolve equipes de agentes especializados trabalhando juntos:
 
 <div className="my-6 p-6 bg-muted/30 rounded-lg">
   <div className="flex flex-col md:flex-row items-center justify-center gap-6">
     <div className="flex flex-col items-center gap-2">
       <div className="px-4 py-3 bg-blue-100 dark:bg-blue-900/50 border border-blue-200 dark:border-blue-800 rounded-lg text-center">
         <p className="text-sm font-medium text-blue-700 dark:text-blue-300 m-0!">Coordenador</p>
-        <p className="text-xs text-blue-600 dark:text-blue-400 m-0!">Gerencia workflow</p>
+        <p className="text-xs text-blue-600 dark:text-blue-400 m-0!">Gerencia o fluxo de trabalho</p>
       </div>
     </div>
     <div className="hidden md:block text-slate-400 text-2xl">⟷</div>
@@ -203,23 +205,23 @@ O futuro envolve times de agentes especializados trabalhando juntos:
   </div>
 </div>
 
-Cada agente tem seu próprio prompt de sistema definindo seu papel, e eles se comunicam através de mensagens estruturadas. O trabalho do engenheiro de prompt se torna **projetar o time**—definindo papéis, protocolos de comunicação e estratégias de coordenação.
+Cada agente tem seu próprio prompt de sistema, que define seu papel, e eles se comunicam através de mensagens estruturadas. O trabalho do engenheiro de prompt se torna **projetar a equipe**: definir papéis, protocolos de comunicação e estratégias de coordenação.
 
-Parte desse futuro já chegou. O capítulo sobre [bots sempre ativos](/book/28-persistent-bots) olha mais de perto as equipes de bots na seção sobre papéis e passagens de bastão: por que passagens explícitas e com rótulo são mais fáceis de revisar e de confiar do que um enxame que se organiza sozinho, e como decidir o que cada membro passa ao seguinte.
+Parte desse futuro já chegou. O capítulo sobre [bots sempre ativos](/book/28-persistent-bots) olha mais de perto as equipes de bots na seção sobre papéis e passagens de bastão: por que passagens explícitas e com rótulo são mais fáceis de revisar e mais confiáveis do que um enxame que se organiza sozinho, e como decidir o que cada membro passa ao seguinte.
 
 <Callout type="tip" title="O Engenheiro de Prompt como Arquiteto">
-Em um futuro agêntico, engenheiros de prompt se tornam arquitetos de sistemas. Você não está apenas escrevendo instruções—está projetando sistemas autônomos que podem raciocinar, planejar e agir. As habilidades que você aprendeu neste livro são a fundação para esta nova disciplina.
+Em um futuro agêntico, engenheiros de prompt se tornam arquitetos de sistemas. Você não está apenas escrevendo instruções: está projetando sistemas autônomos que podem raciocinar, planejar e agir. As habilidades que você aprendeu neste livro são a base para esta nova disciplina.
 </Callout>
 
 ## Padrões Emergentes
 
 ### Orquestração de Prompts
 
-Prompts únicos estão dando lugar a **sistemas orquestrados**:
+Prompts isolados estão dando lugar a **sistemas orquestrados**:
 
 <div className="my-6 flex flex-col items-center gap-2 p-6 bg-muted/30 rounded-lg">
   <div className="px-6 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-center">
-    <p className="text-sm font-medium text-slate-700 dark:text-slate-300 m-0!">Requisição do Usuário</p>
+    <p className="text-sm font-medium text-slate-700 dark:text-slate-300 m-0!">Pedido do Usuário</p>
   </div>
   <div className="text-slate-400 dark:text-slate-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-blue-100 dark:bg-blue-900/50 border border-blue-200 dark:border-blue-800 rounded-lg text-center">
@@ -247,16 +249,16 @@ Prompts únicos estão dando lugar a **sistemas orquestrados**:
   </div>
 </div>
 
-Praticantes futuros projetarão *sistemas* de prompt em vez de prompts individuais.
+Os profissionais do futuro projetarão *sistemas* de prompts em vez de prompts individuais.
 
-### Prompts Auto-Aprimorantes
+### Prompts que se Aprimoram Sozinhos
 
-Sistemas de IA estão começando a:
+Os sistemas de IA estão começando a:
 
 - **Otimizar seus próprios prompts** - Meta-aprendizado para melhores instruções
-- **Aprender de feedback** - Adaptando baseado em resultados
-- **Gerar dados de treinamento** - Criando exemplos para fine-tuning
-- **Avaliar a si mesmos** - Construindo avaliação de qualidade
+- **Aprender com o feedback** - Adaptar-se com base nos resultados
+- **Gerar dados de treinamento** - Criar exemplos para fine-tuning
+- **Avaliar a si mesmos** - Incorporar a avaliação de qualidade
 
 <TryIt compact prompt={`Analise este prompt e sugira melhorias:
 
@@ -276,20 +278,20 @@ A linha entre prompting e programação está se confundindo:
 
 - **Prompts como código** - Versionados, testados, implantados
 - **LLMs como interpretadores** - Linguagem natural como instruções executáveis
-- **Sistemas híbridos** - Combinando código tradicional com raciocínio de IA
-- **Desenvolvimento assistido por IA** - Modelos que escrevem e debugam código
+- **Sistemas híbridos** - Combinar código tradicional com o raciocínio da IA
+- **Desenvolvimento assistido por IA** - Modelos que escrevem e depuram código
 
-Entender prompting cada vez mais significa entender desenvolvimento de software.
+Entender prompting significa, cada vez mais, entender desenvolvimento de software.
 
 ## Habilidades para o Futuro
 
 ### O Que Permanecerá Valioso
 
-Certas habilidades permanecerão essenciais independentemente de como IA evolui:
+Certas habilidades permanecerão essenciais independentemente de como a IA evoluir:
 
 1. **Pensamento claro** - Saber o que você realmente quer
-2. **Expertise de domínio** - Entender o espaço do problema
-3. **Avaliação crítica** - Avaliar qualidade da saída de IA
+2. **Conhecimento da área** - Entender o contexto do problema
+3. **Avaliação crítica** - Avaliar a qualidade das respostas da IA
 4. **Julgamento ético** - Saber o que *deveria* ser feito
 5. **Refinamento iterativo** - Mentalidade de melhoria contínua
 
@@ -315,7 +317,7 @@ Outros aspectos mudarão significativamente:
         <td className="py-3 px-4 text-primary font-medium">Ajuste automatizado de prompts</td>
       </tr>
       <tr className="border-b border-border/50">
-        <td className="py-3 px-4">Expertise em modelo único</td>
+        <td className="py-3 px-4">Especialização em um único modelo</td>
         <td className="py-3 px-4 text-primary font-medium">Orquestração multi-modelo</td>
       </tr>
       <tr className="border-b border-border/50">
@@ -324,32 +326,32 @@ Outros aspectos mudarão significativamente:
       </tr>
       <tr>
         <td className="py-3 px-4">Produtividade individual</td>
-        <td className="py-3 px-4 text-primary font-medium">Colaboração Time-IA</td>
+        <td className="py-3 px-4 text-primary font-medium">Colaboração entre equipes e IA</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-### Mantendo-se Atualizado
+### Como se Manter Atualizado
 
 Para manter suas habilidades relevantes:
 
-- **Experimente continuamente** - Teste novos modelos e features conforme são lançados
-- **Acompanhe pesquisa** - Fique ciente de desenvolvimentos acadêmicos
+- **Experimente continuamente** - Teste novos modelos e recursos à medida que são lançados
+- **Acompanhe a pesquisa** - Fique por dentro dos avanços acadêmicos
 - **Participe de comunidades** - Aprenda com outros praticantes
 - **Construa projetos** - Aplique habilidades a problemas reais
-- **Ensine outros** - Solidifique entendimento explicando
+- **Ensine outras pessoas** - Consolide seu entendimento explicando
 
 ## O Elemento Humano
 
 ### IA como Amplificador
 
-No seu melhor, IA amplifica capacidade humana em vez de substituí-la:
+Na melhor das hipóteses, a IA amplia a capacidade humana em vez de substituí-la:
 
-- **Especialistas se tornam mais especialistas** - IA lida com trabalho rotineiro, humanos focam em insight
-- **Criatividade expande** - Mais ideias exploradas, mais possibilidades testadas
-- **Acesso democratiza** - Capacidades que antes exigiam especialistas se tornam disponíveis para todos
-- **Colaboração aprofunda** - Times humano-IA excedem qualquer um sozinho
+- **Especialistas se tornam mais especialistas** - A IA cuida do trabalho rotineiro e as pessoas se concentram na compreensão profunda
+- **A criatividade se expande** - Mais ideias exploradas, mais possibilidades testadas
+- **O acesso se democratiza** - Capacidades que antes exigiam especialistas se tornam disponíveis para todos
+- **A colaboração se aprofunda** - Equipes de humanos e IA superam cada um deles sozinho
 
 ### O Humano Insubstituível
 
@@ -357,12 +359,12 @@ Certas qualidades permanecem distintamente humanas:
 
 - **Experiência original** - Viver no mundo, ter emoções e relacionamentos
 - **Valores e ética** - Decidir o que importa e o que é certo
-- **Responsabilidade** - Assumir responsabilidade por resultados
+- **Responsabilidade** - Responder pelos resultados
 - **Criação de significado** - Entender *por que* algo importa
-- **Criatividade genuína** - Verdadeira novidade nascida de perspectiva única
+- **Criatividade genuína** - Verdadeira novidade nascida de uma perspectiva única
 
 <Callout type="tip" title="Seu Valor Único">
-Conforme IA lida com mais tarefas cognitivas rotineiras, seu valor único reside em julgamento, criatividade, expertise de domínio e as conexões humanas que IA não pode replicar. Invista no que te torna insubstituível.
+À medida que a IA assume mais tarefas cognitivas rotineiras, seu valor único está no julgamento, na criatividade, no conhecimento da área e nas conexões humanas que a IA não consegue replicar. Invista no que te torna insubstituível.
 </Callout>
 
 ## Reflexões Finais
@@ -371,17 +373,18 @@ Conforme IA lida com mais tarefas cognitivas rotineiras, seu valor único reside
 
 Ao longo deste livro, exploramos:
 
-- **Fundamentos** - Como modelos de IA funcionam e o que torna prompts eficazes
-- **Técnicas** - Prompting baseado em papéis, chain-of-thought, few-shot learning, e mais
-- **Estratégias avançadas** - Prompts de sistema, encadeamento de prompts, interação multimodal
-- **Melhores práticas** - Evitando armadilhas, considerações éticas, otimização
+- **Fundamentos** - Como os modelos de IA funcionam e o que torna prompts eficazes
+- **Técnicas** - Prompting baseado em papéis, chain-of-thought, few-shot learning e mais
+- **Estratégias avançadas** - Prompts de sistema, encadeamento de prompts, interação multimodal, engenharia de contexto e de loop
+- **Os agentes e suas ferramentas** - Skills, ferramentas e MCP, harnesses e bots sempre ativos
+- **Melhores práticas** - Evitar armadilhas, considerações éticas, otimização
 - **Aplicações** - Escrita, programação, educação, negócios, criatividade, pesquisa
 
 Estas técnicas compartilham fios comuns:
 
-1. **Seja claro e específico** - Saiba o que quer e comunique precisamente
-2. **Forneça contexto** - Dê à IA a informação que precisa
-3. **Estruture suas requisições** - Organização melhora saídas
+1. **Seja claro e específico** - Saiba o que quer e comunique isso com precisão
+2. **Forneça contexto** - Dê à IA as informações de que ela precisa
+3. **Estruture seus pedidos** - A organização melhora as saídas
 4. **Itere e refine** - Primeiras tentativas são pontos de partida, não de chegada
 5. **Avalie criticamente** - Saída de IA requer julgamento humano
 
@@ -392,33 +395,33 @@ Prompting é tanto **arte quanto ciência**:
 - **Ciência**: Hipóteses testáveis, resultados mensuráveis, técnicas reproduzíveis
 - **Arte**: Intuição, criatividade, saber quando quebrar as regras
 
-Os melhores praticantes combinam metodologia rigorosa com experimentação criativa. Testam sistematicamente mas também confiam em seus instintos. Seguem melhores práticas mas sabem quando desviar.
+Os melhores praticantes combinam metodologia rigorosa com experimentação criativa. Testam de forma sistemática, mas também confiam em seus instintos. Seguem as melhores práticas, mas sabem quando se afastar delas.
 
 ### Um Chamado para Criar
 
-Este livro te deu ferramentas. O que você constrói com elas depende de você.
+Este livro te deu ferramentas. O que você vai construir com elas depende de você.
 
 - **Resolva problemas** que importam para você e outros
 - **Crie coisas** que não existiam antes
 - **Ajude pessoas** a fazer coisas que não conseguiriam sozinhas
-- **Empurre limites** do que é possível
+- **Amplie os limites** do que é possível
 - **Mantenha curiosidade** conforme o campo evolui
 
-A era da IA está apenas começando. As aplicações mais importantes ainda não foram inventadas. As técnicas mais poderosas ainda não foram descobertas. O futuro está sendo escrito agora—por pessoas como você, um prompt de cada vez.
+A era da IA está apenas começando. As aplicações mais importantes ainda não foram inventadas. As técnicas mais poderosas ainda não foram descobertas. O futuro está sendo escrito agora, por pessoas como você, um prompt de cada vez.
 
-## Olhando para Frente
+## Próximos Passos
 
 <TryIt compact prompt={`Acabei de terminar de ler "O Livro Interativo de Prompting" e quero desenvolver um plano de prática pessoal.
 
-Meu background: \${background:descreva seu nível de experiência e caso de uso principal}
+Meu perfil: \${background:descreva seu nível de experiência e caso de uso principal}
 Meus objetivos: \${objetivos:o que você quer realizar com IA?}
 Tempo disponível: \${tempo:quanto tempo pode dedicar semanalmente?}
 
 Crie um plano de prática de 30 dias que:
 1. Construa habilidades progressivamente
 2. Inclua exercícios específicos
-3. Aplique ao meu trabalho real
-4. Meça melhoria
+3. Se aplique ao meu trabalho real
+4. Meça a evolução
 
 Inclua: Marcos, recursos e critérios de sucesso`} />
 
@@ -429,19 +432,19 @@ Visite [prompts.chat](https://prompts.chat) para prompts da comunidade, novas t�
 ## Resumo
 
 <Callout type="info" title="Pontos-Chave">
-IA continuará evoluindo rapidamente, mas habilidades centrais de comunicação clara, pensamento crítico e refinamento iterativo permanecem valiosas. Foque no que te torna insubstituível: julgamento, criatividade, ética e conexão humana genuína. O futuro do prompting é colaborativo, multimodal e integrado em sistemas maiores. Mantenha curiosidade, continue experimentando e construa coisas que importam.
+A IA continuará evoluindo rapidamente, mas as habilidades centrais de comunicação clara, pensamento crítico e refinamento iterativo permanecem valiosas. Foque no que te torna insubstituível: julgamento, criatividade, ética e conexão humana genuína. O futuro do prompting é colaborativo, multimodal e integrado em sistemas maiores. Mantenha a curiosidade, continue experimentando e construa coisas que importam.
 </Callout>
 
 <Quiz 
-  question="Qual é a habilidade mais importante a desenvolver conforme IA continua evoluindo?"
+  question="Qual é a habilidade mais importante a desenvolver à medida que a IA continua evoluindo?"
   options={[
-    "Memorizar templates de prompt específicos",
+    "Memorizar modelos de prompt específicos",
     "Aprender a sintaxe específica de cada novo modelo",
-    "Pensamento claro e avaliação crítica de saída de IA",
-    "Evitar IA inteiramente para preservar habilidades humanas"
+    "Pensamento claro e avaliação crítica das respostas da IA",
+    "Evitar a IA completamente para preservar habilidades humanas"
   ]}
   correctIndex={2}
-  explanation="Enquanto técnicas específicas mudam, a habilidade de pensar claramente sobre o que você quer, comunicar efetivamente e avaliar criticamente saída de IA permanece valiosa independentemente de como IA evolui. Estas meta-habilidades transferem entre modelos e aplicações."
+  explanation="Embora as técnicas específicas mudem, a capacidade de pensar com clareza sobre o que você quer, comunicar isso de forma eficaz e avaliar criticamente as respostas da IA continua valiosa, independentemente de como a IA evoluir. Essas meta-habilidades se transferem entre modelos e aplicações."
 />
 
 Obrigado por ler *O Livro Interativo de Prompting*. Agora vá criar algo incrível.

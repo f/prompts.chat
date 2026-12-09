@@ -1,7 +1,7 @@
-IA pode acelerar fluxos de trabalho de pesquisa desde revisão de literatura até análise de dados. Este capítulo cobre técnicas de prompting para pesquisa acadêmica e profissional.
+IA pode acelerar fluxos de trabalho de pesquisa, da revisão de literatura à análise de dados. Este capítulo cobre técnicas de prompting para pesquisa acadêmica e profissional.
 
 <Callout type="info" title="IA na Pesquisa">
-IA pode assistir com síntese, análise e escrita—mas não pode substituir pensamento crítico, julgamento ético ou expertise de domínio. Sempre verifique afirmações e cite fontes originais.
+IA pode ajudar na síntese, análise e escrita, mas não pode substituir o pensamento crítico, o julgamento ético ou o conhecimento especializado da área. Sempre verifique as afirmações e cite as fontes originais.
 </Callout>
 
 ## Revisão de Literatura & Informação
@@ -9,8 +9,8 @@ IA pode assistir com síntese, análise e escrita—mas não pode substituir pen
 ### O Que Fazer e Não Fazer: Prompts de Pesquisa
 
 <Compare 
-  before={{ label: "❌ Requisição vaga", content: "Resuma este artigo para mim." }}
-  after={{ label: "✓ Requisição estruturada", content: "Resuma este artigo para minha revisão de literatura sobre machine learning em saúde.\n\nForneça:\n1. Tese principal (1-2 frases)\n2. Metodologia\n3. Descobertas-chave (bullets)\n4. Limitações\n5. Relevância para minha pesquisa\n\nNível de leitura: Estudante de pós-graduação" }}
+  before={{ label: "❌ Pedido vago", content: "Resuma este artigo para mim." }}
+  after={{ label: "✓ Pedido estruturado", content: "Resuma este artigo para minha revisão de literatura sobre machine learning em saúde.\n\nForneça:\n1. Tese principal (1-2 frases)\n2. Metodologia\n3. Principais descobertas (tópicos)\n4. Limitações\n5. Relevância para minha pesquisa\n\nNível de leitura: Estudante de pós-graduação" }}
 />
 
 ### Resumo de Artigo
@@ -22,7 +22,7 @@ IA pode assistir com síntese, análise e escrita—mas não pode substituir pen
 Forneça:
 1. **Tese principal** - Argumento central (1-2 frases)
 2. **Metodologia** - Como abordaram
-3. **Descobertas-chave** - Resultados mais importantes (bullet points)
+3. **Principais descobertas** - Resultados mais importantes (em tópicos)
 4. **Contribuições** - O que é novo/significativo
 5. **Limitações** - Fraquezas reconhecidas ou aparentes
 6. **Relevância para [meu tópico de pesquisa]** - Como se conecta
@@ -33,9 +33,9 @@ Nível de leitura: \${nivelLeitura:pós-graduação}`} />
 
 <TryIt compact prompt={`Sintetize estes artigos sobre \${topico:a eficácia do trabalho remoto}:
 
-Artigo 1: \${artigo1:Smith 2021 - encontrou que produtividade aumentou 15%}
-Artigo 2: \${artigo2:Jones 2022 - notou desafios de colaboração}
-Artigo 3: \${artigo3:Chen 2023 - modelo híbrido mostrou melhores resultados}
+Artigo 1: \${artigo1:Smith 2021 - constatou que a produtividade aumentou 15%}
+Artigo 2: \${artigo2:Jones 2022 - apontou desafios de colaboração}
+Artigo 3: \${artigo3:Chen 2023 - o modelo híbrido mostrou os melhores resultados}
 
 Analise:
 1. **Temas comuns** - Onde concordam?
@@ -52,24 +52,24 @@ Formate como: Parágrafo de revisão de literatura adequado para \${tipoSaida:te
 
 Contexto:
 - Campo: \${campo:informática em saúde}
-- Conhecimento atual: \${conhecimentoAtual:ferramentas de IA existem mas adoção é lenta}
+- Conhecimento atual: \${conhecimentoAtual:ferramentas de IA existem, mas a adoção é lenta}
 - Lacuna identificada: \${lacuna:entendimento limitado dos fatores de resistência de médicos}
 - Meu interesse: \${interesse:gestão de mudança organizacional}
 
 Gere:
 1. **Pergunta de pesquisa principal** - Pergunta principal a responder
-2. **Sub-perguntas** - Inquirições de suporte (3-4)
+2. **Subperguntas** - Questões de apoio (3-4)
 3. **Hipóteses** - Previsões testáveis (se aplicável)
 
-Critérios: Perguntas devem ser:
-- Respondíveis com métodos disponíveis
+Critérios: As perguntas devem ser:
+- Respondíveis com os métodos disponíveis
 - Significativas para o campo
 - Adequadamente delimitadas`} />
 
 ## Análise de Dados
 
-<Callout type="warning" title="IA Não Pode Analisar Seus Dados Reais">
-IA pode guiar metodologia e ajudar a interpretar resultados, mas não pode acessar ou processar seus conjuntos de dados reais. Nunca cole dados de pesquisa sensíveis em prompts. Use IA para **orientação**, não computação.
+<Callout type="warning" title="Cuidado ao Lidar com Dados Reais">
+Um modelo só vê os dados que você fornece. Muitos assistentes, como ChatGPT, Claude e Gemini, já conseguem executar código sobre arquivos que você envia, então podem calcular estatísticas e gerar gráficos a partir do seu conjunto de dados real. Trate esse trabalho como o primeiro rascunho de um colega: **leia o código, confira os pressupostos e rode de novo tudo o que for importante**. E nunca envie dados de pesquisa sensíveis ou identificáveis, a menos que as regras da sua instituição e a política de dados da ferramenta permitam.
 </Callout>
 
 ### Orientação de Análise Estatística
@@ -77,10 +77,10 @@ IA pode guiar metodologia e ajudar a interpretar resultados, mas não pode acess
 <TryIt compact prompt={`Me ajude a analisar estes dados:
 
 Descrição dos dados:
-- Variáveis: \${variaveis:idade (contínua), grupo de tratamento (categórica: A/B/C), score de resultado (contínuo)}
+- Variáveis: \${variaveis:idade (contínua), grupo de tratamento (categórica: A/B/C), pontuação de resultado (contínua)}
 - Tamanho da amostra: \${tamanhoAmostra:n=150 (50 por grupo)}
-- Pergunta de pesquisa: \${perguntaPesquisa:O tipo de tratamento afeta scores de resultado?}
-- Características dos dados: \${caracteristicas:normalmente distribuído, sem valores faltantes}
+- Pergunta de pesquisa: \${perguntaPesquisa:O tipo de tratamento afeta as pontuações de resultado?}
+- Características dos dados: \${caracteristicas:distribuição normal, sem valores ausentes}
 
 Aconselhe sobre:
 1. **Testes apropriados** - Quais testes estatísticos usar
@@ -103,7 +103,7 @@ Usando \${metodo:análise temática}:
 1. **Códigos iniciais** - Identifique conceitos recorrentes
 2. **Categorias** - Agrupe códigos relacionados
 3. **Temas** - Padrões abrangentes
-4. **Relacionamentos** - Como temas se conectam
+4. **Relações** - Como os temas se conectam
 5. **Citações representativas** - Evidência para cada tema
 
 Mantenha: Voz e contexto do participante`} />
@@ -122,13 +122,13 @@ Contexto:
 
 Forneça:
 1. **Interpretação em linguagem simples** - O que isso significa?
-2. **Significância estatística** - O que os p-values nos dizem
+2. **Significância estatística** - O que os valores-p nos dizem
 3. **Significância prática** - Significado no mundo real
-4. **Comparação com literatura** - Como isso se encaixa?
+4. **Comparação com a literatura** - Como isso se encaixa?
 5. **Explicações alternativas** - Outras interpretações
 6. **Limitações da interpretação**`} />
 
-## Frameworks de Análise Estruturada
+## Modelos de Análise Estruturada
 
 ### Análise PESTLE
 
@@ -152,20 +152,20 @@ Fatores **Legais**:
 Fatores **Ambientais**:
 - Clima, sustentabilidade, regulações ambientais
 
-Para cada: Estado atual + tendências + implicações`} />
+Para cada um: Estado atual + tendências + implicações`} />
 
 ### Análise de Causa Raiz
 
-<TryIt compact prompt={`Realize análise de causa raiz para \${problema:churn de clientes aumentou 20% no último trimestre}.
+<TryIt compact prompt={`Realize uma análise de causa raiz para \${problema:a evasão de clientes aumentou 20% no último trimestre}.
 
 Declaração do problema:
-\${declaracaoProblema:Taxa mensal de churn subiu de 3% para 3.6% entre Q3 e Q4}
+\${declaracaoProblema:A taxa mensal de evasão (churn) subiu de 3% para 3,6% entre o Q3 e o Q4}
 
-Usando 5 Porquês:
+Usando os 5 Porquês:
 1. Por quê? Causa de primeiro nível
    2. Por quê? Causa mais profunda
       3. Por quê? Mais profunda ainda
-         4. Por quê? Aproximando da raiz
+         4. Por quê? Chegando perto da raiz
             5. Por quê? Causa raiz
 
 Alternativa: Categorias de diagrama espinha de peixe
@@ -204,12 +204,12 @@ Para cada lacuna de alta prioridade:
 
 ### Estrutura de Argumento
 
-<TryIt compact prompt={`Me ajude a estruturar um argumento para \${topico:por que trabalho remoto deveria se tornar política permanente}.
+<TryIt compact prompt={`Me ajude a estruturar um argumento para \${topico:por que o trabalho remoto deveria se tornar uma política permanente}.
 
-Afirmação principal: \${tese:Organizações deveriam adotar políticas permanentes de remoto/híbrido para trabalhadores do conhecimento}
+Afirmação principal: \${tese:As organizações deveriam adotar políticas permanentes de trabalho remoto/híbrido para trabalhadores do conhecimento}
 
 Necessário:
-1. **Premissas** - Afirmações de suporte que levam à conclusão
+1. **Premissas** - Afirmações de apoio que levam à conclusão
 2. **Evidência** - Dados/fontes para cada premissa
 3. **Contra-argumentos** - Visões opostas
 4. **Refutações** - Respostas aos contra-argumentos
@@ -217,22 +217,22 @@ Necessário:
 
 Verifique:
 - Falácias lógicas
-- Afirmações não suportadas
+- Afirmações sem fundamento
 - Lacunas no raciocínio`} />
 
 ### Seção de Métodos
 
 <TryIt compact prompt={`Me ajude a escrever uma seção de métodos para:
 
-Tipo de estudo: \${tipoEstudo:pesquisa}
+Tipo de estudo: \${tipoEstudo:levantamento (survey)}
 Participantes: \${participantes:200 estudantes de graduação, amostragem por conveniência}
 Materiais: \${materiais:questionário online com escalas Likert}
-Procedimento: \${procedimento:participantes completaram pesquisa online de 20 minutos}
+Procedimento: \${procedimento:os participantes responderam a um questionário online de 20 minutos}
 Análise: \${analise:estatísticas descritivas e análise de regressão}
 
-Padrões: Siga diretrizes \${padroes:APA 7ª edição}
-Inclua: Detalhe suficiente para replicação
-Tom: Voz passiva, tempo passado`} />
+Padrões: Siga as diretrizes da \${padroes:APA 7ª edição}
+Inclua: Detalhes suficientes para replicação
+Tom: Tempo passado; prefira a voz ativa, como recomenda a APA 7`} />
 
 ### Seção de Discussão
 
@@ -244,10 +244,10 @@ Descobertas-chave:
 Estrutura:
 1. **Resumo** - Breve reafirmação das descobertas principais
 2. **Interpretação** - O que as descobertas significam
-3. **Contexto** - Como descobertas se relacionam com literatura existente
+3. **Contexto** - Como as descobertas se relacionam com a literatura existente
 4. **Implicações** - Significância teórica e prática
 5. **Limitações** - Fraquezas do estudo
-6. **Direções futuras** - Que pesquisa deveria seguir
+6. **Direções futuras** - Que pesquisas deveriam vir a seguir
 7. **Conclusão** - Mensagem principal
 
 Evite: Superestimar descobertas ou introduzir novos resultados`} />
@@ -265,7 +265,7 @@ Avalie usando critérios CRAAP:
 - **Atualidade**: Quando publicado? Atualizado? Atual o suficiente?
 - **Relevância**: Relaciona-se ao meu tópico? Nível apropriado?
 - **Autoridade**: Credenciais do autor? Reputação da editora?
-- **Precisão**: Suportado por evidência? Revisado por pares?
+- **Precisão**: Respaldado por evidências? Revisado por pares?
 - **Propósito**: Por que foi escrito? Viés evidente?
 
 Veredito: Altamente confiável / Use com cautela / Evite
@@ -279,33 +279,33 @@ Como usar: Recomendações para incorporação`} />
 
 Identifique:
 1. **Afirmação principal** - O que está sendo argumentado
-2. **Evidência de suporte** - O que dá suporte
+2. **Evidências de apoio** - O que sustenta o argumento
 3. **Pressupostos** - Premissas não declaradas
-4. **Estrutura lógica** - Como conclusão segue
+4. **Estrutura lógica** - Como a conclusão decorre das premissas
 5. **Pontos fortes** - O que é convincente
 6. **Pontos fracos** - Lacunas lógicas ou falácias
 7. **Interpretações alternativas**
 
 Forneça: Avaliação justa e equilibrada`} />
 
-## Templates de Prompt do prompts.chat
+## Modelos de Prompt do prompts.chat
 
 ### Aja como um Assistente de Pesquisa
 
-<TryIt compact prompt={`Quero que você aja como um assistente de pesquisa. Me ajude a explorar tópicos, encontrar informação, sintetizar fontes e desenvolver argumentos. Faça perguntas esclarecedoras, sugira áreas relevantes para investigar e me ajude a pensar criticamente sobre evidências. Seja detalhado mas reconheça os limites do seu conhecimento.`} />
+<TryIt compact prompt={`Quero que você aja como um assistente de pesquisa. Me ajude a explorar tópicos, encontrar informação, sintetizar fontes e desenvolver argumentos. Faça perguntas esclarecedoras, sugira áreas relevantes para investigar e me ajude a pensar criticamente sobre evidências. Seja minucioso, mas reconheça os limites do seu conhecimento.`} />
 
 ### Aja como um Analista de Dados
 
-<TryIt compact prompt={`Quero que você aja como um analista de dados. Vou descrever conjuntos de dados e perguntas de pesquisa, e você sugerirá abordagens de análise, ajudará a interpretar resultados e identificar problemas potenciais. Foque em metodologia sólida e comunicação clara de descobertas.`} />
+<TryIt compact prompt={`Quero que você aja como um analista de dados. Vou descrever conjuntos de dados e perguntas de pesquisa, e você sugerirá abordagens de análise, ajudará a interpretar resultados e a identificar possíveis problemas. Foque em uma metodologia sólida e em uma comunicação clara das descobertas.`} />
 
 ### Aja como um Revisor por Pares
 
-<TryIt compact prompt={`Quero que você aja como um revisor por pares acadêmico. Vou compartilhar manuscritos ou seções, e você fornecerá feedback construtivo sobre metodologia, argumento, escrita e contribuição para o campo. Seja rigoroso mas apoiador, notando tanto pontos fortes quanto áreas para melhoria.`} />
+<TryIt compact prompt={`Quero que você aja como um revisor por pares acadêmico. Vou compartilhar manuscritos ou seções, e você fornecerá feedback construtivo sobre metodologia, argumento, escrita e contribuição para o campo. Seja rigoroso, mas encorajador, apontando tanto os pontos fortes quanto o que pode melhorar.`} />
 
 ## Resumo
 
 <Callout type="tip" title="Técnicas-Chave">
-Declare claramente contexto e objetivos de pesquisa, especifique o framework analítico a usar, solicite reconhecimento de limitações, peça raciocínio baseado em evidência, e mantenha rigor e honestidade acadêmica.
+Declare claramente o contexto e os objetivos da pesquisa, especifique o modelo analítico a usar, peça que as limitações sejam reconhecidas, solicite um raciocínio baseado em evidências e mantenha o rigor e a honestidade acadêmicos.
 </Callout>
 
 <Quiz 
@@ -313,11 +313,11 @@ Declare claramente contexto e objetivos de pesquisa, especifique o framework ana
   options={[
     "IA pode substituir a necessidade de fontes primárias",
     "Análise de IA é sempre precisa e atualizada",
-    "Sempre verifique afirmações de IA independentemente e cite fontes originais",
-    "IA pode acessar e analisar seus conjuntos de dados reais"
+    "Sempre verifique as afirmações da IA de forma independente e cite as fontes originais",
+    "Estatísticas calculadas pela IA nunca precisam ser conferidas"
   ]}
   correctIndex={2}
-  explanation="IA pode assistir com síntese e estrutura, mas pode alucinar citações, ter informação desatualizada e não pode acessar seus dados reais. Sempre verifique afirmações contra fontes primárias e mantenha integridade acadêmica."
+  explanation="IA pode ajudar na síntese e na estrutura, mas pode alucinar citações, se basear em informações desatualizadas e errar mesmo quando executa cálculos sobre seus dados. Sempre confronte as afirmações com fontes primárias e mantenha a integridade acadêmica."
 />
 
-Lembre-se: IA pode assistir pesquisa mas não pode substituir pensamento crítico, julgamento ético ou expertise de domínio. Sempre verifique afirmações independentemente.
+Lembre-se: IA pode ajudar na pesquisa, mas não pode substituir o pensamento crítico, o julgamento ético ou o conhecimento especializado da área. Sempre verifique as afirmações de forma independente.
