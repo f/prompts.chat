@@ -6,7 +6,7 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import en from "../../../messages/en.json";
 import { IronbeeWidgetCard } from "@/components/widgets/ironbee-widget-card";
-import { IRONBEE_CARD, ironbeeUrl } from "@/lib/plugins/widgets/ironbee-links";
+import { IRONBEE_CARD, IRONBEE_WIKI_LINK, ironbeeCodeWikiUrl, ironbeeUrl } from "@/lib/plugins/widgets/ironbee-links";
 
 const VERIFICATION_URL =
   "https://ironbee.ai/?utm_source=prompts.chat&utm_medium=sponsored_card&utm_campaign=prompts_chat_widget&utm_content=verification";
@@ -118,5 +118,14 @@ describe("IronbeeWidgetCard", () => {
   it("tags each card's link with the site, the campaign and which card it is", () => {
     expect(ironbeeUrl(IRONBEE_CARD.VERIFICATION)).toBe(VERIFICATION_URL);
     expect(ironbeeUrl(IRONBEE_CARD.CODE_REVIEW)).toBe(CODE_REVIEW_URL);
+  });
+
+  it("sends Code Wiki links to the repository's public wiki, tagged with where on the site they sit", () => {
+    for (const link of Object.values(IRONBEE_WIKI_LINK)) {
+      const { origin, pathname, searchParams } = new URL(ironbeeCodeWikiUrl(link));
+      expect(origin + pathname).toBe("https://console.ironbee.ai/share/code-wiki/e86a0383-d1e9-420d-8e8c-9a381618296e");
+      expect(searchParams.get("utm_source")).toBe("prompts.chat");
+      expect(searchParams.get("utm_content")).toBe(link);
+    }
   });
 });

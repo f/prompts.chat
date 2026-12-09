@@ -4,8 +4,9 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/seo";
 import { Server, Database, Key, Palette, Globe, Settings, Cpu } from "lucide-react";
-import DeepWikiIcon from "@/../public/deepwiki.svg";
 import Context7Icon from "@/../public/context7.svg";
+import { IRONBEE_WIKI_LINK, ironbeeCodeWikiUrl } from "@/lib/plugins/widgets/ironbee-links";
+import { IronbeeMark } from "@/components/layout/ironbee-mark";
 import {
   Table,
   TableBody,
@@ -56,28 +57,28 @@ export default async function SelfHostingPage() {
           <h2 className="text-xl font-bold">Using Documentation AI-Agents</h2>
           
           <div className="grid md:grid-cols-2 gap-6">
-            {/* DeepWiki */}
+            {/* IronBee Code Wiki */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold flex items-center gap-2">
-                <Image src={DeepWikiIcon} alt="" width={20} height={20} />
-                DeepWiki
+                <IronbeeMark className="h-5 w-5 text-foreground" />
+                IronBee Code Wiki
               </h3>
               <p className="text-muted-foreground">
                 <Link 
-                  href="https://deepwiki.com/f/prompts.chat" 
+                  href={ironbeeCodeWikiUrl(IRONBEE_WIKI_LINK.SELF_HOSTING_DOCS)}
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="underline hover:text-foreground"
                 >
-                  DeepWiki
+                  IronBee Code Wiki
                 </Link>
-                {" "}provides AI-powered documentation and insights for this repository.
+                {" "}is a guide to this repository that IronBee writes from its source code.
               </p>
               <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
-                <li>AI-generated documentation from source code</li>
-                <li>Interactive codebase exploration</li>
-                <li>Architecture diagrams and component relationships</li>
-                <li>Available as an MCP server</li>
+                <li>An overview, where to start, and the architecture</li>
+                <li>A page for each area of the code, from the web app to the npm package</li>
+                <li>Written from the source code at a named commit</li>
+                <li>Open to read, no account needed</li>
               </ul>
             </div>
 
