@@ -1,99 +1,101 @@
-Yapay zeka benzeri görülmemiş bir hızla gelişmeye devam ederken, promptlama sanatı ve bilimi de öyle. Bu son bölüm, ortaya çıkan trendleri, insan-yapay zeka işbirliğinin değişen manzarasını ve alan dönüşürken nasıl önde kalınacağını keşfediyor.
+Yapay zeka eşi görülmemiş bir hızla gelişmeyi sürdürdükçe, prompt yazmanın sanatı ve bilimi de onunla birlikte değişecek. Bu son bölümde yükselen eğilimlere, insanla yapay zeka arasındaki iş birliğinin değişen yüzüne ve alan dönüşürken nasıl bir adım önde kalabileceğinize bakıyoruz.
 
-<Callout type="info" title="Hareketli Hedef">
-Bu kitaptaki teknikler mevcut en iyi uygulamaları temsil eder, ancak yapay zeka yetenekleri hızla değişir. Net iletişim, yapılandırılmış düşünme ve iteratif iyileştirme ilkeleri, spesifik taktikler evrilse bile değerli kalacaktır.
+<Callout type="info" title="Hareketli Bir Hedef">
+Bu kitaptaki teknikler bugünün en iyi uygulamalarını yansıtıyor, ancak yapay zekanın yetenekleri hızla değişiyor. Belirli taktikler değişse bile net iletişim, yapılandırılmış düşünme ve adım adım iyileştirme ilkeleri değerini koruyacak.
 </Callout>
 
-## Değişen Manzara
+## Değişen Tablo
 
-### Promptlardan Konuşmalara
+### Promptlardan Sohbetlere
 
-Erken promptlama işlemseldı—tek girdi tek çıktı veriyordu. Modern yapay zeka etkileşimi giderek **konuşma ve işbirlikçi** oluyor:
+İlk dönemlerde prompt yazmak bir alışverişe benziyordu: tek bir girdi, tek bir çıktı. Bugünse yapay zekayla etkileşim giderek **sohbete ve iş birliğine dayalı** hale geliyor:
 
-- **Çoklu tur iyileştirme** - Değişimler boyunca anlayış oluşturma
-- **Kalıcı bağlam** - Etkileşimlerden hatırlayan ve öğrenen sistemler
-- **Ajantik iş akışları** - Planlayabilen, uygulayabilen ve otonom olarak iterasyon yapabilen yapay zeka
-- **Araç kullanımı** - Arama yapabilen, hesaplama yapabilen ve harici sistemlerle etkileşim kurabilen modeller
+- **Çok turlu iyileştirme** - Karşılıklı mesajlar boyunca ortak bir anlayış kurmak
+- **Kalıcı bağlam** - Etkileşimleri hatırlayan ve onlardan öğrenen sistemler
+- **Ajan tabanlı iş akışları** - Kendi başına plan yapıp uygulayabilen ve sonucu adım adım iyileştirebilen yapay zeka
+- **Araç kullanımı** - Arama yapabilen, hesap yapabilen ve dış sistemlerle etkileşime girebilen modeller
 
-<TryIt compact prompt={`\${task:teknik blog yazısı yazma} üzerinde birlikte çalışalım.
+<TryIt compact prompt={`Seninle birlikte \${task:teknik bir blog yazısı hazırlamak} istiyorum.
 
-Bunu iteratif olarak geliştirmek istiyorum:
-1. İlk olarak, açılar üzerinde beyin fırtınası yapmama yardım et
-2. Sonra birlikte taslak çıkaralım
-3. Bölümleri taslak olarak yazacağım ve geri bildirimini alacağım
-4. Son olarak, final versiyonunu cilalatacağız
+Bunu adım adım geliştirelim:
+1. Önce, konuyu hangi açılardan ele alabileceğime dair beyin fırtınası yapmama yardım et
+2. Sonra birlikte bir ana hat çıkaralım
+3. Bölümlerin taslağını ben yazacağım, sen geri bildirim vereceksin
+4. Son olarak, metnin son halini birlikte cilalayacağız
 
-Hedef kitlem ve anahtar mesajım hakkında soru sorarak başla.`} />
+İşe hedef kitlemi ve vermek istediğim ana mesajı sorarak başla.`} />
 
 ### Bağlam Mühendisliğinin Yükselişi
 
-Bölüm 14'te ele alındığı gibi, promptlama tek talimatların ötesine **bağlam mühendisliği**—bir yapay zekanın hangi bilgilere erişebileceğinin stratejik yönetimi—kapsayacak şekilde genişliyor:
+Bölüm 14'te gördüğümüz gibi, prompt yazmak artık tek tek talimatların ötesine geçerek **bağlam mühendisliğini**, yani yapay zekanın hangi bilgilere erişebileceğini stratejik olarak yönetmeyi de kapsıyor:
 
-- **RAG (Retrieval-Augmented Generation)** - Dinamik bilgi erişimi
-- **Fonksiyon çağırma** - Yapılandırılmış araç entegrasyonu
-- **MCP (Model Context Protocol)** - Standartlaştırılmış bağlam paylaşımı
-- **Hafıza sistemleri** - Oturumlar arasında kalıcı bilgi
+- **RAG (Retrieval-Augmented Generation)** - Bilgiye ihtiyaç anında, dinamik olarak erişmek
+- **Fonksiyon çağırma** - Araçları yapılandırılmış biçimde entegre etmek
+- **MCP (Model Context Protocol)** - Yapay zekayı araçlara ve verilere bağlamak için açık bir standart
+- **Hafıza sistemleri** - Oturumdan oturuma taşınan bilgi
 
-Geleceğin prompt mühendisi sadece *ne söyleneceğini* değil, *hangi bağlamın sağlanacağını* da düşünür.
+Geleceğin prompt mühendisi yalnızca *ne söyleyeceğini* değil, *hangi bağlamı sunacağını* da düşünür.
 
-### Varsayılan Olarak Çoklu Modal
+### Artık Varsayılan: Çok Modlu Etkileşim
 
-Sadece metin etkileşimi istisna haline geliyor. Gelecekteki yapay zeka sistemleri sorunsuz şekilde şunları ele alacak:
+Yalnızca metne dayalı etkileşim şimdiden istisna olmaya başladı. Önde gelen yapay zeka sistemleri artık şu alanlarda da çalışıyor:
 
-- **Görüntüler ve video** - Görsel içeriği anlama ve üretme
-- **Ses ve ses** - Doğal konuşma etkileşimi
-- **Belgeler ve dosyalar** - Karmaşık materyallerin doğrudan işlenmesi
-- **Gerçek dünya etkileşimi** - Robotik ve fiziksel sistemler
+- **Görüntü ve video** - Görsel içeriği anlamak ve üretmek
+- **Ses ve konuşma** - Doğal, sesli etkileşim
+- **Belgeler ve dosyalar** - Karmaşık materyalleri doğrudan işlemek
+- **Gerçek dünyayla etkileşim** - Robotik ve fiziksel sistemler, henüz erken bir aşamada
 
-Promptlama becerileri, yapay zeka algısını ve fiziksel eylemi yönlendirmeye kadar genişleyecek.
+Prompt yazma becerileri, yapay zekanın algısını ve fiziksel eylemlerini yönlendirmeyi de kapsayacak şekilde genişleyecek.
 
-## Ajantik Gelecek
+## Ajanların Şekillendirdiği Gelecek
 
-Yapay zekadaki en önemli kayma **ajanların** yükselişidir—sadece promptlara yanıt vermeyen, aktif olarak hedefleri takip eden, kararlar alan ve dünyada eylemler gerçekleştiren yapay zeka sistemleri.
+Yapay zekadaki en büyük değişim **ajanların** yükselişi: yalnızca promptlara yanıt vermekle kalmayıp hedeflerin peşine düşen, kararlar alan ve dünyada eyleme geçen yapay zeka sistemleri.
+
+Önceki bölümlerde ajanların nasıl kurulduğunu [becerilerden](/book/25-agents-and-skills) [harness'lere](/book/26-the-harnesses) kadar gördük. Burada bir adım geri çekilip yaklaşmakta olan geleceğin genel resmine bakıyoruz.
 
 ### Yapay Zeka Ajanları Nedir?
 
-Bir yapay zeka ajanı şunları yapan bir sistemdir:
+Yapay zeka ajanı, şunları yapan bir sistemdir:
 
-- **Algılar** çevresini girdiler aracılığıyla (metin, görüntüler, veriler, API'ler)
-- **Muhakeme** eder ne yapacağı hakkında bir LLM'i "beyin" olarak kullanarak
-- **Eylem** gerçekleştirir araçları çağırarak, kod yazarak veya sistemlerle etkileşim kurarak
-- **Öğrenir** geri bildirimden ve yaklaşımını ayarlar
+- Çevresini girdiler aracılığıyla (metin, görüntü, veri, API'ler) **algılar**
+- Bir LLM'i "beyni" olarak kullanıp ne yapacağı üzerine **akıl yürütür**
+- Araçları çağırarak, kod yazarak veya sistemlerle etkileşime girerek **harekete geçer**
+- Geri bildirimden **öğrenir** ve yaklaşımını buna göre ayarlar
 
 <Callout type="info" title="Sohbet Botlarından Ajanlara">
-Geleneksel sohbet botları girdi bekler ve yanıt verir. Ajanlar inisiyatif alır—çok adımlı görevleri planlar, araçları otonom kullanır, hatalardan kurtulur ve hedeflere ulaşılana kadar devam eder.
+Geleneksel sohbet botları girdi bekler ve yanıt verir. Ajanlar ise inisiyatif alır: çok adımlı görevleri planlar, araçları kendi başına kullanır, hatalardan toparlanır ve hedefe ulaşana kadar devam eder.
 </Callout>
 
 ### Ajanlarda Promptların Rolü
 
-Ajantik bir dünyada, promptlar daha da kritik hale gelir—ama farklı amaçlara hizmet eder:
+Ajanların öne çıktığı bir dünyada promptlar daha da önemli hale gelir, ama farklı amaçlara hizmet eder:
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
   <div className="border rounded-lg bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900 p-4">
     <p className="text-sm font-semibold text-blue-700 dark:text-blue-400 m-0!">Sistem Promptları</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Ajanın kimliğini, yeteneklerini, kısıtlamalarını ve davranışsal kılavuzlarını tanımlar. Bunlar ajanın "anayasası"dır.</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Ajanın kimliğini, yeteneklerini, kısıtlamalarını ve davranış ilkelerini tanımlar. Bunlar ajanın "anayasası"dır.</p>
   </div>
   <div className="border rounded-lg bg-purple-50/50 dark:bg-purple-950/20 border-purple-200 dark:border-purple-900 p-4">
     <p className="text-sm font-semibold text-purple-700 dark:text-purple-400 m-0!">Planlama Promptları</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Ajanların karmaşık hedefleri eyleme dönüştürülebilir adımlara nasıl böleceğine rehberlik eder. Çok adımlı muhakeme için kritiktir.</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Ajanların karmaşık hedefleri uygulanabilir adımlara nasıl böleceğini yönlendirir. Çok adımlı akıl yürütme için vazgeçilmezdir.</p>
   </div>
   <div className="border rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900 p-4">
     <p className="text-sm font-semibold text-amber-700 dark:text-amber-400 m-0!">Araç Kullanımı Promptları</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Mevcut araçları ve ne zaman/nasıl kullanılacağını tanımlar. Ajanların yeteneklerini anlaması gerekir.</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Kullanılabilir araçları ve bunların ne zaman, nasıl kullanılacağını anlatır. Ajanın neler yapabildiğini bilmesi gerekir.</p>
   </div>
   <div className="border rounded-lg bg-green-50/50 dark:bg-green-950/20 border-green-200 dark:border-green-900 p-4">
-    <p className="text-sm font-semibold text-green-700 dark:text-green-400 m-0!">Yansıma Promptları</p>
-    <p className="text-sm text-muted-foreground mt-2 m-0!">Ajanların kendi çıktılarını değerlendirmesini, hataları yakalamasını ve iteratif olarak iyileşmesini sağlar.</p>
+    <p className="text-sm font-semibold text-green-700 dark:text-green-400 m-0!">Öz Değerlendirme Promptları</p>
+    <p className="text-sm text-muted-foreground mt-2 m-0!">Ajanların kendi çıktılarını değerlendirmesini, hataları yakalamasını ve adım adım gelişmesini sağlar.</p>
   </div>
 </div>
 
-### Ajan Mimari Kalıpları
+### Ajan Mimarisi Kalıpları
 
-Modern ajanlar tanınabilir kalıpları izler. Bunları anlamak etkili ajan sistemleri tasarlamanıza yardımcı olur:
+Modern ajanlar belirli, tanıdık kalıpları izler. Bu kalıpları tanımak, etkili ajan sistemleri tasarlamanıza yardımcı olur:
 
 **ReAct (Muhakeme + Eylem)**
 
-Ajan, ne yapılacağı hakkında muhakeme etme ile eylem alma arasında gidip gelir:
+Ajan, ne yapacağı üzerine akıl yürütmekle harekete geçmek arasında gidip gelir:
 
 <div className="my-6 flex flex-col items-center gap-2 p-6 bg-muted/30 rounded-lg">
   <div className="flex items-center gap-4">
@@ -102,7 +104,7 @@ Ajan, ne yapılacağı hakkında muhakeme etme ile eylem alma arasında gidip ge
     </div>
     <div className="text-slate-400">→</div>
     <div className="px-4 py-2 bg-green-100 dark:bg-green-900/50 border border-green-200 dark:border-green-800 rounded-lg">
-      <p className="text-sm font-medium text-green-700 dark:text-green-300 m-0!">Uygula</p>
+      <p className="text-sm font-medium text-green-700 dark:text-green-300 m-0!">Harekete Geç</p>
     </div>
     <div className="text-slate-400">→</div>
     <div className="px-4 py-2 bg-purple-100 dark:bg-purple-900/50 border border-purple-200 dark:border-purple-800 rounded-lg">
@@ -115,7 +117,7 @@ Ajan, ne yapılacağı hakkında muhakeme etme ile eylem alma arasında gidip ge
 
 **Planla ve Uygula**
 
-Ajan önce tam bir plan oluşturur, sonra adımları uygular:
+Ajan önce eksiksiz bir plan oluşturur, sonra adımları tek tek uygular:
 
 <div className="my-6 flex flex-col items-center gap-2 p-6 bg-muted/30 rounded-lg">
   <div className="px-6 py-3 bg-blue-100 dark:bg-blue-900/50 border border-blue-200 dark:border-blue-800 rounded-lg text-center">
@@ -141,40 +143,40 @@ Ajan önce tam bir plan oluşturur, sonra adımları uygular:
   <div className="text-green-400 dark:text-green-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-amber-100 dark:bg-amber-900/50 border border-amber-200 dark:border-amber-800 rounded-lg text-center">
     <p className="text-sm font-medium text-amber-700 dark:text-amber-300 m-0!">Gerekirse Revize Et</p>
-    <p className="text-xs text-amber-600 dark:text-amber-400 m-0!">Sonuçlara göre planı uyarla</p>
+    <p className="text-xs text-amber-600 dark:text-amber-400 m-0!">Planı sonuçlara göre uyarla</p>
   </div>
 </div>
 
-### Ajanlar İçin Promptlama
+### Ajanlar İçin Prompt Yazmak
 
-Ajan sistemleri için prompt tasarlarken şunları değerlendirin:
+Ajan sistemleri için prompt tasarlarken şunlara dikkat edin:
 
-<TryIt compact prompt={`Otonom bir araştırma ajanısın. Hedefin \${goal:yenilenebilir enerji benimsenmesi hakkında en son istatistikleri bulmak}.
+<TryIt compact prompt={`Otonom bir araştırma ajanısın. Hedefin \${goal:yenilenebilir enerjinin yaygınlaşmasına dair en güncel istatistikleri bulmak}.
 
 **Yeteneklerin:**
-- Bilgi için web araması yap
-- Belgeleri oku ve analiz et
-- Notlar al ve bulguları sentezle
-- Gerekirse açıklayıcı sorular sor
+- Web'de bilgi arayabilirsin
+- Belgeleri okuyup analiz edebilirsin
+- Not alıp bulguları sentezleyebilirsin
+- Gerekirse netleştirici sorular sorabilirsin
 
 **Yaklaşımın:**
-1. İlk olarak, araştırma stratejini planla
-2. Aramaları sistematik şekilde uygula
-3. Kaynak güvenilirliğini değerlendir
-4. Bulguları tutarlı bir rapora sentezle
-5. Tüm kaynakları atıf yap
+1. Önce araştırma stratejini planla
+2. Aramaları sistemli biçimde yap
+3. Kaynakların güvenilirliğini değerlendir
+4. Bulguları tutarlı bir raporda bir araya getir
+5. Tüm kaynaklara atıf yap
 
 **Kısıtlamalar:**
 - Hedefe odaklı kal
-- Belirsizliği kabul et
-- Asla bilgi uydurmak
+- Emin olmadığın yerleri açıkça belirt
+- Asla bilgi uydurma
 - Takılırsan dur ve sor
 
-Araştırma planını özetleyerek başla.`} />
+İşe araştırma planının ana hatlarını çıkararak başla.`} />
 
 ### Çoklu Ajan Sistemleri
 
-Gelecek, birlikte çalışan uzmanlaşmış ajan ekiplerini içerir:
+Gelecekte, birlikte çalışan uzman ajan ekipleri göreceğiz:
 
 <div className="my-6 p-6 bg-muted/30 rounded-lg">
   <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -203,19 +205,19 @@ Gelecek, birlikte çalışan uzmanlaşmış ajan ekiplerini içerir:
   </div>
 </div>
 
-Her ajanın rolünü tanımlayan kendi sistem promptu vardır ve yapılandırılmış mesajlar aracılığıyla iletişim kurarlar. Prompt mühendisinin işi **ekibi tasarlamak** olur—roller, iletişim protokolleri ve koordinasyon stratejileri tanımlamak.
+Her ajanın, rolünü tanımlayan kendi sistem promptu vardır ve ajanlar yapılandırılmış mesajlarla haberleşir. Prompt mühendisinin işi ise **ekibi tasarlamak** olur: rolleri, iletişim protokollerini ve koordinasyon stratejilerini belirlemek.
 
-Bu geleceğin bir kısmı şimdiden geldi bile. [Sürekli çalışan botlar](/book/28-persistent-bots) bölümü, roller ve devirler üzerine yazdığı kısımda bot ekiplerine daha yakından bakıyor: Açık ve etiketli devirlerin, kendi kendini örgütleyen bir sürüye göre neden daha kolay gözden geçirildiğini ve güven verdiğini, her üyenin bir sonrakine neyi aktaracağına nasıl karar verileceğini anlatıyor.
+Bu geleceğin bir kısmı aslında çoktan geldi. [Sürekli çalışan botlar](/book/28-persistent-bots) bölümü, roller ve devirlerle ilgili kısmında bot ekiplerini daha yakından ele alıyor: açıkça tanımlanmış, etiketli devirlerin neden kendi kendini örgütleyen bir sürüye göre daha kolay denetlendiğini ve daha fazla güven verdiğini, ayrıca her üyenin bir sonrakine neyi aktaracağına nasıl karar verileceğini anlatıyor.
 
 <Callout type="tip" title="Mimar Olarak Prompt Mühendisi">
-Ajantik bir gelecekte, prompt mühendisleri sistem mimarları olur. Sadece talimat yazmıyorsunuz—muhakeme yapabilen, planlayabilen ve eylem gerçekleştirebilen otonom sistemler tasarlıyorsunuz. Bu kitapta öğrendiğiniz beceriler bu yeni disiplinin temelidir.
+Ajanların şekillendirdiği bir gelecekte prompt mühendisleri sistem mimarına dönüşür. Artık yalnızca talimat yazmıyor, akıl yürütebilen, plan yapabilen ve harekete geçebilen otonom sistemler tasarlıyorsunuz. Bu kitapta edindiğiniz beceriler, bu yeni disiplinin temelini oluşturuyor.
 </Callout>
 
-## Ortaya Çıkan Kalıplar
+## Yükselen Kalıplar
 
 ### Prompt Orkestrasyonu
 
-Tek promptlar **orkestre edilmiş sistemlere** yerini veriyor:
+Tekil promptlar yerini **orkestrasyonla yönetilen sistemlere** bırakıyor:
 
 <div className="my-6 flex flex-col items-center gap-2 p-6 bg-muted/30 rounded-lg">
   <div className="px-6 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-center">
@@ -224,7 +226,7 @@ Tek promptlar **orkestre edilmiş sistemlere** yerini veriyor:
   <div className="text-slate-400 dark:text-slate-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-blue-100 dark:bg-blue-900/50 border border-blue-200 dark:border-blue-800 rounded-lg text-center">
     <p className="text-sm font-medium text-blue-700 dark:text-blue-300 m-0!">Planlayıcı Ajan</p>
-    <p className="text-xs text-blue-600 dark:text-blue-400 m-0!">Görevi böler</p>
+    <p className="text-xs text-blue-600 dark:text-blue-400 m-0!">Görevi parçalara böler</p>
   </div>
   <div className="text-blue-400 dark:text-blue-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-purple-100 dark:bg-purple-900/50 border border-purple-200 dark:border-purple-800 rounded-lg text-center">
@@ -239,63 +241,63 @@ Tek promptlar **orkestre edilmiş sistemlere** yerini veriyor:
   <div className="text-amber-400 dark:text-amber-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-green-100 dark:bg-green-900/50 border border-green-200 dark:border-green-800 rounded-lg text-center">
     <p className="text-sm font-medium text-green-700 dark:text-green-300 m-0!">İnceleyici Ajan</p>
-    <p className="text-xs text-green-600 dark:text-green-400 m-0!">Kalite kontrol eder</p>
+    <p className="text-xs text-green-600 dark:text-green-400 m-0!">Kaliteyi denetler</p>
   </div>
   <div className="text-green-400 dark:text-green-500 text-lg">↓</div>
   <div className="px-6 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-center">
-    <p className="text-sm font-medium text-slate-700 dark:text-slate-300 m-0!">Final Çıktı</p>
+    <p className="text-sm font-medium text-slate-700 dark:text-slate-300 m-0!">Nihai Çıktı</p>
   </div>
 </div>
 
-Gelecekteki uygulayıcılar bireysel promptlar yerine prompt *sistemleri* tasarlayacak.
+Geleceğin uygulayıcıları tek tek promptlar yerine prompt *sistemleri* tasarlayacak.
 
-### Kendini İyileştiren Promptlar
+### Kendini Geliştiren Promptlar
 
 Yapay zeka sistemleri şunları yapmaya başlıyor:
 
-- **Kendi promptlarını optimize etme** - Daha iyi talimatlar için meta-öğrenme
-- **Geri bildirimden öğrenme** - Sonuçlara göre uyum sağlama
-- **Eğitim verisi üretme** - İnce ayar için örnekler oluşturma
-- **Kendini değerlendirme** - Kalite değerlendirmesi oluşturma
+- **Kendi promptlarını iyileştirmek** - Daha iyi talimatlar için meta-öğrenme
+- **Geri bildirimden öğrenmek** - Sonuçlara göre uyum sağlamak
+- **Eğitim verisi üretmek** - İnce ayar için örnekler oluşturmak
+- **Kendini değerlendirmek** - Kalite değerlendirmesini sürecin içine yerleştirmek
 
-<TryIt compact prompt={`Bu promptu analiz et ve iyileştirmeler öner:
+<TryIt compact prompt={`Bu promptu analiz et ve iyileştirme önerileri sun:
 
-Orijinal: "\${originalPrompt:Robot hakkında hikaye yaz}"
+Orijinal: "\${originalPrompt:Bir robot hakkında hikaye yaz}"
 
 Değerlendir:
 1. **Netlik** - Niyet açık mı?
-2. **Özgüllük** - Hangi detaylar eksik?
-3. **Yapı** - Çıktı nasıl daha iyi organize edilebilir?
-4. **Uç durumlar** - Ne yanlış gidebilir?
+2. **Özgüllük** - Hangi ayrıntılar eksik?
+3. **Yapı** - Çıktı nasıl daha iyi düzenlenebilir?
+4. **Uç durumlar** - Neler ters gidebilir?
 
-Sağla: Değişikliklerin açıklamasıyla iyileştirilmiş versiyon`} />
+Şunu ver: İyileştirilmiş sürüm ve yapılan değişikliklerin açıklaması`} />
 
-### Doğal Dil Programlama
+### Doğal Dille Programlama
 
-Promptlama ile programlama arasındaki çizgi bulanıklaşıyor:
+Prompt yazmakla programlama arasındaki çizgi giderek bulanıklaşıyor:
 
-- **Kod olarak promptlar** - Versiyon kontrolü, test edilmiş, dağıtılmış
-- **Yorumlayıcı olarak LLM'ler** - Doğal dil yürütülebilir talimatlar olarak
-- **Hibrit sistemler** - Geleneksel kodu yapay zeka muhakemesiyle birleştirme
+- **Kod olarak promptlar** - Sürüm kontrolünde tutulan, test edilen, dağıtılan promptlar
+- **Yorumlayıcı olarak LLM'ler** - Doğal dilin çalıştırılabilir talimata dönüşmesi
+- **Hibrit sistemler** - Geleneksel kodu yapay zekanın akıl yürütmesiyle birleştirmek
 - **YZ destekli geliştirme** - Kod yazan ve hata ayıklayan modeller
 
-Promptlamayı anlamak giderek yazılım geliştirmeyi anlamak demek oluyor.
+Prompt yazmayı anlamak, giderek yazılım geliştirmeyi anlamak anlamına geliyor.
 
-## Gelecek İçin Beceriler
+## Geleceğin Becerileri
 
-### Değerli Kalacak Olanlar
+### Değerini Koruyacak Olanlar
 
-Bazı beceriler, yapay zeka nasıl evrilirse evrilsin esansiyel kalacak:
+Bazı beceriler, yapay zeka nasıl gelişirse gelişsin vazgeçilmez olmaya devam edecek:
 
-1. **Net düşünme** - Gerçekten ne istediğinizi bilmek
-2. **Alan uzmanlığı** - Problem alanını anlamak
-3. **Eleştirel değerlendirme** - Yapay zeka çıktı kalitesini değerlendirmek
-4. **Etik yargı** - Ne *yapılması gerektiğini* bilmek
-5. **İteratif iyileştirme** - Sürekli iyileştirme zihniyeti
+1. **Net düşünmek** - Gerçekte ne istediğinizi bilmek
+2. **Alan uzmanlığı** - Sorunun ait olduğu alanı anlamak
+3. **Eleştirel değerlendirme** - Yapay zeka çıktısının kalitesini değerlendirmek
+4. **Etik muhakeme** - Ne *yapılması gerektiğini* bilmek
+5. **Adım adım iyileştirme** - Sürekli gelişim zihniyeti
 
 ### Değişecek Olanlar
 
-Diğer yönler önemli ölçüde kayacak:
+Diğer yönler ise büyük ölçüde değişecek:
 
 <div className="my-6 overflow-x-auto">
   <table className="w-full border-collapse text-sm">
@@ -307,24 +309,24 @@ Diğer yönler önemli ölçüde kayacak:
     </thead>
     <tbody>
       <tr className="border-b border-border/50">
-        <td className="py-3 px-4">Detaylı promptlar yazma</td>
-        <td className="py-3 px-4 text-primary font-medium">Ajan sistemleri tasarlama</td>
+        <td className="py-3 px-4">Ayrıntılı promptlar yazmak</td>
+        <td className="py-3 px-4 text-primary font-medium">Ajan sistemleri tasarlamak</td>
       </tr>
       <tr className="border-b border-border/50">
-        <td className="py-3 px-4">Manuel prompt optimizasyonu</td>
+        <td className="py-3 px-4">Promptları elle iyileştirmek</td>
         <td className="py-3 px-4 text-primary font-medium">Otomatik prompt ayarlama</td>
       </tr>
       <tr className="border-b border-border/50">
-        <td className="py-3 px-4">Tek model uzmanlığı</td>
-        <td className="py-3 px-4 text-primary font-medium">Çoklu model orkestrasyonu</td>
+        <td className="py-3 px-4">Tek bir modelde uzmanlaşmak</td>
+        <td className="py-3 px-4 text-primary font-medium">Birden çok modeli birlikte yönetmek</td>
       </tr>
       <tr className="border-b border-border/50">
         <td className="py-3 px-4">Metin odaklı etkileşim</td>
-        <td className="py-3 px-4 text-primary font-medium">Çoklu modal akıcılık</td>
+        <td className="py-3 px-4 text-primary font-medium">Çok modlu etkileşimde ustalık</td>
       </tr>
       <tr>
         <td className="py-3 px-4">Bireysel verimlilik</td>
-        <td className="py-3 px-4 text-primary font-medium">Ekip-YZ işbirliği</td>
+        <td className="py-3 px-4 text-primary font-medium">Ekip ve YZ iş birliği</td>
       </tr>
     </tbody>
   </table>
@@ -332,37 +334,37 @@ Diğer yönler önemli ölçüde kayacak:
 
 ### Güncel Kalmak
 
-Becerilerinizi ilgili tutmak için:
+Becerilerinizi güncel tutmak için:
 
-- **Sürekli deney yapın** - Çıktıkça yeni modelleri ve özellikleri deneyin
-- **Araştırmayı takip edin** - Akademik gelişmelerden haberdar olun
+- **Sürekli deneyin** - Yeni modelleri ve özellikleri çıktıkça kurcalayın
+- **Araştırmaları takip edin** - Akademik gelişmelerden haberdar olun
 - **Topluluklara katılın** - Diğer uygulayıcılardan öğrenin
-- **Projeler oluşturun** - Becerileri gerçek problemlere uygulayın
-- **Başkalarına öğretin** - Açıklayarak anlayışı sağlamlaştırın
+- **Projeler geliştirin** - Becerilerinizi gerçek sorunlara uygulayın
+- **Başkalarına öğretin** - Anlatarak kendi anlayışınızı pekiştirin
 
-## İnsan Öğesi
+## İnsan Faktörü
 
 ### Güçlendirici Olarak Yapay Zeka
 
-En iyi durumda, yapay zeka insan yeteneğini değiştirmek yerine güçlendirir:
+En iyi haliyle yapay zeka, insan yeteneğinin yerini almak yerine onu güçlendirir:
 
-- **Uzmanlar daha uzman olur** - Yapay zeka rutin işi halleder, insanlar içgörüye odaklanır
-- **Yaratıcılık genişler** - Daha fazla fikir keşfedilir, daha fazla olasılık test edilir
-- **Erişim demokratikleşir** - Eskiden uzman gerektiren yetenekler herkes için erişilebilir olur
-- **İşbirliği derinleşir** - İnsan-yapay zeka ekipleri her ikisini de aşar
+- **Uzmanlar daha da ustalaşır** - Rutin işleri yapay zeka üstlenir, insanlar içgörüye odaklanır
+- **Yaratıcılık genişler** - Daha fazla fikir keşfedilir, daha fazla olasılık denenir
+- **Erişim demokratikleşir** - Eskiden uzman gerektiren imkanlar herkesin erişimine açılır
+- **İş birliği derinleşir** - İnsan ve yapay zekadan oluşan ekipler, ikisinin tek başına yapabileceğinin ötesine geçer
 
 ### Yeri Doldurulamaz İnsan
 
-Bazı nitelikler belirgin şekilde insanca kalır:
+Bazı nitelikler ise özünde insana ait olmaya devam eder:
 
-- **Orijinal deneyim** - Dünyada yaşama, duygular ve ilişkiler
-- **Değerler ve etik** - Neyin önemli olduğuna ve neyin doğru olduğuna karar verme
-- **Hesap verebilirlik** - Sonuçlar için sorumluluk alma
-- **Anlam yaratma** - Bir şeyin *neden* önemli olduğunu anlama
-- **Gerçek yaratıcılık** - Benzersiz perspektiften doğan gerçek yenilik
+- **Özgün deneyim** - Dünyada yaşamak, duygulara ve ilişkilere sahip olmak
+- **Değerler ve etik** - Neyin önemli, neyin doğru olduğuna karar vermek
+- **Hesap verebilirlik** - Sonuçların sorumluluğunu üstlenmek
+- **Anlam kurmak** - Bir şeyin *neden* önemli olduğunu kavramak
+- **Gerçek yaratıcılık** - Kendine özgü bir bakış açısından doğan gerçek yenilik
 
 <Callout type="tip" title="Benzersiz Değeriniz">
-Yapay zeka daha fazla rutin bilişsel görevi hallettikçe, benzersiz değeriniz yargı, yaratıcılık, alan uzmanlığı ve yapay zekanın kopyalayamayacağı insan bağlantılarında yatar. Sizi yeri doldurulamaz yapan şeylere yatırım yapın.
+Yapay zeka rutin zihinsel işlerin daha büyük bir kısmını üstlendikçe, sizin benzersiz değeriniz muhakemenizde, yaratıcılığınızda, alan uzmanlığınızda ve yapay zekanın taklit edemeyeceği insani bağlarda yatıyor. Sizi yeri doldurulamaz kılan şeylere yatırım yapın.
 </Callout>
 
 ## Son Düşünceler
@@ -371,77 +373,78 @@ Yapay zeka daha fazla rutin bilişsel görevi hallettikçe, benzersiz değeriniz
 
 Bu kitap boyunca şunları keşfettik:
 
-- **Temeller** - Yapay zeka modelleri nasıl çalışır ve promptları etkili yapan ne
+- **Temeller** - Yapay zeka modellerinin nasıl çalıştığı ve bir promptu neyin etkili kıldığı
 - **Teknikler** - Rol tabanlı promptlama, düşünce zinciri, few-shot öğrenme ve daha fazlası
-- **İleri stratejiler** - Sistem promptları, prompt zincirleme, çoklu modal etkileşim
+- **İleri stratejiler** - Sistem promptları, prompt zincirleme, çok modlu etkileşim, bağlam ve döngü mühendisliği
+- **Ajanlar ve araçları** - Beceriler, araçlar ve MCP, harness'ler ve sürekli çalışan botlar
 - **En iyi uygulamalar** - Tuzaklardan kaçınma, etik değerlendirmeler, optimizasyon
-- **Uygulamalar** - Yazma, programlama, eğitim, iş, yaratıcılık, araştırma
+- **Uygulamalar** - Yazarlık, programlama, eğitim, iş dünyası, yaratıcılık, araştırma
 
-Bu teknikler ortak paydaları paylaşır:
+Bu tekniklerin ortak paydaları var:
 
-1. **Net ve spesifik ol** - Ne istediğinizi bilin ve kesin iletişim kurun
-2. **Bağlam sağla** - Yapay zekaya ihtiyaç duyduğu bilgiyi verin
-3. **İsteklerinizi yapılandırın** - Organizasyon çıktıları iyileştirir
-4. **İterasyona devam et ve iyileştir** - İlk denemeler başlangıç noktaları, son noktalar değil
-5. **Eleştirel değerlendir** - Yapay zeka çıktısı insan yargısı gerektirir
+1. **Net ve belirgin olun** - Ne istediğinizi bilin ve bunu açıkça ifade edin
+2. **Bağlam verin** - Yapay zekaya ihtiyaç duyduğu bilgiyi sağlayın
+3. **İsteklerinizi yapılandırın** - Düzenli bir istek daha iyi çıktı getirir
+4. **Deneyin ve iyileştirin** - İlk denemeler bir başlangıçtır, varış noktası değil
+5. **Eleştirel gözle değerlendirin** - Yapay zeka çıktısı insan muhakemesine ihtiyaç duyar
 
 ### Sanat ve Bilim
 
-Promptlama hem **sanat hem de bilim**:
+Prompt yazmak hem **sanat hem de bilimdir**:
 
 - **Bilim**: Test edilebilir hipotezler, ölçülebilir sonuçlar, tekrarlanabilir teknikler
-- **Sanat**: Sezgi, yaratıcılık, kuralları ne zaman kıracağını bilmek
+- **Sanat**: Sezgi, yaratıcılık, kuralların ne zaman çiğneneceğini bilmek
 
-En iyi uygulayıcılar titiz metodolojiyi yaratıcı deneyimle birleştirir. Sistematik test ederler ama içgüdülerine de güvenirler. En iyi uygulamaları izlerler ama ne zaman sapacaklarını bilirler.
+En iyi uygulayıcılar titiz bir yöntemi yaratıcı denemelerle birleştirir. Sistemli biçimde test ederler ama içgüdülerine de güvenirler. En iyi uygulamaları izlerler ama ne zaman bunların dışına çıkacaklarını da bilirler.
 
-### Yaratmaya Çağrı
+### Üretmeye Davet
 
-Bu kitap size araçlar verdi. Onlarla ne inşa edeceğiniz size bağlı.
+Bu kitap size araçlar verdi. Onlarla ne kuracağınız ise size kalmış.
 
-- Sizin ve başkalarının için önemli **problemleri çözün**
+- Sizin ve başkaları için önemli olan **sorunları çözün**
 - Daha önce var olmayan **şeyler yaratın**
-- İnsanların yalnız yapamayacakları şeyleri yapmalarına **yardım edin**
-- Neyin mümkün olduğunun **sınırlarını zorlayın**
-- Alan evrilirken **meraklı kalın**
+- İnsanların tek başlarına yapamayacakları şeyleri yapmalarına **yardım edin**
+- Mümkün olanın **sınırlarını zorlayın**
+- Alan gelişirken **merakınızı koruyun**
 
-Yapay zeka çağı yeni başlıyor. En önemli uygulamalar henüz icat edilmedi. En güçlü teknikler henüz keşfedilmedi. Gelecek şimdi yazılıyor—sizin gibi insanlar tarafından, bir prompt ötede.
+Yapay zeka çağı daha yeni başlıyor. En önemli uygulamalar henüz icat edilmedi. En güçlü teknikler henüz keşfedilmedi. Gelecek şu anda, sizin gibi insanlar tarafından, her seferinde bir promptla yazılıyor.
 
 ## İleriye Bakmak
 
-<TryIt compact prompt={`"Etkileşimli Promptlama Kitabı"nı yeni bitirdim ve kişisel bir pratik planı geliştirmek istiyorum.
+<TryIt compact prompt={`"Etkileşimli Promptlama Kitabı"nı yeni bitirdim ve kendime bir pratik planı hazırlamak istiyorum.
 
-Geçmişim: \${background:deneyim seviyenizi ve birincil kullanım durumunuzu tanımlayın}
-Hedeflerim: \${goals:YZ ile ne başarmak istiyorsunuz?}
-Mevcut zaman: \${time:haftalık ne kadar zaman ayırabilirsiniz?}
+Geçmişim: \${background:deneyim düzeyinizi ve başlıca kullanım amacınızı yazın}
+Hedeflerim: \${goals:YZ ile neler başarmak istiyorsunuz?}
+Ayırabileceğim zaman: \${time:haftada ne kadar zaman ayırabilirsiniz?}
 
-30 günlük bir pratik planı oluştur:
-1. Becerileri aşamalı olarak oluşturur
-2. Spesifik egzersizler içerir
-3. Gerçek işime uygulanır
-4. İlerlemeyi ölçer
+Şu özelliklere sahip 30 günlük bir pratik planı hazırla:
+1. Becerileri aşama aşama geliştirsin
+2. Somut alıştırmalar içersin
+3. Gerçek işime uygulanabilsin
+4. Gelişimi ölçsün
 
-Dahil et: Kilometre taşları, kaynaklar ve başarı kriterleri`} />
+Ekle: Kilometre taşları, kaynaklar ve başarı kriterleri`} />
 
-<Callout type="tip" title="Öğrenmeye Devam Et">
-Topluluk promptları, yeni teknikler ve kendi keşiflerinizi paylaşmak için [prompts.chat](https://prompts.chat) ziyaret edin. En iyi öğrenme toplulukta gerçekleşir.
+<Callout type="tip" title="Öğrenmeye Devam Edin">
+Topluluk promptlarına göz atmak, yeni teknikler öğrenmek ve kendi keşiflerinizi paylaşmak için [prompts.chat](https://prompts.chat) adresini ziyaret edin. En iyi öğrenme, toplulukla birlikte gerçekleşir.
 </Callout>
 
 ## Özet
 
-<Callout type="info" title="Anahtar Çıkarımlar">
-Yapay zeka hızla evrilmeye devam edecek, ancak net iletişim, eleştirel düşünme ve iteratif iyileştirmenin temel becerileri değerli kalır. Sizi yeri doldurulamaz yapan şeylere odaklanın: yargı, yaratıcılık, etik ve gerçek insan bağlantısı. Promptlamanın geleceği işbirlikçi, çoklu modal ve daha büyük sistemlere entegredir. Meraklı kalın, deney yapmaya devam edin ve önemli şeyler inşa edin.
+<Callout type="info" title="Temel Çıkarımlar">
+Yapay zeka hızla gelişmeye devam edecek; ancak net iletişim, eleştirel düşünme ve adım adım iyileştirme gibi temel beceriler değerini koruyacak. Sizi yeri doldurulamaz kılan şeylere odaklanın: muhakeme, yaratıcılık, etik ve gerçek insani bağlar. Prompt yazmanın geleceği iş birliğine dayalı, çok modlu ve daha büyük sistemlerle bütünleşik. Merakınızı koruyun, denemeye devam edin ve önemli şeyler inşa edin.
 </Callout>
 
 <Quiz 
-  question="Yapay zeka evrilmeye devam ederken geliştirilecek en önemli beceri nedir?"
+  question="Yapay zeka gelişmeye devam ederken geliştirmeniz gereken en önemli beceri hangisidir?"
   options={[
-    "Spesifik prompt şablonlarını ezberlemek",
-    "Her yeni modelin spesifik sözdizimini öğrenmek",
-    "Net düşünme ve YZ çıktısını eleştirel değerlendirme",
-    "İnsan becerilerini korumak için YZ'den tamamen kaçınmak"
+    "Belirli prompt şablonlarını ezberlemek",
+    "Her yeni modelin kendine özgü sözdizimini öğrenmek",
+    "Net düşünmek ve YZ çıktısını eleştirel gözle değerlendirmek",
+    "İnsan becerilerini korumak için YZ'den tamamen uzak durmak"
   ]}
   correctIndex={2}
-  explanation="Spesifik teknikler değişirken, ne istediğiniz hakkında net düşünme, etkili iletişim kurma ve YZ çıktısını eleştirel değerlendirme yeteneği yapay zeka nasıl evrilirse evrilsin değerli kalır. Bu meta-beceriler modeller ve uygulamalar arasında transfer olur."
+  explanation="Belirli teknikler değişse de ne istediğinizi net biçimde düşünme, bunu etkili şekilde ifade etme ve YZ çıktısını eleştirel gözle değerlendirme yeteneği, yapay zeka nasıl gelişirse gelişsin değerini korur. Bu üst beceriler farklı modellere ve uygulamalara da taşınabilir."
 />
 
-*Etkileşimli Promptlama Kitabı*'nı okuduğunuz için teşekkür ederiz. Şimdi gidin ve harika şeyler yaratın.
+*Etkileşimli Promptlama Kitabı*'nı okuduğunuz için teşekkür ederiz. Şimdi sıra sizde: gidin ve harika bir şey yaratın.
