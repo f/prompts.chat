@@ -47,7 +47,7 @@ async function submitAndRead(method: string, url: string) {
 }
 
 describe("prompt model selection requests", () => {
-  it("offers Flash before M3 and serializes the selected Flash slug", async () => {
+  it.each([["MiniMax-M3.1-Flash", "minimax-m3-1-flash"], ["MiniMax-M4", "minimax-m4"]])("serializes the selected %s compatibility slug", async (label, slug) => {
     render(<PromptForm categories={[]} tags={[]} initialData={initialData} />);
     fireEvent.click(screen.getByRole("button", { name: "advancedOptions" }));
     const trigger = screen.getByText("selectModel").closest("button")!;
@@ -56,8 +56,8 @@ describe("prompt model selection requests", () => {
     expect(options.filter(option => option.textContent?.startsWith("MiniMax")).map(option => option.textContent)).toEqual([
       "MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3",
     ]);
-    fireEvent.click(screen.getByRole("option", { name: "MiniMax-M3.1-Flash" }));
-    expect((await submitAndRead("POST", "/api/prompts")).bestWithModels).toEqual(["minimax-m3-1-flash"]);
+    fireEvent.click(screen.getByRole("option", { name: label }));
+    expect((await submitAndRead("POST", "/api/prompts")).bestWithModels).toEqual([slug]);
   });
 
   it("keeps a new prompt's empty selection", async () => {
@@ -65,7 +65,7 @@ describe("prompt model selection requests", () => {
     expect((await submitAndRead("POST", "/api/prompts")).bestWithModels).toEqual([]);
   });
 
-  it.each(["minimax-m3", "minimax-m2-7", "custom-model"])("preserves saved %s in the PATCH payload", async slug => {
+  it.each(["minimax-m4", "minimax-m3", "minimax-m2-7", "custom-model"])("preserves saved %s in the PATCH payload", async slug => {
     render(<PromptForm categories={[]} tags={[]} mode="edit" promptId="saved" initialData={{ ...initialData, bestWithModels: [slug] }} />);
     expect((await submitAndRead("PATCH", "/api/prompts/saved")).bestWithModels).toEqual([slug]);
   });
