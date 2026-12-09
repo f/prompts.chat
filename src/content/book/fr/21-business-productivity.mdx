@@ -1,7 +1,7 @@
-L'IA peut considérablement améliorer la productivité professionnelle. Ce chapitre couvre les prompts pour la communication d'entreprise, l'analyse, la planification et l'optimisation des workflows.
+L'IA peut considérablement améliorer la productivité professionnelle. Ce chapitre couvre les prompts pour la communication d'entreprise, l'analyse, la planification et l'optimisation des flux de travail.
 
 <Callout type="info" title="L'IA pour l'Entreprise">
-L'IA excelle dans la rédaction, l'analyse et la structuration—vous libérant pour vous concentrer sur la stratégie, les relations et les décisions qui nécessitent un jugement humain.
+L'IA excelle dans la rédaction, l'analyse et la structuration, ce qui vous libère pour vous concentrer sur la stratégie, les relations et les décisions qui exigent un jugement humain.
 </Callout>
 
 ## Communication d'Entreprise
@@ -10,7 +10,7 @@ L'IA excelle dans la rédaction, l'analyse et la structuration—vous libérant 
 
 <Compare 
   before={{ label: "❌ Demande vague", content: "Écris un email à mon patron sur le projet." }}
-  after={{ label: "✓ Contexte complet", content: "Écris un email à ma manager (Sarah) la mettant à jour sur le projet marketing Q4.\n\nPoints clés : On est dans les temps pour la deadline du 15 nov, problème fournisseur résolu, besoin de son approbation pour l'augmentation budget de 5K€.\nTon : Professionnel mais amical (on a une bonne relation)\nGarder sous 150 mots avec une demande claire à la fin." }}
+  after={{ label: "✓ Contexte complet", content: "Écris un email à ma manager (Sarah) pour faire le point sur le projet marketing du T4.\n\nPoints clés : nous sommes dans les temps pour l'échéance du 15 novembre, le problème avec le fournisseur est résolu, j'ai besoin de son accord pour une rallonge budgétaire de 5 000 €.\nTon : professionnel mais cordial (nous avons une bonne relation)\nMoins de 150 mots, avec une demande claire à la fin." }}
 />
 
 ### Rédaction d'Email
@@ -19,99 +19,99 @@ L'IA excelle dans la rédaction, l'analyse et la structuration—vous libérant 
 
 Contexte :
 - À : [destinataire et relation]
-- Objectif : [demande/informer/suivi/s'excuser]
+- Objectif : [demande/information/relance/excuses]
 - Points clés : [ce qui doit être communiqué]
-- Ton : [formel/professionnel amical/urgent]
+- Ton : [formel/professionnel et cordial/urgent]
 
 Contraintes :
-- Garder sous [X] phrases
+- Pas plus de [X] phrases
 - Appel à l'action clair
-- Ligne d'objet incluse`} />
+- Objet de l'email inclus`} />
 
 **Exemples par objectif :**
 
-<TryIt compact prompt={`\${typeEmail:Demande de Réunion} : Écris un email demandant une réunion avec un client potentiel pour discuter d'opportunités de partenariat. Garde-le bref et facilite-lui de dire oui.`} />
+<TryIt compact prompt={`\${emailType:Demande de réunion} : Écris un email pour demander une réunion à un client potentiel afin de discuter d'opportunités de partenariat. Sois bref et fais en sorte qu'il lui soit facile de dire oui.`} />
 
-<TryIt compact prompt={`\${typeEmail:Conversation Difficile} : Écris un email déclinant la proposition d'un fournisseur tout en maintenant la relation pour de futures opportunités. Sois clair mais diplomatique.`} />
+<TryIt compact prompt={`\${emailType:Conversation difficile} : Écris un email pour décliner la proposition d'un fournisseur tout en préservant la relation pour de futures opportunités. Sois clair mais diplomate.`} />
 
-<TryIt compact prompt={`\${typeEmail:Mise à Jour de Statut} : Écris un email de statut de projet aux parties prenantes. Le projet a 2 semaines de retard à cause de changements de périmètre. Présente la situation professionnellement avec un plan de rattrapage.`} />
+<TryIt compact prompt={`\${emailType:Point d'avancement} : Écris un email d'avancement de projet aux parties prenantes. Le projet a 2 semaines de retard à cause de changements de périmètre. Présente la situation de façon professionnelle, avec un plan de rattrapage.`} />
 
 ### Contenu de Présentation
 
-<TryIt compact prompt={`Crée du contenu de présentation pour \${sujet:stratégie de ventes Q4}.
+<TryIt compact prompt={`Crée le contenu d'une présentation sur \${topic:la stratégie commerciale du T4}.
 
-Audience : \${audience:direction exécutive}
-Durée : \${duree:15 minutes}
-Objectif : \${objectif:persuader d'approuver l'augmentation de budget}
+Public : \${audience:la direction générale}
+Durée : \${duration:15 minutes}
+Objectif : \${goal:convaincre d'approuver une hausse du budget}
 
-Fournis pour chaque slide :
+Fournis pour chaque diapositive :
 - Titre
-- Message clé (un point principal)
-- Points de support (3 max)
-- Notes du présentateur (quoi dire)
-- Suggestion visuelle (graphique/image/diagramme)
+- Message clé (une seule idée principale)
+- Arguments à l'appui (3 maximum)
+- Notes de l'orateur (ce qu'il faut dire)
+- Suggestion visuelle (graphique/image/schéma)
 
 Structure :
-1. Accroche/Capteur d'attention
+1. Accroche
 2. Problème/Opportunité
 3. Solution/Recommandation
-4. Preuves/Support
+4. Preuves/Arguments
 5. Appel à l'action`} />
 
 ### Rédaction de Rapport
 
-<TryIt compact prompt={`Écris un rapport de \${typeRapport:recommandation} sur \${sujet:expansion sur les marchés européens}.
+<TryIt compact prompt={`Écris un rapport de \${reportType:recommandation} sur \${topic:l'expansion sur les marchés européens}.
 
 Type de rapport : \${type:recommandation}
-Audience : \${audience:Direction générale}
-Longueur : \${longueur:5 pages}
+Public : \${audience:comité de direction}
+Longueur : \${length:5 pages}
 
 Structure :
-1. Résumé Exécutif (découvertes clés, 1 paragraphe)
-2. Contexte/Background
-3. Méthodologie (si applicable)
-4. Découvertes
+1. Synthèse (principales conclusions, 1 paragraphe)
+2. Contexte
+3. Méthodologie (le cas échéant)
+4. Constats
 5. Analyse
 6. Recommandations
 7. Prochaines Étapes
 
-Inclure : Suggestions de visualisation de données où pertinent
-Ton : \${ton:formel business}`} />
+Inclure : des suggestions de visualisation de données là où c'est pertinent
+Ton : \${tone:professionnel et formel}`} />
 
 ## Analyse & Prise de Décision
 
 <Callout type="tip" title="Principe d'Analyse">
-L'IA peut structurer votre réflexion, mais **vous fournissez le contexte du monde réel**. Les meilleures analyses combinent les frameworks de l'IA avec votre connaissance du domaine.
+L'IA peut structurer votre réflexion, mais **c'est vous qui apportez le contexte du monde réel**. Les meilleures analyses combinent les cadres d'analyse de l'IA avec votre connaissance du domaine.
 </Callout>
 
 ### Analyse SWOT
 
-<TryIt compact prompt={`Réalise une analyse SWOT pour \${sujet:lancer une nouvelle application mobile}.
+<TryIt compact prompt={`Réalise une analyse SWOT pour \${subject:le lancement d'une nouvelle application mobile}.
 
 Contexte :
-\${contexte:Nous sommes une entreprise fintech de taille moyenne envisageant une app de banque grand public}
+\${context:Nous sommes une fintech de taille moyenne qui envisage une application bancaire grand public}
 
 Fournis :
 
-**Forces** (positifs internes)
-- Au moins 4 points avec brèves explications
+**Forces** (atouts internes)
+- Au moins 4 points avec de brèves explications
 
-**Faiblesses** (négatifs internes)
-- Au moins 4 points avec brèves explications
+**Faiblesses** (points faibles internes)
+- Au moins 4 points avec de brèves explications
 
-**Opportunités** (positifs externes)
-- Au moins 4 points avec brèves explications
+**Opportunités** (facteurs externes favorables)
+- Au moins 4 points avec de brèves explications
 
-**Menaces** (négatifs externes)
-- Au moins 4 points avec brèves explications
+**Menaces** (facteurs externes défavorables)
+- Au moins 4 points avec de brèves explications
 
 **Implications Stratégiques**
-- Insight clé de l'analyse
+- Enseignement clé de l'analyse
 - Priorités recommandées`} />
 
-### Framework de Décision
+### Grille de Décision
 
-<TryIt compact prompt={`Aide-moi à prendre une décision sur \${decision:quel CRM choisir}.
+<TryIt compact prompt={`Aide-moi à prendre une décision : \${decision:quel CRM choisir}.
 
 Options :
 1. \${optionA:Salesforce}
@@ -119,179 +119,219 @@ Options :
 3. \${optionC:Pipedrive}
 
 Critères qui comptent pour moi :
-- \${critere1:facilité d'utilisation} (poids : élevé)
-- \${critere2:intégration avec outils existants} (poids : élevé)
-- \${critere3:coût} (poids : moyen)
+- \${criterion1:facilité d'utilisation} (poids : élevé)
+- \${criterion2:intégration avec les outils existants} (poids : élevé)
+- \${criterion3:coût} (poids : moyen)
 
 Fournis :
-1. Score de chaque option contre chaque critère (1-5)
-2. Analyse pondérée
-3. Résumé avantages/inconvénients pour chaque
-4. Évaluation des risques
-5. Recommandation avec justification
-6. Questions à considérer avant de décider`} />
+1. Une note pour chaque option selon chaque critère (1-5)
+2. Une analyse pondérée
+3. Un résumé des avantages et inconvénients de chacune
+4. Une évaluation des risques
+5. Une recommandation justifiée
+6. Les questions à se poser avant de décider`} />
 
 ### Analyse Concurrentielle
 
-<TryIt compact prompt={`Analyse \${concurrent:Slack} comparé à \${notreProduit:notre outil de communication d'équipe}.
+<TryIt compact prompt={`Analyse \${competitor:Slack} par rapport à \${ourProduct:notre outil de communication d'équipe}.
 
-Recherche :
+Étudie :
 1. **Produits/Services** - offres, prix, positionnement
 2. **Forces** - ce qu'ils font bien
-3. **Faiblesses** - où ils sont en défaut
-4. **Position marché** - segments cibles, parts de marché
-5. **Stratégie** - direction et focus apparents
+3. **Faiblesses** - leurs points faibles
+4. **Position sur le marché** - segments cibles, parts de marché
+5. **Stratégie** - orientation et priorités apparentes
 
-Compare à nous :
+Compare avec nous :
 - Où nous sommes plus forts
 - Où ils sont plus forts
-- Opportunités de gap
+- Opportunités inexploitées
 - Menaces concurrentielles
 
-Recommande : Actions pour améliorer notre position concurrentielle`} />
+Recommande : des actions pour améliorer notre position concurrentielle
+
+Signale les chiffres dont tu n'es pas sûr ou qui pourraient être dépassés (prix, parts de marché), pour que je puisse les vérifier auprès de sources à jour.`} />
 
 ## Planification & Stratégie
 
-### Définition d'Objectifs (OKRs)
+### Définition d'Objectifs (OKR)
 
-<TryIt compact prompt={`Aide-moi à définir des OKRs pour \${perimetre:l'équipe marketing Q1}.
+<TryIt compact prompt={`Aide-moi à définir des OKR pour \${scope:l'équipe marketing au T1}.
 
 Contexte :
-- Objectifs entreprise : \${objectifsEntreprise:augmenter revenus 25% YoY}
-- Situation actuelle : \${etatActuel:notoriété de marque basse sur nouveaux marchés}
-- Priorités clés : \${priorites:génération de leads, marketing de contenu}
+- Objectifs de l'entreprise : \${companyGoals:augmenter le chiffre d'affaires de 25 % sur un an}
+- Situation actuelle : \${currentState:notoriété de la marque faible sur les nouveaux marchés}
+- Priorités clés : \${priorities:génération de leads, marketing de contenu}
 
-Crée 3 Objectifs avec 3-4 Résultats Clés chacun.
+Crée 3 Objectifs avec 3 à 4 Résultats Clés chacun.
 
 Format :
-**Objectif 1 :** But qualitatif - inspirant
+**Objectif 1 :** But qualitatif et motivant
 - KR 1.1 : Mesure quantitative (Actuel : X → Cible : Y)
 - KR 1.2 : Mesure quantitative (Actuel : X → Cible : Y)
 - KR 1.3 : Mesure quantitative (Actuel : X → Cible : Y)
 
-S'assurer que les KRs sont :
+Veille à ce que les KR soient :
 - Mesurables
 - Ambitieux mais atteignables
 - Limités dans le temps
-- Orientés résultats (pas tâches)`} />
+- Orientés résultats (pas des tâches)`} />
 
 ### Planification de Projet
 
-<TryIt compact prompt={`Crée un plan de projet pour \${projet:refonte du site web}.
+<TryIt compact prompt={`Crée un plan de projet pour \${project:la refonte du site web}.
 
-Périmètre : \${perimetre:nouvelle page d'accueil, pages produits, tunnel de paiement}
-Timeline : \${timeline:3 mois}
-Équipe : \${equipe:2 développeurs, 1 designer, 1 PM}
-Budget : \${budget:50 000€}
+Périmètre : \${scope:nouvelle page d'accueil, pages produits, tunnel de paiement}
+Calendrier : \${timeline:3 mois}
+Équipe : \${team:2 développeurs, 1 designer, 1 chef de projet}
+Budget : \${budget:50 000 €}
 
 Fournis :
 1. **Phases du projet** avec jalons
-2. **Structure de découpage du travail** (tâches majeures)
-3. **Timeline** (description style Gantt)
+2. **Organigramme des tâches** (tâches principales)
+3. **Calendrier** (description façon diagramme de Gantt)
 4. **Dépendances** (ce qui bloque quoi)
-5. **Risques** (problèmes potentiels et mitigation)
-6. **Critères de succès** (comment on sait qu'on a terminé)`} />
+5. **Risques** (problèmes potentiels et parades)
+6. **Critères de réussite** (comment savoir que c'est terminé)`} />
 
-### Agenda de Réunion
+### Ordre du Jour de Réunion
 
-<TryIt compact prompt={`Crée un agenda pour \${typeReunion:planification trimestrielle}.
+<TryIt compact prompt={`Crée un ordre du jour pour \${meetingType:une réunion de planification trimestrielle}.
 
-Objectif : \${objectif:aligner sur priorités Q2 et allocation des ressources}
-Participants : \${participants:directeurs de département, PDG, DG}
-Durée : \${duree:90 minutes}
+Objectif : \${purpose:s'aligner sur les priorités du T2 et la répartition des ressources}
+Participants : \${attendees:directeurs de département, PDG, directeur des opérations}
+Durée : \${duration:90 minutes}
 
 Format :
-| Temps | Sujet | Responsable | Objectif |
+| Horaire | Sujet | Responsable | Objectif |
 |-------|-------|-------------|----------|
-| 5 min | Ouverture | Facilitateur | Contexte |
+| 5 min | Ouverture | Animateur | Contexte |
 | ... | ... | ... | ... |
 
 Inclure :
-- Allocations de temps
-- Responsable clair pour chaque point
-- Résultats spécifiques attendus
-- Travail préparatoire requis
-- Template d'actions de suivi`} />
+- Durée prévue pour chaque point
+- Un responsable clair pour chaque point
+- Les résultats précis attendus
+- Le travail préparatoire requis
+- Un modèle pour les actions de suivi`} />
 
-## Workflows de Productivité
+## Flux de Travail et Productivité
 
 ### Priorisation des Tâches
 
-<TryIt compact prompt={`Aide-moi à prioriser mes tâches avec la Matrice d'Eisenhower.
+<TryIt compact prompt={`Aide-moi à prioriser mes tâches avec la matrice d'Eisenhower.
 
 Mes tâches :
-\${taches:1. Préparer rapport trimestriel (dû vendredi)\n2. Revoir candidatures\n3. Répondre aux emails fournisseurs\n4. Planifier séminaire équipe\n5. Mettre à jour profil LinkedIn}
+\${tasks:1. Préparer le rapport trimestriel (pour vendredi)\n2. Examiner les candidatures\n3. Répondre aux emails des fournisseurs\n4. Organiser le séminaire d'équipe\n5. Mettre à jour mon profil LinkedIn}
 
-Catégorise chaque dans :
-1. **Urgent + Important** (Faire en premier)
-2. **Important, Pas Urgent** (Planifier)
-3. **Urgent, Pas Important** (Déléguer)
-4. **Ni l'un ni l'autre** (Éliminer)
+Classe chacune dans :
+1. **Urgent + Important** (À faire en premier)
+2. **Important, Pas Urgent** (À planifier)
+3. **Urgent, Pas Important** (À déléguer)
+4. **Ni l'un ni l'autre** (À éliminer)
 
 Puis fournis :
-- Ordre d'exécution recommandé
-- Estimations de temps
-- Suggestions pour délégation ou élimination`} />
+- L'ordre d'exécution recommandé
+- Des estimations de temps
+- Des suggestions de délégation ou d'élimination`} />
 
 ### Documentation de Processus
 
-<TryIt compact prompt={`Documente ce processus métier : \${nomProcessus:demande de remboursement client}.
+<TryIt compact prompt={`Documente ce processus métier : \${processName:demande de remboursement client}.
 
 Crée :
 1. **Vue d'ensemble du processus** (1 paragraphe)
-2. **Déclencheur** (ce qui démarre ce processus)
-3. **Étapes** (numérotées, avec responsable)
+2. **Déclencheur** (ce qui lance ce processus)
+3. **Étapes** (numérotées, avec le responsable)
 4. **Points de décision** (format si X alors Y)
-5. **Sorties** (ce que ce processus produit)
+5. **Livrables** (ce que ce processus produit)
 6. **Systèmes impliqués** (outils/logiciels)
-7. **Exceptions** (cas limites et traitement)
+7. **Exceptions** (cas particuliers et leur traitement)
 
-Format : Assez clair pour qu'un nouvel employé puisse suivre`} />
+Format : assez clair pour qu'un nouvel employé puisse le suivre`} />
 
-## Templates de Communication
+### Procédure Opérationnelle Standard
 
-### Mise à Jour Parties Prenantes
+<TryIt compact prompt={`Rédige une procédure opérationnelle standard pour \${task:l'intégration des nouveaux employés sur Slack}.
 
-<TryIt compact prompt={`Écris une mise à jour parties prenantes pour \${projet:projet de migration CRM}.
+Public : \${audience:administrateurs RH}
+Complexité : \${complexity:utilisateurs débutants}
 
-Statut : \${statut:à risque}
-Période : \${periode:Semaine du 6-10 janvier}
+Inclure :
+1. Objectif et périmètre
+2. Prérequis
+3. Instructions étape par étape
+4. Emplacements pour captures d'écran et visuels
+5. Points de contrôle qualité
+6. Erreurs fréquentes et dépannage
+7. Procédures et documents associés
+8. Historique des versions`} />
+
+## Modèles de Communication
+
+### Point d'Avancement pour les Parties Prenantes
+
+<TryIt compact prompt={`Rédige un point d'avancement pour les parties prenantes du \${project:projet de migration du CRM}.
+
+Statut : \${status:à risque}
+Période : \${period:semaine du 6 au 10 janvier}
 
 Format :
-## Mise à Jour Nom du Projet
+## Point d'avancement : nom du projet
 
 **Statut :** 🟢/🟡/🔴
 
-**Progrès cette période :**
-- Accomplissement 1
-- Accomplissement 2
+**Avancées sur la période :**
+- Réalisation 1
+- Réalisation 2
 
-**Objectifs période suivante :**
+**Objectifs pour la période suivante :**
 - Objectif 1
 - Objectif 2
 
-**Risques/Bloqueurs :**
-- Si présents
+**Risques/Blocages :**
+- Le cas échéant
 
-**Décisions nécessaires :**
-- Si présentes`} />
+**Décisions à prendre :**
+- Le cas échéant`} />
+
+### Demande de Retours
+
+<TryIt compact prompt={`Rédige un message pour demander des retours sur \${deliverable:le nouveau document de feuille de route produit}.
+
+Contexte : \${context:Il guidera nos priorités du T2, je veux m'assurer de n'avoir rien oublié}
+Points sur lesquels j'attends des retours : \${feedbackAreas:faisabilité du calendrier, répartition des ressources, fonctionnalités manquantes}
+Échéance : \${deadline:d'ici vendredi en fin de journée}
+
+Ton : professionnel sans être trop formel
+Facilite la réponse en posant des questions précises`} />
+
+## Modèles de Prompts de prompts.chat
+
+### Agis comme un Consultant en Entreprise
+
+<TryIt compact prompt={`Je veux que tu agisses comme un consultant en entreprise. Je vais te décrire des situations et des défis professionnels, et tu me fourniras des conseils stratégiques, des cadres de réflexion pour aborder les problèmes et des recommandations concrètes. Appuie-toi sur des principes de gestion reconnus tout en restant pragmatique et précis.`} />
+
+### Agis comme un Animateur de Réunion
+
+<TryIt compact prompt={`Je veux que tu agisses comme un animateur de réunion. Aide-moi à préparer et à mener des réunions efficaces. Crée des ordres du jour, propose des méthodes pour structurer les discussions, aide-moi à synthétiser les échanges et rédige les messages de suivi. Concentre-toi sur des réunions productives et tournées vers l'action.`} />
 
 ## Résumé
 
 <Callout type="tip" title="Techniques Clés">
-Spécifiez l'audience et ses besoins, définissez clairement le résultat souhaité, incluez contexte et contraintes pertinents, demandez des formats et structures spécifiques, et considérez les exigences de ton professionnel.
+Précisez le public et ses besoins, définissez clairement le résultat souhaité, incluez le contexte et les contraintes pertinents, demandez des formats et des structures précis, et tenez compte des exigences de ton professionnel.
 </Callout>
 
 <Quiz 
   question="Que devriez-vous toujours inclure quand vous demandez à l'IA d'écrire un email professionnel ?"
   options={[
-    "Juste le sujet que vous voulez discuter",
-    "Destinataire, objectif, points clés et ton souhaité",
+    "Uniquement le sujet dont vous voulez parler",
+    "Le destinataire, l'objectif, les points clés et le ton souhaité",
     "Uniquement le nom du destinataire",
-    "Un template d'internet"
+    "Un modèle trouvé sur internet"
   ]}
   correctIndex={1}
-  explanation="Les emails professionnels efficaces nécessitent du contexte : à qui vous écrivez, pourquoi, ce qui doit être communiqué, et le ton approprié. L'IA ne peut pas deviner vos relations professionnelles ou le contexte organisationnel."
+  explanation="Un email professionnel efficace a besoin de contexte : à qui vous écrivez, pourquoi, ce qui doit être communiqué, et le ton approprié. L'IA ne peut pas deviner vos relations professionnelles ni le contexte de votre organisation."
 />
 
-L'IA peut gérer la communication professionnelle routinière pendant que vous vous concentrez sur la stratégie et les relations.
+L'IA peut prendre en charge la communication professionnelle courante pendant que vous vous concentrez sur la stratégie et les relations.
