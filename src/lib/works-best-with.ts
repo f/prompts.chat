@@ -34,6 +34,7 @@ export const AI_MODELS = {
 
   // MiniMax
   "minimax-m3-1-flash": { name: "MiniMax-M3.1-Flash", provider: "MiniMax" },
+  "minimax-m4": { name: "MiniMax-M4", provider: "MiniMax" },
   "minimax-m3": { name: "MiniMax-M3", provider: "MiniMax" },
   "minimax-m2-7": { name: "MiniMax-M2.7", provider: "MiniMax" },
 

@@ -54,7 +54,7 @@ describe("prompt model selection requests", () => {
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
     const options = await screen.findAllByRole("option");
     expect(options.filter(option => option.textContent?.startsWith("MiniMax")).map(option => option.textContent)).toEqual([
-      "MiniMax-M3.1-Flash", "MiniMax-M3",
+      "MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3",
     ]);
     fireEvent.click(screen.getByRole("option", { name: "MiniMax-M3.1-Flash" }));
     expect((await submitAndRead("POST", "/api/prompts")).bestWithModels).toEqual(["minimax-m3-1-flash"]);

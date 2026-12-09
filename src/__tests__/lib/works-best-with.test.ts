@@ -33,6 +33,7 @@ describe("getModelInfo", () => {
 
   it("returns correct info for MiniMax models", () => {
     expect(getModelInfo("minimax-m3-1-flash")).toEqual({ name: "MiniMax-M3.1-Flash", provider: "MiniMax" });
+    expect(getModelInfo("minimax-m4")).toEqual({ name: "MiniMax-M4", provider: "MiniMax" });
     expect(getModelInfo("minimax-m3")).toEqual({ name: "MiniMax-M3", provider: "MiniMax" });
     expect(getModelInfo("minimax-m2-7")).toEqual({ name: "MiniMax-M2.7", provider: "MiniMax" });
   });
@@ -105,6 +106,7 @@ describe("getModelsByProvider", () => {
   it("offers Flash first and M3 while preserving legacy model validation", () => {
     expect(getModelsByProvider().MiniMax).toEqual([
       { slug: "minimax-m3-1-flash", name: "MiniMax-M3.1-Flash" },
+      { slug: "minimax-m4", name: "MiniMax-M4" },
       { slug: "minimax-m3", name: "MiniMax-M3" },
     ]);
     expect(validateBestWithModels(["minimax-m2-7"]).valid).toBe(true);
