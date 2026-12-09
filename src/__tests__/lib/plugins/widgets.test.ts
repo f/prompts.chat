@@ -49,7 +49,7 @@ describe("widget placements", () => {
         .filter((widget) => !widget.placements || widget.placements.includes("prompts"))
         .map((widget) => widget.id)
     );
-    expect(categories).toEqual(["soundboost-music-video"]);
+    expect(categories).toEqual(["ironbee-pr-verification", "ironbee-code-review", "soundboost-music-video"]);
   });
 });
 
@@ -170,5 +170,66 @@ describe("SoundBoost widget", () => {
       expect(widgetIds(categoryPage(2, 200, videoGeneration))).toEqual([]);
       expect(widgetIds(categoryPage(1, 200, { category: "cat-image", categorySlug: "image-generation" }))).toEqual([]);
     });
+  });
+});
+
+describe("IronBee widgets", () => {
+  const webDevelopment = { category: "cat-web", categorySlug: "web-development" };
+  const vibeCoding = { category: "cat-vibe", categorySlug: "vibe" };
+  const verificationId = "ironbee-pr-verification";
+  const codeReviewId = "ironbee-code-review";
+  const ironbeeIds = (list: unknown[]) => widgetIds(list).filter((id) => id.startsWith("ironbee"));
+
+  it("puts the verification card third in web development, once", () => {
+    const result = injectWidgets(items(100), { filters: webDevelopment });
+    expect(widgetSlots(result, verificationId)).toEqual([2]);
+    expect(ironbeeIds(result)).toEqual([verificationId]);
+  });
+
+  it("puts the code review card third in vibe coding, once, with CodeRabbit's card right after it", () => {
+    const result = injectWidgets(items(100), { filters: vibeCoding });
+    expect(widgetSlots(result, codeReviewId)).toEqual([2]);
+    expect(widgetSlots(result, "coderabbit-code-review")[0]).toBe(3);
+    expect(ironbeeIds(result)).toEqual([codeReviewId]);
+  });
+
+  it("stays off other categories, the unfiltered feed, skills and tastes", () => {
+    expect(ironbeeIds(injectWidgets(items(24)))).toEqual([]);
+    expect(ironbeeIds(injectWidgets(items(24), { filters: { category: "cat-coding", categorySlug: "coding" } }))).toEqual([]);
+    expect(ironbeeIds(injectWidgets(items(24), { filters: { ...webDevelopment, type: "SKILL" } }))).toEqual([]);
+    expect(ironbeeIds(injectWidgets(items(24), { filters: { ...vibeCoding, type: "TASTE" } }))).toEqual([]);
+  });
+
+  it("shows on the prompts feed and category pages, not on bots or teams", () => {
+    for (const widget of getWidgetPlugin("ironbee")!.prompts) {
+      expect(widgetHasPlacement(widget, "prompts")).toBe(true);
+      expect(widgetHasPlacement(widget, "categories")).toBe(true);
+      expect(widgetHasPlacement(widget, "bots")).toBe(false);
+      expect(widgetHasPlacement(widget, "teams")).toBe(false);
+    }
+  });
+
+  it("sends each card's visits to ironbee.ai tagged with that card", () => {
+    const urls = Object.fromEntries(
+      getWidgetPlugin("ironbee")!.prompts.map((widget) => [widget.id, [widget.actionUrl, widget.sponsor?.url]])
+    );
+    for (const [id, card] of [[verificationId, "verification"], [codeReviewId, "code_review"]]) {
+      for (const url of urls[id]) {
+        const { origin, searchParams } = new URL(url!);
+        expect(origin).toBe("https://ironbee.ai");
+        expect(searchParams.get("utm_source")).toBe("prompts.chat");
+        expect(searchParams.get("utm_content")).toBe(card);
+      }
+    }
+  });
+
+  it("is the only widget on the first page of each category's landing page, and stays off the second", () => {
+    for (const [filters, id] of [[webDevelopment, verificationId], [vibeCoding, codeReviewId]] as const) {
+      const firstPage = injectWidgets(items(30), { placement: "categories", filters, page: 1, offset: 0 }, { totalItems: 200 });
+      expect(widgetIds(firstPage)).toEqual([id]);
+      expect(widgetSlots(firstPage, id)).toEqual([2]);
+      const secondPage = injectWidgets(items(30, 30), { placement: "categories", filters, page: 2, offset: 30 }, { totalItems: 200 });
+      expect(widgetIds(secondPage)).toEqual([]);
+    }
   });
 });
