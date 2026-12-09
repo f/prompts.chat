@@ -1,4 +1,4 @@
-L'IA può migliorare drasticamente la produttività professionale. Questo capitolo copre prompt per comunicazione aziendale, analisi, pianificazione e ottimizzazione dei workflow.
+L'IA può migliorare notevolmente la produttività professionale. Questo capitolo presenta prompt per la comunicazione aziendale, l'analisi, la pianificazione e l'ottimizzazione dei flussi di lavoro.
 
 <Callout type="info" title="IA per il Business">
 L'IA eccelle nella stesura, analisi e strutturazione—liberandoti per concentrarti su strategia, relazioni e decisioni che richiedono giudizio umano.
@@ -6,11 +6,11 @@ L'IA eccelle nella stesura, analisi e strutturazione—liberandoti per concentra
 
 ## Comunicazione Aziendale
 
-### Do's e Don'ts: Email Aziendali
+### Cosa Fare e Cosa Non Fare: Email Aziendali
 
 <Compare 
   before={{ label: "❌ Richiesta vaga", content: "Scrivi un'email al mio capo sul progetto." }}
-  after={{ label: "✓ Contesto completo", content: "Scrivi un'email alla mia manager (Sara) aggiornandola sul progetto marketing Q4.\n\nPunti chiave: Siamo in linea per la scadenza del 15 Nov, risolto il problema fornitore, serve la sua approvazione per l'aumento budget di 5K€.\nTono: Professionale ma amichevole (abbiamo un buon rapporto)\nMantieni sotto 150 parole con una richiesta chiara alla fine." }}
+  after={{ label: "✓ Contesto completo", content: "Scrivi un'email alla mia manager (Sara) per aggiornarla sul progetto di marketing del Q4.\n\nPunti chiave: Siamo in linea con la scadenza del 15 novembre, abbiamo risolto il problema con il fornitore, serve la sua approvazione per un aumento di budget di 5K€.\nTono: Professionale ma amichevole (abbiamo un buon rapporto)\nResta sotto le 150 parole e chiudi con una richiesta chiara." }}
 />
 
 ### Stesura Email
@@ -24,23 +24,23 @@ Contesto:
 - Tono: [formale/professionale amichevole/urgente]
 
 Vincoli:
-- Mantieni sotto [X] frasi
-- Call-to-action chiara
+- Massimo [X] frasi
+- Invito all'azione chiaro
 - Oggetto incluso`} />
 
 **Esempi per scopo:**
 
-<TryIt compact prompt={`\${emailType:Richiesta Meeting}: Scrivi un'email che richiede un meeting con un potenziale cliente per discutere opportunità di partnership. Mantienila breve e rendi facile dire sì.`} />
+<TryIt compact prompt={`\${emailType:Richiesta di Incontro}: Scrivi un'email per chiedere un incontro a un potenziale cliente e discutere opportunità di partnership. Mantienila breve e rendigli facile rispondere di sì.`} />
 
 <TryIt compact prompt={`\${emailType:Conversazione Difficile}: Scrivi un'email che declina la proposta di un fornitore mantenendo la relazione per future opportunità. Sii chiaro ma diplomatico.`} />
 
-<TryIt compact prompt={`\${emailType:Aggiornamento Stato}: Scrivi un'email di stato progetto agli stakeholder. Il progetto è in ritardo di 2 settimane a causa di cambiamenti di scope. Presenta la situazione professionalmente con un piano di recupero.`} />
+<TryIt compact prompt={`\${emailType:Aggiornamento Stato}: Scrivi un'email di stato progetto agli stakeholder. Il progetto è in ritardo di 2 settimane a causa di modifiche al perimetro. Presenta la situazione professionalmente con un piano di recupero.`} />
 
 ### Contenuto Presentazione
 
 <TryIt compact prompt={`Crea contenuto presentazione per \${topic:strategia vendite Q4}.
 
-Pubblico: \${audience:leadership executive}
+Pubblico: \${audience:alta dirigenza}
 Durata: \${duration:15 minuti}
 Obiettivo: \${goal:persuadere ad approvare aumento budget}
 
@@ -48,35 +48,35 @@ Fornisci per ogni slide:
 - Titolo
 - Messaggio chiave (un punto principale)
 - Punti di supporto (max 3)
-- Note speaker (cosa dire)
+- Note per il relatore (cosa dire)
 - Suggerimento visivo (grafico/immagine/diagramma)
 
 Struttura:
-1. Hook/Cattura attenzione
+1. Gancio/Attirare l'attenzione
 2. Problema/Opportunità
 3. Soluzione/Raccomandazione
-4. Evidenza/Supporto
-5. Call to action`} />
+4. Prove/Dati a supporto
+5. Invito all'azione`} />
 
 ### Scrittura Report
 
 <TryIt compact prompt={`Scrivi un report \${reportType:di raccomandazione} su \${topic:espansione nei mercati europei}.
 
 Tipo report: \${type:raccomandazione}
-Pubblico: \${audience:C-suite}
+Pubblico: \${audience:alta dirigenza}
 Lunghezza: \${length:5 pagine}
 
 Struttura:
-1. Executive Summary (findings chiave, 1 paragrafo)
+1. Executive Summary (risultati chiave, 1 paragrafo)
 2. Background/Contesto
 3. Metodologia (se applicabile)
-4. Findings
+4. Risultati
 5. Analisi
 6. Raccomandazioni
 7. Prossimi Passi
 
 Includi: Suggerimenti visualizzazione dati dove rilevante
-Tono: \${tone:business formale}`} />
+Tono: \${tone:formale e professionale}`} />
 
 ## Analisi & Processo Decisionale
 
@@ -89,7 +89,7 @@ L'IA può strutturare il tuo pensiero, ma **tu fornisci il contesto del mondo re
 <TryIt compact prompt={`Conduci un'analisi SWOT per \${subject:lanciare una nuova app mobile}.
 
 Contesto:
-\${context:Siamo un'azienda fintech di medie dimensioni che sta considerando un'app di consumer banking}
+\${context:Siamo un'azienda fintech di medie dimensioni che sta valutando un'app di banking per i consumatori}
 
 Fornisci:
 
@@ -133,10 +133,10 @@ Fornisci:
 
 ### Analisi Competitiva
 
-<TryIt compact prompt={`Analizza \${competitor:Slack} rispetto a \${ourProduct:il nostro strumento di comunicazione team}.
+<TryIt compact prompt={`Analizza \${competitor:Slack} rispetto a \${ourProduct:il nostro strumento di comunicazione per i team}.
 
 Ricerca:
-1. **Prodotti/Servizi** - offerte, pricing, posizionamento
+1. **Prodotti/Servizi** - offerte, prezzi, posizionamento
 2. **Punti di Forza** - cosa fanno bene
 3. **Debolezze** - dove sono carenti
 4. **Posizione di mercato** - segmenti target, quota di mercato
@@ -148,7 +148,9 @@ Confronta con noi:
 - Gap di opportunità
 - Minacce competitive
 
-Raccomanda: Azioni per migliorare la nostra posizione competitiva`} />
+Raccomanda: Azioni per migliorare la nostra posizione competitiva
+
+Segnala i dati di cui non sei sicuro o che potrebbero non essere aggiornati (prezzi, quote di mercato), così posso verificarli con fonti attuali.`} />
 
 ## Pianificazione & Strategia
 
@@ -157,14 +159,14 @@ Raccomanda: Azioni per migliorare la nostra posizione competitiva`} />
 <TryIt compact prompt={`Aiutami a definire gli OKR per \${scope:team marketing Q1}.
 
 Contesto:
-- Obiettivi aziendali: \${companyGoals:aumentare ricavi 25% YoY}
+- Obiettivi aziendali: \${companyGoals:aumentare i ricavi del 25% su base annua}
 - Situazione attuale: \${currentState:brand awareness bassa nei nuovi mercati}
 - Priorità chiave: \${priorities:lead generation, content marketing}
 
 Crea 3 Obiettivi con 3-4 Key Result ciascuno.
 
 Formato:
-**Obiettivo 1:** Goal qualitativo - ispirante
+**Obiettivo 1:** Obiettivo qualitativo - stimolante
 - KR 1.1: Misura quantitativa (Attuale: X → Target: Y)
 - KR 1.2: Misura quantitativa (Attuale: X → Target: Y)
 - KR 1.3: Misura quantitativa (Attuale: X → Target: Y)
@@ -172,8 +174,8 @@ Formato:
 Assicurati che i KR siano:
 - Misurabili
 - Ambiziosi ma raggiungibili
-- Time-bound
-- Focalizzati sugli outcome (non sui task)`} />
+- Con una scadenza definita
+- Orientati ai risultati (non alle attività)`} />
 
 ### Pianificazione Progetto
 
@@ -192,7 +194,7 @@ Fornisci:
 5. **Rischi** (problemi potenziali e mitigazione)
 6. **Criteri di successo** (come sappiamo che abbiamo finito)`} />
 
-### Agenda Meeting
+### Agenda della Riunione
 
 <TryIt compact prompt={`Crea un'agenda per \${meetingType:planning trimestrale}.
 
@@ -209,18 +211,18 @@ Formato:
 Includi:
 - Allocazioni di tempo
 - Owner chiaro per ogni punto
-- Outcome specifici attesi
-- Pre-work richiesto
-- Template action item follow-up`} />
+- Risultati specifici attesi
+- Lavoro preparatorio richiesto
+- Template per le azioni di follow-up`} />
 
-## Workflow di Produttività
+## Flussi di Lavoro per la Produttività
 
-### Prioritizzazione Task
+### Prioritizzazione delle Attività
 
-<TryIt compact prompt={`Aiutami a prioritizzare i miei task usando la Matrice di Eisenhower.
+<TryIt compact prompt={`Aiutami a dare una priorità alle mie attività usando la Matrice di Eisenhower.
 
-I miei task:
-\${tasks:1. Preparare report trimestrale (scadenza venerdì)\n2. Revisionare candidature lavoro\n3. Rispondere email fornitori\n4. Pianificare offsite team\n5. Aggiornare profilo LinkedIn}
+Le mie attività:
+\${tasks:1. Preparare report trimestrale (scadenza venerdì)\n2. Esaminare le candidature\n3. Rispondere alle email dei fornitori\n4. Pianificare offsite team\n5. Aggiornare profilo LinkedIn}
 
 Categorizza ciascuno in:
 1. **Urgente + Importante** (Fai prima)
@@ -240,13 +242,13 @@ Poi fornisci:
 Crea:
 1. **Panoramica processo** (1 paragrafo)
 2. **Trigger** (cosa avvia questo processo)
-3. **Step** (numerati, con parte responsabile)
+3. **Passaggi** (numerati, con il responsabile)
 4. **Punti decisionali** (formato se X allora Y)
 5. **Output** (cosa produce questo processo)
 6. **Sistemi coinvolti** (strumenti/software)
 7. **Eccezioni** (casi limite e gestione)
 
-Formato: Abbastanza chiaro da seguire per un nuovo dipendente`} />
+Formato: Abbastanza chiaro da poter essere seguito da un nuovo dipendente`} />
 
 ### Procedura Operativa Standard
 
@@ -259,7 +261,7 @@ Includi:
 1. Scopo e ambito
 2. Prerequisiti/requisiti
 3. Istruzioni passo-passo
-4. Placeholder screenshot/visual
+4. Segnaposto per screenshot ed elementi visivi
 5. Checkpoint qualità
 6. Errori comuni e troubleshooting
 7. SOP/documenti correlati
@@ -298,8 +300,8 @@ Formato:
 <TryIt compact prompt={`Scrivi un messaggio che richiede feedback su \${deliverable:il nuovo documento roadmap prodotto}.
 
 Contesto: \${context:Questo guiderà le nostre priorità Q2, voglio assicurarmi di non aver tralasciato nulla}
-Aree specifiche per feedback: \${feedbackAreas:fattibilità timeline, allocazione risorse, feature mancanti}
-Timeline: \${deadline:entro venerdì fine giornata}
+Aree specifiche per il feedback: \${feedbackAreas:fattibilità timeline, allocazione risorse, feature mancanti}
+Scadenza: \${deadline:entro venerdì a fine giornata}
 
 Tono: Professionale ma non eccessivamente formale
 Rendi facile rispondere con domande specifiche`} />
@@ -308,16 +310,16 @@ Rendi facile rispondere con domande specifiche`} />
 
 ### Agisci come Consulente Aziendale
 
-<TryIt compact prompt={`Voglio che tu agisca come consulente aziendale. Descriverò situazioni e sfide aziendali, e tu fornirai consigli strategici, framework per pensare ai problemi, e raccomandazioni azionabili. Attingi a principi aziendali consolidati mentre sei pratico e specifico.`} />
+<TryIt compact prompt={`Voglio che tu agisca come consulente aziendale. Descriverò situazioni e sfide aziendali, e tu fornirai consigli strategici, framework per ragionare sui problemi e raccomandazioni concrete. Attingi a principi aziendali consolidati, restando pratico e specifico.`} />
 
-### Agisci come Facilitatore Meeting
+### Agisci come Facilitatore di Riunioni
 
-<TryIt compact prompt={`Voglio che tu agisca come facilitatore di meeting. Aiutami a pianificare e condurre meeting efficaci. Crea agende, suggerisci framework di discussione, aiuta a sintetizzare conversazioni, e stendi comunicazioni di follow-up. Concentrati sul rendere i meeting produttivi e orientati all'azione.`} />
+<TryIt compact prompt={`Voglio che tu agisca come facilitatore di riunioni. Aiutami a pianificare e condurre riunioni efficaci. Crea agende, suggerisci framework di discussione, aiuta a sintetizzare le conversazioni e stendi comunicazioni di follow-up. Concentrati sul rendere le riunioni produttive e orientate all'azione.`} />
 
 ## Riepilogo
 
 <Callout type="tip" title="Tecniche Chiave">
-Specifica il pubblico e i loro bisogni, definisci chiaramente l'outcome desiderato, includi contesto e vincoli rilevanti, richiedi formati e strutture specifici, e considera i requisiti di tono professionale.
+Specifica il pubblico e le sue esigenze, definisci chiaramente il risultato desiderato, includi contesto e vincoli rilevanti, richiedi formati e strutture specifici e considera i requisiti di tono professionale.
 </Callout>
 
 <Quiz 
@@ -329,7 +331,7 @@ Specifica il pubblico e i loro bisogni, definisci chiaramente l'outcome desidera
     "Un template da internet"
   ]}
   correctIndex={1}
-  explanation="Le email aziendali efficaci hanno bisogno di contesto: a chi stai scrivendo, perché, cosa deve essere comunicato, e il tono appropriato. L'IA non può inferire le tue relazioni professionali o il contesto organizzativo."
+  explanation="Le email aziendali efficaci hanno bisogno di contesto: a chi stai scrivendo, perché, cosa deve essere comunicato e il tono appropriato. L'IA non può inferire le tue relazioni professionali o il contesto organizzativo."
 />
 
 L'IA può gestire la comunicazione aziendale di routine mentre tu ti concentri su strategia e relazioni.
