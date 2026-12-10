@@ -195,12 +195,12 @@ describe("IronBee widgets", () => {
     expect(ironbeeIds(result)).toEqual([codeReviewId]);
   });
 
-  it("puts the overview card third, the grid's top right, in the All view only, once, with CodeRabbit's card after it", () => {
+  it("puts the overview card third, the grid's top right, in the All view only (no category, search or tag), once, with CodeRabbit's card after it", () => {
     const result = injectWidgets(items(100));
     expect(widgetSlots(result, overviewId)).toEqual([2]);
     expect(ironbeeIds(result)).toEqual([overviewId]);
     expect(widgetSlots(result, "coderabbit-code-review")[0]).toBe(3);
-    for (const filters of [coding, { category: "cat-marketing", categorySlug: "marketing" }]) {
+    for (const filters of [coding, { category: "cat-marketing", categorySlug: "marketing" }, { q: "code" }, { tag: "react" }]) {
       expect(ironbeeIds(injectWidgets(items(100), { filters }))).toEqual([]);
     }
   });

@@ -10,7 +10,8 @@ const CATEGORY_PLACEMENTS: readonly WidgetPlacement[] = ["prompts", "categories"
 const ALL_PLACEMENTS: readonly WidgetPlacement[] = ["prompts"];
 
 const inCategory = (slug: string) => (filters: Filters) => filters?.categorySlug === slug;
-const inAll = (filters: Filters) => !filters?.category && !filters?.categorySlug;
+/** No category, search or tag chosen, as for the site's other unfiltered cards */
+const inAll = (filters: Filters) => !filters?.category && !filters?.categorySlug && !filters?.q && !filters?.tag;
 
 /** The third card, the grid's top right, wherever `isFor` says */
 function ironbeeCard(

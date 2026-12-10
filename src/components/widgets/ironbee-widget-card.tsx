@@ -329,13 +329,13 @@ const REVIEW_LINES = [
   { line: null, code: '  if (mode === "edit" || initialData?.categoryId) return;', added: true },
   { line: 458, code: "  const lastCategoryId = localStorage.getItem(LAST_CATEGORY_KEY);" },
 ] as const;
-const REVIEW_TITLE = "Skip the remembered-category effect when mode is “edit”, so editing keeps the prompt’s own category.";
+const REVIEWED_PULL_REQUEST = 26;
 
 /** What IronBee did in the browser on that pull request, and where it broke */
 const VERIFICATION_STEPS = [
-  { text: "Create a prompt in Coding", passed: true },
-  { text: "Move it to Writing", passed: true },
-  { text: "Edit form still on Coding", passed: false },
+  { key: "create", passed: true },
+  { key: "move", passed: true },
+  { key: "stillOnCoding", passed: false },
 ] as const;
 
 /** The prompts.chat Code Wiki: its page count and the Architecture page's first areas */
@@ -343,16 +343,18 @@ const WIKI_PAGE_COUNT = 18;
 const WIKI_COMMIT = "3160a17";
 /** Sheets fanned out under the front page */
 const WIKI_PAGES_BEHIND = 2;
+const WIKI_AREA_COUNT = 15;
 const WIKI_AREAS = [
-  ["Web App Pages and API Routes", 194],
-  ["Prompt and Core UI Components", 163],
-  ["Bots", 56],
+  ["pagesAndRoutes", 194],
+  ["promptComponents", 163],
+  ["bots", 56],
 ] as const;
 /** How far each page under the front one turns away, in degrees */
 const WIKI_FAN_DEGREES = 4;
 
 /** How the security finding on prompts.chat's IronBee workflow happens, as IronBee drew it */
-const SECURITY_PATH = ["Collaborator", "Workflow", "PR head code", "GITHUB_TOKEN"] as const;
+const SECURITY_PATH = ["collaborator", "workflow", "headCode"] as const;
+const SECURITY_TARGET = "GITHUB_TOKEN";
 
 /** Each step of a list lands this long after the one before */
 const STEP_SECONDS = 0.22;
@@ -365,18 +367,22 @@ function after(steps: number): CSSProperties {
   return { "--ib-after": `${steps * STEP_SECONDS}s` } as CSSProperties;
 }
 
-function Severity({ category }: { category: string }) {
+const SLIDE_MESSAGES = "widgets.ironbee.overview.slides";
+
+function Severity({ kind }: { kind: "correctness" | "security" }) {
+  const t = useTranslations(SLIDE_MESSAGES);
   return (
     <span className="text-[0.75em] text-muted-foreground">
-      <span className={`font-semibold ${HIGH_CLASS}`}>High</span> · {category}
+      <span className={`font-semibold ${HIGH_CLASS}`}>{t("severity.high")}</span> · {t(`severity.${kind}`)}
     </span>
   );
 }
 
 function ReviewSlide() {
+  const t = useTranslations(SLIDE_MESSAGES);
   return (
     <>
-      <div className={`absolute left-[10.5em] top-[2.2em] w-[20em] overflow-hidden ${FLOAT_CLASS}`}>
+      <div dir="ltr" className={`absolute left-[10.5em] top-[2.2em] w-[20em] overflow-hidden ${FLOAT_CLASS}`}>
         <div className="border-b border-border px-[0.8em] py-[0.35em] font-mono text-[0.72em] text-muted-foreground">
           src/components/prompts/prompt-form.tsx
         </div>
@@ -400,15 +406,16 @@ function ReviewSlide() {
             <IronbeeMark className="h-[0.95em] w-[0.95em]" />
           </span>
           <span className="text-[0.8em] font-semibold text-foreground">IronBee</span>
-          <Severity category="correctness" />
+          <Severity kind="correctness" />
         </div>
-        <p className="line-clamp-3 text-[0.78em] font-medium leading-snug text-foreground">{REVIEW_TITLE}</p>
+        <p className="line-clamp-3 text-[0.78em] font-medium leading-snug text-foreground">{t("review.title")}</p>
       </div>
     </>
   );
 }
 
 function VerificationSlide() {
+  const t = useTranslations(SLIDE_MESSAGES);
   return (
     <>
       <div className={`absolute left-[14.6em] top-[1.8em] h-[11.4em] w-[16.6em] overflow-hidden ${FLOAT_CLASS}`}>
@@ -416,12 +423,14 @@ function VerificationSlide() {
           {["#ff5f57", "#febc2e", "#28c840"].map((dot) => (
             <span key={dot} className="h-[0.5em] w-[0.5em] rounded-full" style={{ background: dot }} />
           ))}
-          <span className="ml-[0.4em] truncate text-[0.68em] text-muted-foreground">Preview of pull request #26</span>
+          <span className="ml-[0.4em] truncate text-[0.68em] text-muted-foreground">
+            {t("verification.preview", { number: REVIEWED_PULL_REQUEST })}
+          </span>
         </div>
         <div className="px-[0.9em] pt-[0.8em]">
-          <div className="mb-[0.3em] text-[0.75em] font-semibold text-foreground">Category</div>
-          <div className="relative flex h-[2.1em] w-[10em] items-center justify-between rounded-[0.35em] border border-border px-[0.6em] text-[0.82em] text-foreground">
-            Coding
+          <div className="mb-[0.3em] text-[0.75em] font-semibold text-foreground">{t("verification.category")}</div>
+          <div className="relative flex h-[2.1em] w-fit min-w-[10em] items-center justify-between gap-[0.8em] rounded-[0.35em] border border-border px-[0.6em] text-[0.82em] text-foreground">
+            {t("verification.coding")}
             <span className="text-muted-foreground">⌄</span>
             <span className="ib-moment absolute -inset-[0.25em] rounded-[0.45em] border-2 border-[#e5484d]" style={after(3)} />
           </div>
@@ -437,9 +446,9 @@ function VerificationSlide() {
         />
       </div>
       <ul className="absolute left-[1.4em] top-[2.6em] w-[12.4em] space-y-[0.45em]">
-        {VERIFICATION_STEPS.map(({ text, passed }, index) => (
+        {VERIFICATION_STEPS.map(({ key, passed }, index) => (
           <li
-            key={text}
+            key={key}
             className={`ib-moment flex items-center gap-[0.5em] px-[0.6em] py-[0.45em] text-[0.75em] font-medium text-foreground ${FLOAT_CLASS}`}
             style={after(index)}
           >
@@ -450,7 +459,7 @@ function VerificationSlide() {
             >
               {passed ? <Check className="h-[0.9em] w-[0.9em]" /> : <X className="h-[0.9em] w-[0.9em]" />}
             </span>
-            <span className="truncate">{text}</span>
+            <span className="line-clamp-2 leading-tight">{t(`verification.steps.${key}`)}</span>
           </li>
         ))}
       </ul>
@@ -459,15 +468,19 @@ function VerificationSlide() {
 }
 
 function WikiSlide() {
+  const t = useTranslations(SLIDE_MESSAGES);
   const most = WIKI_AREAS[0][1];
   return (
     <>
       <div className="absolute left-[1.4em] top-[2.2em]">
         <div className="text-[3em] font-semibold leading-none tracking-tight text-foreground">{WIKI_PAGE_COUNT}</div>
         <div className="mt-[0.4em] text-[0.75em] leading-snug text-muted-foreground">
-          pages on prompts.chat,
+          {t("wiki.pages")}
           <br />
-          written from <span className="font-mono">{WIKI_COMMIT}</span>
+          {t.rich("wiki.writtenFrom", {
+            commit: WIKI_COMMIT,
+            mono: (chunks) => <span className="font-mono">{chunks}</span>,
+          })}
         </div>
       </div>
       <div className="absolute left-[13em] top-[2em] h-[11.5em] w-[16.5em]">
@@ -479,14 +492,16 @@ function WikiSlide() {
           />
         ))}
         <div className={`absolute inset-0 px-[0.9em] py-[0.7em] ${FLOAT_CLASS}`}>
-          <div className="text-[1em] font-semibold text-foreground">Architecture</div>
-          <div className="mb-[0.7em] text-[0.68em] text-muted-foreground">15 areas of the code</div>
+          <div className="text-[1em] font-semibold text-foreground">{t("wiki.architecture")}</div>
+          <div className="mb-[0.7em] text-[0.68em] text-muted-foreground">
+            {t("wiki.areas", { count: WIKI_AREA_COUNT })}
+          </div>
           <ul className="space-y-[0.55em]">
             {WIKI_AREAS.map(([area, files]) => (
               <li key={area}>
                 <div className="flex justify-between gap-[0.5em] text-[0.7em]">
-                  <span className="truncate font-medium text-foreground">{area}</span>
-                  <span className="shrink-0 text-muted-foreground">{files} files</span>
+                  <span className="line-clamp-2 font-medium leading-tight text-foreground">{t(`wiki.areaNames.${area}`)}</span>
+                  <span className="shrink-0 text-muted-foreground">{t("wiki.files", { count: files })}</span>
                 </div>
                 <div className="mt-[0.2em] h-[0.3em] rounded-full bg-foreground/10">
                   <div
@@ -504,13 +519,15 @@ function WikiSlide() {
 }
 
 function SecuritySlide() {
-  const last = SECURITY_PATH.length - 1;
+  const t = useTranslations(SLIDE_MESSAGES);
+  const steps = [...SECURITY_PATH.map((step) => t(`security.${step}`)), SECURITY_TARGET];
+  const last = steps.length - 1;
   return (
     <>
       <ol className="absolute left-[1.4em] top-[1.8em] w-[9em]">
-        {SECURITY_PATH.map((step, index) => (
+        {steps.map((step, index) => (
           <li key={step} className="ib-moment flex flex-col items-start" style={after(index)}>
-            {index > 0 && <span className="ml-[1em] h-[0.6em] w-px bg-foreground/30" />}
+            {index > 0 && <span className="ms-[1em] h-[0.6em] w-px bg-foreground/30" />}
             <span
               className={`px-[0.6em] py-[0.3em] text-[0.72em] font-medium ${FLOAT_CLASS} ${
                 index === last ? "border-[#e5484d]/50 font-mono text-[#c62a2f] dark:text-[#ff8589]" : "text-foreground"
@@ -525,11 +542,14 @@ function SecuritySlide() {
         <div className="flex h-[6em] w-[6em] items-center justify-center rounded-[1.2em] border border-[#e5484d]/40 bg-gradient-to-b from-background to-muted shadow-[0_1em_2.4em_-1em_rgb(229_72_77/0.7),inset_0_1px_0_rgb(255_255_255/0.15)]">
           <ShieldAlert className="h-[3em] w-[3em] text-[#e5484d]" strokeWidth={1.5} />
         </div>
-        <div className="mt-[0.6em] font-mono text-[0.7em] text-muted-foreground">.github/workflows/ironbee.yml</div>
-        <Severity category="security" />
+        <div dir="ltr" className="mt-[0.6em] font-mono text-[0.7em] text-muted-foreground">
+          .github/workflows/ironbee.yml
+        </div>
+        <Severity kind="security" />
         <div
+          dir="ltr"
           className="ib-moment mt-[0.5em] rounded-[0.35em] border border-[#2da44e]/30 bg-[#2da44e]/12 px-[0.6em] py-[0.25em] font-mono text-[0.72em] text-[#1a7f37] dark:text-[#57d27a]"
-          style={after(SECURITY_PATH.length + 1)}
+          style={after(steps.length + 1)}
         >
           + persist-credentials: false
         </div>
