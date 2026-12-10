@@ -183,7 +183,8 @@ export function IronbeeWidgetCard({ widgetId, story }: IronbeeWidgetCardProps) {
         }
         @keyframes ibMoment {
           0%, ${moment.toFixed(3)}% { opacity: 0; transform: translateY(0.4em); }
-          ${(moment + fade).toFixed(3)}%, 100% { opacity: 1; transform: none; }
+          ${(moment + fade).toFixed(3)}%, ${stepShare.toFixed(3)}% { opacity: 1; transform: none; }
+          ${(stepShare + 0.001).toFixed(3)}%, 100% { opacity: 0; transform: translateY(0.4em); }
         }
         @keyframes ibGrow {
           0%, ${moment.toFixed(3)}% { transform: scaleX(0); }
@@ -201,7 +202,7 @@ export function IronbeeWidgetCard({ widgetId, story }: IronbeeWidgetCardProps) {
         .ib-shot { opacity: 0; transform-origin: 30% 20%; animation: ibShot var(--ib-loop) linear infinite; }
         .ib-tally { animation: ibTally ${TALLY_SECONDS}s ease-in-out infinite; }
         .ib-slide { opacity: 0; animation: ibSlide var(--ib-loop) linear infinite; animation-delay: var(--ib-delay); }
-        .ib-moment { animation: ibMoment var(--ib-loop) ease-out infinite; animation-delay: calc(var(--ib-delay) + var(--ib-after, 0s)); }
+        .ib-moment { animation: ibMoment var(--ib-loop) ease-out infinite backwards; animation-delay: calc(var(--ib-delay) + var(--ib-after, 0s)); }
         .ib-grow { transform-origin: left; animation: ibGrow var(--ib-loop) ease-out infinite; animation-delay: var(--ib-delay); }
         .ib-bar { transform-origin: left; animation: ibBar var(--ib-loop) linear infinite; animation-delay: var(--ib-delay); }
         @media (prefers-reduced-motion: reduce) {
