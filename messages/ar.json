@@ -35,6 +35,8 @@
     "collapseAll": "طي الكل"
   },
   "nav": {
+    "bots": "البوتات",
+    "teams": "الفرق",
     "collection": "مجموعتي",
     "feed": "الخلاصة",
     "promptmasters": "Promptmasters",
@@ -42,6 +44,7 @@
     "skills": "المهارات",
     "taste": "Taste",
     "workflows": "سير العمل",
+    "classifiers": "المصنِّفات",
     "categories": "الفئات",
     "tags": "الوسوم",
     "settings": "الإعدادات",
@@ -54,7 +57,15 @@
     "developers": "المطورون",
     "book": "كتاب",
     "forKids": "للأطفال",
-    "more": "المزيد"
+    "more": "المزيد",
+    "createMenu": {
+      "label": "إنشاء",
+      "prompt": "موجه",
+      "skill": "مهارة",
+      "bot": "بوت",
+      "team": "فريق",
+      "classifier": "مصنِّف"
+    }
   },
   "brand": {
     "copyLogoSvg": "نسخ شعار SVG",
@@ -121,7 +132,12 @@
       "selectExample": "اختر مثالاً...",
       "aiGenerate": "توليد AI",
       "aiPlaceholder": "صف استعلام SQL الذي تحتاجه...",
-      "generateSql": "إنشاء SQL"
+      "generateSql": "إنشاء SQL",
+      "listingQuery": {
+        "skills": "🧩 Agent Skills",
+        "bots": "🤖 البوتات والمساعدون",
+        "teams": "👥 فرق متعددة الوكلاء"
+      }
     },
     "edit": "تعديل الأمر",
     "delete": "حذف الأمر",
@@ -160,6 +176,12 @@
     "promptPrivate": "خاص",
     "feature": "تمييز",
     "featured": "مميز",
+    "trending": "رائج",
+    "markTrending": "تمييز كرائج",
+    "trendingUntil": "رائج حتى {date}",
+    "trendingForDays": "{count, plural, one {رائج ليوم واحد} two {رائج ليومين} few {رائج لمدة # أيام} other {رائج لمدة # يومًا}}",
+    "stopTrending": "إيقاف الرواج",
+    "trendingUpdateFailed": "تعذّر تحديث حالة الرواج",
     "unlist": "إلغاء الإدراج",
     "relist": "إعادة الإدراج",
     "adminArea": "منطقة المسؤول",
@@ -179,6 +201,8 @@
     "relistRequestAlreadySent": "لقد أرسلت بالفعل طلب إعادة إدراج لهذا البرومبت.",
     "relistRequestError": "فشل إرسال طلب إعادة الإدراج. يرجى المحاولة مرة أخرى.",
     "relatedPrompts": "برومبتات ذات صلة",
+    "relatedSkills": "مهارات ذات صلة",
+    "relatedBots": "بوتات ذات صلة",
     "deletePrompt": "حذف البرومبت",
     "deletePromptTitle": "حذف هذا البرومبت؟",
     "deletePromptDescription": "لا يمكن التراجع عن هذا الإجراء. سيتم حذف البرومبت نهائياً.",
@@ -194,7 +218,8 @@
       "structured": "منظم",
       "document": "مستند",
       "skill": "مهارة",
-      "taste": "Taste"
+      "taste": "Taste",
+      "bot": "بوت"
     },
     "inputType": "أمر المستخدم",
     "outputType": "استجابة الذكاء الاصطناعي",
@@ -434,7 +459,66 @@
     "dismiss": "سحب",
     "dismissed": "تم سحب طلب التغيير",
     "dismissConfirmTitle": "سحب طلب التغيير؟",
-    "dismissConfirmDescription": "سيؤدي هذا إلى حذف طلب التغيير نهائياً. لا يمكن التراجع عن هذا الإجراء."
+    "dismissConfirmDescription": "سيؤدي هذا إلى حذف طلب التغيير نهائياً. لا يمكن التراجع عن هذا الإجراء.",
+    "backToBot": "العودة إلى البوت",
+    "backToTeam": "العودة إلى الفريق",
+    "proposeBotTitle": "اقتراح تغييرات على هذا البوت",
+    "proposeBotIntro": "اقترح تحسينات لهذا البوت. سيراجع المالك اقتراحك ويمكنه قبوله أو رفضه.",
+    "proposeTeamTitle": "اقتراح تغييرات على هذا الفريق",
+    "proposeTeamIntro": "اقترح تحسينات لهذا الفريق. سيراجع المالك اقتراحك ويمكنه قبوله أو رفضه.",
+    "viewVersion": "عرض الإصدار",
+    "viewVersionHint": "التغييرات مقارنة بالإصدار {previous}",
+    "viewFirstVersionHint": "الإصدار الأول",
+    "memberRole": "الدور",
+    "memberDescription": "الوصف",
+    "membersReordered": "تم تغيير ترتيب الأعضاء",
+    "noFieldChanges": "لا توجد تغييرات",
+    "reviewedBy": "تمت المراجعة بواسطة {user}",
+    "teamApprovedSuccess": "تمت الموافقة على طلب التغيير وتحديث الفريق",
+    "botFields": {
+      "title": "العنوان",
+      "description": "الوصف",
+      "platforms": "المنصات",
+      "computers": "متطلبات الحاسوب",
+      "appearance": "المظهر",
+      "installUrl": "رابط التثبيت",
+      "instructions": "التعليمات",
+      "routines": "الروتينات",
+      "skills": "المهارات",
+      "connectors": "الموصلات"
+    },
+    "teamFields": {
+      "title": "العنوان",
+      "description": "الوصف",
+      "category": "الفئة",
+      "tags": "الوسوم",
+      "handoffs": "التسليمات",
+      "members": "الأعضاء"
+    },
+    "member": {
+      "added": "مضاف",
+      "removed": "محذوف",
+      "changed": "معدّل"
+    },
+    "proposeClassifierTitle": "اقتراح تغييرات على هذا المصنِّف",
+    "proposeClassifierIntro": "اقترح تحسينات لهذا المصنِّف. يراجع المالك اقتراحك ويمكنه قبوله أو رفضه.",
+    "backToClassifier": "العودة إلى المصنِّف",
+    "classifierFields": {
+      "title": "الاسم",
+      "summary": "الملخص",
+      "category": "الفئة",
+      "problem": "المشكلة",
+      "goal": "الهدف",
+      "input": "المدخلات",
+      "question": "السؤال",
+      "options": "الخيارات",
+      "outcomes": "النتائج",
+      "scenarios": "السيناريوهات",
+      "guidance": "الإرشادات",
+      "caveats": "تنبيهات",
+      "tags": "الكلمات المفتاحية",
+      "references": "المصادر"
+    }
   },
   "categories": {
     "title": "التصنيفات",
@@ -499,6 +583,8 @@
       "tags": "الوسوم",
       "webhooks": "Webhooks",
       "prompts": "الأوامر",
+      "bots": "البوتات",
+      "teams": "الفرق",
       "reports": "البلاغات"
     },
     "reports": {
@@ -580,6 +666,7 @@
         "private": "خاص",
         "unlisted": "غير مدرج",
         "featured": "مميز",
+        "trending": "رائج",
         "reported": "مُبلغ عنه",
         "deleted": "محذوف"
       }
@@ -758,6 +845,41 @@
       "generating": "جاري الإنشاء...",
       "generateSuccess": "تم إنشاء {count} تضمين",
       "generateResult": "نجح: {success}، فشل: {failed}"
+    },
+    "botsList": {
+      "title": "البوتات",
+      "description": "إدارة بوتات المجتمع: تمييزها أو إلغاء إدراجها أو تعديلها أو حذفها.",
+      "noBots": "لم يتم العثور على بوتات",
+      "open": "فتح",
+      "edit": "تعديل",
+      "feature": "تمييز",
+      "unfeature": "إلغاء التمييز",
+      "unlist": "إلغاء الإدراج",
+      "relist": "إعادة الإدراج",
+      "updated": "تم تحديث البوت",
+      "deleted": "تم حذف البوت",
+      "deleteConfirmTitle": "حذف البوت؟",
+      "deleteConfirmDescription": "سيؤدي هذا إلى حذف \"{title}\" نهائيًا. لا يمكن التراجع عن ذلك."
+    },
+    "teamsList": {
+      "title": "الفرق",
+      "description": "إدارة فرق البوتات: إلغاء إدراجها أو تعديلها أو حذفها.",
+      "noTeams": "لم يتم العثور على فرق",
+      "open": "فتح",
+      "edit": "تعديل",
+      "unlist": "إلغاء الإدراج",
+      "relist": "إعادة الإدراج",
+      "updated": "تم تحديث الفريق",
+      "deleted": "تم حذف الفريق",
+      "deleteConfirmTitle": "حذف الفريق؟",
+      "deleteConfirmDescription": "سيؤدي هذا إلى حذف \"{title}\" نهائيًا. تبقى بوتاته كما هي.",
+      "members": "{count, plural, one {بوت واحد} two {بوتان} few {# بوتات} many {# بوتًا} other {# بوت}}",
+      "filters": {
+        "all": "الكل",
+        "listed": "مُدرج",
+        "unlisted": "غير مُدرج",
+        "featured": "مميز"
+      }
     }
   },
   "search": {
@@ -769,6 +891,7 @@
     "newest": "الأحدث",
     "oldest": "الأقدم",
     "mostUpvoted": "الأكثر تصويتاً",
+    "trendingOnly": "الرائج فقط",
     "search": "بحث",
     "clear": "مسح",
     "found": "تم العثور على {count}",
@@ -808,7 +931,17 @@
     "getVerified": "احصل على التحقق",
     "examples": "أمثلة",
     "noExamples": "لا توجد أمثلة مشاركة بعد",
-    "noExamplesOwner": "لم تشارك أي أمثلة بعد"
+    "noExamplesOwner": "لم تشارك أي أمثلة بعد",
+    "bots": "البوتات",
+    "noBots": "لا توجد بوتات بعد.",
+    "noBotsOwner": "لم تنشئ أي بوتات بعد.",
+    "createFirstBot": "أنشئ أول بوت لك",
+    "botsCount": "بوتات",
+    "teams": "الفرق",
+    "teamsCount": "فرق",
+    "noTeams": "لا توجد فرق بعد.",
+    "noTeamsOwner": "لم تنشئ أي فرق بعد.",
+    "createFirstTeam": "أنشئ أول فريق لك"
   },
   "subscription": {
     "subscribe": "اشتراك",
@@ -896,6 +1029,487 @@
     "noWorkflowsDescription": "سير العمل هي أوامر تتصل بأوامر أخرى بالتسلسل. أنشئ أمرًا وأضف اتصالات لبناء سير عمل.",
     "browsePrompts": "تصفح الأوامر"
   },
+  "classifiers": {
+    "intro": "مصنِّفات قرار قابلة لإعادة الاستخدام لنماذج اتخاذ القرار مثل Jev من TypeSafe ونموذج Kev مفتوح الأوزان. يطرح كل مصنِّف سؤالًا واحدًا محددًا حول حالة ما، ويتصرف الكود الخاص بك بناءً على الإجابة. تُظهر السلاسل كيف تعمل معًا وتتفرع بحسب النتائج.",
+    "disclaimerTitle": "دليل تعليمي.",
+    "disclaimer": "لا يُستدعى أي نموذج هنا. النتائج المعروضة أحكام توضيحية مكتوبة للتعليم، وليست مخرجات نموذج أو درجات أو ادعاءات دقة. تُميَّز الوثائق ذات المصدر بشكل منفصل.",
+    "searchPlaceholder": "ابحث في المصنِّفات والسلاسل...",
+    "filterByCategory": "التصفية حسب الفئة",
+    "allCategories": "الكل",
+    "noResults": "لا توجد مصنِّفات أو سلاسل تطابق بحثك.",
+    "clearFilters": "مسح عوامل التصفية",
+    "classifiersHeading": "المصنِّفات",
+    "classifierCount": "{count, plural, zero {لا مصنِّفات} one {مصنِّف واحد} two {مصنِّفان} few {# مصنِّفات} many {# مصنِّفًا} other {# مصنِّف}}",
+    "chainsHeading": "سلاسل القرار",
+    "chainCount": "{count, plural, zero {لا سلاسل} one {سلسلة واحدة} two {سلسلتان} few {# سلاسل} many {# سلسلة} other {# سلسلة}}",
+    "chainsDescription": "مسارات كاملة تعيد استخدام المصنِّفات أعلاه وتتفرع بحسب النتائج.",
+    "usedInChainCount": "{count, plural, =0 {غير مستخدم في أي سلسلة بعد} one {مستخدم في سلسلة واحدة} other {مستخدم في # سلاسل}}",
+    "stepCount": "{count, plural, one {خطوة واحدة} two {خطوتان} few {# خطوات} other {# خطوة}}",
+    "endpointCount": "{count, plural, one {نهاية واحدة} two {نهايتان} few {# نهايات} other {# نهاية}}",
+    "scenarioPathCount": "{count, plural, one {مسار مثال واحد} two {مساران مثالان} few {# مسارات أمثلة} other {# مسار مثال}}",
+    "categories": {
+      "support": "دعم العملاء",
+      "refunds": "الاسترداد",
+      "commerce": "الطلبات والمرتجعات",
+      "logistics": "الشحن والتوصيل",
+      "moderation": "الإشراف",
+      "agents": "الوكلاء",
+      "grounding": "الاستناد إلى المصادر",
+      "security": "إشارات الأمان",
+      "incidents": "تقنية المعلومات والحوادث",
+      "engineering": "تطوير البرمجيات",
+      "documents": "المستندات والبريد",
+      "research": "الآراء والأبحاث",
+      "education": "التعليم"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "يختار خيارًا واحدًا من قائمة ثابتة مع الاحتمالات ودرجة الثقة",
+      "scoreDescription": "يضع الحالة على مقياس مرتب مع الاحتمالات ودرجة الثقة",
+      "noulDescription": "يعيد احتمال أن تكون عبارة نعم/لا صحيحة"
+    },
+    "illustrative": "توضيحي",
+    "illustrativeHint": "مكتوب لأغراض التعليم، وليس مخرجات نموذج مسجلة.",
+    "sourced": "موثّق المصدر",
+    "backToCatalog": "كل المصنِّفات",
+    "copyDefinition": "نسخ التعريف",
+    "copyQuestion": "نسخ السؤال",
+    "copyOutcomes": "نسخ النتائج",
+    "copyLink": "نسخ الرابط",
+    "copyRequest": "نسخ الطلب",
+    "caveats": "حدود يجب مراعاتها",
+    "problem": "المشكلة",
+    "goal": "الهدف",
+    "inputState": "المدخلات / الحالة",
+    "decisionQuestion": "سؤال القرار",
+    "questionKey": "مفتاح السؤال",
+    "optionsHeading": {
+      "choice": "الخيارات",
+      "score": "مستويات المقياس",
+      "noul": "ما يُعد نعم وما يُعد لا"
+    },
+    "outcomes": "النتائج المسموح بها",
+    "outcomesDescription": "يحددها الكود الخاص بك من الإجابة ودرجة ثقتها. أنت من يضع العتبات ويختبرها.",
+    "scenarios": "سيناريوهات أمثلة",
+    "scenariosNote": "عروض محددة مسبقًا. لا يُستدعى أي نموذج؛ النتيجة المعروضة حكم توضيحي.",
+    "exampleState": "حالة مثال",
+    "adaptedFrom": "مقتبس من {source}",
+    "illustrativeOutcome": "النتيجة",
+    "why": "السبب",
+    "betterTogether": "أفضل معًا مع",
+    "betterTogetherDescription": "مصنِّفات مكمِّلة وما يضيفه كل منها هنا.",
+    "combinedIn": "مدمج في",
+    "usedInChains": "مستخدم في السلاسل",
+    "stepOf": "الخطوة {number} من {total}",
+    "notInChains": "ليس جزءًا من أي سلسلة بعد.",
+    "sources": "المصادر",
+    "sourcesDescription": "الوثائق الأساسية التي يستند إليها هذا المصنِّف. السيناريوهات في هذه الصفحة توضيحية وليست من استخدام فعلي.",
+    "chainSourcesDescription": "الوثائق الأساسية التي تستند إليها هذه السلسلة.",
+    "referenceKinds": {
+      "documentation": "وثائق",
+      "pattern": "نمط",
+      "cookbook": "دليل تطبيقي",
+      "modelCard": "بطاقة النموذج",
+      "repository": "مستودع"
+    },
+    "guidance": "لاستخدامه جيدًا",
+    "requestDefinition": "تعريف الطلب",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (استضافة ذاتية)",
+    "requestSnippetNote": "صيغة الطلب مأخوذة من مرجع System One API؛ ويقبل خادم Kev نفس المحتوى. استبدل الحالة النموذجية ببياناتك. تتطلب الطلبات مفتاح API أو خادمًا خاصًا بك.",
+    "decisionChain": "سلسلة قرار",
+    "howItRuns": "كيف تعمل",
+    "scenarioPaths": "مسارات أمثلة",
+    "scenarioPathsNote": "اختر مسارًا محددًا مسبقًا لإبرازه في السلسلة. لا يُستدعى أي نموذج؛ النتائج توضيحية.",
+    "allBranches": "كل الفروع",
+    "stepLabel": "الخطوة {number}",
+    "endsAt": "ينتهي عند",
+    "steps": "الخطوات",
+    "entry": "البداية",
+    "asks": "يسأل:",
+    "receives": "يستقبل",
+    "fromInput": "المدخلات",
+    "fromStep": "من الخطوة {number}",
+    "branches": "الفروع",
+    "endpoints": "النهايات",
+    "terminalKinds": {
+      "automated": "تلقائي",
+      "human": "مراجعة بشرية",
+      "stop": "إيقاف",
+      "handoff": "تسليم"
+    },
+    "continuesIn": "يتابع في {chain}",
+    "aboutChain": "حول هذه السلسلة",
+    "goalAndInput": "الهدف والمدخلات",
+    "endpointDetails": "معنى كل نهاية",
+    "pathDetails": "ملاحظات الخطوات والمدخلات",
+    "stepDetails": "السؤال والمدخلات والملاحظات",
+    "form": {
+      "defaultReviewLabel": "يحتاج إلى مراجعة",
+      "defaultReviewWhen": "الثقة منخفضة أو الإجابة غير واضحة.",
+      "defaultOptionWhen": "الإجابة هي \"{option}\".",
+      "updated": "تم تحديث المصنِّف",
+      "created": "تم إنشاء المصنِّف",
+      "remove": "إزالة",
+      "editTitle": "تعديل المصنِّف",
+      "createTitle": "إنشاء مصنِّف",
+      "steps": "الخطوات",
+      "step": {
+        "basics": "الأساسيات",
+        "input": "المدخلات",
+        "question": "السؤال",
+        "outcomes": "النتائج",
+        "scenarios": "السيناريوهات",
+        "review": "المراجعة"
+      },
+      "stepHint": {
+        "basics": "سمِّ القرار واذكر المشكلة التي يحلها.",
+        "input": "صِف الحالة التي يرسلها تطبيقك مع كل طلب.",
+        "question": "اطرح سؤالًا واحدًا عن الحالة واذكر الإجابات الممكنة.",
+        "outcomes": "اربط الإجابات بالنتائج التي ينفذها الكود. أضف نتيجة للإجابات غير المؤكدة.",
+        "scenarios": "أضف أمثلة توضيحية. نتائجها من كتابتك وليست مخرجات النموذج.",
+        "review": "راجع المصنِّف قبل الحفظ. يُجري الخادم الفحوص نفسها."
+      },
+      "name": "الاسم",
+      "namePlaceholder": "مثال: أهلية الاسترداد",
+      "summary": "الملخص",
+      "summaryPlaceholder": "جملة أو جملتان عمّا يقرره المصنِّف",
+      "category": "الفئة",
+      "problemPlaceholder": "ما الذي يسوء دون هذا القرار؟",
+      "goalPlaceholder": "ما الذي يجب أن يحققه القرار؟",
+      "inputSummary": "ملخص المدخلات",
+      "inputSummaryPlaceholder": "مثال: تذكرة دعم مع سجل الطلبات",
+      "inputFields": "حقول المدخلات",
+      "inputFieldsHint": "أسماء قيم الحالة بصيغة snake_case",
+      "fieldName": "اسم الحقل",
+      "fieldDescription": "محتوى الحقل",
+      "addInputField": "إضافة حقل",
+      "questionType": "نوع السؤال",
+      "questionTypeHint": {
+        "choice": "يختار خيارًا واحدًا من قائمة",
+        "score": "يضع الحالة على مقياس مرتب",
+        "noul": "احتمال أن تكون عبارة نعم/لا صحيحة"
+      },
+      "question": "السؤال",
+      "questionPlaceholder": "مثال: أي فريق يجب أن يتولى هذه التذكرة؟",
+      "optionsHint": {
+        "choice": "يجب أن تكون مفاتيح الخيارات بصيغة snake_case. يحتاج كل خيار إلى نتيجة بالمعرّف نفسه.",
+        "score": "تُرقَّم المستويات من 0، الأدنى أولًا.",
+        "noul": "صِف ما يُعد نعم وما يُعد لا."
+      },
+      "optionKey": "مفتاح الخيار",
+      "optionDescription": "معنى الخيار",
+      "addOption": "إضافة خيار",
+      "addOutcomesForOptions": "إضافة نتيجة لكل خيار",
+      "outcomesHint": "المعرّفات بصيغة snake_case. النبرات: متابعة، حذر، مراجعة أو إيقاف.",
+      "outcomeId": "معرّف النتيجة",
+      "outcomeLabel": "التسمية",
+      "outcomeTone": "النبرة",
+      "tones": {
+        "proceed": "متابعة",
+        "caution": "حذر",
+        "review": "مراجعة",
+        "stop": "إيقاف"
+      },
+      "addOutcome": "إضافة نتيجة",
+      "onePerLine": "واحد في كل سطر",
+      "guidanceHint": "نصائح عملية لاستخدام الإجابة",
+      "caveatsHint": "حدود لا يجب أن يغفلها القارئ",
+      "scenarioTitle": "عنوان السيناريو",
+      "scenarioOutcome": "النتيجة",
+      "scenarioStatePlaceholder": "نص، أو كائن JSON مثل {\"message\": \"...\"}",
+      "scenarioState": "الحالة",
+      "scenarioRationale": "سبب هذه النتيجة",
+      "addScenario": "إضافة سيناريو",
+      "tags": "الكلمات المفتاحية",
+      "tagsPlaceholder": "مفصولة بفواصل، مثال: استرداد، مدفوعات",
+      "fixBeforeSaving": "أصلح هذه المشكلات قبل الحفظ:",
+      "readyToSave": "كل شيء جيد. هذا هو التعريف الذي سينسخه الناس:",
+      "back": "رجوع",
+      "next": "التالي",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء المصنِّف"
+    },
+    "create": "مصنِّف جديد",
+    "edit": "تعديل",
+    "community": "المجتمع",
+    "private": "خاص",
+    "unlisted": "غير مدرج",
+    "copyJson": "نسخ JSON",
+    "suggestedDescription": "الفئة نفسها: مصنِّفات يمكنك دمجها مع هذا.",
+    "noSuggestions": "لا توجد مصنِّفات ذات صلة بعد.",
+    "emptyCatalog": "لا توجد مصنِّفات بعد. أنشئ الأول."
+  },
+  "bots": {
+    "description": "بوتات وكلاء ذكاء اصطناعي جاهزة مع التعليمات والمهام الروتينية والمهارات. ثبّتها على OpenClaw أو AutoGPT أو OpenAI Dots أو Claude Duet أو Meta Muse أو Hermes Agent أو Grok Bot.",
+    "count": "{count, plural, zero {لا توجد بوتات} one {بوت واحد} two {بوتان} few {# بوتات} many {# بوتًا} other {# بوت}}",
+    "allPlatforms": "الكل",
+    "searchPlaceholder": "ابحث في البوتات...",
+    "noBots": "لا توجد بوتات لهذه المنصة بعد.",
+    "scheduledCount": "{count, plural, one {مهمة مجدولة واحدة} two {مهمتان مجدولتان} few {# مهام مجدولة} many {# مهمة مجدولة} other {# مهمة مجدولة}}",
+    "eventCount": "{count, plural, one {مشغّل حدث واحد} two {مشغّلا حدث} few {# مشغّلات أحداث} many {# مشغّل حدث} other {# مشغّل حدث}}",
+    "backToBots": "كل البوتات",
+    "instructions": "التعليمات",
+    "routines": "المهام الروتينية",
+    "noRoutines": "لا توجد مهام روتينية لهذا البوت.",
+    "scheduled": "مجدولة",
+    "eventTriggered": "تُشغَّل بحدث",
+    "schedule": "الجدول",
+    "trigger": "المشغّل",
+    "skills": "المهارات",
+    "connectors": "الموصلات المطلوبة",
+    "connectorRegistryLink": "{name} في سجل MCP (يفتح في علامة تبويب جديدة)",
+    "install": "تثبيت",
+    "installOn": "التثبيت على {platform}",
+    "installLinkComingSoon": "رابط التثبيت قريبًا",
+    "hermesCommandHint": "ثبّت البوت كمهارة بأمر واحد:",
+    "copyCommand": "نسخ الأمر",
+    "installPromptHint": "الصق هذه التعليمة في وكيلك. سيجلب تعريف البوت ويُعدّ التعليمات والمهام الروتينية والمهارات.",
+    "installPromptFallbackHint": "أو الصق هذه التعليمة في Grok Bot لإنشاء البوت بنفسك:",
+    "installPromptPlatformFallbackHint": "أو الصق هذا الموجّه في {platform} لإنشاء البوت بنفسك:",
+    "autogptPromptHint": "الصق هذا الموجّه في محادثة مع Otto على AutoGPT. سيُعِدّ Otto البوت بوصفه Expert مع تعليماته ومهاراته ومهامه الروتينية.",
+    "openAutogpt": "فتح AutoGPT",
+    "dotsPromptHint": "الصق هذا الموجّه في محادثة مع dot الخاص بك في ChatGPT. سيتبنّى تعليمات البوت، ويطلب منك ربط التطبيقات التي يحتاجها، ويجدول مهامه الروتينية كمهام متكررة.",
+    "openDots": "فتح Dots",
+    "duetPromptHint": "الصق هذا الموجّه في محادثتك على Claude Duet. سيتبنّى Claude Duet تعليمات البوت ومهامه الروتينية، ويستخدم مهارات حسابك على Claude وموصلاته، لذا أضف ما ينقص منها في إعدادات Claude.",
+    "openDuet": "فتح Claude Duet",
+    "musePromptHint": "الصق هذا الموجّه في محادثة مع Muse. مهارات Muse مدمجة، لذا سيتبنّى تعليمات البوت، ويطلب منك ربط التطبيقات التي يحتاجها، ويُعِدّ مهامه الروتينية كمهام مجدولة.",
+    "openMuse": "فتح Muse",
+    "copyInstallPrompt": "نسخ تعليمة التثبيت",
+    "machineReadable": "قابل للقراءة آليًا",
+    "create": "بوت جديد",
+    "edit": "تعديل",
+    "private": "خاص",
+    "unlisted": "غير مُدرج",
+    "form": {
+      "createTitle": "إنشاء بوت",
+      "editTitle": "تعديل البوت",
+      "name": "الاسم",
+      "namePlaceholder": "مثال: مُعِدّ تقرير الاجتماع اليومي",
+      "platform": "المنصة",
+      "platforms": "المنصات",
+      "platformsHint": "اختر كل المنصات التي يعمل عليها هذا البوت.",
+      "platformsRequired": "اختر منصة واحدة على الأقل.",
+      "appearance": "الأيقونة واللون",
+      "changeAppearance": "تغيير",
+      "icon": "الأيقونة",
+      "color": "اللون",
+      "defaultColor": "افتراضي",
+      "resetAppearance": "إعادة التعيين إلى الافتراضي",
+      "description": "وصف قصير",
+      "descriptionPlaceholder": "ماذا يفعل هذا البوت؟",
+      "installUrl": "رابط التثبيت",
+      "installUrlHint": "اختياري. رابط تثبيت بنقرة واحدة، مثل رابط مشاركة قالب Grok Bot الخاص بك.",
+      "instructionsHint": "تعليمة النظام أو التعليمات الدائمة للوكيل.",
+      "instructionsPlaceholder": "أنت مساعد مفيد…",
+      "routinesHint": "مهام مجدولة أو تُشغَّل بحدث ينفذها البوت.",
+      "routineName": "اسم المهمة",
+      "cronPlaceholder": "Cron، مثال: 0 8 * * *",
+      "eventPlaceholder": "حدث، مثال: عند فتح issue جديد",
+      "triggerLabelPlaceholder": "جدول مقروء (اختياري)، مثال: كل يوم الساعة 08:00",
+      "routinePromptPlaceholder": "ماذا يجب أن يفعل البوت عند تشغيل هذه المهمة؟",
+      "addRoutine": "إضافة مهمة",
+      "skillsHint": "المهارات التي يستخدمها البوت. أضف مصدر التثبيت إن وُجد.",
+      "skillName": "اسم المهارة",
+      "skillDescription": "ماذا تفعل",
+      "skillSourcePlaceholder": "مصدر التثبيت (اختياري)",
+      "addSkill": "إضافة مهارة",
+      "connectorsPlaceholder": "مثال: GitHub، Slack، Telegram",
+      "connectorsHint": "الحسابات أو الخدمات التي يجب على المستخدم ربطها، مفصولة بفواصل.",
+      "remove": "إزالة",
+      "submit": "إنشاء البوت",
+      "save": "حفظ البوت",
+      "created": "تم إنشاء البوت",
+      "updated": "تم تحديث البوت",
+      "pairingsHint": "اربط البوتات التي تعمل جيدًا مع هذا البوت. تظهر الروابط في صفحتي البوتين.",
+      "pairingsSearch": "ابحث عن بوتات للربط...",
+      "pairingsNoResults": "لم يتم العثور على بوتات",
+      "pairingNotePlaceholder": "لماذا يتكاملان جيدًا؟ (اختياري)",
+      "pairingNoteLabel": "لماذا يتكامل {bot} جيدًا",
+      "removePairing": "إزالة {bot}",
+      "pairingsMax": "يمكنك ربط ما يصل إلى {max} بوتات",
+      "pairingsInvalid": "أحد البوتات المرتبطة لم يعد موجودًا. أزله وحاول مرة أخرى."
+    },
+    "colors": {
+      "slate": "رمادي أردوازي",
+      "red": "أحمر",
+      "orange": "برتقالي",
+      "amber": "كهرماني",
+      "lime": "ليموني",
+      "emerald": "زمردي",
+      "teal": "أزرق مخضر",
+      "sky": "سماوي",
+      "blue": "أزرق",
+      "indigo": "نيلي",
+      "violet": "بنفسجي",
+      "pink": "وردي"
+    },
+    "icons": {
+      "bot": "بوت",
+      "sparkles": "بريق",
+      "rocket": "صاروخ",
+      "brain": "دماغ",
+      "zap": "برق",
+      "mail": "بريد",
+      "inbox": "صندوق الوارد",
+      "message-square": "رسالة",
+      "bell": "جرس",
+      "calendar": "تقويم",
+      "clock": "ساعة",
+      "newspaper": "صحيفة",
+      "megaphone": "مكبر صوت",
+      "search": "بحث",
+      "radar": "رادار",
+      "globe": "كرة أرضية",
+      "plane": "طائرة",
+      "receipt": "إيصال",
+      "wallet": "محفظة",
+      "dollar-sign": "دولار",
+      "chart": "رسم بياني",
+      "briefcase": "حقيبة عمل",
+      "shopping-cart": "عربة تسوق",
+      "code": "كود",
+      "terminal": "طرفية",
+      "git-branch": "فرع Git",
+      "bug": "خلل",
+      "shield": "درع",
+      "book-open": "كتاب",
+      "graduation-cap": "قبعة تخرج",
+      "lightbulb": "مصباح",
+      "wrench": "مفتاح ربط",
+      "palette": "لوحة ألوان",
+      "camera": "كاميرا",
+      "music": "موسيقى",
+      "heart": "قلب",
+      "coffee": "قهوة"
+    },
+    "latestBots": "أحدث البوتات",
+    "featuredTeams": "فرق البوتات المميزة",
+    "viewAll": "عرض الكل",
+    "betterTogether": "أفضل معًا مع",
+    "installAllTogether": "تثبيت الكل معًا",
+    "installAllTitle": "{count, plural, other {تثبيت كل البوتات معًا (#)}}",
+    "installAllDescription": "أعدّ {bot} والبوتات التي تتكامل معه دفعة واحدة.",
+    "installAllUnavailable": "لا توجد خيارات تثبيت متاحة لهذه البوتات بعد.",
+    "installAllLoadError": "تعذر تحميل خيارات التثبيت. أغلق النافذة وحاول مرة أخرى.",
+    "installAllPromptHint": "الصق هذه التعليمات في {platform}. ستُعِدّ كل بوت في المجموعة واحدًا تلو الآخر.",
+    "installAllAutogptPromptHint": "الصق هذه التعليمات في محادثة مع Otto على AutoGPT. سيُعِدّ Otto كل بوت في المجموعة بوصفه Expert، واحدًا تلو الآخر.",
+    "installAllDotsPromptHint": "الصق هذا الموجّه في محادثة مع dot الخاص بك في ChatGPT. سيُعِدّ كل بوت في المجموعة، واحدًا تلو الآخر.",
+    "installAllDuetPromptHint": "الصق هذا الموجّه في محادثتك على Claude Duet. سيُعِدّ Claude Duet كل بوت في المجموعة، واحدًا تلو الآخر. أضف المهارات والموصلات الناقصة في إعدادات Claude.",
+    "installAllMusePromptHint": "الصق هذا الموجّه في محادثة مع Muse. سيُعِدّ Muse كل بوت في المجموعة، واحدًا تلو الآخر، ويطلب منك ربط التطبيقات التي تحتاجها.",
+    "installAllCommandHint": "ثبّت كل بوت في المجموعة كمهارة:",
+    "installAllTemplatesHint": "أو افتح كل قالب من {platform}:",
+    "installAllSkipped": "غير متاح على {platform}: {bots}",
+    "copyCommands": "نسخ الأوامر",
+    "openTemplate": "فتح قالب {bot}",
+    "teams": {
+      "link": "الفرق",
+      "create": "إنشاء فريق",
+      "description": "الفرق مجموعات من البوتات تسلّم العمل لبعضها. كل مربع فريق، وكل سهم يوضح ما يسلّمه بوت إلى التالي: مرّر المؤشر فوق سهم لرؤية التسليم، أو اختر فريقًا لرؤية أعضائه.",
+      "count": "{count, plural, zero {لا توجد فرق} one {فريق واحد} two {فريقان} few {# فرق} many {# فريقًا} other {# فريق}}",
+      "searchPlaceholder": "ابحث في الفرق...",
+      "allTeams": "كل الفرق",
+      "empty": "لا توجد فرق بعد. أنشئ أول فريق.",
+      "noResults": "لا توجد فرق تطابق بحثك.",
+      "featured": "مميز",
+      "graphLabel": "فرق البوتات وتسليماتها",
+      "selectTeam": "عرض تفاصيل {team}",
+      "selectHint": "اختر فريقًا لرؤية أعضائه وتسليماته.",
+      "closePanel": "إغلاق",
+      "by": "بواسطة {author}",
+      "members": "الأعضاء",
+      "handoffs": "مسار التسليم",
+      "handoffLabel": "{from} يسلّم إلى {to}",
+      "handsOffTo": "يسلّم إلى",
+      "noHandoffLabel": "لا يوجد وصف لما يتم تسليمه",
+      "noHandoffs": "لا توجد تسليمات لهذا الفريق بعد.",
+      "noVisibleMembers": "لا يظهر لك أي من بوتات هذا الفريق.",
+      "openTeam": "فتح الفريق",
+      "backToTeams": "كل الفرق",
+      "install": "تثبيت الفريق",
+      "installTitle": "{count, plural, other {تثبيت كل بوتات هذا الفريق (#)}}",
+      "installDescription": "اضبط كل بوتات {team} واربط تسليماتها دفعة واحدة.",
+      "installShort": "تثبيت",
+      "memberOf": "الفرق",
+      "memberCount": "{count, plural, one {بوت واحد} two {بوتان} few {# بوتات} many {# بوتًا} other {# بوت}}",
+      "edit": "تعديل الفريق",
+      "delete": "حذف الفريق",
+      "deleteConfirm": "هل تريد حذف هذا الفريق؟ تبقى البوتات نفسها كما هي.",
+      "deleted": "تم حذف الفريق",
+      "form": {
+        "createTitle": "إنشاء فريق",
+        "editTitle": "تعديل الفريق",
+        "intro": "اختر البوتات، واكتب ما يفعله كل منها في الفريق، ثم حدّد من يسلّم ماذا إلى من.",
+        "title": "العنوان",
+        "titlePlaceholder": "مثلًا: البحث والنشر",
+        "titleRequired": "أعطِ الفريق عنوانًا.",
+        "description": "الوصف",
+        "descriptionPlaceholder": "ماذا يفعل هذا الفريق معًا، وكيف يتدفق العمل خلاله؟",
+        "bots": "البوتات",
+        "botsHint": "أضف من {min} إلى {max} بوتات.",
+        "botsSearch": "ابحث عن بوتات لإضافتها...",
+        "botsMax": "يمكن أن يضم الفريق حتى {max} بوتات",
+        "minBots": "أضف {min} بوتات على الأقل.",
+        "noResults": "لم يتم العثور على بوتات",
+        "rolePlaceholder": "الدور (اختياري)، مثلًا: باحث",
+        "roleLabel": "دور {bot}",
+        "removeBot": "إزالة {bot}",
+        "handoffs": "التسليمات",
+        "handoffsHint": "كل تسليم ينقل العمل من بوت إلى آخر. يمكن لبوت أن يسلّم إلى عدة بوتات ويستلم العمل مرة أخرى.",
+        "from": "من",
+        "to": "إلى",
+        "labelPlaceholder": "ما الذي يتم تسليمه، مثلًا: ملخص البحث",
+        "labelLabel": "ما يسلّمه {from} إلى {to}",
+        "addHandoff": "إضافة تسليم",
+        "removeHandoff": "إزالة التسليم",
+        "needTwoBots": "أضف بوتين على الأقل لتحديد التسليمات.",
+        "handoffInvalid": "يجب أن يربط كل تسليم بوتين مختلفين من الفريق مرة واحدة فقط.",
+        "submit": "إنشاء الفريق",
+        "save": "حفظ الفريق",
+        "cancel": "إلغاء",
+        "created": "تم إنشاء الفريق",
+        "updated": "تم تحديث الفريق",
+        "invalidBots": "لم يعد من الممكن إضافة بعض البوتات. أزلها وحاول مرة أخرى.",
+        "rateLimit": "تغييرات كثيرة على الفرق. انتظر دقيقة وحاول مرة أخرى.",
+        "descriptionHint": "يدعم Markdown: **غامق**، قوائم، روابط.",
+        "memberDescriptionPlaceholder": "ما يفعله هذا البوت في الفريق (اختياري)",
+        "memberDescriptionLabel": "ما يفعله {bot} في الفريق",
+        "handoffDuplicate": "هذا التسليم موجود بالفعل.",
+        "handoffSelf": "اختر بوتين مختلفين.",
+        "connectEveryone": "ربط بوت بالجميع",
+        "connectEveryoneHint": "يضيف تسليمات من البوت المختار إلى كل البوتات الأخرى وبالعكس، مثل رئيس الديوان.",
+        "invalidCategory": "هذه الفئة لم تعد موجودة",
+        "invalidTags": "بعض الوسوم لم تعد موجودة",
+        "computerHint": "تشير الأيقونات إلى البوتات التي تحتاج إلى حاسوب سحابي أو إلى حاسوبك أو إلى كليهما."
+      },
+      "openBot": "عرض تفاصيل {bot}",
+      "botHint": "اختر بوتًا لترى ما يفعله وتثبّته.",
+      "inTeam": "في {team}",
+      "installBot": "تثبيت",
+      "viewBot": "فتح صفحة البوت",
+      "botLoadError": "تعذّر تحميل هذا البوت.",
+      "backToTeam": "العودة إلى الفريق",
+      "pagination": "صفحات الفرق",
+      "previousPage": "الصفحة السابقة",
+      "nextPage": "الصفحة التالية",
+      "unlisted": "غير مُدرج",
+      "unlistedNotice": "هذا الفريق غير مُدرج: إنه مخفي من القوائم والبحث والملفات الشخصية، ولا يمكن فتحه إلا لمؤلفه والمشرفين.",
+      "unlist": "إلغاء الإدراج",
+      "relist": "إعادة الإدراج",
+      "unlistedToast": "تم إلغاء إدراج الفريق",
+      "relistedToast": "تمت إعادة إدراج الفريق"
+    },
+    "computer": {
+      "cloud": "يحتاج إلى حاسوب سحابي",
+      "local": "يحتاج إلى حاسوبك",
+      "label": "الحاسوب",
+      "hint": "هل يحتاج البوت إلى حاسوب ليعمل عليه؟ اختر واحدًا أو كليهما أو لا شيء. يظهر كل منهما كأيقونة صغيرة على البوت.",
+      "cloudHint": "يحتاج إلى حاسوب بعيد أو سطح مكتب أو متصفح خاص به.",
+      "localHint": "يحتاج إلى الوصول إلى جهازك أو ملفاتك أو تطبيقاتك."
+    }
+  },
   "collection": {
     "title": "مجموعتي",
     "description": "الأوامر التي حفظتها لوقت لاحق",
@@ -909,6 +1523,8 @@
     "removed": "تمت الإزالة من المجموعة"
   },
   "discovery": {
+    "trending": "الرائج الآن",
+    "seeAll": "عرض الكل",
     "featuredPrompts": "الأوامر المميزة",
     "todaysMostUpvoted": "الأكثر تصويتاً اليوم",
     "latestPrompts": "أحدث الأوامر",
@@ -917,8 +1533,8 @@
   },
   "homepage": {
     "heroTitle": "المنصة الاجتماعية الحرة لـ",
-    "heroSubtitle": "أوامر الذكاء الاصطناعي",
-    "heroDescription": "الأوامر هي أساس كل الذكاء الاصطناعي التوليدي. شاركها واكتشفها واجمعها من المجتمع. مجاني ومفتوح المصدر — استضافة ذاتية بخصوصية تامة.",
+    "heroSubtitle": "وكلاء الذكاء الاصطناعي",
+    "heroDescription": "الأوامر والمهارات وسير العمل والبوتات: كل ما يحتاجه وكلاؤك في مكان واحد. شارك واكتشف وثبّت من المجتمع. مجاني ومفتوح المصدر، استضافة ذاتية بخصوصية تامة.",
     "heroFeature1": "مجاني ومفتوح المصدر",
     "heroFeature2": "استضافة ذاتية للخصوصية",
     "heroFeature3": "للفرق والمؤسسات",
@@ -1111,7 +1727,23 @@
     "categoryPlaceholder": "إضافة رمز الفئة...",
     "tags": "العلامات",
     "tagPlaceholder": "إضافة رمز العلامة...",
-    "generateApiKey": "أنشئ مفتاح API لحفظ الأوامر عبر MCP"
+    "generateApiKey": "أنشئ مفتاح API لحفظ الأوامر عبر MCP",
+    "clientNotes": {
+      "claudeDesktopRemote": "في Claude Desktop، افتح الإعدادات ← الموصلات ← إضافة موصل مخصص والصق هذا الرابط.",
+      "claudeDesktopLocal": "أضفه إلى claude_desktop_config.json (الإعدادات ← المطور ← تحرير الإعدادات)، ثم أعد تشغيل Claude Desktop.",
+      "codex": "أضفه إلى ~/.codex/config.toml. تتشاركه Codex CLI وإضافة بيئة التطوير.",
+      "grokBotRemote": "الصق هذا الرابط في محادثة Grok Bot واطلب منه توصيل خادم MCP.",
+      "grokBotLocal": "اطلب من Grok Bot في المحادثة إضافة خادم MCP بأمر يشغّل هذا. يعمل على حاسوب البوت السحابي.",
+      "openclaw": "أضفه إلى openclaw.json، ثم تحقق منه باستخدام openclaw mcp doctor prompts-chat --probe.",
+      "devinRemote": "لـ Devin CLI (~/.config/devin/mcp_config.json). في تطبيق Devin على الويب، انتقل إلى Customize → MCPs → Add custom MCP، واختر HTTP والصق رابط الخادم.",
+      "devinLocal": "لـ Devin CLI (~/.config/devin/mcp_config.json). في تطبيق Devin على الويب، أضف MCP مخصصًا بنقل STDIO وهذا الأمر.",
+      "urlOnlyApiKey": "هذا العميل يقبل رابطًا فقط، لذا لا يُضمَّن مفتاح API الخاص بك. أدوات البحث والقراءة تعمل بدونه."
+    },
+    "resourceHint": {
+      "skills": "المهارات تستخدم الخادم نفسه: search_skills يبحث عن Agent Skills وget_skill يعيد جميع ملفاتها.",
+      "bots": "البوتات تستخدم الخادم نفسه: search_bots يبحث عن البوتات وget_bot يعيد تعليماتها وخيارات تثبيتها.",
+      "teams": "الفرق تستخدم الخادم نفسه: list_teams يبحث عن فرق البوتات وget_team يعيد أعضاءها وعمليات التسليم بينهم."
+    }
   },
   "footer": {
     "howTo": "كيفية...",
@@ -1251,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "النسخة التفاعلية متاحة",
       "title": "هل تريد تجربة أكثر تفصيلاً وتفاعلية؟",
-      "description": "تعمق أكثر مع دليلنا التفاعلي الشامل الذي يضم 28 فصلاً وتمارين عملية وأمثلة من الواقع لإتقان كتابة الأوامر.",
+      "description": "تعمق أكثر مع دليلنا التفاعلي الشامل الذي يضم 31 فصلاً وتمارين عملية وأمثلة من الواقع لإتقان كتابة الأوامر.",
       "cta": "اقرأ الكتاب التفاعلي"
     },
     "generalTips": {
@@ -1720,8 +2352,8 @@
     "title": "كتاب هندسة الأوامر التفاعلي",
     "donate": "ادعم المشروع",
     "subtitle": "دليل تفاعلي لإنشاء أوامر واضحة وفعالة",
-    "metaTitle": "كتاب هندسة الأوامر التفاعلي | دليل مجاني لهندسة أوامر الذكاء الاصطناعي",
-    "metaDescription": "أتقن هندسة أوامر الذكاء الاصطناعي مع هذا الدليل التفاعلي المجاني. تعلم أوامر ChatGPT، التفكير المتسلسل، التعلم بأمثلة قليلة والتقنيات المتقدمة. أكثر من 28 فصلاً مع أمثلة حقيقية.",
+    "metaTitle": "دليل هندسة الأوامر: كتاب هندسة الأوامر التفاعلي",
+    "metaDescription": "أتقن هندسة أوامر الذكاء الاصطناعي مع هذا الدليل التفاعلي المجاني. تعلم أوامر ChatGPT، التفكير المتسلسل، التعلم بأمثلة قليلة والتقنيات المتقدمة. أكثر من 31 فصلاً مع أمثلة حقيقية.",
     "interactiveGuideBy": "دليل تفاعلي من",
     "authorIntro": "مرحباً، أنا <author>فاتح قادر آكين</author>، منسق مستودع <repoLink>Awesome ChatGPT Prompts</repoLink> الشهير على GitHub و<siteName>prompts.chat</siteName>.",
     "bookDescription": "في هذا الدليل التفاعلي الشامل، ستكتشف استراتيجيات الخبراء لإنشاء أوامر ذكاء اصطناعي مقنعة تولد محادثات جذابة وفعالة. من فهم كيفية عمل نماذج الذكاء الاصطناعي إلى إتقان التقنيات المتقدمة مثل تسلسل الأوامر والأنظمة الوكيلة، يوفر لك هذا الكتاب الأدوات التي تحتاجها للارتقاء بتفاعلاتك مع الذكاء الاصطناعي.",
@@ -1743,7 +2375,7 @@
       "part4": "الجزء 4: أفضل الممارسات",
       "part5": "الجزء 5: حالات الاستخدام",
       "part6": "الجزء 6: الخاتمة",
-      "chapters": "28 فصلاً تفاعلياً"
+      "chapters": "31 فصلاً تفاعلياً"
     },
     "startReading": "ابدأ القراءة",
     "skipToChapter1": "انتقل إلى الفصل 1",
@@ -1801,6 +2433,7 @@
       "13-multimodal-prompting": "الأوامر متعددة الوسائط",
       "14-context-engineering": "هندسة السياق",
       "14a-loop-engineering": "هندسة الحلقات",
+      "24a-from-prompt-to-team": "من التوجيه إلى الفريق",
       "25-agents-and-skills": "الوكلاء والمهارات",
       "15-common-pitfalls": "الأخطاء الشائعة",
       "16-ethics-responsible-use": "الأخلاق والاستخدام المسؤول",
@@ -1813,7 +2446,9 @@
       "23-research-analysis": "البحث والتحليل",
       "24-future-of-prompting": "مستقبل هندسة الأوامر",
       "27-tools-mcp-connectors": "الأدوات وMCP والموصلات",
-      "26-the-harnesses": "أطر التشغيل (Harnesses)"
+      "26-the-harnesses": "أطر التشغيل (Harnesses)",
+      "28-persistent-bots": "البوتات الدائمة: وكلاء يواصلون العمل",
+      "28a-software-development-with-ai": "تطوير البرمجيات بالذكاء الاصطناعي"
     },
     "chapterDescriptions": {
       "00a-preface": "ملاحظة شخصية من المؤلف",
@@ -1834,6 +2469,7 @@
       "13-multimodal-prompting": "العمل مع الصور والصوت والفيديو",
       "14-context-engineering": "RAG، التضمينات، استدعاءات الوظائف و MCP",
       "14a-loop-engineering": "تصميم حلقات تغذية راجعة تتصرف وتتحقق وتتكيف وتعرف متى تتوقف",
+      "24a-from-prompt-to-team": "التوجيهات والمهارات والوكلاء والبوتات والفرق بكلمات بسيطة، وما الذي يميّز كلاً منها",
       "25-agents-and-skills": "بناء وكلاء ذكاء اصطناعي بحزم مهارات قابلة لإعادة الاستخدام",
       "15-common-pitfalls": "أخطاء يجب تجنبها",
       "16-ethics-responsible-use": "الاعتبارات الأخلاقية في الذكاء الاصطناعي",
@@ -1846,7 +2482,9 @@
       "23-research-analysis": "تحليل البيانات ومهام البحث",
       "24-future-of-prompting": "الاتجاهات الناشئة والآفاق المستقبلية",
       "27-tools-mcp-connectors": "كيف تتيح الأدوات وMCP والموصلات للذكاء الاصطناعي الوصول إلى البيانات وتنفيذ الإجراءات",
-      "26-the-harnesses": "كيف تربط أطر التشغيل بين النماذج والأوامر والمهارات والأدوات"
+      "26-the-harnesses": "كيف تربط أطر التشغيل بين النماذج والأوامر والمهارات والأدوات",
+      "28-persistent-bots": "كيف تستخدم البوتات الدائمة الذاكرة والمهام الروتينية والموافقات لمواصلة العمل",
+      "28a-software-development-with-ai": "من الإكمال التلقائي إلى الوكلاء المستقلين: vibe coding، والهندسة الوكيلية، ومستوى الجهد، والمراجعة"
     },
     "interactive": {
       "tryIt": "جربها بنفسك",
@@ -2239,6 +2877,185 @@
       "nodeJs": "Node.js 24.x",
       "postgresql": "PostgreSQL database",
       "npm": "npm"
+    }
+  },
+  "seo": {
+    "page": "الصفحة {page}",
+    "home": {
+      "title": "prompts.chat - أوامر مجانية لـ ChatGPT وClaude وGemini",
+      "description": "مكتبة مجانية ومفتوحة المصدر لأوامر الذكاء الاصطناعي، كانت تُعرف سابقًا باسم Awesome ChatGPT Prompts. اكتشف آلاف الأوامر لـ ChatGPT وClaude وGemini وانسخها وشاركها."
+    },
+    "prompts": {
+      "title": "مكتبة الأوامر: أوامر مجانية لـ ChatGPT والذكاء الاصطناعي",
+      "description": "تصفّح أحدث الأوامر المجانية من مجتمع prompts.chat. صفِّها حسب الفئة أو الوسم أو النوع، ثم انسخها والصقها في ChatGPT وClaude وGemini وغيرها.",
+      "searchTitle": "نتائج البحث عن «{query}»"
+    },
+    "discover": {
+      "title": "اكتشف أفضل أوامر الذكاء الاصطناعي: المميزة والرائجة",
+      "description": "أوامر ذكاء اصطناعي مميزة ورائجة والأكثر تصويتًا يختارها مجتمع prompts.chat، وتُحدَّث يوميًا بأوامر جديدة لـ ChatGPT وClaude وGemini وللصور والفيديو.",
+      "heading": "اكتشف أوامر الذكاء الاصطناعي"
+    },
+    "categories": {
+      "title": "فئات أوامر الذكاء الاصطناعي: برمجة وكتابة وصور والمزيد",
+      "description": "استكشف أوامر ذكاء اصطناعي مجانية حسب الفئة: البرمجة والكتابة والتسويق والأعمال والتعليم وتوليد الصور والفيديو. اعثر على الأمر المناسب لكل مهمة.",
+      "heading": "فئات الأوامر"
+    },
+    "category": {
+      "title": "أوامر {name} لـ ChatGPT وClaude وGemini",
+      "description": "{description} تصفّح {count} من أوامر {name} المجانية لـ ChatGPT وClaude وGemini وأدوات الذكاء الاصطناعي الأخرى.",
+      "fallbackDescription": "تصفّح {count} من أوامر {name} المجانية لـ ChatGPT وClaude وGemini وأدوات الذكاء الاصطناعي الأخرى. انسخ أوامر مجتمع prompts.chat وخصّصها وشاركها.",
+      "heading": "أوامر {name}"
+    },
+    "tags": {
+      "title": "أوامر الذكاء الاصطناعي حسب الوسم",
+      "description": "تصفّح أوامر ذكاء اصطناعي مجانية حسب الوسم، من Python وSQL إلى Midjourney والتسويق والوظائف. اعثر على أوامر لـ ChatGPT وClaude وGemini والصور في أي موضوع."
+    },
+    "tag": {
+      "title": "أوامر {name}",
+      "description": "تصفّح {count} من أوامر الذكاء الاصطناعي المجانية بوسم {name}. استخدمها مع ChatGPT وClaude وGemini وغيرها من الأدوات، أو شارك أوامرك على prompts.chat.",
+      "heading": "أوامر {name}"
+    },
+    "skills": {
+      "title": "مكتبة مهارات الوكلاء: ملفات SKILL.md لـ Claude Code",
+      "description": "مهارات وكلاء مجانية ومفتوحة المصدر (ملفات SKILL.md) لـ Claude Code وCodex وCursor وغيرها من وكلاء الذكاء الاصطناعي، يشاركها ويطوّرها مجتمع prompts.chat.",
+      "heading": "مهارات الوكلاء"
+    },
+    "workflows": {
+      "title": "سير عمل وسلاسل أوامر الذكاء الاصطناعي",
+      "description": "استكشف سير عمل متعدد الخطوات وسلاسل أوامر تُغذّي فيها كل خطوة الخطوة التالية. أعد استخدام تسلسلات مجرّبة لـ ChatGPT وClaude وتوليد الصور والفيديو.",
+      "heading": "سير عمل الأوامر"
+    },
+    "classifiers": {
+      "title": "مصنِّفات وسلاسل القرار لنماذج اتخاذ القرار بالذكاء الاصطناعي",
+      "description": "دليل لمصنِّفات قرار قابلة لإعادة الاستخدام لنماذج مثل Jev من TypeSafe ونموذج Kev مفتوح الأوزان: توجيه طلبات الدعم، والاسترداد، والإشراف على المحتوى، وتوجيه أدوات الوكلاء، والتحقق من الاستناد إلى المصادر، وإشارات حقن التعليمات، مع سلاسل تجمع بينها.",
+      "heading": "المصنِّفات",
+      "notFound": "لم يُعثر على المصنِّف",
+      "detailTitle": "مصنِّف {name}",
+      "chainTitle": "سلسلة قرار {name}"
+    },
+    "bots": {
+      "title": "بوتات وكلاء ذكاء اصطناعي جاهزة لـ OpenClaw وHermes وGrok",
+      "description": "تصفّح بوتات وكلاء ذكاء اصطناعي جاهزة مع التعليمات والمهام المجدولة والمهارات، وثبّتها على OpenClaw أو AutoGPT أو OpenAI Dots أو Claude Duet أو Meta Muse أو Hermes Agent أو Grok Bot بنقرة واحدة.",
+      "heading": "البوتات"
+    },
+    "taste": {
+      "title": "ملفات أسلوب البرمجة (taste.md) لوكلاء الذكاء الاصطناعي",
+      "description": "تصفّح ملفات taste.md التي تعلّم وكلاء البرمجة بالذكاء الاصطناعي مثل Claude Code وCursor وCodex اصطلاحاتك وأطر العمل المفضلة لديك وأسلوبك في كتابة الكود.",
+      "heading": "ملفات أسلوب البرمجة"
+    },
+    "promptmasters": {
+      "title": "Promptmasters: أبرز صنّاع أوامر الذكاء الاصطناعي",
+      "description": "تعرّف على أبرز مهندسي الأوامر في prompts.chat، مرتّبين حسب التصويتات التي تحصل عليها أوامرهم. اطّلع على لوحات الصدارة لكل الأوقات وللشهر وللأسبوع."
+    },
+    "developers": {
+      "title": "أدوات المطورين: محسّن الأوامر وعدّاد التوكنات والتضمين",
+      "description": "أدوات مجانية للمطورين من prompts.chat: حسّن أوامرك بالذكاء الاصطناعي، واحسب التوكنات، وصمّم عناصر أوامر قابلة للتضمين، واكتب أوامرك في محرر شبيه ببيئات IDE."
+    },
+    "howToWrite": {
+      "title": "كيف تكتب أوامر ذكاء اصطناعي فعّالة: نصائح وأمثلة",
+      "description": "تعلّم كتابة أوامر ذكاء اصطناعي فعّالة من خلال نصائح عملية وأمثلة وأفضل الممارسات لأوامر الأدوار والمتغيرات والمخرجات المنظمة وغيرها."
+    },
+    "kids": {
+      "title": "كتابة الأوامر للأطفال: تعلّم التحدث مع الذكاء الاصطناعي",
+      "description": "طريقة مجانية قائمة على اللعب ليتعلّم الأطفال التحدث مع الذكاء الاصطناعي. انضم إلى الروبوت شيب في مغامرة عبر أرض الأوامر وتعلّم كتابة أوامر رائعة."
+    },
+    "support": {
+      "title": "الدعم والأسئلة الشائعة"
+    },
+    "apiDocs": {
+      "title": "توثيق واجهة API للأوامر وخادم MCP",
+      "description": "ابحث عن أوامر الذكاء الاصطناعي واجلبها برمجيًا عبر واجهة API المجانية وخادم MCP من prompts.chat. نقاط النهاية والمعاملات وأمثلة جاهزة للنسخ."
+    },
+    "selfHosting": {
+      "title": "دليل الاستضافة الذاتية",
+      "description": "انشر نسختك الخاصة من prompts.chat بعلامتك التجارية وسماتك ونظام المصادقة الذي تختاره. مجانية ومفتوحة المصدر وجاهزة لفرق العمل."
+    },
+    "privacy": {
+      "title": "سياسة الخصوصية",
+      "description": "كيف يجمع prompts.chat بياناتك ويستخدمها ويحميها."
+    },
+    "terms": {
+      "title": "شروط الخدمة",
+      "description": "الشروط التي تنطبق عند استخدامك prompts.chat."
+    },
+    "profile": {
+      "title": "{name} (@{username}) - أوامر الذكاء الاصطناعي",
+      "description": "تصفّح {count} من أوامر الذكاء الاصطناعي التي شاركها {name} (@{username}) على prompts.chat، مكتبة الأوامر المجانية ومفتوحة المصدر.",
+      "descriptionWithBots": "تصفّح {count} من أوامر الذكاء الاصطناعي و{botCount} من بوتات الذكاء الاصطناعي التي شاركها {name} (@{username}) على prompts.chat، مكتبة الأوامر المجانية ومفتوحة المصدر.",
+      "descriptionBotsOnly": "تصفّح {botCount} من بوتات الذكاء الاصطناعي التي شاركها {name} (@{username}) على prompts.chat، مكتبة الأوامر المجانية ومفتوحة المصدر."
+    },
+    "bookChapter": {
+      "title": "{chapter} - دليل هندسة الأوامر"
+    },
+    "promptTypes": {
+      "TEXT": "أمر ChatGPT",
+      "STRUCTURED": "أمر ذكاء اصطناعي منظم",
+      "IMAGE": "أمر صور بالذكاء الاصطناعي",
+      "VIDEO": "أمر فيديو بالذكاء الاصطناعي",
+      "AUDIO": "أمر صوت بالذكاء الاصطناعي",
+      "SKILL": "مهارة وكيل",
+      "TASTE": "ملف أسلوب البرمجة",
+      "model": "أمر {model}"
+    },
+    "botTeams": {
+      "title": "فرق بوتات الذكاء الاصطناعي: وكلاء يسلّمون العمل لبعضهم",
+      "description": "تصفّح فرقًا من بوتات وكلاء الذكاء الاصطناعي تسلّم العمل لبعضها، وشاهد كل تسليم، وثبّت فريقًا كاملًا على OpenClaw وHermes Agent وGrok Bot وغيرها دفعة واحدة.",
+      "heading": "فرق البوتات"
+    }
+  },
+  "apiDocs": {
+    "computerRequirementFilter": "فقط البوتات التي تحتاج حاسوب <code>CLOUD</code> أو حاسوب المستخدم <code>LOCAL</code> (البوتات التي تحتاج كليهما تطابق أيًّا منهما)، أو <code>NONE</code> للبوتات التي لا تحتاج حاسوبًا",
+    "computerRequirementsInput": "قائمة تضم <code>CLOUD</code> (يحتاج البوت إلى حاسوب بعيد أو سطح مكتب أو متصفح خاص به) و/أو <code>LOCAL</code> (يحتاج إلى جهاز المستخدم أو ملفاته أو تطبيقاته)؛ القائمة الفارغة تعني أنه لا يحتاج حاسوبًا. تستبدل القائمة المحفوظة"
+  },
+  "actionButtons": {
+    "deployWithSpacefast": "انشر باستخدام Spacefast"
+  },
+  "widgets": {
+    "sponsored": "برعاية",
+    "spacefast": {
+      "title": "بوتات تجيب <hl>برابط مباشر</hl>",
+      "description": "أضف موصل Spacefast MCP لتنشر بوتاتك المواقع والتقارير ولوحات المعلومات. خاصة افتراضيًا، والرابط نفسه في كل مرة تعيد فيها النشر.",
+      "published": "تم النشر عبر Spacefast",
+      "live": "مباشر",
+      "connector": "إضافة موصل MCP",
+      "features": {
+        "privateByDefault": "خاص افتراضيًا",
+        "sameLink": "الرابط نفسه للتحديثات",
+        "versionHistory": "سجل الإصدارات"
+      }
+    },
+    "soundboost": {
+      "label": "مولّد فيديو كليب بالذكاء الاصطناعي",
+      "description": "ارفع أغنيتك واحصل على فيديو كليب مصنوع لها.",
+      "cta": "جرّب لوحة قصة مجانية",
+      "features": {
+        "beat": "مونتاج على الإيقاع",
+        "lipSync": "مزامنة الشفاه",
+        "fullLength": "الطول الكامل"
+      }
+    },
+    "ironbee": {
+      "cta": "جرّب IronBee",
+      "verification": {
+        "label": "تم اختباره على طلب سحب في prompts.chat",
+        "description": "يختبر IronBee كل طلب سحب في متصفح حقيقي ويراجع الشيفرة، فتُكتشف الأخطاء قبل الدمج.",
+        "videoLabel": "IronBee يكتشف خطأ في طلب سحب على prompts.chat",
+        "features": {
+          "realBrowser": "متصفح حقيقي",
+          "codeReview": "مراجعة الشيفرة",
+          "everyPullRequest": "كل طلب سحب"
+        }
+      },
+      "codeReview": {
+        "label": "راجع طلب سحب في prompts.chat",
+        "description": "يراجع IronBee كل طلب سحب سطرًا بسطر، ويوضح متى سيظهر الخطأ، ويقترح الإصلاح.",
+        "videoLabel": "IronBee يراجع طلب سحب لـ prompts.chat على GitHub",
+        "features": {
+          "lineByLine": "سطرًا بسطر",
+          "whenItBreaks": "متى يتعطل",
+          "suggestedFix": "إصلاح مقترح"
+        }
+      }
     }
   }
 }

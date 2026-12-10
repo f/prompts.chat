@@ -35,6 +35,8 @@
     "collapseAll": "Recolher Tudo"
   },
   "nav": {
+    "bots": "Bots",
+    "teams": "Equipes",
     "collection": "Minha Coleção",
     "feed": "Feed",
     "promptmasters": "Promptmasters",
@@ -42,6 +44,7 @@
     "skills": "Habilidades",
     "taste": "Taste",
     "workflows": "Fluxos de trabalho",
+    "classifiers": "Classificadores",
     "categories": "Categorias",
     "tags": "Tags",
     "settings": "Configurações",
@@ -54,7 +57,15 @@
     "developers": "Desenvolvedores",
     "book": "Livro",
     "forKids": "Para Crianças",
-    "more": "Mais"
+    "more": "Mais",
+    "createMenu": {
+      "label": "Criar",
+      "prompt": "Prompt",
+      "skill": "Habilidade",
+      "bot": "Bot",
+      "team": "Equipe",
+      "classifier": "Classificador"
+    }
   },
   "brand": {
     "copyLogoSvg": "Copiar Logo SVG",
@@ -121,7 +132,12 @@
       "selectExample": "Selecione um exemplo...",
       "aiGenerate": "Gerar com IA",
       "aiPlaceholder": "Descreva a consulta SQL que você precisa...",
-      "generateSql": "Gerar SQL"
+      "generateSql": "Gerar SQL",
+      "listingQuery": {
+        "skills": "🧩 Agent Skills",
+        "bots": "🤖 Bots e assistentes",
+        "teams": "👥 Equipes multiagente"
+      }
     },
     "edit": "Editar Prompt",
     "delete": "Excluir Prompt",
@@ -160,6 +176,12 @@
     "promptPrivate": "Privado",
     "feature": "Destacar",
     "featured": "Destacado",
+    "trending": "Em alta",
+    "markTrending": "Marcar como em alta",
+    "trendingUntil": "Em alta até {date}",
+    "trendingForDays": "{count, plural, one {Em alta por # dia} other {Em alta por # dias}}",
+    "stopTrending": "Remover de em alta",
+    "trendingUpdateFailed": "Não foi possível atualizar o status em alta",
     "unlist": "Ocultar",
     "relist": "Mostrar",
     "adminArea": "Área Admin",
@@ -179,6 +201,8 @@
     "relistRequestAlreadySent": "Você já enviou uma solicitação de re-listagem para este prompt.",
     "relistRequestError": "Falha ao enviar solicitação de re-listagem. Por favor, tente novamente.",
     "relatedPrompts": "Prompts Relacionados",
+    "relatedSkills": "Skills Relacionadas",
+    "relatedBots": "Bots Relacionados",
     "deletePrompt": "Excluir Prompt",
     "deletePromptTitle": "Excluir este prompt?",
     "deletePromptDescription": "Esta ação não pode ser desfeita. O prompt será excluído permanentemente.",
@@ -194,7 +218,8 @@
       "structured": "Estruturado",
       "document": "Documento",
       "skill": "Habilidade",
-      "taste": "Taste"
+      "taste": "Taste",
+      "bot": "Bot"
     },
     "inputType": "Prompt do Usuário",
     "outputType": "Resposta da IA",
@@ -434,7 +459,66 @@
     "dismiss": "Retirar",
     "dismissed": "Solicitação de alteração retirada",
     "dismissConfirmTitle": "Retirar Solicitação de Alteração?",
-    "dismissConfirmDescription": "Isso excluirá permanentemente sua solicitação de alteração. Esta ação não pode ser desfeita."
+    "dismissConfirmDescription": "Isso excluirá permanentemente sua solicitação de alteração. Esta ação não pode ser desfeita.",
+    "backToBot": "Voltar ao bot",
+    "backToTeam": "Voltar para a equipe",
+    "proposeBotTitle": "Propor alterações a este bot",
+    "proposeBotIntro": "Sugira melhorias para este bot. O proprietário analisará sua proposta e poderá aprová-la ou rejeitá-la.",
+    "proposeTeamTitle": "Propor alterações a esta equipe",
+    "proposeTeamIntro": "Sugira melhorias para esta equipe. O proprietário analisará sua proposta e poderá aprová-la ou rejeitá-la.",
+    "viewVersion": "Ver versão",
+    "viewVersionHint": "Alterações em relação à versão {previous}",
+    "viewFirstVersionHint": "Primeira versão",
+    "memberRole": "Função",
+    "memberDescription": "Descrição",
+    "membersReordered": "A ordem dos membros foi alterada",
+    "noFieldChanges": "Sem alterações",
+    "reviewedBy": "Revisado por {user}",
+    "teamApprovedSuccess": "Solicitação de alteração aprovada e equipe atualizada",
+    "botFields": {
+      "title": "Título",
+      "description": "Descrição",
+      "platforms": "Plataformas",
+      "computers": "Requisitos de computador",
+      "appearance": "Aparência",
+      "installUrl": "URL de instalação",
+      "instructions": "Instruções",
+      "routines": "Rotinas",
+      "skills": "Habilidades",
+      "connectors": "Conectores"
+    },
+    "teamFields": {
+      "title": "Título",
+      "description": "Descrição",
+      "category": "Categoria",
+      "tags": "Tags",
+      "handoffs": "Repasses",
+      "members": "Membros"
+    },
+    "member": {
+      "added": "Adicionado",
+      "removed": "Removido",
+      "changed": "Alterado"
+    },
+    "proposeClassifierTitle": "Propor alterações a este classificador",
+    "proposeClassifierIntro": "Sugira melhorias para este classificador. O dono analisa sua proposta e pode aprová-la ou rejeitá-la.",
+    "backToClassifier": "Voltar ao classificador",
+    "classifierFields": {
+      "title": "Nome",
+      "summary": "Resumo",
+      "category": "Categoria",
+      "problem": "Problema",
+      "goal": "Objetivo",
+      "input": "Entrada",
+      "question": "Pergunta",
+      "options": "Opções",
+      "outcomes": "Resultados",
+      "scenarios": "Cenários",
+      "guidance": "Orientações",
+      "caveats": "Ressalvas",
+      "tags": "Palavras-chave",
+      "references": "Fontes"
+    }
   },
   "categories": {
     "title": "Categorias",
@@ -499,6 +583,8 @@
       "tags": "Tags",
       "webhooks": "Webhooks",
       "prompts": "Prompts",
+      "bots": "Bots",
+      "teams": "Equipes",
       "reports": "Denúncias"
     },
     "reports": {
@@ -580,6 +666,7 @@
         "private": "Privados",
         "unlisted": "Não listados",
         "featured": "Destaques",
+        "trending": "Em alta",
         "reported": "Denunciados",
         "deleted": "Excluídos"
       }
@@ -758,6 +845,41 @@
       "generating": "Gerando...",
       "generateSuccess": "{count} embeddings gerados",
       "generateResult": "Gerados: {success}, Falhas: {failed}"
+    },
+    "botsList": {
+      "title": "Bots",
+      "description": "Gerencie os bots da comunidade: destaque, remova da listagem, edite ou exclua.",
+      "noBots": "Nenhum bot encontrado",
+      "open": "Abrir",
+      "edit": "Editar",
+      "feature": "Destacar",
+      "unfeature": "Remover destaque",
+      "unlist": "Remover da listagem",
+      "relist": "Listar novamente",
+      "updated": "Bot atualizado",
+      "deleted": "Bot excluído",
+      "deleteConfirmTitle": "Excluir bot?",
+      "deleteConfirmDescription": "Isto exclui \"{title}\" permanentemente. Não é possível desfazer."
+    },
+    "teamsList": {
+      "title": "Equipes",
+      "description": "Gerencie as equipes de bots: remova da listagem, edite ou exclua.",
+      "noTeams": "Nenhuma equipe encontrada",
+      "open": "Abrir",
+      "edit": "Editar",
+      "unlist": "Remover da listagem",
+      "relist": "Listar novamente",
+      "updated": "Equipe atualizada",
+      "deleted": "Equipe excluída",
+      "deleteConfirmTitle": "Excluir equipe?",
+      "deleteConfirmDescription": "Isso exclui \"{title}\" permanentemente. Os bots continuam como estão.",
+      "members": "{count, plural, one {# bot} other {# bots}}",
+      "filters": {
+        "all": "Todas",
+        "listed": "Listadas",
+        "unlisted": "Não listadas",
+        "featured": "Destaques"
+      }
     }
   },
   "search": {
@@ -769,6 +891,7 @@
     "newest": "Mais Recentes",
     "oldest": "Mais Antigos",
     "mostUpvoted": "Mais Votados",
+    "trendingOnly": "Somente em alta",
     "search": "Buscar",
     "clear": "Limpar",
     "found": "{count} encontrados",
@@ -808,7 +931,17 @@
     "getVerified": "Obter Verificação",
     "examples": "Exemplos",
     "noExamples": "Nenhum exemplo compartilhado ainda",
-    "noExamplesOwner": "Você ainda não compartilhou nenhum exemplo"
+    "noExamplesOwner": "Você ainda não compartilhou nenhum exemplo",
+    "bots": "Bots",
+    "noBots": "Ainda não há bots.",
+    "noBotsOwner": "Você ainda não criou nenhum bot.",
+    "createFirstBot": "Crie seu primeiro bot",
+    "botsCount": "bots",
+    "teams": "Equipes",
+    "teamsCount": "equipes",
+    "noTeams": "Ainda não há equipes.",
+    "noTeamsOwner": "Você ainda não criou nenhuma equipe.",
+    "createFirstTeam": "Crie sua primeira equipe"
   },
   "subscription": {
     "subscribe": "Inscrever-se",
@@ -896,6 +1029,487 @@
     "noWorkflowsDescription": "Fluxos de trabalho são prompts que se conectam a outros prompts em sequência. Crie um prompt e adicione conexões para construir um fluxo de trabalho.",
     "browsePrompts": "Explorar Prompts"
   },
+  "classifiers": {
+    "intro": "Classificadores de decisão reutilizáveis para modelos de decisão como o Jev da TypeSafe e o modelo aberto Kev. Cada classificador faz uma pergunta restrita sobre um estado e o seu código age com base na resposta. As cadeias mostram como eles se combinam, com ramificações definidas pelos resultados.",
+    "disclaimerTitle": "Catálogo educativo.",
+    "disclaimer": "Nada aqui chama um modelo. Os resultados de exemplo são julgamentos ilustrativos escritos para ensino, não saídas de modelos, pontuações nem afirmações de precisão. A documentação com fonte é identificada separadamente.",
+    "searchPlaceholder": "Pesquisar classificadores e cadeias...",
+    "filterByCategory": "Filtrar por categoria",
+    "allCategories": "Todas",
+    "noResults": "Nenhum classificador ou cadeia corresponde à sua pesquisa.",
+    "clearFilters": "Limpar filtros",
+    "classifiersHeading": "Classificadores",
+    "classifierCount": "{count, plural, one {# classificador} other {# classificadores}}",
+    "chainsHeading": "Cadeias de decisão",
+    "chainCount": "{count, plural, one {# cadeia} other {# cadeias}}",
+    "chainsDescription": "Fluxos completos que reutilizam os classificadores acima, com ramificações definidas pelos resultados.",
+    "usedInChainCount": "{count, plural, =0 {Ainda não usado em cadeias} one {Usado em # cadeia} other {Usado em # cadeias}}",
+    "stepCount": "{count, plural, one {# etapa} other {# etapas}}",
+    "endpointCount": "{count, plural, one {# destino} other {# destinos}}",
+    "scenarioPathCount": "{count, plural, one {# percurso de exemplo} other {# percursos de exemplo}}",
+    "categories": {
+      "support": "Suporte ao cliente",
+      "refunds": "Reembolsos",
+      "commerce": "Pedidos e devoluções",
+      "logistics": "Logística e entregas",
+      "moderation": "Moderação",
+      "agents": "Agentes",
+      "grounding": "Fundamentação",
+      "security": "Sinais de segurança",
+      "incidents": "TI e incidentes",
+      "engineering": "Entrega de software",
+      "documents": "Documentos e e-mail",
+      "research": "Feedback e pesquisa",
+      "education": "Educação"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "Escolhe uma opção de uma lista fixa, com probabilidades e confiança",
+      "scoreDescription": "Posiciona o estado numa rubrica ordenada, com probabilidades e confiança",
+      "noulDescription": "Retorna a probabilidade de uma afirmação de sim/não ser verdadeira"
+    },
+    "illustrative": "Ilustrativo",
+    "illustrativeHint": "Escrito para ensino. Não é uma saída registrada de um modelo.",
+    "sourced": "Com fonte",
+    "backToCatalog": "Todos os classificadores",
+    "copyDefinition": "Copiar definição",
+    "copyQuestion": "Copiar pergunta",
+    "copyOutcomes": "Copiar resultados",
+    "copyLink": "Copiar link",
+    "copyRequest": "Copiar requisição",
+    "caveats": "Limites a ter em conta",
+    "problem": "Problema",
+    "goal": "Objetivo",
+    "inputState": "Entrada / estado",
+    "decisionQuestion": "Pergunta de decisão",
+    "questionKey": "Chave da pergunta",
+    "optionsHeading": {
+      "choice": "Opções",
+      "score": "Níveis da rubrica",
+      "noul": "O que conta como sim e não"
+    },
+    "outcomes": "Resultados permitidos",
+    "outcomesDescription": "Decididos no seu código a partir da resposta e da confiança. Os limites são seus para definir e testar.",
+    "scenarios": "Cenários de exemplo",
+    "scenariosNote": "Demonstrações predefinidas. Nenhum modelo é chamado; o resultado mostrado é um julgamento ilustrativo.",
+    "exampleState": "Estado de exemplo",
+    "adaptedFrom": "Adaptado de {source}",
+    "illustrativeOutcome": "Resultado",
+    "why": "Por quê",
+    "betterTogether": "Melhor em conjunto com",
+    "betterTogetherDescription": "Classificadores complementares e o que cada um acrescenta aqui.",
+    "combinedIn": "Combinados em",
+    "usedInChains": "Usado em cadeias",
+    "stepOf": "Etapa {number} de {total}",
+    "notInChains": "Ainda não faz parte de nenhuma cadeia.",
+    "sources": "Fontes",
+    "sourcesDescription": "Documentação primária em que este classificador se baseia. Os cenários desta página são ilustrativos, não vêm de uso em produção.",
+    "chainSourcesDescription": "Documentação primária em que esta cadeia se baseia.",
+    "referenceKinds": {
+      "documentation": "Documentação",
+      "pattern": "Padrão",
+      "cookbook": "Receita",
+      "modelCard": "Ficha do modelo",
+      "repository": "Repositório"
+    },
+    "guidance": "Como usar bem",
+    "requestDefinition": "Definição da requisição",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (auto-hospedado)",
+    "requestSnippetNote": "Formato da requisição segundo a referência da API System One; um servidor Kev aceita o mesmo corpo. Substitua o estado de exemplo pelos seus dados. As requisições exigem a sua própria chave de API ou servidor.",
+    "decisionChain": "Cadeia de decisão",
+    "howItRuns": "Como funciona",
+    "scenarioPaths": "Percursos de exemplo",
+    "scenarioPathsNote": "Escolha um percurso predefinido para destacá-lo na cadeia. Nenhum modelo é chamado; os resultados são ilustrativos.",
+    "allBranches": "Todas as ramificações",
+    "stepLabel": "Etapa {number}",
+    "endsAt": "Termina em",
+    "steps": "Etapas",
+    "entry": "Início",
+    "asks": "Pergunta:",
+    "receives": "Recebe",
+    "fromInput": "Entrada",
+    "fromStep": "Da etapa {number}",
+    "branches": "Ramificações",
+    "endpoints": "Destinos",
+    "terminalKinds": {
+      "automated": "Automático",
+      "human": "Revisão humana",
+      "stop": "Parar",
+      "handoff": "Encaminhamento"
+    },
+    "continuesIn": "Continua em {chain}",
+    "aboutChain": "Sobre esta cadeia",
+    "goalAndInput": "Objetivo e entrada",
+    "endpointDetails": "O que significa cada destino",
+    "pathDetails": "Notas das etapas e entrada",
+    "stepDetails": "Pergunta, entradas e notas",
+    "form": {
+      "defaultReviewLabel": "Precisa de revisão",
+      "defaultReviewWhen": "A confiança é baixa ou a resposta não é clara.",
+      "defaultOptionWhen": "A resposta é \"{option}\".",
+      "updated": "Classificador atualizado",
+      "created": "Classificador criado",
+      "remove": "Remover",
+      "editTitle": "Editar classificador",
+      "createTitle": "Criar um classificador",
+      "steps": "Etapas",
+      "step": {
+        "basics": "Básico",
+        "input": "Entrada",
+        "question": "Pergunta",
+        "outcomes": "Resultados",
+        "scenarios": "Cenários",
+        "review": "Revisão"
+      },
+      "stepHint": {
+        "basics": "Dê um nome à decisão e diga qual problema ela resolve.",
+        "input": "Descreva o estado que sua aplicação envia em cada requisição.",
+        "question": "Faça uma pergunta sobre o estado e liste as respostas possíveis.",
+        "outcomes": "Associe as respostas aos resultados que seu código aplica. Inclua um para respostas incertas.",
+        "scenarios": "Adicione exemplos ilustrativos. Os resultados são escritos por você, não saídas do modelo.",
+        "review": "Confira o classificador antes de salvar. O servidor faz as mesmas verificações."
+      },
+      "name": "Nome",
+      "namePlaceholder": "ex.: Elegibilidade para reembolso",
+      "summary": "Resumo",
+      "summaryPlaceholder": "Uma ou duas frases sobre o que o classificador decide",
+      "category": "Categoria",
+      "problemPlaceholder": "O que dá errado sem esta decisão?",
+      "goalPlaceholder": "O que a decisão deve alcançar?",
+      "inputSummary": "Resumo da entrada",
+      "inputSummaryPlaceholder": "ex.: Um chamado de suporte com o histórico de pedidos",
+      "inputFields": "Campos de entrada",
+      "inputFieldsHint": "Nomes snake_case dos valores do estado",
+      "fieldName": "Nome do campo",
+      "fieldDescription": "O que o campo contém",
+      "addInputField": "Adicionar campo",
+      "questionType": "Tipo de pergunta",
+      "questionTypeHint": {
+        "choice": "Escolhe uma opção de uma lista",
+        "score": "Coloca o estado numa escala ordenada",
+        "noul": "Probabilidade de uma afirmação sim/não ser verdadeira"
+      },
+      "question": "Pergunta",
+      "questionPlaceholder": "ex.: Qual equipe deve tratar este chamado?",
+      "optionsHint": {
+        "choice": "As chaves das opções devem ser snake_case. Cada opção precisa de um resultado com o mesmo id.",
+        "score": "Os níveis são numerados a partir de 0, o mais baixo primeiro.",
+        "noul": "Descreva o que conta como sim e como não."
+      },
+      "optionKey": "Chave da opção",
+      "optionDescription": "O que esta opção significa",
+      "addOption": "Adicionar opção",
+      "addOutcomesForOptions": "Adicionar um resultado por opção",
+      "outcomesHint": "Ids são snake_case. Tons: prosseguir, cautela, revisão ou parar.",
+      "outcomeId": "Id do resultado",
+      "outcomeLabel": "Rótulo",
+      "outcomeTone": "Tom",
+      "tones": {
+        "proceed": "Prosseguir",
+        "caution": "Cautela",
+        "review": "Revisão",
+        "stop": "Parar"
+      },
+      "addOutcome": "Adicionar resultado",
+      "onePerLine": "Um por linha",
+      "guidanceHint": "Dicas práticas para usar a resposta",
+      "caveatsHint": "Limites que o leitor não pode ignorar",
+      "scenarioTitle": "Título do cenário",
+      "scenarioOutcome": "Resultado",
+      "scenarioStatePlaceholder": "Texto ou um objeto JSON como {\"message\": \"...\"}",
+      "scenarioState": "Estado",
+      "scenarioRationale": "Por que este resultado",
+      "addScenario": "Adicionar cenário",
+      "tags": "Palavras-chave",
+      "tagsPlaceholder": "Separadas por vírgula, ex.: reembolsos, pagamentos",
+      "fixBeforeSaving": "Corrija estes problemas antes de salvar:",
+      "readyToSave": "Tudo certo. Esta é a definição que as pessoas vão copiar:",
+      "back": "Voltar",
+      "next": "Próximo",
+      "save": "Salvar alterações",
+      "create": "Criar classificador"
+    },
+    "create": "Novo classificador",
+    "edit": "Editar",
+    "community": "Comunidade",
+    "private": "Privado",
+    "unlisted": "Não listado",
+    "copyJson": "Copiar JSON",
+    "suggestedDescription": "Mesma categoria: classificadores que você pode combinar com este.",
+    "noSuggestions": "Ainda não há classificadores relacionados.",
+    "emptyCatalog": "Ainda não há classificadores. Crie o primeiro."
+  },
+  "bots": {
+    "description": "Bots de agentes de IA prontos, com instruções, rotinas e habilidades. Instale no OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent ou Grok Bot.",
+    "count": "{count, plural, one {# bot} other {# bots}}",
+    "allPlatforms": "Todos",
+    "searchPlaceholder": "Pesquisar bots...",
+    "noBots": "Ainda não há bots para esta plataforma.",
+    "scheduledCount": "{count, plural, one {# rotina agendada} other {# rotinas agendadas}}",
+    "eventCount": "{count, plural, one {# gatilho de evento} other {# gatilhos de eventos}}",
+    "backToBots": "Todos os bots",
+    "instructions": "Instruções",
+    "routines": "Rotinas",
+    "noRoutines": "Este bot não tem rotinas.",
+    "scheduled": "Agendada",
+    "eventTriggered": "Acionada por evento",
+    "schedule": "Agendamento",
+    "trigger": "Gatilho",
+    "skills": "Habilidades",
+    "connectors": "Conectores necessários",
+    "connectorRegistryLink": "{name} no MCP Registry (abre em uma nova aba)",
+    "install": "Instalar",
+    "installOn": "Instalar no {platform}",
+    "installLinkComingSoon": "Link de instalação em breve",
+    "hermesCommandHint": "Instale o bot como habilidade com um único comando:",
+    "copyCommand": "Copiar comando",
+    "installPromptHint": "Cole este prompt no seu agente. Ele busca a definição do bot e configura as instruções, rotinas e habilidades.",
+    "installPromptFallbackHint": "Ou cole este prompt no Grok Bot para criar o bot você mesmo:",
+    "installPromptPlatformFallbackHint": "Ou cole este prompt no {platform} para criar o bot você mesmo:",
+    "autogptPromptHint": "Cole este prompt em um chat com o Otto no AutoGPT. O Otto configura o bot como um Expert com suas instruções, habilidades e rotinas.",
+    "openAutogpt": "Abrir o AutoGPT",
+    "dotsPromptHint": "Cole este prompt em um chat com o seu dot no ChatGPT. O seu dot adota as instruções do bot, pede que você conecte os apps necessários e agenda as rotinas como tarefas recorrentes.",
+    "openDots": "Abrir o Dots",
+    "duetPromptHint": "Cole este prompt na sua conversa do Claude Duet. O Claude Duet adota as instruções e rotinas do bot e usa as habilidades e conectores da sua conta Claude, então adicione os que faltarem nas configurações do Claude.",
+    "openDuet": "Abrir o Claude Duet",
+    "musePromptHint": "Cole este prompt em um chat com o Muse. As habilidades do Muse são integradas, então ele adota as instruções do bot, pede que você conecte os apps necessários e configura as rotinas como tarefas agendadas.",
+    "openMuse": "Abrir o Muse",
+    "copyInstallPrompt": "Copiar prompt de instalação",
+    "machineReadable": "Legível por máquina",
+    "create": "Novo bot",
+    "edit": "Editar",
+    "private": "Privado",
+    "unlisted": "Não listado",
+    "form": {
+      "createTitle": "Criar um bot",
+      "editTitle": "Editar bot",
+      "name": "Nome",
+      "namePlaceholder": "ex.: Relator do standup diário",
+      "platform": "Plataforma",
+      "platforms": "Plataformas",
+      "platformsHint": "Selecione todas as plataformas em que este bot funciona.",
+      "platformsRequired": "Selecione pelo menos uma plataforma.",
+      "appearance": "Ícone e cor",
+      "changeAppearance": "Alterar",
+      "icon": "Ícone",
+      "color": "Cor",
+      "defaultColor": "Padrão",
+      "resetAppearance": "Redefinir para o padrão",
+      "description": "Descrição curta",
+      "descriptionPlaceholder": "O que este bot faz?",
+      "installUrl": "URL de instalação",
+      "installUrlHint": "Opcional. Um link de instalação em um clique, por exemplo o link de compartilhamento do seu template do Grok Bot.",
+      "instructionsHint": "O prompt de sistema ou as instruções permanentes do agente.",
+      "instructionsPlaceholder": "Você é um assistente útil que…",
+      "routinesHint": "Tarefas agendadas ou acionadas por eventos que o bot executa.",
+      "routineName": "Nome da rotina",
+      "cronPlaceholder": "Cron, ex.: 0 8 * * *",
+      "eventPlaceholder": "Evento, ex.: Quando um novo issue é aberto",
+      "triggerLabelPlaceholder": "Agendamento legível (opcional), ex.: Todos os dias às 08:00",
+      "routinePromptPlaceholder": "O que o bot deve fazer quando esta rotina for executada?",
+      "addRoutine": "Adicionar rotina",
+      "skillsHint": "Habilidades que o bot usa. Adicione uma fonte de instalação, se houver.",
+      "skillName": "Nome da habilidade",
+      "skillDescription": "O que faz",
+      "skillSourcePlaceholder": "Fonte de instalação (opcional)",
+      "addSkill": "Adicionar habilidade",
+      "connectorsPlaceholder": "ex.: GitHub, Slack, Telegram",
+      "connectorsHint": "Contas ou serviços que o usuário precisa conectar, separados por vírgulas.",
+      "remove": "Remover",
+      "submit": "Criar bot",
+      "save": "Salvar bot",
+      "created": "Bot criado",
+      "updated": "Bot atualizado",
+      "pairingsHint": "Vincule bots que funcionam bem com este. Os vínculos aparecem nas páginas dos dois bots.",
+      "pairingsSearch": "Buscar bots para combinar...",
+      "pairingsNoResults": "Nenhum bot encontrado",
+      "pairingNotePlaceholder": "Por que combinam bem? (opcional)",
+      "pairingNoteLabel": "Por que {bot} combina bem",
+      "removePairing": "Remover {bot}",
+      "pairingsMax": "Você pode vincular até {max} bots",
+      "pairingsInvalid": "Um dos bots vinculados não existe mais. Remova-o e tente novamente."
+    },
+    "colors": {
+      "slate": "Ardósia",
+      "red": "Vermelho",
+      "orange": "Laranja",
+      "amber": "Âmbar",
+      "lime": "Lima",
+      "emerald": "Esmeralda",
+      "teal": "Verde-azulado",
+      "sky": "Céu",
+      "blue": "Azul",
+      "indigo": "Índigo",
+      "violet": "Violeta",
+      "pink": "Rosa"
+    },
+    "icons": {
+      "bot": "Bot",
+      "sparkles": "Brilhos",
+      "rocket": "Foguete",
+      "brain": "Cérebro",
+      "zap": "Raio",
+      "mail": "E-mail",
+      "inbox": "Caixa de entrada",
+      "message-square": "Mensagem",
+      "bell": "Sino",
+      "calendar": "Calendário",
+      "clock": "Relógio",
+      "newspaper": "Jornal",
+      "megaphone": "Megafone",
+      "search": "Pesquisar",
+      "radar": "Radar",
+      "globe": "Globo",
+      "plane": "Avião",
+      "receipt": "Recibo",
+      "wallet": "Carteira",
+      "dollar-sign": "Dólar",
+      "chart": "Gráfico",
+      "briefcase": "Pasta",
+      "shopping-cart": "Carrinho de compras",
+      "code": "Código",
+      "terminal": "Terminal",
+      "git-branch": "Branch do Git",
+      "bug": "Bug",
+      "shield": "Escudo",
+      "book-open": "Livro",
+      "graduation-cap": "Capelo",
+      "lightbulb": "Lâmpada",
+      "wrench": "Chave inglesa",
+      "palette": "Paleta",
+      "camera": "Câmera",
+      "music": "Música",
+      "heart": "Coração",
+      "coffee": "Café"
+    },
+    "latestBots": "Bots mais recentes",
+    "featuredTeams": "Equipes de bots em destaque",
+    "viewAll": "Ver todos",
+    "betterTogether": "Melhor junto com",
+    "installAllTogether": "Instalar todos juntos",
+    "installAllTitle": "{count, plural, one {Instalar # bot} other {Instalar os # bots juntos}}",
+    "installAllDescription": "Configure {bot} e os bots que combinam com ele de uma só vez.",
+    "installAllUnavailable": "Ainda não há opções de instalação para esses bots.",
+    "installAllLoadError": "Não foi possível carregar as opções de instalação. Feche a janela e tente novamente.",
+    "installAllPromptHint": "Cole este prompt no {platform}. Ele configura cada bot do conjunto, um após o outro.",
+    "installAllAutogptPromptHint": "Cole este prompt em um chat com o Otto no AutoGPT. O Otto configura cada bot do conjunto como um Expert, um após o outro.",
+    "installAllDotsPromptHint": "Cole este prompt em um chat com o seu dot no ChatGPT. O seu dot configura cada bot do conjunto, um após o outro.",
+    "installAllDuetPromptHint": "Cole este prompt na sua conversa do Claude Duet. O Claude Duet configura cada bot do conjunto, um após o outro. Adicione as habilidades e conectores que faltarem nas configurações do Claude.",
+    "installAllMusePromptHint": "Cole este prompt em um chat com o Muse. O Muse configura cada bot do conjunto, um após o outro, e pede que você conecte os apps necessários.",
+    "installAllCommandHint": "Instale cada bot do conjunto como skill:",
+    "installAllTemplatesHint": "Ou abra cada modelo do {platform}:",
+    "installAllSkipped": "Indisponível no {platform}: {bots}",
+    "copyCommands": "Copiar comandos",
+    "openTemplate": "Abrir modelo de {bot}",
+    "teams": {
+      "link": "Equipes",
+      "create": "Criar equipe",
+      "description": "Equipes são grupos de bots que passam o trabalho uns para os outros. Cada caixa é uma equipe e cada seta mostra o que um bot entrega ao próximo: passe o mouse sobre uma seta para ver a entrega ou selecione uma equipe para ver seus membros.",
+      "count": "{count, plural, one {# equipe} other {# equipes}}",
+      "searchPlaceholder": "Buscar equipes...",
+      "allTeams": "Todas as equipes",
+      "empty": "Ainda não há equipes. Crie a primeira.",
+      "noResults": "Nenhuma equipe corresponde à sua busca.",
+      "featured": "Em destaque",
+      "graphLabel": "Equipes de bots e suas entregas",
+      "selectTeam": "Mostrar detalhes de {team}",
+      "selectHint": "Selecione uma equipe para ver seus membros e entregas.",
+      "closePanel": "Fechar",
+      "by": "por {author}",
+      "members": "Membros",
+      "handoffs": "Fluxo de entregas",
+      "handoffLabel": "{from} entrega para {to}",
+      "handsOffTo": "entrega para",
+      "noHandoffLabel": "Sem descrição do que é entregue",
+      "noHandoffs": "Esta equipe ainda não tem entregas.",
+      "noVisibleMembers": "Nenhum dos bots desta equipe está visível para você.",
+      "openTeam": "Abrir equipe",
+      "backToTeams": "Todas as equipes",
+      "install": "Instalar equipe",
+      "installTitle": "{count, plural, one {Instalar # bot} other {Instalar todos os # bots desta equipe}}",
+      "installDescription": "Configure todos os bots de {team} e conecte suas entregas de uma só vez.",
+      "installShort": "Instalar",
+      "memberOf": "Equipes",
+      "memberCount": "{count, plural, one {# bot} other {# bots}}",
+      "edit": "Editar equipe",
+      "delete": "Excluir equipe",
+      "deleteConfirm": "Excluir esta equipe? Os bots continuam como estão.",
+      "deleted": "Equipe excluída",
+      "form": {
+        "createTitle": "Criar uma equipe",
+        "editTitle": "Editar equipe",
+        "intro": "Escolha os bots, diga o que cada um faz na equipe e defina quem passa o quê para quem.",
+        "title": "Título",
+        "titlePlaceholder": "ex.: Pesquisa e publicação",
+        "titleRequired": "Dê um título à equipe.",
+        "description": "Descrição",
+        "descriptionPlaceholder": "O que esta equipe faz em conjunto e como o trabalho flui por ela?",
+        "bots": "Bots",
+        "botsHint": "Adicione de {min} a {max} bots.",
+        "botsSearch": "Buscar bots para adicionar...",
+        "botsMax": "Uma equipe pode ter até {max} bots",
+        "minBots": "Adicione pelo menos {min} bots.",
+        "noResults": "Nenhum bot encontrado",
+        "rolePlaceholder": "Papel (opcional), ex.: Pesquisador",
+        "roleLabel": "Papel de {bot}",
+        "removeBot": "Remover {bot}",
+        "handoffs": "Entregas",
+        "handoffsHint": "Cada repasse passa trabalho de um bot para outro. Um bot pode repassar para vários bots e receber trabalho de volta.",
+        "from": "De",
+        "to": "Para",
+        "labelPlaceholder": "O que é entregue, ex.: Resumo da pesquisa",
+        "labelLabel": "O que {from} entrega para {to}",
+        "addHandoff": "Adicionar entrega",
+        "removeHandoff": "Remover entrega",
+        "needTwoBots": "Adicione pelo menos dois bots para definir entregas.",
+        "handoffInvalid": "Cada entrega deve ligar uma única vez dois bots diferentes da equipe.",
+        "submit": "Criar equipe",
+        "save": "Salvar equipe",
+        "cancel": "Cancelar",
+        "created": "Equipe criada",
+        "updated": "Equipe atualizada",
+        "invalidBots": "Alguns bots não podem mais ser adicionados. Remova-os e tente novamente.",
+        "rateLimit": "Muitas alterações em equipes. Aguarde um minuto e tente novamente.",
+        "descriptionHint": "Markdown é suportado: **negrito**, listas, links.",
+        "memberDescriptionPlaceholder": "O que este bot faz na equipe (opcional)",
+        "memberDescriptionLabel": "O que {bot} faz na equipe",
+        "handoffDuplicate": "Este repasse já está na lista.",
+        "handoffSelf": "Escolha dois bots diferentes.",
+        "connectEveryone": "Conectar um bot a todos",
+        "connectEveryoneHint": "Adiciona repasses do bot escolhido para todos os outros bots e de volta, como um chefe de gabinete.",
+        "invalidCategory": "Essa categoria não existe mais",
+        "invalidTags": "Algumas tags não existem mais",
+        "computerHint": "Os ícones marcam bots que precisam de um computador na nuvem, do seu próprio computador ou de ambos."
+      },
+      "openBot": "Ver detalhes de {bot}",
+      "botHint": "Selecione um bot para ver o que ele faz e instalá-lo.",
+      "inTeam": "Em {team}",
+      "installBot": "Instalar",
+      "viewBot": "Abrir página do bot",
+      "botLoadError": "Não foi possível carregar este bot.",
+      "backToTeam": "Voltar à equipe",
+      "pagination": "Páginas de equipes",
+      "previousPage": "Página anterior",
+      "nextPage": "Próxima página",
+      "unlisted": "Não listada",
+      "unlistedNotice": "Esta equipe não está listada: ela fica oculta das listagens, da busca e dos perfis, e só o autor e os administradores podem abri-la.",
+      "unlist": "Remover da listagem",
+      "relist": "Listar novamente",
+      "unlistedToast": "Equipe removida da listagem",
+      "relistedToast": "Equipe listada novamente"
+    },
+    "computer": {
+      "cloud": "Precisa de um computador na nuvem",
+      "local": "Precisa do seu computador",
+      "label": "Computador",
+      "hint": "O bot precisa de um computador para funcionar? Marque um, ambos ou nenhum. Cada um aparece como um pequeno ícone no bot.",
+      "cloudHint": "Precisa do seu próprio computador remoto, desktop ou navegador.",
+      "localHint": "Precisa de acesso à sua própria máquina, arquivos ou apps."
+    }
+  },
   "collection": {
     "title": "Minha Coleção",
     "description": "Prompts que você salvou para depois",
@@ -909,6 +1523,8 @@
     "removed": "Removido da coleção"
   },
   "discovery": {
+    "trending": "Em alta agora",
+    "seeAll": "Ver tudo",
     "featuredPrompts": "Prompts em Destaque",
     "todaysMostUpvoted": "Mais Votados de Hoje",
     "latestPrompts": "Prompts Recentes",
@@ -917,8 +1533,8 @@
   },
   "homepage": {
     "heroTitle": "A Plataforma Social Livre para",
-    "heroSubtitle": "Prompts de IA",
-    "heroDescription": "Prompts são a base de toda IA generativa. Compartilhe, descubra e colecione da comunidade. Gratuito e open source — hospede você mesmo com total privacidade.",
+    "heroSubtitle": "Agentes de IA",
+    "heroDescription": "Prompts, habilidades, fluxos de trabalho e bots: tudo o que seus agentes precisam, em um só lugar. Compartilhe, descubra e instale a partir da comunidade. Gratuito e open source, hospede você mesmo com total privacidade.",
     "heroFeature1": "Gratuito & Open Source",
     "heroFeature2": "Auto-hospede para Privacidade",
     "heroFeature3": "Para Equipes & Organizações",
@@ -1111,7 +1727,23 @@
     "categoryPlaceholder": "Adicionar slug da categoria...",
     "tags": "Tags",
     "tagPlaceholder": "Adicionar slug da tag...",
-    "generateApiKey": "Gere uma chave API para salvar prompts via MCP"
+    "generateApiKey": "Gere uma chave API para salvar prompts via MCP",
+    "clientNotes": {
+      "claudeDesktopRemote": "No Claude Desktop, abra Configurações → Conectores → Adicionar conector personalizado e cole esta URL.",
+      "claudeDesktopLocal": "Adicione ao claude_desktop_config.json (Configurações → Desenvolvedor → Editar configuração) e reinicie o Claude Desktop.",
+      "codex": "Adicione ao ~/.codex/config.toml. A CLI do Codex e a extensão do IDE o compartilham.",
+      "grokBotRemote": "Cole esta URL em um chat do Grok Bot e peça que ele conecte o servidor MCP.",
+      "grokBotLocal": "Peça ao Grok Bot no chat para adicionar um servidor MCP de comando que execute isto. Ele roda no computador em nuvem do Bot.",
+      "openclaw": "Adicione ao openclaw.json e verifique com openclaw mcp doctor prompts-chat --probe.",
+      "devinRemote": "Para a CLI do Devin (~/.config/devin/mcp_config.json). No app web do Devin, vá em Customize → MCPs → Add custom MCP, escolha HTTP e cole a URL do servidor.",
+      "devinLocal": "Para a CLI do Devin (~/.config/devin/mcp_config.json). No app web do Devin, adicione um MCP personalizado com o transporte STDIO e este comando.",
+      "urlOnlyApiKey": "Este cliente aceita apenas uma URL, então sua chave de API não é incluída. As ferramentas de busca e leitura funcionam sem ela."
+    },
+    "resourceHint": {
+      "skills": "As skills usam o mesmo servidor: search_skills encontra Agent Skills e get_skill retorna todos os seus arquivos.",
+      "bots": "Os bots usam o mesmo servidor: search_bots encontra bots e get_bot retorna suas instruções e opções de instalação.",
+      "teams": "As equipes usam o mesmo servidor: list_teams encontra equipes de bots e get_team retorna seus membros e repasses."
+    }
   },
   "footer": {
     "howTo": "Como fazer",
@@ -1251,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "Versão Interativa Disponível",
       "title": "Quer uma Experiência Mais Detalhada e Interativa?",
-      "description": "Aprofunde-se com nosso guia interativo completo com 28 capítulos, exercícios práticos e exemplos do mundo real para dominar prompts de IA.",
+      "description": "Aprofunde-se com nosso guia interativo completo com 31 capítulos, exercícios práticos e exemplos do mundo real para dominar prompts de IA.",
       "cta": "Ler o Livro Interativo"
     },
     "generalTips": {
@@ -1720,8 +2352,8 @@
     "title": "O Livro Interativo de Prompting",
     "donate": "Apoie o projeto",
     "subtitle": "Um Guia Interativo para Criar Prompts Claros e Eficazes",
-    "metaTitle": "O Livro Interativo de Prompting | Guia Gratuito Online de Engenharia de Prompts IA",
-    "metaDescription": "Domine a engenharia de prompts IA com este guia interativo gratuito. Aprenda prompts do ChatGPT, raciocínio chain-of-thought, few-shot learning e técnicas avançadas. 28+ capítulos com exemplos reais.",
+    "metaTitle": "Guia de engenharia de prompts: O Livro Interativo de Prompting",
+    "metaDescription": "Domine a engenharia de prompts IA com este guia interativo gratuito. Aprenda prompts do ChatGPT, raciocínio chain-of-thought, few-shot learning e técnicas avançadas. 31+ capítulos com exemplos reais.",
     "interactiveGuideBy": "Um Guia Interativo de",
     "authorIntro": "Olá, sou <author>Fatih Kadir Akın</author>, o curador do popular repositório <repoLink>Awesome ChatGPT Prompts</repoLink> no GitHub e do <siteName>prompts.chat</siteName>.",
     "bookDescription": "Neste guia completo e interativo, você descobrirá estratégias especializadas para criar prompts de IA convincentes que geram conversações envolventes e eficazes. Desde entender como os modelos de IA funcionam até dominar técnicas avançadas como prompt chaining e sistemas agênticos, este livro fornece as ferramentas que você precisa para levar suas interações com IA ao próximo nível.",
@@ -1743,7 +2375,7 @@
       "part4": "Parte 4: Melhores Práticas",
       "part5": "Parte 5: Casos de Uso",
       "part6": "Parte 6: Conclusão",
-      "chapters": "28 Capítulos Interativos"
+      "chapters": "31 Capítulos Interativos"
     },
     "startReading": "Começar a Ler",
     "skipToChapter1": "Ir para o Capítulo 1",
@@ -1801,6 +2433,7 @@
       "13-multimodal-prompting": "Prompting Multimodal",
       "14-context-engineering": "Engenharia de Contexto",
       "14a-loop-engineering": "Engenharia de Loop",
+      "24a-from-prompt-to-team": "Do prompt à equipe",
       "25-agents-and-skills": "Agentes e Habilidades",
       "15-common-pitfalls": "Erros Comuns",
       "16-ethics-responsible-use": "Ética e Uso Responsável",
@@ -1813,7 +2446,9 @@
       "23-research-analysis": "Pesquisa e Análise",
       "24-future-of-prompting": "O Futuro do Prompting",
       "27-tools-mcp-connectors": "Ferramentas, MCP e conectores",
-      "26-the-harnesses": "Os harnesses"
+      "26-the-harnesses": "Os harnesses",
+      "28-persistent-bots": "Bots sempre ativos: agentes que continuam trabalhando",
+      "28a-software-development-with-ai": "Desenvolvimento de software com IA"
     },
     "chapterDescriptions": {
       "00a-preface": "Uma nota pessoal do autor",
@@ -1834,6 +2469,7 @@
       "13-multimodal-prompting": "Trabalhar com imagens, áudio e vídeo",
       "14-context-engineering": "RAG, embeddings, chamadas de função e MCP",
       "14a-loop-engineering": "Projetar loops de feedback que agem, verificam, se adaptam e sabem quando parar",
+      "24a-from-prompt-to-team": "Prompts, habilidades, agentes, bots e equipes em palavras simples, e no que se diferenciam",
       "25-agents-and-skills": "Construir agentes de IA com pacotes de habilidades reutilizáveis",
       "15-common-pitfalls": "Erros a evitar",
       "16-ethics-responsible-use": "Considerações éticas em IA",
@@ -1846,7 +2482,9 @@
       "23-research-analysis": "Análise de dados e tarefas de pesquisa",
       "24-future-of-prompting": "Tendências emergentes e perspectivas futuras",
       "27-tools-mcp-connectors": "Como ferramentas, MCP e conectores dão à IA acesso a dados e ações",
-      "26-the-harnesses": "Como os harnesses conectam modelos, prompts, habilidades e ferramentas"
+      "26-the-harnesses": "Como os harnesses conectam modelos, prompts, habilidades e ferramentas",
+      "28-persistent-bots": "Como bots persistentes usam memória, rotinas e aprovações para continuar trabalhando",
+      "28a-software-development-with-ai": "Do autocompletar com Tab aos agentes autônomos: vibe coding, engenharia agêntica, esforço e revisão"
     },
     "interactive": {
       "tryIt": "Experimente Você Mesmo",
@@ -2255,6 +2893,185 @@
       "nodeJs": "Node.js 24.x",
       "postgresql": "PostgreSQL database",
       "npm": "npm"
+    }
+  },
+  "seo": {
+    "page": "Página {page}",
+    "home": {
+      "title": "prompts.chat - Prompts grátis para ChatGPT, Claude e Gemini",
+      "description": "Biblioteca de prompts de IA gratuita e open source, antiga Awesome ChatGPT Prompts. Descubra, copie e compartilhe milhares de prompts para ChatGPT, Claude e Gemini."
+    },
+    "prompts": {
+      "title": "Biblioteca de prompts: prompts grátis para ChatGPT e IA",
+      "description": "Veja os prompts gratuitos mais recentes da comunidade prompts.chat. Filtre por categoria, tag ou tipo e cole no ChatGPT, Claude, Gemini e em outras IAs.",
+      "searchTitle": "Resultados da busca por “{query}”"
+    },
+    "discover": {
+      "title": "Descubra os melhores prompts de IA: destaques e tendências",
+      "description": "Prompts de IA em destaque, em alta e mais votados pela comunidade prompts.chat, com novos prompts todos os dias para ChatGPT, Claude, Gemini, imagem e vídeo.",
+      "heading": "Descubra Prompts de IA"
+    },
+    "categories": {
+      "title": "Categorias de prompts de IA: código, escrita, imagens e mais",
+      "description": "Prompts de IA grátis por categoria: programação, escrita, marketing, negócios, educação, geração de imagens e vídeos. Encontre o prompt certo para cada tarefa.",
+      "heading": "Categorias de Prompts"
+    },
+    "category": {
+      "title": "Prompts de {name} para ChatGPT, Claude e Gemini",
+      "description": "{description} Veja {count} prompts de {name} grátis para ChatGPT, Claude, Gemini e outras ferramentas de IA.",
+      "fallbackDescription": "Veja {count} prompts de {name} grátis para ChatGPT, Claude, Gemini e outras ferramentas de IA. Copie, personalize e compartilhe prompts da comunidade prompts.chat.",
+      "heading": "Prompts de {name}"
+    },
+    "tags": {
+      "title": "Prompts de IA por tag",
+      "description": "Explore prompts de IA grátis por tag, de Python e SQL a Midjourney, marketing e carreira. Prompts para ChatGPT, Claude, Gemini e imagens sobre qualquer assunto."
+    },
+    "tag": {
+      "title": "Prompts de {name}",
+      "description": "Veja {count} prompts de IA grátis com a tag {name}. Use no ChatGPT, Claude, Gemini e em outras ferramentas de IA, ou compartilhe os seus no prompts.chat.",
+      "heading": "Prompts de {name}"
+    },
+    "skills": {
+      "title": "Habilidades de agente: SKILL.md para Claude Code e IA",
+      "description": "Habilidades de agente grátis e open source (arquivos SKILL.md) para Claude Code, Codex, Cursor e outros agentes de IA, compartilhadas pela comunidade prompts.chat.",
+      "heading": "Habilidades de Agente"
+    },
+    "workflows": {
+      "title": "Fluxos de trabalho e cadeias de prompts de IA",
+      "description": "Fluxos de IA em várias etapas e cadeias de prompts em que cada etapa alimenta a seguinte. Reutilize sequências testadas para ChatGPT, Claude, imagem e vídeo.",
+      "heading": "Fluxos de Trabalho de Prompts"
+    },
+    "classifiers": {
+      "title": "Classificadores e cadeias de decisão para modelos de decisão de IA",
+      "description": "Um catálogo de classificadores de decisão reutilizáveis para modelos como o Jev da TypeSafe e o modelo aberto Kev: roteamento de suporte, reembolsos, moderação, roteamento de ferramentas de agentes, fundamentação e sinais de injeção de prompt, além de cadeias que os combinam.",
+      "heading": "Classificadores",
+      "notFound": "Classificador não encontrado",
+      "detailTitle": "Classificador {name}",
+      "chainTitle": "Cadeia de decisão {name}"
+    },
+    "bots": {
+      "title": "Bots de agentes de IA prontos para OpenClaw, Hermes e Grok",
+      "description": "Explore bots de agentes de IA prontos, com instruções, rotinas agendadas e habilidades, e instale-os no OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent ou Grok Bot com um clique.",
+      "heading": "Bots"
+    },
+    "taste": {
+      "title": "Perfis de estilo de código (taste.md) para agentes de IA",
+      "description": "Veja perfis taste.md que ensinam a agentes de programação com IA, como Claude Code, Cursor e Codex, suas convenções, frameworks e estilo de código preferidos.",
+      "heading": "Perfis de Estilo de Código"
+    },
+    "promptmasters": {
+      "title": "Promptmasters: os melhores criadores de prompts de IA",
+      "description": "Conheça os melhores engenheiros de prompt do prompts.chat, classificados pelos votos em seus prompts de IA. Veja os rankings geral, mensal e semanal."
+    },
+    "developers": {
+      "title": "Ferramentas dev: melhorador de prompts, tokenizer e embeds",
+      "description": "Ferramentas grátis do prompts.chat para desenvolvedores: melhore prompts com IA, conte tokens, crie widgets incorporáveis e monte prompts em um editor estilo IDE."
+    },
+    "howToWrite": {
+      "title": "Como escrever prompts de IA eficazes: dicas e exemplos",
+      "description": "Aprenda a escrever prompts de IA eficazes com dicas práticas, exemplos e boas práticas para prompts de persona, variáveis, saída estruturada e muito mais."
+    },
+    "kids": {
+      "title": "Prompting para crianças: aprenda a conversar com a IA",
+      "description": "Um jogo gratuito para as crianças aprenderem a conversar com a IA. Viaje com o robô Promi pela Terra dos Prompts e aprenda a escrever prompts incríveis."
+    },
+    "support": {
+      "title": "Suporte e perguntas frequentes"
+    },
+    "apiDocs": {
+      "title": "Documentação da API de prompts e do servidor MCP",
+      "description": "Busque e obtenha prompts de IA via código com a API gratuita e o servidor MCP do prompts.chat. Endpoints, parâmetros e exemplos prontos para copiar."
+    },
+    "selfHosting": {
+      "title": "Guia de auto-hospedagem",
+      "description": "Implante sua própria instância privada do prompts.chat com marca, temas e autenticação personalizados. Gratuito, open source e pronto para equipes."
+    },
+    "privacy": {
+      "title": "Política de Privacidade",
+      "description": "Como o prompts.chat coleta, usa e protege seus dados."
+    },
+    "terms": {
+      "title": "Termos de Serviço",
+      "description": "Os termos que se aplicam ao uso do prompts.chat."
+    },
+    "profile": {
+      "title": "{name} (@{username}) - Prompts de IA",
+      "description": "Veja {count} prompts de IA compartilhados por {name} (@{username}) no prompts.chat, a biblioteca de prompts gratuita e open source.",
+      "descriptionWithBots": "Veja {count} prompts de IA e {botCount, plural, one {# bot de IA} other {# bots de IA}} compartilhados por {name} (@{username}) no prompts.chat, a biblioteca de prompts gratuita e open source.",
+      "descriptionBotsOnly": "Veja {botCount, plural, one {# bot de IA} other {# bots de IA}} compartilhados por {name} (@{username}) no prompts.chat, a biblioteca de prompts gratuita e open source."
+    },
+    "bookChapter": {
+      "title": "{chapter} - Guia de engenharia de prompts"
+    },
+    "promptTypes": {
+      "TEXT": "Prompt para ChatGPT",
+      "STRUCTURED": "Prompt de IA estruturado",
+      "IMAGE": "Prompt de imagem com IA",
+      "VIDEO": "Prompt de vídeo com IA",
+      "AUDIO": "Prompt de áudio com IA",
+      "SKILL": "Habilidade de agente",
+      "TASTE": "Perfil de estilo de código",
+      "model": "Prompt para {model}"
+    },
+    "botTeams": {
+      "title": "Equipes de bots de IA: agentes que passam o trabalho adiante",
+      "description": "Explore equipes de bots de agentes de IA que passam o trabalho uns para os outros, veja cada entrega e instale uma equipe inteira no OpenClaw, Hermes Agent, Grok Bot e outros de uma só vez.",
+      "heading": "Equipes de bots"
+    }
+  },
+  "apiDocs": {
+    "computerRequirementFilter": "Apenas bots que precisam de um computador <code>CLOUD</code> ou do computador <code>LOCAL</code> do usuário (os que precisam de ambos correspondem a qualquer um), ou <code>NONE</code> para bots que não precisam de computador",
+    "computerRequirementsInput": "Uma lista com <code>CLOUD</code> (o bot precisa do próprio computador remoto, desktop ou navegador) e/ou <code>LOCAL</code> (precisa da máquina, dos arquivos ou dos apps do usuário); uma lista vazia significa que não precisa de computador. Substitui a lista salva"
+  },
+  "actionButtons": {
+    "deployWithSpacefast": "Implantar com Spacefast"
+  },
+  "widgets": {
+    "sponsored": "Patrocinado",
+    "spacefast": {
+      "title": "Bots que respondem com um <hl>link ao vivo</hl>",
+      "description": "Adicione o conector MCP do Spacefast e seus bots publicam sites, relatórios e dashboards. Privado por padrão, o mesmo link sempre que republicam.",
+      "published": "Publicado com Spacefast",
+      "live": "No ar",
+      "connector": "Adicionar conector MCP",
+      "features": {
+        "privateByDefault": "Privado por padrão",
+        "sameLink": "Mesmo link nas atualizações",
+        "versionHistory": "Histórico de versões"
+      }
+    },
+    "soundboost": {
+      "label": "Gerador de videoclipes com IA",
+      "description": "Envie sua música e receba um videoclipe feito para ela.",
+      "cta": "Experimente um storyboard grátis",
+      "features": {
+        "beat": "Cortes no ritmo",
+        "lipSync": "Sincronia labial",
+        "fullLength": "Duração completa"
+      }
+    },
+    "ironbee": {
+      "cta": "Experimente o IronBee",
+      "verification": {
+        "label": "Testado em um pull request do prompts.chat",
+        "description": "O IronBee testa cada pull request em um navegador real e revisa o código, para pegar bugs antes do merge.",
+        "videoLabel": "IronBee encontrando um bug em um pull request do prompts.chat",
+        "features": {
+          "realBrowser": "Navegador real",
+          "codeReview": "Revisão de código",
+          "everyPullRequest": "Cada pull request"
+        }
+      },
+      "codeReview": {
+        "label": "Revisou um pull request do prompts.chat",
+        "description": "O IronBee revisa cada pull request linha por linha, diz quando um bug apareceria e sugere a correção.",
+        "videoLabel": "IronBee revisando um pull request do prompts.chat no GitHub",
+        "features": {
+          "lineByLine": "Linha por linha",
+          "whenItBreaks": "Quando quebra",
+          "suggestedFix": "Correção sugerida"
+        }
+      }
     }
   }
 }

@@ -3,8 +3,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { formatDistanceToNow } from "@/lib/date";
-import { getPromptUrl } from "@/lib/urls";
-import { Calendar, ArrowBigUp, FileText, Settings, GitPullRequest, Clock, Check, X, Pin, BadgeCheck, Users, ShieldCheck, Heart, ImageIcon } from "lucide-react";
+import { getBotTeamUrl, getPromptPageUrl } from "@/lib/urls";
+import { Calendar, ArrowBigUp, Bot, UsersRound, ChevronLeft, ChevronRight, FileText, Settings, GitPullRequest, Clock, Check, X, Pin, BadgeCheck, Users, ShieldCheck, Heart, ImageIcon } from "lucide-react";
+import { BotCard } from "@/components/bots/bot-card";
+import { listBotsByAuthor, publicBotWhere } from "@/lib/bots";
+import { countTeamsByAuthor, listTeams, teamExcerpt } from "@/lib/bots/teams";
+import { TeamCard } from "@/components/bots/teams/team-card";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import config from "@/../prompts.config";
@@ -19,42 +23,84 @@ import { McpServerPopup } from "@/components/mcp/mcp-server-popup";
 import { PrivatePromptsNote } from "@/components/prompts/private-prompts-note";
 import { ActivityChartWrapper } from "@/components/user/activity-chart-wrapper";
 import { ProfileLinks, type CustomLink } from "@/components/user/profile-links";
+import { JsonLd, profilePageSchema } from "@/components/seo/structured-data";
+import { buildPageMetadata, NOINDEX_ROBOTS, paginatedPath, toMetaDescription } from "@/lib/seo";
+import { escapeLikePattern } from "@/lib/utils";
+import {
+  isPageOutOfRange,
+  parseDayFilter,
+  parsePageParam,
+  PROFILE_PROMPTS_PER_PAGE,
+  profilePromptsWhere,
+} from "@/lib/listing-pagination";
 
 interface UserProfilePageProps {
   params: Promise<{ username: string }>;
-  searchParams: Promise<{ page?: string; tab?: string; date?: string }>;
+  searchParams: Promise<{ page?: string; botsPage?: string; teamsPage?: string; tab?: string; date?: string }>;
 }
 
-export async function generateMetadata({ params }: UserProfilePageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: UserProfilePageProps): Promise<Metadata> {
   const { username: rawUsername } = await params;
+  const { page: pageParam, tab, date } = await searchParams;
   const decodedUsername = decodeURIComponent(rawUsername);
   
   // Only support /@username format
   if (!decodedUsername.startsWith("@")) {
-    return { title: "User Not Found" };
+    return { title: "User Not Found", robots: NOINDEX_ROBOTS };
   }
   
   const username = decodedUsername.slice(1);
     
   const user = await db.user.findFirst({
-    where: { username: { equals: username, mode: "insensitive" } },
+    where: { username: { equals: escapeLikePattern(username), mode: "insensitive" } },
     orderBy: { createdAt: "asc" },
-    select: { name: true, username: true },
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      bio: true,
+      _count: {
+        select: {
+          prompts: { where: { isPrivate: false, isUnlisted: false, deletedAt: null, type: { notIn: ["BOT", "CLASSIFIER"] } } },
+        },
+      },
+    },
   });
 
   if (!user) {
-    return { title: "User Not Found" };
+    return { title: "User Not Found", robots: NOINDEX_ROBOTS };
   }
 
-  return {
-    title: `${user.name || user.username} (@${user.username})`,
-    description: `View ${user.name || user.username}'s prompts`,
-  };
+  const [publicBotCount, publicTeamCount] = await Promise.all([
+    db.prompt.count({ where: { ...publicBotWhere, authorId: user.id } }),
+    countTeamsByAuthor(user.id),
+  ]);
+  const promptCount = user._count.prompts;
+  const t = await getTranslations("seo");
+  const name = user.name || user.username;
+  const page = Math.max(1, parseInt(pageParam || "1") || 1);
+  const title = t("profile.title", { name, username: user.username });
+  const descriptionValues = { name, username: user.username, count: promptCount, botCount: publicBotCount };
+  const description = publicBotCount === 0
+    ? t("profile.description", descriptionValues)
+    : promptCount === 0
+      ? t("profile.descriptionBotsOnly", descriptionValues)
+      : t("profile.descriptionWithBots", descriptionValues);
+
+  return buildPageMetadata({
+    title: page > 1 ? `${title} - ${t("page", { page })}` : title,
+    description: toMetaDescription(user.bio ? `${description} ${user.bio}` : description),
+    path: paginatedPath(`/@${user.username}`, page),
+    openGraphType: "profile",
+    image: "route",
+    // Profiles without public prompts, bots or teams are thin; secondary tabs and day filters repeat other pages
+    noindex: (promptCount === 0 && publicBotCount === 0 && publicTeamCount === 0) || (!!tab && tab !== "prompts") || !!date,
+  });
 }
 
 export default async function UserProfilePage({ params, searchParams }: UserProfilePageProps) {
   const { username: rawUsername } = await params;
-  const { page: pageParam, tab, date: dateFilter } = await searchParams;
+  const { page: pageParam, botsPage: botsPageParam, teamsPage: teamsPageParam, tab, date: dateFilter } = await searchParams;
   const session = await auth();
   const t = await getTranslations("user");
   const tChanges = await getTranslations("changeRequests");
@@ -72,7 +118,7 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
   const username = decodedUsername.slice(1);
 
   const user = await db.user.findFirst({
-    where: { username: { equals: username, mode: "insensitive" } },
+    where: { username: { equals: escapeLikePattern(username), mode: "insensitive" } },
     orderBy: { createdAt: "asc" },
     select: {
       id: true,
@@ -87,7 +133,7 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
       customLinks: true,
       _count: {
         select: {
-          prompts: true,
+          prompts: { where: { type: { notIn: ["BOT", "CLASSIFIER"] } } },
           contributions: true,
         },
       },
@@ -98,34 +144,18 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
     notFound();
   }
 
-  const page = Math.max(1, parseInt(pageParam || "1") || 1);
-  const perPage = 24;
+  const page = parsePageParam(pageParam);
+  const perPage = PROFILE_PROMPTS_PER_PAGE;
+  const botsPage = parsePageParam(botsPageParam);
+  const teamsPage = parsePageParam(teamsPageParam);
   const isOwner = session?.user?.id === user.id;
+  // Unlisted bots and teams show only to their owner and admins
+  const canSeeUnlisted = isOwner || session?.user?.role === "ADMIN";
+  const viewer = session?.user ? { id: session.user.id, role: session.user.role } : null;
   const isUnclaimed = user.email?.endsWith("@unclaimed.prompts.chat") ?? false;
 
-  // Parse date filter for filtering prompts by day (validate YYYY-MM-DD format)
-  const isValidDateFilter = dateFilter && /^\d{4}-\d{2}-\d{2}$/.test(dateFilter);
-  const filterDateStart = isValidDateFilter ? new Date(dateFilter + "T00:00:00") : null;
-  const filterDateEnd = isValidDateFilter ? new Date(dateFilter + "T23:59:59") : null;
-  // Also verify the Date objects are valid (e.g., 2024-02-30 would fail)
-  const validFilterDateStart = filterDateStart && !isNaN(filterDateStart.getTime()) ? filterDateStart : null;
-  const validFilterDateEnd = filterDateEnd && !isNaN(filterDateEnd.getTime()) ? filterDateEnd : null;
-
-  // Build where clause - show private prompts only if owner (unlisted prompts are visible on profiles)
-  // Exclude intermediate flow prompts (only show first prompts or standalone)
-  // Note: "related" connections are AI-suggested similar prompts, not flow connections
-  const where = {
-    authorId: user.id,
-    deletedAt: null,
-    incomingConnections: { none: { label: { not: "related" } } },
-    ...(isOwner ? {} : { isPrivate: false }),
-    ...(validFilterDateStart && validFilterDateEnd ? {
-      createdAt: {
-        gte: validFilterDateStart,
-        lte: validFilterDateEnd,
-      },
-    } : {}),
-  };
+  const validFilterDateStart = parseDayFilter(dateFilter)?.start ?? null;
+  const where = profilePromptsWhere(user.id, { includePrivate: isOwner, date: dateFilter });
 
   // Common prompt include for both queries
   const promptInclude = {
@@ -166,7 +196,7 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
   oneYearAgo.setHours(0, 0, 0, 0);
 
   // Fetch prompts, pinned prompts, contributions, liked prompts, user examples, counts, and activity data
-  const [promptsRaw, total, totalUpvotes, pinnedPromptsRaw, contributionsRaw, likedPromptsRaw, userExamplesRaw, privatePromptsCount, activityPrompts, activityVotes, activityChangeRequests, activityComments] = await Promise.all([
+  const [promptsRaw, total, totalUpvotes, pinnedPromptsRaw, contributionsRaw, likedPromptsRaw, userExamplesRaw, privatePromptsCount, activityPrompts, activityVotes, activityChangeRequests, activityComments, { bots, total: botsTotal }, publicBotCount, { teams, total: teamsTotal }] = await Promise.all([
     db.prompt.findMany({
       where,
       orderBy: { createdAt: "desc" },
@@ -183,7 +213,7 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
       },
     }),
     db.pinnedPrompt.findMany({
-      where: { userId: user.id },
+      where: { userId: user.id, prompt: { type: { notIn: ["BOT", "CLASSIFIER"] } } },
       orderBy: { order: "asc" },
       include: {
         prompt: {
@@ -247,6 +277,7 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
         authorId: user.id,
         isPrivate: true,
         deletedAt: null,
+        type: { notIn: ["BOT", "CLASSIFIER"] },
       },
     }) : Promise.resolve(0),
     // Activity: prompts created in last year
@@ -280,6 +311,15 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
         createdAt: { gte: oneYearAgo },
       },
       select: { createdAt: true },
+    }),
+    listBotsByAuthor(user.id, { includePrivate: isOwner, includeUnlisted: canSeeUnlisted, skip: (botsPage - 1) * perPage, take: perPage }),
+    db.prompt.count({ where: { ...publicBotWhere, authorId: user.id } }),
+    listTeams({
+      authorId: user.id,
+      includeUnlisted: canSeeUnlisted,
+      skip: (teamsPage - 1) * perPage,
+      take: perPage,
+      viewer,
     }),
   ]);
 
@@ -347,11 +387,29 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
 
   const totalPages = Math.ceil(total / perPage);
 
+  // Pages past the end would be empty duplicates of the listing. The layout
+  // already rejects them on full page loads; this covers client navigation.
+  if (isPageOutOfRange(page, total, perPage)) {
+    notFound();
+  }
+
+  const botsTotalPages = Math.ceil(botsTotal / perPage);
+  const botsPageHref = (n: number) => `/@${user.username}?tab=bots${n > 1 ? `&botsPage=${n}` : ""}`;
+  const teamsTotalPages = Math.ceil(teamsTotal / perPage);
+  const teamsPageHref = (n: number) => `/@${user.username}?tab=teams${n > 1 ? `&teamsPage=${n}` : ""}`;
+
   // Fetch change requests for this user
   // 1. Change requests the user submitted (all statuses for owner, approved only for others)
   // 2. Change requests received on user's prompts (approved ones)
   // Limited to 100 each to prevent memory issues
-  const [submittedChangeRequests, receivedChangeRequests] = await Promise.all([
+  const teamChangeRequestSelect = {
+    id: true,
+    status: true,
+    createdAt: true,
+    author: { select: { name: true, username: true } },
+    team: { select: { slug: true, title: true, author: { select: { name: true, username: true } } } },
+  } as const;
+  const [submittedChangeRequests, receivedChangeRequests, submittedTeamChangeRequests, receivedTeamChangeRequests] = await Promise.all([
     // CRs user submitted
     db.changeRequest.findMany({
       where: {
@@ -375,6 +433,8 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
             id: true,
             slug: true,
             title: true,
+            type: true,
+            classifierSlug: true,
             author: {
               select: {
                 id: true,
@@ -411,6 +471,8 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
             id: true,
             slug: true,
             title: true,
+            type: true,
+            classifierSlug: true,
             author: {
               select: {
                 id: true,
@@ -422,17 +484,58 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
         },
       },
     }),
+    db.botTeamChangeRequest.findMany({
+      where: {
+        authorId: user.id,
+        ...(isOwner ? {} : { status: "APPROVED", team: { isUnlisted: false } }),
+      },
+      orderBy: { createdAt: "desc" },
+      take: 100,
+      select: teamChangeRequestSelect,
+    }),
+    db.botTeamChangeRequest.findMany({
+      where: {
+        team: { authorId: user.id, ...(isOwner ? {} : { isUnlisted: false }) },
+        ...(isOwner ? {} : { status: "APPROVED" }),
+        authorId: { not: user.id },
+      },
+      orderBy: { createdAt: "desc" },
+      take: 100,
+      select: teamChangeRequestSelect,
+    }),
   ]);
+
+  const promptChangeItem = (cr: (typeof submittedChangeRequests)[number], type: "submitted" | "received") => ({
+    id: cr.id,
+    type,
+    status: cr.status,
+    createdAt: cr.createdAt,
+    title: cr.prompt.title,
+    href: `${getPromptPageUrl(cr.prompt)}/changes/${cr.id}`,
+    ownerName: cr.prompt.author?.name || cr.prompt.author?.username,
+    authorName: cr.author.name || cr.author.username,
+  });
+  const teamChangeItem = (cr: (typeof submittedTeamChangeRequests)[number], type: "submitted" | "received") => ({
+    id: cr.id,
+    type,
+    status: cr.status,
+    createdAt: cr.createdAt,
+    title: cr.team.title,
+    href: `${getBotTeamUrl(cr.team.slug)}/changes/${cr.id}`,
+    ownerName: cr.team.author.name || cr.team.author.username,
+    authorName: cr.author.name || cr.author.username,
+  });
 
   // Combine and sort by date, marking the type
   const allChangeRequests = [
-    ...submittedChangeRequests.map((cr) => ({ ...cr, type: "submitted" as const })),
-    ...receivedChangeRequests.map((cr) => ({ ...cr, type: "received" as const })),
+    ...submittedChangeRequests.map((cr) => promptChangeItem(cr, "submitted")),
+    ...receivedChangeRequests.map((cr) => promptChangeItem(cr, "received")),
+    ...submittedTeamChangeRequests.map((cr) => teamChangeItem(cr, "submitted")),
+    ...receivedTeamChangeRequests.map((cr) => teamChangeItem(cr, "received")),
   ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  const pendingCount = submittedChangeRequests.filter((cr) => cr.status === "PENDING").length +
-    receivedChangeRequests.filter((cr) => cr.status === "PENDING").length;
-  const defaultTab = tab === "changes" ? "changes" : tab === "contributions" ? "contributions" : tab === "likes" ? "likes" : tab === "examples" ? "examples" : "prompts";
+  const pendingCount = allChangeRequests.filter((cr) => cr.status === "PENDING").length;
+  const defaultTab = tab === "changes" ? "changes" : tab === "bots" ? "bots" : tab === "teams" ? "teams" : tab === "contributions" ? "contributions" : tab === "likes" ? "likes" : tab === "examples" ? "examples" : "prompts";
 
   const statusColors = {
     PENDING: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/20",
@@ -448,6 +551,18 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
 
   return (
     <div className="container py-6">
+      <JsonLd
+        data={profilePageSchema({
+          path: `/@${user.username}`,
+          name: user.name || user.username,
+          username: user.username,
+          avatar: user.avatar,
+          bio: user.bio,
+          createdAt: user.createdAt,
+          promptCount: user._count.prompts,
+          botCount: publicBotCount,
+        })}
+      />
       {/* Profile Header */}
       <div className="flex flex-col gap-4 mb-8">
         {/* Avatar + Name row */}
@@ -530,6 +645,16 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
             <span className="text-muted-foreground">{t("prompts").toLowerCase()}</span>
           </div>
           <div className="flex items-center gap-1.5">
+            <Bot className="h-4 w-4 text-muted-foreground" />
+            <span className="font-medium">{botsTotal}</span>
+            <span className="text-muted-foreground">{t("botsCount")}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <UsersRound className="h-4 w-4 text-muted-foreground" />
+            <span className="font-medium">{teamsTotal}</span>
+            <span className="text-muted-foreground">{t("teamsCount")}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
             <ArrowBigUp className="h-4 w-4 text-muted-foreground" />
             <span className="font-medium">{totalUpvotes}</span>
             <span className="text-muted-foreground">{t("upvotesReceived")}</span>
@@ -558,6 +683,24 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
           <TabsTrigger value="prompts" className="gap-2">
             <FileText className="h-4 w-4" />
             {t("prompts")}
+          </TabsTrigger>
+          <TabsTrigger value="bots" className="gap-2">
+            <Bot className="h-4 w-4" />
+            {t("bots")}
+            {botsTotal > 0 && (
+              <Badge variant="secondary" className="ml-1 h-5 min-w-5 px-1 text-xs">
+                {botsTotal}
+              </Badge>
+            )}
+          </TabsTrigger>
+          <TabsTrigger value="teams" className="gap-2">
+            <UsersRound className="h-4 w-4" />
+            {t("teams")}
+            {teamsTotal > 0 && (
+              <Badge variant="secondary" className="ml-1 h-5 min-w-5 px-1 text-xs">
+                {teamsTotal}
+              </Badge>
+            )}
           </TabsTrigger>
           <TabsTrigger value="contributions" className="gap-2">
             <Users className="h-4 w-4" />
@@ -672,6 +815,97 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
           ) : null}
         </TabsContent>
 
+        <TabsContent value="bots">
+          {botsTotal === 0 ? (
+            <div className="text-center py-12 border rounded-lg bg-muted/30">
+              <Bot className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
+              <p className="text-muted-foreground">{isOwner ? t("noBotsOwner") : t("noBots")}</p>
+              {isOwner && (
+                <Button asChild className="mt-4" size="sm">
+                  <Link href="/bots/new">{t("createFirstBot")}</Link>
+                </Button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {bots.map((bot, index) => (
+                <BotCard key={bot.id} bot={bot} position={(botsPage - 1) * perPage + index + 1} />
+              ))}
+            </div>
+          )}
+          {botsTotalPages > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-8">
+              <Button size="icon" variant="outline" className="h-8 w-8" disabled={botsPage <= 1} asChild={botsPage > 1}>
+                {botsPage > 1 ? (
+                  <Link href={botsPageHref(botsPage - 1)}><ChevronLeft className="h-4 w-4" /></Link>
+                ) : (
+                  <ChevronLeft className="h-4 w-4" />
+                )}
+              </Button>
+              <span className="text-sm tabular-nums px-2">{botsPage} / {botsTotalPages}</span>
+              <Button size="icon" variant="outline" className="h-8 w-8" disabled={botsPage >= botsTotalPages} asChild={botsPage < botsTotalPages}>
+                {botsPage < botsTotalPages ? (
+                  <Link href={botsPageHref(botsPage + 1)}><ChevronRight className="h-4 w-4" /></Link>
+                ) : (
+                  <ChevronRight className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="teams">
+          {teamsTotal === 0 ? (
+            <div className="text-center py-12 border rounded-lg bg-muted/30">
+              <UsersRound className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
+              <p className="text-muted-foreground">{isOwner ? t("noTeamsOwner") : t("noTeams")}</p>
+              {isOwner && (
+                <Button asChild className="mt-4" size="sm">
+                  <Link href="/bots/teams/new">{t("createFirstTeam")}</Link>
+                </Button>
+              )}
+            </div>
+          ) : (
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {teams.map((team) => (
+                <li key={team.id} className="min-w-0">
+                  <TeamCard
+                    team={{
+                      slug: team.slug,
+                      title: team.title,
+                      isFeatured: team.isFeatured,
+                      isUnlisted: team.isUnlisted,
+                      voteCount: team.voteCount,
+                      memberCount: team.members.length,
+                      excerpt: teamExcerpt(team.description, 160),
+                      category: team.category,
+                    }}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+          {teamsTotalPages > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-8">
+              <Button size="icon" variant="outline" className="h-8 w-8" disabled={teamsPage <= 1} asChild={teamsPage > 1}>
+                {teamsPage > 1 ? (
+                  <Link href={teamsPageHref(teamsPage - 1)}><ChevronLeft className="h-4 w-4" /></Link>
+                ) : (
+                  <ChevronLeft className="h-4 w-4" />
+                )}
+              </Button>
+              <span className="text-sm tabular-nums px-2">{teamsPage} / {teamsTotalPages}</span>
+              <Button size="icon" variant="outline" className="h-8 w-8" disabled={teamsPage >= teamsTotalPages} asChild={teamsPage < teamsTotalPages}>
+                {teamsPage < teamsTotalPages ? (
+                  <Link href={teamsPageHref(teamsPage + 1)}><ChevronRight className="h-4 w-4" /></Link>
+                ) : (
+                  <ChevronRight className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
+          )}
+        </TabsContent>
+
         <TabsContent value="contributions">
           {contributions.length === 0 ? (
             <div className="text-center py-12 border rounded-lg bg-muted/30">
@@ -730,15 +964,15 @@ export default async function UserProfilePage({ params, searchParams }: UserProf
                 return (
                   <Link 
                     key={cr.id} 
-                    href={`${getPromptUrl(cr.prompt.id, cr.prompt.slug)}/changes/${cr.id}`}
+                    href={cr.href}
                     className="flex items-center justify-between px-3 py-2 hover:bg-accent/50 transition-colors"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium truncate">{cr.prompt.title}</p>
+                      <p className="text-sm font-medium truncate">{cr.title}</p>
                       <p className="text-xs text-muted-foreground">
                         {cr.type === "submitted" 
-                          ? tChanges("submittedTo", { author: cr.prompt.author?.name || cr.prompt.author?.username })
-                          : tChanges("receivedFrom", { author: cr.author.name || cr.author.username })
+                          ? tChanges("submittedTo", { author: cr.ownerName })
+                          : tChanges("receivedFrom", { author: cr.authorName })
                         }
                         {" · "}
                         {formatDistanceToNow(cr.createdAt, locale)}

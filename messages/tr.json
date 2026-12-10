@@ -35,6 +35,8 @@
     "collapseAll": "Tümünü Daralt"
   },
   "nav": {
+    "bots": "Botlar",
+    "teams": "Ekipler",
     "collection": "Koleksiyonum",
     "feed": "Akış",
     "promptmasters": "Promptmasters",
@@ -42,6 +44,7 @@
     "skills": "Yetenekler",
     "taste": "Taste",
     "workflows": "Akışlar",
+    "classifiers": "Sınıflandırıcılar",
     "categories": "Kategoriler",
     "tags": "Etiketler",
     "settings": "Ayarlar",
@@ -54,7 +57,15 @@
     "developers": "Geliştiriciler",
     "book": "Kitap",
     "forKids": "Çocuklar İçin",
-    "more": "Daha Fazla"
+    "more": "Daha Fazla",
+    "createMenu": {
+      "label": "Oluştur",
+      "prompt": "Prompt",
+      "skill": "Yetenek",
+      "bot": "Bot",
+      "team": "Takım",
+      "classifier": "Sınıflandırıcı"
+    }
   },
   "brand": {
     "copyLogoSvg": "Logo SVG'sini Kopyala",
@@ -121,7 +132,12 @@
       "selectExample": "Bir örnek seçin...",
       "aiGenerate": "AI Oluştur",
       "aiPlaceholder": "İhtiyacınız olan SQL sorgusunu tanımlayın...",
-      "generateSql": "SQL Oluştur"
+      "generateSql": "SQL Oluştur",
+      "listingQuery": {
+        "skills": "🧩 Agent Skills",
+        "bots": "🤖 Botlar ve asistanlar",
+        "teams": "👥 Çoklu ajan takımları"
+      }
     },
     "edit": "Prompt Düzenle",
     "delete": "Prompt Sil",
@@ -160,6 +176,12 @@
     "promptPrivate": "Özel",
     "feature": "Öne Çıkar",
     "featured": "Öne Çıkan",
+    "trending": "Trend",
+    "markTrending": "Trend olarak işaretle",
+    "trendingUntil": "{date} tarihine kadar trend",
+    "trendingForDays": "{count, plural, other {# gün trend}}",
+    "stopTrending": "Trendden kaldır",
+    "trendingUpdateFailed": "Trend durumu güncellenemedi",
     "unlist": "Listeden Kaldır",
     "relist": "Listeye Ekle",
     "adminArea": "Yönetici Alanı",
@@ -179,6 +201,8 @@
     "relistRequestAlreadySent": "Bu prompt için zaten bir yeniden listeleme talebi gönderdiniz.",
     "relistRequestError": "Yeniden listeleme talebi gönderilemedi. Lütfen tekrar deneyin.",
     "relatedPrompts": "İlgili Promptlar",
+    "relatedSkills": "İlgili Beceriler",
+    "relatedBots": "İlgili Botlar",
     "deletePrompt": "Promptu Sil",
     "deletePromptTitle": "Bu promptu silmek istiyor musunuz?",
     "deletePromptDescription": "Bu işlem geri alınamaz. Prompt kalıcı olarak silinecektir.",
@@ -194,7 +218,8 @@
       "structured": "Yapılandırılmış",
       "document": "Doküman",
       "skill": "Yetenek",
-      "taste": "Taste"
+      "taste": "Taste",
+      "bot": "Bot"
     },
     "inputType": "Kullanıcı Promptu",
     "outputType": "AI Yanıtı",
@@ -434,7 +459,66 @@
     "dismiss": "Geri Çek",
     "dismissed": "Değişiklik talebi geri çekildi",
     "dismissConfirmTitle": "Değişiklik Talebini Geri Çek?",
-    "dismissConfirmDescription": "Bu işlem değişiklik talebinizi kalıcı olarak silecektir. Bu işlem geri alınamaz."
+    "dismissConfirmDescription": "Bu işlem değişiklik talebinizi kalıcı olarak silecektir. Bu işlem geri alınamaz.",
+    "backToBot": "Bota dön",
+    "backToTeam": "Takıma dön",
+    "proposeBotTitle": "Bu bota değişiklik öner",
+    "proposeBotIntro": "Bu bot için iyileştirmeler önerin. Sahibi önerinizi inceler ve onaylayabilir veya reddedebilir.",
+    "proposeTeamTitle": "Bu takıma değişiklik öner",
+    "proposeTeamIntro": "Bu takım için iyileştirmeler önerin. Sahibi önerinizi inceler ve onaylayabilir veya reddedebilir.",
+    "viewVersion": "Sürümü görüntüle",
+    "viewVersionHint": "{previous}. sürüme göre değişiklikler",
+    "viewFirstVersionHint": "İlk sürüm",
+    "memberRole": "Rol",
+    "memberDescription": "Açıklama",
+    "membersReordered": "Üye sırası değişti",
+    "noFieldChanges": "Değişiklik yok",
+    "reviewedBy": "İnceleyen: {user}",
+    "teamApprovedSuccess": "Değişiklik isteği onaylandı ve takım güncellendi",
+    "botFields": {
+      "title": "Başlık",
+      "description": "Açıklama",
+      "platforms": "Platformlar",
+      "computers": "Bilgisayar gereksinimleri",
+      "appearance": "Görünüm",
+      "installUrl": "Kurulum URL'si",
+      "instructions": "Talimatlar",
+      "routines": "Rutinler",
+      "skills": "Yetenekler",
+      "connectors": "Bağlayıcılar"
+    },
+    "teamFields": {
+      "title": "Başlık",
+      "description": "Açıklama",
+      "category": "Kategori",
+      "tags": "Etiketler",
+      "handoffs": "Devirler",
+      "members": "Üyeler"
+    },
+    "member": {
+      "added": "Eklendi",
+      "removed": "Kaldırıldı",
+      "changed": "Değişti"
+    },
+    "proposeClassifierTitle": "Bu sınıflandırıcı için değişiklik öner",
+    "proposeClassifierIntro": "Bu sınıflandırıcı için iyileştirmeler önerin. Sahibi önerinizi inceler ve onaylayabilir veya reddedebilir.",
+    "backToClassifier": "Sınıflandırıcıya dön",
+    "classifierFields": {
+      "title": "Ad",
+      "summary": "Özet",
+      "category": "Kategori",
+      "problem": "Sorun",
+      "goal": "Hedef",
+      "input": "Girdi",
+      "question": "Soru",
+      "options": "Seçenekler",
+      "outcomes": "Sonuçlar",
+      "scenarios": "Senaryolar",
+      "guidance": "Rehber",
+      "caveats": "Uyarılar",
+      "tags": "Anahtar kelimeler",
+      "references": "Kaynaklar"
+    }
   },
   "categories": {
     "title": "Kategoriler",
@@ -499,6 +583,8 @@
       "tags": "Etiketler",
       "webhooks": "Webhooklar",
       "prompts": "Promptlar",
+      "bots": "Botlar",
+      "teams": "Ekipler",
       "reports": "Şikayetler"
     },
     "reports": {
@@ -580,6 +666,7 @@
         "private": "Özel",
         "unlisted": "Listelenmemiş",
         "featured": "Öne Çıkan",
+        "trending": "Trend",
         "reported": "Şikayet Edilen",
         "deleted": "Silinmiş"
       }
@@ -758,6 +845,41 @@
       "generating": "Oluşturuluyor...",
       "generateSuccess": "{count} gömme vektörü oluşturuldu",
       "generateResult": "Oluşturulan: {success}, Başarısız: {failed}"
+    },
+    "botsList": {
+      "title": "Botlar",
+      "description": "Topluluk botlarını yönetin: öne çıkarın, listeden kaldırın, düzenleyin veya silin.",
+      "noBots": "Bot bulunamadı",
+      "open": "Aç",
+      "edit": "Düzenle",
+      "feature": "Öne çıkar",
+      "unfeature": "Öne çıkarmayı kaldır",
+      "unlist": "Listeden kaldır",
+      "relist": "Yeniden listele",
+      "updated": "Bot güncellendi",
+      "deleted": "Bot silindi",
+      "deleteConfirmTitle": "Bot silinsin mi?",
+      "deleteConfirmDescription": "\"{title}\" kalıcı olarak silinecek. Bu işlem geri alınamaz."
+    },
+    "teamsList": {
+      "title": "Ekipler",
+      "description": "Bot ekiplerini yönetin: listeden kaldırın, düzenleyin veya silin.",
+      "noTeams": "Ekip bulunamadı",
+      "open": "Aç",
+      "edit": "Düzenle",
+      "unlist": "Listeden kaldır",
+      "relist": "Yeniden listele",
+      "updated": "Ekip güncellendi",
+      "deleted": "Ekip silindi",
+      "deleteConfirmTitle": "Ekip silinsin mi?",
+      "deleteConfirmDescription": "Bu işlem \"{title}\" ekibini kalıcı olarak siler. Botları olduğu gibi kalır.",
+      "members": "{count, plural, one {# bot} other {# bot}}",
+      "filters": {
+        "all": "Tümü",
+        "listed": "Listelenen",
+        "unlisted": "Listelenmemiş",
+        "featured": "Öne Çıkan"
+      }
     }
   },
   "search": {
@@ -769,6 +891,7 @@
     "newest": "En Yeni",
     "oldest": "En Eski",
     "mostUpvoted": "En Çok Beğenilen",
+    "trendingOnly": "Yalnızca trendler",
     "search": "Ara",
     "clear": "Temizle",
     "found": "{count} bulundu",
@@ -808,7 +931,17 @@
     "getVerified": "Doğrulanmış Ol",
     "examples": "Örnekler",
     "noExamples": "Henüz paylaşılan örnek yok",
-    "noExamplesOwner": "Henüz örnek paylaşmadınız"
+    "noExamplesOwner": "Henüz örnek paylaşmadınız",
+    "bots": "Botlar",
+    "noBots": "Henüz bot yok.",
+    "noBotsOwner": "Henüz hiç bot oluşturmadınız.",
+    "createFirstBot": "İlk botunuzu oluşturun",
+    "botsCount": "bot",
+    "teams": "Ekipler",
+    "teamsCount": "ekip",
+    "noTeams": "Henüz ekip yok.",
+    "noTeamsOwner": "Henüz hiç ekip oluşturmadınız.",
+    "createFirstTeam": "İlk ekibinizi oluşturun"
   },
   "subscription": {
     "subscribe": "Abone Ol",
@@ -896,6 +1029,487 @@
     "noWorkflowsDescription": "Akışlar, diğer promptlara sıralı olarak bağlanan promptlardır. Bir akış oluşturmak için bir prompt oluşturun ve bağlantılar ekleyin.",
     "browsePrompts": "Promptlara Göz At"
   },
+  "classifiers": {
+    "intro": "TypeSafe'in Jev'i ve açık ağırlıklı Kev gibi karar modelleri için yeniden kullanılabilir karar sınıflandırıcıları. Her sınıflandırıcı bir durum hakkında tek bir sınırlı soru sorar ve kodunuz yanıta göre hareket eder. Zincirler, sonuçlara göre dallanarak bunların nasıl birleştiğini gösterir.",
+    "disclaimerTitle": "Eğitim amaçlı katalog.",
+    "disclaimer": "Burada hiçbir model çağrılmaz. Örnek sonuçlar öğretim amacıyla yazılmış açıklayıcı değerlendirmelerdir; model çıktısı, skor ya da doğruluk iddiası değildir. Kaynaklı belgeler ayrıca etiketlenir.",
+    "searchPlaceholder": "Sınıflandırıcı ve zincir ara...",
+    "filterByCategory": "Kategoriye göre filtrele",
+    "allCategories": "Tümü",
+    "noResults": "Aramanızla eşleşen sınıflandırıcı veya zincir yok.",
+    "clearFilters": "Filtreleri temizle",
+    "classifiersHeading": "Sınıflandırıcılar",
+    "classifierCount": "{count, plural, other {# sınıflandırıcı}}",
+    "chainsHeading": "Karar zincirleri",
+    "chainCount": "{count, plural, other {# zincir}}",
+    "chainsDescription": "Yukarıdaki sınıflandırıcıları yeniden kullanan, sonuçlara göre dallanan eksiksiz akışlar.",
+    "usedInChainCount": "{count, plural, =0 {Henüz bir zincirde kullanılmıyor} other {# zincirde kullanılıyor}}",
+    "stepCount": "{count, plural, other {# adım}}",
+    "endpointCount": "{count, plural, other {# varış noktası}}",
+    "scenarioPathCount": "{count, plural, other {# örnek yol}}",
+    "categories": {
+      "support": "Müşteri desteği",
+      "refunds": "İadeler",
+      "commerce": "Siparişler ve iadeler",
+      "logistics": "Lojistik ve teslimat",
+      "moderation": "Moderasyon",
+      "agents": "Ajanlar",
+      "grounding": "Kaynağa dayanma",
+      "security": "Güvenlik sinyalleri",
+      "incidents": "BT ve olaylar",
+      "engineering": "Yazılım teslimi",
+      "documents": "Belgeler ve e-posta",
+      "research": "Geri bildirim ve araştırma",
+      "education": "Eğitim"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "Sabit bir listeden olasılık ve güvenle bir seçenek seçer",
+      "scoreDescription": "Durumu olasılık ve güvenle sıralı bir ölçeğe yerleştirir",
+      "noulDescription": "Evet/hayır ifadesinin doğru olma olasılığını döndürür"
+    },
+    "illustrative": "Açıklayıcı",
+    "illustrativeHint": "Öğretim amacıyla yazıldı. Kaydedilmiş bir model çıktısı değildir.",
+    "sourced": "Kaynaklı",
+    "backToCatalog": "Tüm sınıflandırıcılar",
+    "copyDefinition": "Tanımı kopyala",
+    "copyQuestion": "Soruyu kopyala",
+    "copyOutcomes": "Sonuçları kopyala",
+    "copyLink": "Bağlantıyı kopyala",
+    "copyRequest": "İsteği kopyala",
+    "caveats": "Akılda tutulması gereken sınırlar",
+    "problem": "Sorun",
+    "goal": "Amaç",
+    "inputState": "Girdi / durum",
+    "decisionQuestion": "Karar sorusu",
+    "questionKey": "Soru anahtarı",
+    "optionsHeading": {
+      "choice": "Seçenekler",
+      "score": "Ölçek seviyeleri",
+      "noul": "Neyin evet, neyin hayır sayıldığı"
+    },
+    "outcomes": "İzin verilen sonuçlar",
+    "outcomesDescription": "Kodunuzda yanıta ve güven değerine göre belirlenir. Eşikleri siz belirler ve test edersiniz.",
+    "scenarios": "Örnek senaryolar",
+    "scenariosNote": "Önceden tanımlanmış gösterimler. Hiçbir model çağrılmaz; gösterilen sonuç açıklayıcı bir değerlendirmedir.",
+    "exampleState": "Örnek durum",
+    "adaptedFrom": "{source} kaynağından uyarlandı",
+    "illustrativeOutcome": "Sonuç",
+    "why": "Neden",
+    "betterTogether": "Birlikte daha iyi",
+    "betterTogetherDescription": "Tamamlayıcı sınıflandırıcılar ve her birinin buraya kattıkları.",
+    "combinedIn": "Birlikte kullanıldığı yer",
+    "usedInChains": "Kullanıldığı zincirler",
+    "stepOf": "Adım {number} / {total}",
+    "notInChains": "Henüz bir zincirin parçası değil.",
+    "sources": "Kaynaklar",
+    "sourcesDescription": "Bu sınıflandırıcının dayandığı birincil belgeler. Bu sayfadaki senaryolar açıklayıcıdır, üretim kullanımından alınmamıştır.",
+    "chainSourcesDescription": "Bu zincirin dayandığı birincil belgeler.",
+    "referenceKinds": {
+      "documentation": "Belgeler",
+      "pattern": "Kalıp",
+      "cookbook": "Tarif",
+      "modelCard": "Model kartı",
+      "repository": "Depo"
+    },
+    "guidance": "İyi kullanmak için",
+    "requestDefinition": "İstek tanımı",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (kendi sunucunuzda)",
+    "requestSnippetNote": "İstek biçimi System One API başvurusundan alınmıştır; bir Kev sunucusu aynı gövdeyi kabul eder. Yer tutucu durumu kendi verilerinizle değiştirin. İstekler için kendi API anahtarınız veya sunucunuz gerekir.",
+    "decisionChain": "Karar zinciri",
+    "howItRuns": "Nasıl çalışır",
+    "scenarioPaths": "Örnek yollar",
+    "scenarioPathsNote": "Zincirde vurgulamak için önceden tanımlanmış bir yol seçin. Hiçbir model çağrılmaz; sonuçlar açıklayıcıdır.",
+    "allBranches": "Tüm dallar",
+    "stepLabel": "Adım {number}",
+    "endsAt": "Bittiği yer",
+    "steps": "Adımlar",
+    "entry": "Başlangıç",
+    "asks": "Sorar:",
+    "receives": "Alır",
+    "fromInput": "Girdi",
+    "fromStep": "Adım {number} çıktısı",
+    "branches": "Dallar",
+    "endpoints": "Varış noktaları",
+    "terminalKinds": {
+      "automated": "Otomatik",
+      "human": "İnsan incelemesi",
+      "stop": "Durdur",
+      "handoff": "Devir"
+    },
+    "continuesIn": "{chain} ile devam eder",
+    "aboutChain": "Bu zincir hakkında",
+    "goalAndInput": "Amaç ve girdi",
+    "endpointDetails": "Her varış noktasının anlamı",
+    "pathDetails": "Adım notları ve girdi",
+    "stepDetails": "Soru, girdiler ve notlar",
+    "form": {
+      "defaultReviewLabel": "İnceleme gerekli",
+      "defaultReviewWhen": "Güven düşük veya yanıt belirsiz.",
+      "defaultOptionWhen": "Yanıt \"{option}\".",
+      "updated": "Sınıflandırıcı güncellendi",
+      "created": "Sınıflandırıcı oluşturuldu",
+      "remove": "Kaldır",
+      "editTitle": "Sınıflandırıcıyı düzenle",
+      "createTitle": "Sınıflandırıcı oluştur",
+      "steps": "Adımlar",
+      "step": {
+        "basics": "Temeller",
+        "input": "Girdi",
+        "question": "Soru",
+        "outcomes": "Sonuçlar",
+        "scenarios": "Senaryolar",
+        "review": "Gözden geçir"
+      },
+      "stepHint": {
+        "basics": "Kararı adlandırın ve hangi sorunu çözdüğünü yazın.",
+        "input": "Uygulamanızın her istekte gönderdiği durumu tanımlayın.",
+        "question": "Durum hakkında tek bir soru sorun ve olası yanıtları listeleyin.",
+        "outcomes": "Yanıtları kodunuzun uyguladığı sonuçlara eşleyin. Belirsiz yanıtlar için bir sonuç ekleyin.",
+        "scenarios": "Açıklayıcı örnekler ekleyin. Sonuçlarını siz yazarsınız, model çıktısı değildir.",
+        "review": "Kaydetmeden önce sınıflandırıcıyı kontrol edin. Sunucu aynı kontrolleri yapar."
+      },
+      "name": "Ad",
+      "namePlaceholder": "örn. İade uygunluğu",
+      "summary": "Özet",
+      "summaryPlaceholder": "Sınıflandırıcının neye karar verdiğini anlatan bir iki cümle",
+      "category": "Kategori",
+      "problemPlaceholder": "Bu karar olmadan ne ters gider?",
+      "goalPlaceholder": "Karar neyi sağlamalı?",
+      "inputSummary": "Girdi özeti",
+      "inputSummaryPlaceholder": "örn. Sipariş geçmişiyle birlikte bir destek talebi",
+      "inputFields": "Girdi alanları",
+      "inputFieldsHint": "Durumdaki değerlerin snake_case adları",
+      "fieldName": "Alan adı",
+      "fieldDescription": "Alanın içeriği",
+      "addInputField": "Alan ekle",
+      "questionType": "Soru türü",
+      "questionTypeHint": {
+        "choice": "Listeden bir seçenek seçer",
+        "score": "Durumu sıralı bir ölçeğe yerleştirir",
+        "noul": "Evet/hayır ifadesinin doğru olma olasılığı"
+      },
+      "question": "Soru",
+      "questionPlaceholder": "örn. Bu talebi hangi ekip ele almalı?",
+      "optionsHint": {
+        "choice": "Seçenek anahtarları snake_case olmalı. Her seçeneğin aynı kimliğe sahip bir sonucu olmalı.",
+        "score": "Seviyeler 0'dan başlar, en düşük önce.",
+        "noul": "Neyin evet, neyin hayır sayıldığını açıklayın."
+      },
+      "optionKey": "Seçenek anahtarı",
+      "optionDescription": "Bu seçeneğin anlamı",
+      "addOption": "Seçenek ekle",
+      "addOutcomesForOptions": "Her seçenek için sonuç ekle",
+      "outcomesHint": "Kimlikler snake_case olmalı. Tonlar: devam, dikkat, inceleme veya dur.",
+      "outcomeId": "Sonuç kimliği",
+      "outcomeLabel": "Etiket",
+      "outcomeTone": "Ton",
+      "tones": {
+        "proceed": "Devam",
+        "caution": "Dikkat",
+        "review": "İnceleme",
+        "stop": "Dur"
+      },
+      "addOutcome": "Sonuç ekle",
+      "onePerLine": "Her satıra bir tane",
+      "guidanceHint": "Yanıtı kullanmak için pratik öneriler",
+      "caveatsHint": "Okuyucuların kaçırmaması gereken sınırlar",
+      "scenarioTitle": "Senaryo başlığı",
+      "scenarioOutcome": "Sonuç",
+      "scenarioStatePlaceholder": "Metin veya {\"message\": \"...\"} gibi bir JSON nesnesi",
+      "scenarioState": "Durum",
+      "scenarioRationale": "Neden bu sonuç",
+      "addScenario": "Senaryo ekle",
+      "tags": "Anahtar kelimeler",
+      "tagsPlaceholder": "Virgülle ayrılmış, örn. iadeler, ödemeler",
+      "fixBeforeSaving": "Kaydetmeden önce bu sorunları düzeltin:",
+      "readyToSave": "Her şey yolunda. Kullanıcıların kopyalayacağı tanım bu:",
+      "back": "Geri",
+      "next": "İleri",
+      "save": "Değişiklikleri kaydet",
+      "create": "Sınıflandırıcı oluştur"
+    },
+    "create": "Yeni sınıflandırıcı",
+    "edit": "Düzenle",
+    "community": "Topluluk",
+    "private": "Gizli",
+    "unlisted": "Listelenmemiş",
+    "copyJson": "JSON kopyala",
+    "suggestedDescription": "Aynı kategori: bununla birleştirebileceğiniz sınıflandırıcılar.",
+    "noSuggestions": "Henüz ilgili sınıflandırıcı yok.",
+    "emptyCatalog": "Henüz sınıflandırıcı yok. İlkini oluşturun."
+  },
+  "bots": {
+    "description": "Talimatları, rutinleri ve becerileriyle hazır yapay zekâ ajan botları. OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent veya Grok Bot'a kurun.",
+    "count": "{count, plural, one {# bot} other {# bot}}",
+    "allPlatforms": "Tümü",
+    "searchPlaceholder": "Bot ara...",
+    "noBots": "Bu platform için henüz bot yok.",
+    "scheduledCount": "{count, plural, one {# zamanlanmış rutin} other {# zamanlanmış rutin}}",
+    "eventCount": "{count, plural, one {# olay tetikleyici} other {# olay tetikleyici}}",
+    "backToBots": "Tüm botlar",
+    "instructions": "Talimatlar",
+    "routines": "Rutinler",
+    "noRoutines": "Bu botun rutini yok.",
+    "scheduled": "Zamanlanmış",
+    "eventTriggered": "Olayla tetiklenen",
+    "schedule": "Zamanlama",
+    "trigger": "Tetikleyici",
+    "skills": "Beceriler",
+    "connectors": "Gerekli bağlayıcılar",
+    "connectorRegistryLink": "MCP Registry'de {name} (yeni sekmede açılır)",
+    "install": "Kur",
+    "installOn": "{platform} üzerinde kur",
+    "installLinkComingSoon": "Kurulum bağlantısı yakında",
+    "hermesCommandHint": "Botu tek komutla beceri olarak kurun:",
+    "copyCommand": "Komutu kopyala",
+    "installPromptHint": "Bu istemi ajanınıza yapıştırın. Bot tanımını alır ve talimatları, rutinleri ve becerileri kurar.",
+    "installPromptFallbackHint": "Ya da botu kendiniz oluşturmak için bu istemi Grok Bot'a yapıştırın:",
+    "installPromptPlatformFallbackHint": "Ya da botu kendiniz oluşturmak için bu istemi {platform} içine yapıştırın:",
+    "autogptPromptHint": "Bu istemi AutoGPT'de Otto ile bir sohbete yapıştırın. Otto botu talimatları, becerileri ve rutinleriyle bir Expert olarak kurar.",
+    "openAutogpt": "AutoGPT'yi aç",
+    "dotsPromptHint": "Bu istemi ChatGPT'de dot'unuzla bir sohbete yapıştırın. Dot'unuz botun talimatlarını benimser, ihtiyaç duyduğu uygulamaları bağlamanızı ister ve rutinlerini yinelenen görevler olarak zamanlar.",
+    "openDots": "Dots'u aç",
+    "duetPromptHint": "Bu istemi Claude Duet sohbetinize yapıştırın. Claude Duet botun talimatlarını ve rutinlerini benimser; Claude hesabınızdaki becerileri ve bağlayıcıları kullanır, bu yüzden eksik olanları Claude ayarlarından ekleyin.",
+    "openDuet": "Claude Duet'i aç",
+    "musePromptHint": "Bu istemi Muse ile bir sohbete yapıştırın. Muse'un becerileri yerleşiktir; botun talimatlarını benimser, ihtiyaç duyduğu uygulamaları bağlamanızı ister ve rutinlerini zamanlanmış görevler olarak kurar.",
+    "openMuse": "Muse'u aç",
+    "copyInstallPrompt": "Kurulum istemini kopyala",
+    "machineReadable": "Makine tarafından okunabilir",
+    "create": "Yeni bot",
+    "edit": "Düzenle",
+    "private": "Gizli",
+    "unlisted": "Listelenmemiş",
+    "form": {
+      "createTitle": "Bot oluştur",
+      "editTitle": "Botu düzenle",
+      "name": "Ad",
+      "namePlaceholder": "ör. Günlük Toplantı Raporlayıcı",
+      "platform": "Platform",
+      "platforms": "Platformlar",
+      "platformsHint": "Bu botun çalıştığı tüm platformları seçin.",
+      "platformsRequired": "En az bir platform seçin.",
+      "appearance": "Simge ve renk",
+      "changeAppearance": "Değiştir",
+      "icon": "Simge",
+      "color": "Renk",
+      "defaultColor": "Varsayılan",
+      "resetAppearance": "Varsayılana sıfırla",
+      "description": "Kısa açıklama",
+      "descriptionPlaceholder": "Bu bot ne yapıyor?",
+      "installUrl": "Kurulum URL'si",
+      "installUrlHint": "İsteğe bağlı. Tek tıkla kurulum bağlantısı, örneğin Grok Bot şablonunuzun paylaşım bağlantısı.",
+      "instructionsHint": "Ajan için sistem istemi veya kalıcı talimatlar.",
+      "instructionsPlaceholder": "Sen yardımsever bir asistansın…",
+      "routinesHint": "Botun çalıştırdığı zamanlanmış veya olayla tetiklenen işler.",
+      "routineName": "Rutin adı",
+      "cronPlaceholder": "Cron, ör. 0 8 * * *",
+      "eventPlaceholder": "Olay, ör. Yeni bir issue açıldığında",
+      "triggerLabelPlaceholder": "Okunabilir zamanlama (isteğe bağlı), ör. Her gün 08:00'de",
+      "routinePromptPlaceholder": "Bu rutin çalıştığında bot ne yapmalı?",
+      "addRoutine": "Rutin ekle",
+      "skillsHint": "Botun kullandığı beceriler. Varsa bir kurulum kaynağı ekleyin.",
+      "skillName": "Beceri adı",
+      "skillDescription": "Ne yapar",
+      "skillSourcePlaceholder": "Kurulum kaynağı (isteğe bağlı)",
+      "addSkill": "Beceri ekle",
+      "connectorsPlaceholder": "ör. GitHub, Slack, Telegram",
+      "connectorsHint": "Kullanıcının bağlaması gereken hesaplar veya hizmetler, virgülle ayrılmış.",
+      "remove": "Kaldır",
+      "submit": "Bot oluştur",
+      "save": "Botu kaydet",
+      "created": "Bot oluşturuldu",
+      "updated": "Bot güncellendi",
+      "pairingsHint": "Bununla iyi çalışan botları bağlayın. Bağlantılar her iki botun sayfasında görünür.",
+      "pairingsSearch": "Eşleştirilecek bot ara...",
+      "pairingsNoResults": "Bot bulunamadı",
+      "pairingNotePlaceholder": "Neden iyi eşleşiyorlar? (isteğe bağlı)",
+      "pairingNoteLabel": "{bot} neden iyi eşleşiyor",
+      "removePairing": "{bot} kaldır",
+      "pairingsMax": "En fazla {max} bot bağlayabilirsiniz",
+      "pairingsInvalid": "Eşleştirilen botlardan biri artık mevcut değil. Kaldırıp tekrar deneyin."
+    },
+    "colors": {
+      "slate": "Arduvaz",
+      "red": "Kırmızı",
+      "orange": "Turuncu",
+      "amber": "Kehribar",
+      "lime": "Limon yeşili",
+      "emerald": "Zümrüt",
+      "teal": "Deniz mavisi",
+      "sky": "Gök mavisi",
+      "blue": "Mavi",
+      "indigo": "Çivit",
+      "violet": "Mor",
+      "pink": "Pembe"
+    },
+    "icons": {
+      "bot": "Bot",
+      "sparkles": "Pırıltı",
+      "rocket": "Roket",
+      "brain": "Beyin",
+      "zap": "Şimşek",
+      "mail": "Posta",
+      "inbox": "Gelen kutusu",
+      "message-square": "Mesaj",
+      "bell": "Zil",
+      "calendar": "Takvim",
+      "clock": "Saat",
+      "newspaper": "Gazete",
+      "megaphone": "Megafon",
+      "search": "Arama",
+      "radar": "Radar",
+      "globe": "Küre",
+      "plane": "Uçak",
+      "receipt": "Fiş",
+      "wallet": "Cüzdan",
+      "dollar-sign": "Dolar",
+      "chart": "Grafik",
+      "briefcase": "Evrak çantası",
+      "shopping-cart": "Alışveriş sepeti",
+      "code": "Kod",
+      "terminal": "Terminal",
+      "git-branch": "Git dalı",
+      "bug": "Hata",
+      "shield": "Kalkan",
+      "book-open": "Kitap",
+      "graduation-cap": "Mezuniyet kepi",
+      "lightbulb": "Ampul",
+      "wrench": "İngiliz anahtarı",
+      "palette": "Palet",
+      "camera": "Kamera",
+      "music": "Müzik",
+      "heart": "Kalp",
+      "coffee": "Kahve"
+    },
+    "latestBots": "Son Botlar",
+    "featuredTeams": "Öne Çıkan Bot Ekipleri",
+    "viewAll": "Tümünü gör",
+    "betterTogether": "Birlikte daha iyi",
+    "installAllTogether": "Hepsini birlikte yükle",
+    "installAllTitle": "{count, plural, other {# botun hepsini birlikte yükle}}",
+    "installAllDescription": "{bot} botunu ve onunla uyumlu botları tek seferde kurun.",
+    "installAllUnavailable": "Bu botlar için henüz kurulum seçeneği yok.",
+    "installAllLoadError": "Kurulum seçenekleri yüklenemedi. Pencereyi kapatıp tekrar deneyin.",
+    "installAllPromptHint": "Bu istemi {platform} içine yapıştırın. Setteki her botu sırayla kurar.",
+    "installAllAutogptPromptHint": "Bu istemi AutoGPT'de Otto ile bir sohbete yapıştırın. Otto setteki her botu sırayla bir Expert olarak kurar.",
+    "installAllDotsPromptHint": "Bu istemi ChatGPT'de dot'unuzla bir sohbete yapıştırın. Dot'unuz setteki her botu sırayla kurar.",
+    "installAllDuetPromptHint": "Bu istemi Claude Duet sohbetinize yapıştırın. Claude Duet setteki her botu sırayla kurar. Eksik becerileri ve bağlayıcıları Claude ayarlarından ekleyin.",
+    "installAllMusePromptHint": "Bu istemi Muse ile bir sohbete yapıştırın. Muse setteki her botu sırayla kurar ve ihtiyaç duydukları uygulamaları bağlamanızı ister.",
+    "installAllCommandHint": "Setteki her botu bir beceri olarak yükleyin:",
+    "installAllTemplatesHint": "Ya da her {platform} şablonunu açın:",
+    "installAllSkipped": "{platform} için mevcut değil: {bots}",
+    "copyCommands": "Komutları kopyala",
+    "openTemplate": "{bot} şablonunu aç",
+    "teams": {
+      "link": "Ekipler",
+      "create": "Ekip oluştur",
+      "description": "Ekipler, işi birbirine devreden bot gruplarıdır. Her kutu bir ekiptir ve her ok bir botun bir sonrakine neyi devrettiğini gösterir: devri görmek için bir okun üzerine gel veya üyelerini görmek için bir ekip seç.",
+      "count": "{count, plural, one {# ekip} other {# ekip}}",
+      "searchPlaceholder": "Ekip ara...",
+      "allTeams": "Tüm ekipler",
+      "empty": "Henüz ekip yok. İlkini oluştur.",
+      "noResults": "Aramanla eşleşen ekip yok.",
+      "featured": "Öne çıkan",
+      "graphLabel": "Bot ekipleri ve devirleri",
+      "selectTeam": "{team} ayrıntılarını göster",
+      "selectHint": "Üyelerini ve devirlerini görmek için bir ekip seç.",
+      "closePanel": "Kapat",
+      "by": "{author} tarafından",
+      "members": "Üyeler",
+      "handoffs": "Devir akışı",
+      "handoffLabel": "{from}, {to} botuna devreder",
+      "handsOffTo": "devreder",
+      "noHandoffLabel": "Neyin devredildiğine dair açıklama yok",
+      "noHandoffs": "Bu ekibin henüz devri yok.",
+      "noVisibleMembers": "Bu ekibin botlarından hiçbiri sana görünür değil.",
+      "openTeam": "Ekibi aç",
+      "backToTeams": "Tüm ekipler",
+      "install": "Ekibi kur",
+      "installTitle": "{count, plural, one {# botu kur} other {Bu ekibin # botunun tümünü kur}}",
+      "installDescription": "{team} ekibinin tüm botlarını devirleriyle birlikte tek seferde kur.",
+      "installShort": "Kur",
+      "memberOf": "Takımlar",
+      "memberCount": "{count, plural, one {# bot} other {# bot}}",
+      "edit": "Ekibi düzenle",
+      "delete": "Ekibi sil",
+      "deleteConfirm": "Bu ekip silinsin mi? Botların kendisi olduğu gibi kalır.",
+      "deleted": "Ekip silindi",
+      "form": {
+        "createTitle": "Ekip oluştur",
+        "editTitle": "Ekibi düzenle",
+        "intro": "Botları seç, her birinin ekipte ne yaptığını yaz, sonra kimin kime neyi devrettiğini belirle.",
+        "title": "Başlık",
+        "titlePlaceholder": "ör. Araştır ve Yayınla",
+        "titleRequired": "Ekibe bir başlık ver.",
+        "description": "Açıklama",
+        "descriptionPlaceholder": "Bu ekip birlikte ne yapıyor ve iş ekip içinde nasıl akıyor?",
+        "bots": "Botlar",
+        "botsHint": "{min} ile {max} arasında bot ekle.",
+        "botsSearch": "Eklenecek bot ara...",
+        "botsMax": "Bir ekipte en fazla {max} bot olabilir",
+        "minBots": "En az {min} bot ekle.",
+        "noResults": "Bot bulunamadı",
+        "rolePlaceholder": "Rol (isteğe bağlı), ör. Araştırmacı",
+        "roleLabel": "{bot} rolü",
+        "removeBot": "{bot} kaldır",
+        "handoffs": "Devirler",
+        "handoffsHint": "Her devir, işi bir bottan diğerine aktarır. Bir bot birden fazla bota devredebilir ve işi geri alabilir.",
+        "from": "Kimden",
+        "to": "Kime",
+        "labelPlaceholder": "Ne devrediliyor, ör. Araştırma özeti",
+        "labelLabel": "{from} botunun {to} botuna devrettiği",
+        "addHandoff": "Devir ekle",
+        "removeHandoff": "Devri kaldır",
+        "needTwoBots": "Devir tanımlamak için en az iki bot ekle.",
+        "handoffInvalid": "Her devir, ekibin iki farklı botunu yalnızca bir kez bağlamalıdır.",
+        "submit": "Ekip oluştur",
+        "save": "Ekibi kaydet",
+        "cancel": "İptal",
+        "created": "Ekip oluşturuldu",
+        "updated": "Ekip güncellendi",
+        "invalidBots": "Bazı botlar artık eklenemiyor. Onları kaldırıp tekrar dene.",
+        "rateLimit": "Çok fazla ekip değişikliği. Lütfen bir dakika bekleyip tekrar dene.",
+        "descriptionHint": "Markdown desteklenir: **kalın**, listeler, bağlantılar.",
+        "memberDescriptionPlaceholder": "Bu botun ekipteki görevi (isteğe bağlı)",
+        "memberDescriptionLabel": "{bot} ekipte ne yapıyor",
+        "handoffDuplicate": "Bu devir zaten listede.",
+        "handoffSelf": "İki farklı bot seç.",
+        "connectEveryone": "Bir botu herkese bağla",
+        "connectEveryoneHint": "Seçilen bottan diğer tüm botlara ve geri devirler ekler; bir genel koordinatör gibi.",
+        "invalidCategory": "Bu kategori artık mevcut değil",
+        "invalidTags": "Bazı etiketler artık mevcut değil",
+        "computerHint": "Simgeler, bulut bilgisayar, kendi bilgisayarınızı veya her ikisini gerektiren botları gösterir."
+      },
+      "openBot": "{bot} ayrıntılarını göster",
+      "botHint": "Ne yaptığını görmek ve kurmak için bir bot seçin.",
+      "inTeam": "{team} içinde",
+      "installBot": "Kur",
+      "viewBot": "Bot sayfasını aç",
+      "botLoadError": "Bu bot yüklenemedi.",
+      "backToTeam": "Takıma dön",
+      "pagination": "Ekip sayfaları",
+      "previousPage": "Önceki sayfa",
+      "nextPage": "Sonraki sayfa",
+      "unlisted": "Listelenmemiş",
+      "unlistedNotice": "Bu ekip listelenmemiş: listelerde, aramada ve profillerde gizlidir ve yalnızca yazarı ile yöneticiler açabilir.",
+      "unlist": "Listeden kaldır",
+      "relist": "Yeniden listele",
+      "unlistedToast": "Ekip listeden kaldırıldı",
+      "relistedToast": "Ekip yeniden listelendi"
+    },
+    "computer": {
+      "cloud": "Bulut bilgisayarı gerektirir",
+      "local": "Bilgisayarınızı gerektirir",
+      "label": "Bilgisayar",
+      "hint": "Botun çalışmak için bir bilgisayara ihtiyacı var mı? Birini, ikisini birden veya hiçbirini işaretleyin. Her biri botta küçük bir simge olarak gösterilir.",
+      "cloudHint": "Kendi uzak bilgisayarına, masaüstüne veya tarayıcısına ihtiyaç duyar.",
+      "localHint": "Kendi makinenize, dosyalarınıza veya uygulamalarınıza erişim gerektirir."
+    }
+  },
   "collection": {
     "title": "Koleksiyonum",
     "description": "Sonra için kaydettiğiniz promptlar",
@@ -909,6 +1523,8 @@
     "removed": "Koleksiyondan kaldırıldı"
   },
   "discovery": {
+    "trending": "Şu an trend",
+    "seeAll": "Tümünü gör",
     "featuredPrompts": "Öne Çıkan Promptlar",
     "todaysMostUpvoted": "Bugün En Çok Oy Alanlar",
     "latestPrompts": "En Son Promptlar",
@@ -916,9 +1532,9 @@
     "mostContributed": "En Çok Katkı Alanlar"
   },
   "homepage": {
-    "heroTitle": "AI Promptları için Özgür",
+    "heroTitle": "AI Agent'ları için Özgür",
     "heroSubtitle": "Sosyal Platform",
-    "heroDescription": "Promptlar tüm üretken yapay zekanın temelidir. Topluluktan paylaşın, keşfedin ve toplayın. Özgür ve açık kaynak — tam gizlilik ile kendi sunucunuzda barındırın.",
+    "heroDescription": "Promptlar, skill'ler, workflow'lar ve botlar; agent'ların ihtiyaç duyduğu her şey tek yerde. Topluluktan paylaşın, keşfedin, kurun. Özgür ve açık kaynak, dilerseniz tam gizlilikle kendi sunucunuzda barındırın.",
     "heroFeature1": "Özgür & Açık Kaynak",
     "heroFeature2": "Gizlilik için Self-host",
     "heroFeature3": "Ekipler & Organizasyonlar için",
@@ -1111,7 +1727,23 @@
     "categoryPlaceholder": "Kategori slug ekle...",
     "tags": "Etiketler",
     "tagPlaceholder": "Etiket slug ekle...",
-    "generateApiKey": "MCP ile prompt kaydetmek için API anahtarı oluşturun"
+    "generateApiKey": "MCP ile prompt kaydetmek için API anahtarı oluşturun",
+    "clientNotes": {
+      "claudeDesktopRemote": "Claude Desktop'ta Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle'yi açın ve bu URL'yi yapıştırın.",
+      "claudeDesktopLocal": "claude_desktop_config.json dosyasına ekleyin (Ayarlar → Geliştirici → Yapılandırmayı Düzenle), ardından Claude Desktop'ı yeniden başlatın.",
+      "codex": "~/.codex/config.toml dosyasına ekleyin. Codex CLI ve IDE eklentisi bu dosyayı paylaşır.",
+      "grokBotRemote": "Bu URL'yi bir Grok Bot sohbetine yapıştırın ve MCP sunucusunu bağlamasını isteyin.",
+      "grokBotLocal": "Grok Bot'tan sohbette bunu çalıştıran bir komut MCP sunucusu eklemesini isteyin. Bot'un bulut bilgisayarında çalışır.",
+      "openclaw": "openclaw.json dosyasına ekleyin, ardından openclaw mcp doctor prompts-chat --probe ile kontrol edin.",
+      "devinRemote": "Devin CLI için (~/.config/devin/mcp_config.json). Devin web uygulamasında Customize → MCPs → Add custom MCP'ye gidin, HTTP'yi seçin ve sunucu URL'sini yapıştırın.",
+      "devinLocal": "Devin CLI için (~/.config/devin/mcp_config.json). Devin web uygulamasında STDIO aktarımıyla ve bu komutla özel bir MCP ekleyin.",
+      "urlOnlyApiKey": "Bu istemci yalnızca URL kabul eder, bu yüzden API anahtarınız eklenmez. Arama ve okuma araçları anahtarsız çalışır."
+    },
+    "resourceHint": {
+      "skills": "Beceriler aynı sunucuyu kullanır: search_skills Agent Skills bulur, get_skill tüm dosyalarını döndürür.",
+      "bots": "Botlar aynı sunucuyu kullanır: search_bots botları bulur, get_bot talimatlarını ve kurulum seçeneklerini döndürür.",
+      "teams": "Takımlar aynı sunucuyu kullanır: list_teams bot takımlarını bulur, get_team üyelerini ve devirlerini döndürür."
+    }
   },
   "footer": {
     "howTo": "Nasıl Yapılır",
@@ -1251,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "İnteraktif Versiyon Mevcut",
       "title": "Daha Detaylı ve İnteraktif Bir Deneyim mi İstiyorsunuz?",
-      "description": "28 bölüm, uygulamalı alıştırmalar ve gerçek dünya örnekleri içeren kapsamlı interaktif rehberimizle AI prompt yazımında ustalaşın.",
+      "description": "31 bölüm, uygulamalı alıştırmalar ve gerçek dünya örnekleri içeren kapsamlı interaktif rehberimizle AI prompt yazımında ustalaşın.",
       "cta": "İnteraktif Kitabı Oku"
     },
     "generalTips": {
@@ -1720,8 +2352,8 @@
     "title": "İnteraktif Prompt Yazma Kitabı",
     "donate": "Projeyi destekle",
     "subtitle": "Net ve Etkili Promptlar Hazırlamak için İnteraktif Bir Rehber",
-    "metaTitle": "İnteraktif Prompt Yazma Kitabı | Ücretsiz Online AI Prompt Mühendisliği Rehberi",
-    "metaDescription": "Bu ücretsiz, interaktif rehber ile AI prompt mühendisliğinde ustalaşın. ChatGPT promptları, düşünce zinciri muhakemesi, az örnekli öğrenme ve gelişmiş teknikleri öğrenin. Gerçek örneklerle 28+ bölüm.",
+    "metaTitle": "Prompt Mühendisliği Rehberi: İnteraktif Prompt Yazma Kitabı",
+    "metaDescription": "Bu ücretsiz, interaktif rehber ile AI prompt mühendisliğinde ustalaşın. ChatGPT promptları, düşünce zinciri muhakemesi, az örnekli öğrenme ve gelişmiş teknikleri öğrenin. Gerçek örneklerle 31+ bölüm.",
     "interactiveGuideBy": "İnteraktif Rehber - Yazar:",
     "authorIntro": "Merhaba, ben <author>Fatih Kadir Akın</author>. GitHub'daki popüler <repoLink>Awesome ChatGPT Prompts</repoLink> deposunun ve <siteName>prompts.chat</siteName>'in küratörüyüm.",
     "bookDescription": "Bu kapsamlı ve interaktif rehberde, ilgi çekici ve etkili sohbetler sağlayan çarpıcı AI promptları oluşturmak için uzman stratejilerini keşfedeceksiniz. AI modellerinin nasıl çalıştığını anlamaktan prompt zincirleme ve ajantik sistemler gibi gelişmiş tekniklerde ustalaşmaya kadar, bu kitap AI etkileşimlerinizi bir üst seviyeye taşımak için ihtiyacınız olan araçları sağlar.",
@@ -1743,7 +2375,7 @@
       "part4": "Bölüm 4: En İyi Uygulamalar",
       "part5": "Bölüm 5: Kullanım Senaryoları",
       "part6": "Bölüm 6: Sonuç",
-      "chapters": "28 İnteraktif Bölüm"
+      "chapters": "31 İnteraktif Bölüm"
     },
     "startReading": "Okumaya Başla",
     "skipToChapter1": "1. Bölüme Atla",
@@ -1801,6 +2433,7 @@
       "13-multimodal-prompting": "Çok Modlu Prompting",
       "14-context-engineering": "Bağlam Mühendisliği",
       "14a-loop-engineering": "Döngü Mühendisliği",
+      "24a-from-prompt-to-team": "Prompttan Ekibe",
       "25-agents-and-skills": "Ajanlar ve Yetenekler",
       "15-common-pitfalls": "Yaygın Tuzaklar",
       "16-ethics-responsible-use": "Etik ve Sorumlu Kullanım",
@@ -1813,7 +2446,9 @@
       "23-research-analysis": "Araştırma ve Analiz",
       "24-future-of-prompting": "Promptingin Geleceği",
       "27-tools-mcp-connectors": "Araçlar, MCP ve Bağlayıcılar",
-      "26-the-harnesses": "Harness’lar"
+      "26-the-harnesses": "Harness’lar",
+      "28-persistent-bots": "Sürekli Çalışan Botlar: Çalışmaya Devam Eden Ajanlar",
+      "28a-software-development-with-ai": "AI ile Yazılım Geliştirme"
     },
     "chapterDescriptions": {
       "00a-preface": "Yazardan kişisel bir not",
@@ -1834,6 +2469,7 @@
       "13-multimodal-prompting": "Görüntü, ses ve video ile çalışma",
       "14-context-engineering": "RAG, embedding'ler, fonksiyon çağırma ve MCP",
       "14a-loop-engineering": "Harekete geçen, doğrulayan, uyum sağlayan ve ne zaman duracağını bilen geri bildirim döngüleri tasarlama",
+      "24a-from-prompt-to-team": "Prompt, beceri, ajan, bot ve ekip nedir, aralarındaki farklar nelerdir: sade bir dille",
       "25-agents-and-skills": "Yeniden kullanılabilir yetenek paketleriyle AI ajanları oluşturma",
       "15-common-pitfalls": "Kaçınılması gereken hatalar",
       "16-ethics-responsible-use": "AI'da etik değerlendirmeler",
@@ -1846,7 +2482,9 @@
       "23-research-analysis": "Veri analizi ve araştırma görevleri",
       "24-future-of-prompting": "Ortaya çıkan trendler ve ileriye bakış",
       "27-tools-mcp-connectors": "Araçlar, MCP ve bağlayıcılar AI’a verilere erişme ve işlem yapma olanağını nasıl sağlar",
-      "26-the-harnesses": "Harness’lar modelleri, promptları, yetenekleri ve araçları nasıl bir araya getirir"
+      "26-the-harnesses": "Harness’lar modelleri, promptları, yetenekleri ve araçları nasıl bir araya getirir",
+      "28-persistent-bots": "Kalıcı botlar çalışmaya devam etmek için hafızayı, rutinleri ve onayları nasıl kullanır",
+      "28a-software-development-with-ai": "Tab ile tamamlamadan özerk ajanlara: vibe coding, ajan tabanlı mühendislik, çaba ve inceleme"
     },
     "interactive": {
       "tryIt": "Kendiniz Deneyin",
@@ -2252,6 +2890,185 @@
       "nodeJs": "Node.js 24.x",
       "postgresql": "PostgreSQL database",
       "npm": "npm"
+    }
+  },
+  "seo": {
+    "page": "Sayfa {page}",
+    "home": {
+      "title": "prompts.chat - Ücretsiz AI Promptları: ChatGPT, Claude, Gemini",
+      "description": "Eski adıyla Awesome ChatGPT Prompts olan ücretsiz, açık kaynak yapay zeka prompt kütüphanesi. ChatGPT, Claude ve Gemini için binlerce promptu keşfedin ve paylaşın."
+    },
+    "prompts": {
+      "title": "Prompt Kütüphanesi: Ücretsiz ChatGPT ve AI Promptları",
+      "description": "prompts.chat topluluğunun en yeni ücretsiz promptlarına göz atın. Kategori, etiket veya türe göre filtreleyin; ChatGPT, Claude ve Gemini'ye kopyalayıp yapıştırın.",
+      "searchTitle": "“{query}” için arama sonuçları"
+    },
+    "discover": {
+      "title": "En İyi AI Promptlarını Keşfedin: Öne Çıkanlar ve Trendler",
+      "description": "prompts.chat topluluğunun seçtiği öne çıkan, trend ve en çok oy alan AI promptları. Her gün yeni ChatGPT, Claude, Gemini, görsel ve video promptları eklenir.",
+      "heading": "AI Promptlarını Keşfedin"
+    },
+    "categories": {
+      "title": "AI Prompt Kategorileri: Kodlama, Yazarlık, Görsel ve Fazlası",
+      "description": "Ücretsiz yapay zeka promptlarını kategoriye göre keşfedin: kodlama, yazarlık, pazarlama, iş, eğitim, görsel ve video üretimi. Her iş için doğru promptu bulun.",
+      "heading": "Prompt Kategorileri"
+    },
+    "category": {
+      "title": "ChatGPT, Claude ve Gemini için {name} Promptları",
+      "description": "{description} ChatGPT, Claude, Gemini ve diğer yapay zeka araçları için {count} ücretsiz {name} promptuna göz atın.",
+      "fallbackDescription": "ChatGPT, Claude, Gemini ve diğer AI araçları için {count} ücretsiz {name} promptuna göz atın. prompts.chat topluluğundan promptları kopyalayın, uyarlayın ve paylaşın.",
+      "heading": "{name} Promptları"
+    },
+    "tags": {
+      "title": "Etiketlere Göre AI Promptları",
+      "description": "Python ve SQL'den Midjourney ve pazarlamaya kadar ücretsiz AI promptlarını etikete göre keşfedin. Her konu için ChatGPT, Claude, Gemini ve görsel promptları bulun."
+    },
+    "tag": {
+      "title": "{name} Promptları",
+      "description": "{name} etiketli {count} ücretsiz AI promptuna göz atın. ChatGPT, Claude, Gemini ve diğer araçlarla kullanın ya da kendi promptlarınızı prompts.chat'te paylaşın.",
+      "heading": "{name} Promptları"
+    },
+    "skills": {
+      "title": "Ajan Yetenekleri: Claude Code ve AI Ajanları için SKILL.md",
+      "description": "Claude Code, Codex, Cursor ve diğer AI ajanları için ücretsiz, açık kaynak ajan yetenekleri (SKILL.md dosyaları). prompts.chat topluluğu paylaşıyor ve geliştiriyor.",
+      "heading": "Ajan Yetenekleri"
+    },
+    "workflows": {
+      "title": "AI Prompt İş Akışları ve Prompt Zincirleri",
+      "description": "Her adımın bir sonrakini beslediği çok adımlı AI iş akışları ve prompt zincirleri. ChatGPT, Claude, görsel ve video için denenmiş akışları yeniden kullanın.",
+      "heading": "Prompt İş Akışları"
+    },
+    "classifiers": {
+      "title": "Yapay Zekâ Karar Modelleri için Karar Sınıflandırıcıları ve Zincirleri",
+      "description": "TypeSafe'in Jev'i ve açık ağırlıklı Kev gibi modeller için yeniden kullanılabilir karar sınıflandırıcılarından oluşan bir katalog: destek yönlendirme, iadeler, moderasyon, ajan araç yönlendirme, kaynağa dayanma ve prompt enjeksiyonu sinyalleri ile bunları birleştiren zincirler.",
+      "heading": "Sınıflandırıcılar",
+      "notFound": "Sınıflandırıcı bulunamadı",
+      "detailTitle": "{name} sınıflandırıcısı",
+      "chainTitle": "{name} karar zinciri"
+    },
+    "bots": {
+      "title": "OpenClaw, Hermes ve Grok için Hazır Yapay Zekâ Ajan Botları",
+      "description": "Talimatları, zamanlanmış rutinleri ve becerileri olan hazır yapay zekâ ajan botlarına göz atın ve onları tek tıkla OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent veya Grok Bot'a kurun.",
+      "heading": "Botlar"
+    },
+    "taste": {
+      "title": "AI Kodlama Ajanları için Kod Tarzı Profilleri (taste.md)",
+      "description": "Claude Code, Cursor ve Codex gibi AI kodlama ajanlarına tercih ettiğiniz kuralları, framework'leri ve kod yazma tarzınızı öğreten taste.md profillerine göz atın.",
+      "heading": "Kod Tarzı Profilleri"
+    },
+    "promptmasters": {
+      "title": "Promptmasters: En İyi AI Prompt Yazarları",
+      "description": "AI promptlarının aldığı oylara göre sıralanan, prompts.chat'in en iyi prompt mühendisleriyle tanışın. Tüm zamanlar, aylık ve haftalık sıralamaları görün."
+    },
+    "developers": {
+      "title": "Geliştirici Araçları: Prompt Geliştirici, Tokenizer ve Embed",
+      "description": "prompts.chat'in ücretsiz geliştirici araçları: promptları AI ile iyileştirin, token sayın, gömülebilir widget'lar tasarlayın ve IDE tarzı editörde prompt yazın."
+    },
+    "howToWrite": {
+      "title": "Etkili AI Promptları Nasıl Yazılır: İpuçları ve Örnekler",
+      "description": "Rol promptları, değişkenler, yapılandırılmış çıktı ve fazlası için pratik ipuçları, örnekler ve en iyi uygulamalarla etkili AI promptları yazmayı öğrenin."
+    },
+    "kids": {
+      "title": "Çocuklar için Prompt Yazma: Yapay Zekayla Konuşmayı Öğren",
+      "description": "Çocukların yapay zekayla konuşmayı oyun oynayarak öğrendiği ücretsiz bir yol. Robot Promi ile Prompt Diyarı'nda maceraya atıl ve harika promptlar yazmayı öğren."
+    },
+    "support": {
+      "title": "Destek ve SSS"
+    },
+    "apiDocs": {
+      "title": "Prompts API ve MCP Sunucusu Dokümantasyonu",
+      "description": "Ücretsiz prompts.chat API'si ve MCP sunucusuyla yapay zeka promptlarını programatik olarak arayın ve çekin. Uç noktalar, parametreler ve kopyalamaya hazır örnekler."
+    },
+    "selfHosting": {
+      "title": "Kendi Sunucunuzda Barındırma Rehberi",
+      "description": "Özel markalama, temalar ve kimlik doğrulama ile kendi prompts.chat kurulumunuzu yayına alın. Ücretsiz, açık kaynak ve ekipler için hazır."
+    },
+    "privacy": {
+      "title": "Gizlilik Politikası",
+      "description": "prompts.chat'in verilerinizi nasıl topladığı, kullandığı ve koruduğu hakkında bilgi."
+    },
+    "terms": {
+      "title": "Kullanım Koşulları",
+      "description": "prompts.chat'i kullanırken geçerli olan koşullar."
+    },
+    "profile": {
+      "title": "{name} (@{username}) - AI Promptları",
+      "description": "{name} (@{username}) tarafından ücretsiz ve açık kaynak prompt kütüphanesi prompts.chat'te paylaşılan {count} yapay zeka promptuna göz atın.",
+      "descriptionWithBots": "{name} (@{username}) tarafından ücretsiz ve açık kaynak prompt kütüphanesi prompts.chat'te paylaşılan {count} yapay zeka promptuna ve {botCount} yapay zeka botuna göz atın.",
+      "descriptionBotsOnly": "{name} (@{username}) tarafından ücretsiz ve açık kaynak prompt kütüphanesi prompts.chat'te paylaşılan {botCount} yapay zeka botuna göz atın."
+    },
+    "bookChapter": {
+      "title": "{chapter} - Prompt Mühendisliği Rehberi"
+    },
+    "promptTypes": {
+      "TEXT": "ChatGPT Promptu",
+      "STRUCTURED": "Yapılandırılmış AI Promptu",
+      "IMAGE": "AI Görsel Promptu",
+      "VIDEO": "AI Video Promptu",
+      "AUDIO": "AI Ses Promptu",
+      "SKILL": "Ajan Yeteneği",
+      "TASTE": "Kod Tarzı Profili",
+      "model": "{model} Promptu"
+    },
+    "botTeams": {
+      "title": "Yapay Zekâ Bot Ekipleri: İşi Birbirine Devreden Ajanlar",
+      "description": "İşi birbirine devreden yapay zekâ ajan botlarından oluşan ekiplere göz at, her devri gör ve tüm ekibi OpenClaw, Hermes Agent, Grok Bot ve daha fazlasına tek seferde kur.",
+      "heading": "Bot Ekipleri"
+    }
+  },
+  "apiDocs": {
+    "computerRequirementFilter": "Yalnızca bir <code>CLOUD</code> bilgisayar veya kullanıcının <code>LOCAL</code> bilgisayarını gerektiren botlar (ikisini de gerektirenler her ikisiyle de eşleşir) ya da bilgisayar gerektirmeyen botlar için <code>NONE</code>",
+    "computerRequirementsInput": "<code>CLOUD</code> (bot kendi uzak bilgisayarına, masaüstüne veya tarayıcısına ihtiyaç duyar) ve <code>LOCAL</code> (kullanıcının kendi makinesine, dosyalarına veya uygulamalarına ihtiyaç duyar) değerlerinden herhangi birini içeren bir liste; boş liste botun bilgisayara ihtiyacı olmadığı anlamına gelir. Kayıtlı listenin yerini alır"
+  },
+  "actionButtons": {
+    "deployWithSpacefast": "Spacefast ile Yayınla"
+  },
+  "widgets": {
+    "sponsored": "Sponsorlu",
+    "spacefast": {
+      "title": "<hl>Canlı bağlantıyla</hl> yanıt veren botlar",
+      "description": "Spacefast MCP bağlayıcısını ekleyin, botlarınız siteler, raporlar ve panolar yayınlasın. Varsayılan olarak gizli, her yeniden yayında aynı bağlantı.",
+      "published": "Spacefast ile yayınlandı",
+      "live": "Canlı",
+      "connector": "MCP bağlayıcısını ekle",
+      "features": {
+        "privateByDefault": "Varsayılan olarak gizli",
+        "sameLink": "Güncellemeler için aynı bağlantı",
+        "versionHistory": "Sürüm geçmişi"
+      }
+    },
+    "soundboost": {
+      "label": "Yapay Zeka Müzik Videosu Oluşturucu",
+      "description": "Şarkınızı yükleyin, ona özel bir müzik videosu alın.",
+      "cta": "Ücretsiz storyboard deneyin",
+      "features": {
+        "beat": "Ritme göre kurgu",
+        "lipSync": "Dudak senkronu",
+        "fullLength": "Tam uzunluk"
+      }
+    },
+    "ironbee": {
+      "cta": "IronBee'yi deneyin",
+      "verification": {
+        "label": "Bir prompts.chat pull request'inde test edildi",
+        "description": "IronBee her pull request'i gerçek bir tarayıcıda test eder ve kodunu inceler; hatalar birleştirmeden önce yakalanır.",
+        "videoLabel": "IronBee bir prompts.chat pull request'inde hata yakalıyor",
+        "features": {
+          "realBrowser": "Gerçek tarayıcı",
+          "codeReview": "Kod incelemesi",
+          "everyPullRequest": "Her pull request"
+        }
+      },
+      "codeReview": {
+        "label": "Bir prompts.chat pull request'ini inceledi",
+        "description": "IronBee her pull request'i satır satır inceler, hatanın ne zaman ortaya çıkacağını söyler ve düzeltmeyi önerir.",
+        "videoLabel": "IronBee GitHub'da bir prompts.chat pull request'ini inceliyor",
+        "features": {
+          "lineByLine": "Satır satır",
+          "whenItBreaks": "Ne zaman bozulur",
+          "suggestedFix": "Önerilen düzeltme"
+        }
+      }
     }
   }
 }

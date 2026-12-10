@@ -5,12 +5,13 @@ import { unstable_cache } from "next/cache";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InfinitePromptList } from "@/components/prompts/infinite-prompt-list";
+import { HFDataStudioDropdown } from "@/components/prompts/hf-data-studio-dropdown";
+import { McpServerPopup } from "@/components/mcp/mcp-server-popup";
 import { db } from "@/lib/db";
+import { buildPageMetadata } from "@/lib/seo";
+import { isAIGenerationEnabled } from "@/lib/ai/generation";
+import config from "@/../prompts.config";
 
-export const metadata: Metadata = {
-  title: "Skills",
-  description: "Browse and discover AI agent skills",
-};
 
 // Query for skills list (cached)
 function getCachedSkills(
@@ -110,9 +111,21 @@ interface SkillsPageProps {
   }>;
 }
 
+export async function generateMetadata({ searchParams }: SkillsPageProps): Promise<Metadata> {
+  const { q } = await searchParams;
+  const t = await getTranslations("seo.skills");
+  return buildPageMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/skills",
+    // Search results aren't indexed; sorted views share the main canonical
+    noindex: !!q,
+  });
+}
+
 export default async function SkillsPage({ searchParams }: SkillsPageProps) {
   const t = await getTranslations("prompts");
-  const tNav = await getTranslations("nav");
+  const tSeo = await getTranslations("seo.skills");
   const tSearch = await getTranslations("search");
   const params = await searchParams;
   
@@ -127,7 +140,10 @@ export default async function SkillsPage({ searchParams }: SkillsPageProps) {
     orderBy = { votes: { _count: "desc" } };
   }
 
-  const result = await getCachedSkills(orderBy, perPage, params.q);
+  const [result, aiGenerationAvailable] = await Promise.all([
+    getCachedSkills(orderBy, perPage, params.q),
+    isAIGenerationEnabled(),
+  ]);
   const skills = result.skills;
   const total = result.total;
 
@@ -135,15 +151,23 @@ export default async function SkillsPage({ searchParams }: SkillsPageProps) {
     <div className="container py-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-baseline gap-2">
-          <h1 className="text-lg font-semibold">{tNav("skills")}</h1>
+          <h1 className="text-lg font-semibold">{tSeo("heading")}</h1>
           <span className="text-xs text-muted-foreground">{tSearch("found", { count: total })}</span>
         </div>
-        <Button size="sm" className="h-8 text-xs w-full sm:w-auto" asChild>
-          <Link href="/prompts/new?type=SKILL">
-            <Plus className="h-3.5 w-3.5 mr-1" />
-            {t("createSkill")}
-          </Link>
-        </Button>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          {!config.homepage?.useCloneBranding && (
+            <div className="flex items-center gap-2">
+              <HFDataStudioDropdown aiGenerationEnabled={aiGenerationAvailable} listing="skills" />
+              {config.features.mcp !== false && <McpServerPopup showOfficialBranding resource="skills" />}
+            </div>
+          )}
+          <Button size="sm" className="h-8 text-xs w-full sm:w-auto" asChild>
+            <Link href="/prompts/new?type=SKILL">
+              <Plus className="h-3.5 w-3.5 mr-1" />
+              {t("createSkill")}
+            </Link>
+          </Button>
+        </div>
       </div>
       
       <p className="text-sm text-muted-foreground mb-6">

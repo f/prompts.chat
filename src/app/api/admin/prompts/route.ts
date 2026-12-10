@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { trendingWhere } from "@/lib/trending";
 
 // GET - List all prompts for admin with pagination and search
 export async function GET(request: NextRequest) {
@@ -30,6 +31,7 @@ export async function GET(request: NextRequest) {
     const sortBy = searchParams.get("sortBy") || "createdAt";
     const sortOrder = searchParams.get("sortOrder") || "desc";
     const filter = searchParams.get("filter") || "all";
+    const type = searchParams.get("type");
 
     // Validate pagination
     const validPage = Math.max(1, page);
@@ -42,8 +44,10 @@ export async function GET(request: NextRequest) {
       isUnlisted?: boolean;
       isPrivate?: boolean;
       isFeatured?: boolean;
+      trendingUntil?: { gt: Date };
       deletedAt?: { not: null } | null;
       reports?: { some: object };
+      type?: "BOT";
     };
 
     const filterConditions: WhereCondition = {};
@@ -57,6 +61,9 @@ export async function GET(request: NextRequest) {
         break;
       case "featured":
         filterConditions.isFeatured = true;
+        break;
+      case "trending":
+        Object.assign(filterConditions, trendingWhere());
         break;
       case "deleted":
         filterConditions.deletedAt = { not: null };
@@ -77,6 +84,7 @@ export async function GET(request: NextRequest) {
     // Build where clause combining search and filters
     const where: WhereCondition = {
       ...filterConditions,
+      ...(type === "BOT" && { type: "BOT" as const }),
       ...(search && {
         OR: [
           { title: { contains: search, mode: "insensitive" as const } },
@@ -102,9 +110,15 @@ export async function GET(request: NextRequest) {
           title: true,
           slug: true,
           type: true,
+          botPlatform: true,
+          botPlatforms: true,
+          botIcon: true,
+          botColor: true,
+          computerRequirements: true,
           isPrivate: true,
           isUnlisted: true,
           isFeatured: true,
+          trendingUntil: true,
           viewCount: true,
           createdAt: true,
           updatedAt: true,

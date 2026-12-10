@@ -35,6 +35,8 @@
     "collapseAll": "모두 접기"
   },
   "nav": {
+    "bots": "봇",
+    "teams": "팀",
     "collection": "내 컬렉션",
     "feed": "피드",
     "promptmasters": "프롬프트마스터",
@@ -42,6 +44,7 @@
     "skills": "스킬",
     "taste": "Taste",
     "workflows": "워크플로우",
+    "classifiers": "분류기",
     "categories": "카테고리",
     "tags": "태그",
     "settings": "설정",
@@ -54,7 +57,15 @@
     "developers": "개발자",
     "book": "책",
     "forKids": "어린이용",
-    "more": "더 보기"
+    "more": "더 보기",
+    "createMenu": {
+      "label": "만들기",
+      "prompt": "프롬프트",
+      "skill": "스킬",
+      "bot": "봇",
+      "team": "팀",
+      "classifier": "분류기"
+    }
   },
   "brand": {
     "copyLogoSvg": "로고 SVG 복사",
@@ -121,7 +132,12 @@
       "selectExample": "예제 선택...",
       "aiGenerate": "AI 생성",
       "aiPlaceholder": "필요한 SQL 쿼리를 설명하세요...",
-      "generateSql": "SQL 생성"
+      "generateSql": "SQL 생성",
+      "listingQuery": {
+        "skills": "🧩 Agent Skills",
+        "bots": "🤖 봇 및 어시스턴트",
+        "teams": "👥 멀티 에이전트 팀"
+      }
     },
     "edit": "프롬프트 편집",
     "delete": "프롬프트 삭제",
@@ -160,6 +176,12 @@
     "promptPrivate": "비공개",
     "feature": "추천",
     "featured": "추천됨",
+    "trending": "트렌딩",
+    "markTrending": "트렌딩으로 지정",
+    "trendingUntil": "{date}까지 트렌딩",
+    "trendingForDays": "{count, plural, other {#일 동안 트렌딩}}",
+    "stopTrending": "트렌딩 해제",
+    "trendingUpdateFailed": "트렌딩 상태를 업데이트할 수 없습니다",
     "unlist": "숨기기",
     "relist": "다시 표시",
     "adminArea": "관리자 영역",
@@ -179,6 +201,8 @@
     "relistRequestAlreadySent": "이 프롬프트에 대한 재등재 요청을 이미 제출하셨습니다.",
     "relistRequestError": "재등재 요청 제출에 실패했습니다. 다시 시도해 주세요.",
     "relatedPrompts": "관련 프롬프트",
+    "relatedSkills": "관련 스킬",
+    "relatedBots": "관련 봇",
     "deletePrompt": "프롬프트 삭제",
     "deletePromptTitle": "이 프롬프트를 삭제하시겠습니까?",
     "deletePromptDescription": "이 작업은 취소할 수 없습니다. 프롬프트가 영구적으로 삭제됩니다.",
@@ -194,7 +218,8 @@
       "structured": "구조화",
       "document": "문서",
       "skill": "스킬",
-      "taste": "Taste"
+      "taste": "Taste",
+      "bot": "봇"
     },
     "inputType": "사용자 프롬프트",
     "outputType": "AI 응답",
@@ -434,7 +459,66 @@
     "dismiss": "철회",
     "dismissed": "변경 요청이 철회되었습니다",
     "dismissConfirmTitle": "변경 요청을 철회하시겠습니까?",
-    "dismissConfirmDescription": "변경 요청이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다."
+    "dismissConfirmDescription": "변경 요청이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.",
+    "backToBot": "봇으로 돌아가기",
+    "backToTeam": "팀으로 돌아가기",
+    "proposeBotTitle": "이 봇에 변경 제안",
+    "proposeBotIntro": "이 봇의 개선 사항을 제안하세요. 소유자가 제안을 검토하고 승인하거나 거절할 수 있습니다.",
+    "proposeTeamTitle": "이 팀에 변경 제안",
+    "proposeTeamIntro": "이 팀의 개선 사항을 제안하세요. 소유자가 제안을 검토하고 승인하거나 거절할 수 있습니다.",
+    "viewVersion": "버전 보기",
+    "viewVersionHint": "버전 {previous} 대비 변경 사항",
+    "viewFirstVersionHint": "첫 번째 버전",
+    "memberRole": "역할",
+    "memberDescription": "설명",
+    "membersReordered": "멤버 순서가 변경됨",
+    "noFieldChanges": "변경 사항 없음",
+    "reviewedBy": "검토자: {user}",
+    "teamApprovedSuccess": "변경 요청이 승인되어 팀이 업데이트되었습니다",
+    "botFields": {
+      "title": "제목",
+      "description": "설명",
+      "platforms": "플랫폼",
+      "computers": "컴퓨터 요구 사항",
+      "appearance": "모양",
+      "installUrl": "설치 URL",
+      "instructions": "지침",
+      "routines": "루틴",
+      "skills": "스킬",
+      "connectors": "커넥터"
+    },
+    "teamFields": {
+      "title": "제목",
+      "description": "설명",
+      "category": "카테고리",
+      "tags": "태그",
+      "handoffs": "인계",
+      "members": "멤버"
+    },
+    "member": {
+      "added": "추가됨",
+      "removed": "제거됨",
+      "changed": "변경됨"
+    },
+    "proposeClassifierTitle": "이 분류기 변경 제안",
+    "proposeClassifierIntro": "이 분류기의 개선 사항을 제안하세요. 소유자가 제안을 검토하고 승인하거나 거절할 수 있습니다.",
+    "backToClassifier": "분류기로 돌아가기",
+    "classifierFields": {
+      "title": "이름",
+      "summary": "요약",
+      "category": "카테고리",
+      "problem": "문제",
+      "goal": "목표",
+      "input": "입력",
+      "question": "질문",
+      "options": "옵션",
+      "outcomes": "결과",
+      "scenarios": "시나리오",
+      "guidance": "가이드",
+      "caveats": "주의 사항",
+      "tags": "키워드",
+      "references": "출처"
+    }
   },
   "categories": {
     "title": "카테고리",
@@ -499,6 +583,8 @@
       "tags": "태그",
       "webhooks": "웹훅",
       "prompts": "프롬프트",
+      "bots": "봇",
+      "teams": "팀",
       "reports": "신고"
     },
     "reports": {
@@ -580,6 +666,7 @@
         "private": "비공개",
         "unlisted": "목록 제외",
         "featured": "추천",
+        "trending": "트렌딩",
         "reported": "신고됨",
         "deleted": "삭제됨"
       }
@@ -758,6 +845,41 @@
       "generating": "생성 중...",
       "generateSuccess": "{count}개 임베딩 생성됨",
       "generateResult": "생성됨: {success}, 실패: {failed}"
+    },
+    "botsList": {
+      "title": "봇",
+      "description": "커뮤니티 봇 관리: 추천, 목록에서 숨기기, 편집 또는 삭제.",
+      "noBots": "봇을 찾을 수 없습니다",
+      "open": "열기",
+      "edit": "편집",
+      "feature": "추천",
+      "unfeature": "추천 해제",
+      "unlist": "목록에서 숨기기",
+      "relist": "다시 표시",
+      "updated": "봇이 업데이트되었습니다",
+      "deleted": "봇이 삭제되었습니다",
+      "deleteConfirmTitle": "봇을 삭제할까요?",
+      "deleteConfirmDescription": "\"{title}\"이(가) 영구적으로 삭제됩니다. 되돌릴 수 없습니다."
+    },
+    "teamsList": {
+      "title": "팀",
+      "description": "봇 팀 관리: 목록에서 숨기기, 편집 또는 삭제.",
+      "noTeams": "팀을 찾을 수 없습니다",
+      "open": "열기",
+      "edit": "편집",
+      "unlist": "목록에서 숨기기",
+      "relist": "다시 표시",
+      "updated": "팀이 업데이트되었습니다",
+      "deleted": "팀이 삭제되었습니다",
+      "deleteConfirmTitle": "팀을 삭제할까요?",
+      "deleteConfirmDescription": "\"{title}\" 팀이 영구적으로 삭제됩니다. 봇은 그대로 유지됩니다.",
+      "members": "{count, plural, other {봇 #개}}",
+      "filters": {
+        "all": "전체",
+        "listed": "표시됨",
+        "unlisted": "목록 미표시",
+        "featured": "추천"
+      }
     }
   },
   "search": {
@@ -769,6 +891,7 @@
     "newest": "최신",
     "oldest": "오래된",
     "mostUpvoted": "추천순",
+    "trendingOnly": "트렌딩만",
     "search": "검색",
     "clear": "지우기",
     "found": "{count}개 찾음",
@@ -808,7 +931,17 @@
     "getVerified": "인증 받기",
     "examples": "예제",
     "noExamples": "아직 공유된 예제가 없습니다",
-    "noExamplesOwner": "아직 예제를 공유하지 않았습니다"
+    "noExamplesOwner": "아직 예제를 공유하지 않았습니다",
+    "bots": "봇",
+    "noBots": "아직 봇이 없습니다.",
+    "noBotsOwner": "아직 만든 봇이 없습니다.",
+    "createFirstBot": "첫 번째 봇 만들기",
+    "botsCount": "봇",
+    "teams": "팀",
+    "teamsCount": "팀",
+    "noTeams": "아직 팀이 없습니다.",
+    "noTeamsOwner": "아직 만든 팀이 없습니다.",
+    "createFirstTeam": "첫 번째 팀 만들기"
   },
   "subscription": {
     "subscribe": "구독",
@@ -896,6 +1029,487 @@
     "noWorkflowsDescription": "워크플로우는 다른 프롬프트에 순차적으로 연결되는 프롬프트입니다. 프롬프트를 만들고 연결을 추가하여 워크플로우를 구축하세요.",
     "browsePrompts": "프롬프트 둘러보기"
   },
+  "classifiers": {
+    "intro": "TypeSafe의 Jev와 오픈 웨이트 Kev 같은 의사결정 모델을 위한 재사용 가능한 판단 분류기입니다. 각 분류기는 상태에 대해 범위가 정해진 질문 하나를 던지고, 코드는 그 답에 따라 동작합니다. 체인은 결과에 따라 분기하며 분류기들이 어떻게 결합되는지 보여 줍니다.",
+    "disclaimerTitle": "학습용 카탈로그입니다.",
+    "disclaimer": "여기서는 어떤 모델도 호출하지 않습니다. 예시 결과는 설명을 위해 작성한 예시 판단이며, 모델 출력이나 점수, 정확도 주장이 아닙니다. 출처가 있는 문서는 따로 표시합니다.",
+    "searchPlaceholder": "분류기와 체인 검색...",
+    "filterByCategory": "카테고리로 필터",
+    "allCategories": "전체",
+    "noResults": "검색과 일치하는 분류기나 체인이 없습니다.",
+    "clearFilters": "필터 지우기",
+    "classifiersHeading": "분류기",
+    "classifierCount": "{count, plural, other {분류기 #개}}",
+    "chainsHeading": "판단 체인",
+    "chainCount": "{count, plural, other {체인 #개}}",
+    "chainsDescription": "위의 분류기를 재사용하고 결과에 따라 분기하는 전체 흐름입니다.",
+    "usedInChainCount": "{count, plural, =0 {아직 체인에서 사용되지 않음} other {체인 #개에서 사용}}",
+    "stepCount": "{count, plural, other {#단계}}",
+    "endpointCount": "{count, plural, other {종착점 #개}}",
+    "scenarioPathCount": "{count, plural, other {예시 경로 #개}}",
+    "categories": {
+      "support": "고객 지원",
+      "refunds": "환불",
+      "commerce": "주문 및 반품",
+      "logistics": "물류 및 배송",
+      "moderation": "콘텐츠 검토",
+      "agents": "에이전트",
+      "grounding": "근거 확인",
+      "security": "보안 신호",
+      "incidents": "IT 및 장애",
+      "engineering": "소프트웨어 개발",
+      "documents": "문서 및 이메일",
+      "research": "피드백 및 리서치",
+      "education": "교육"
+    },
+    "questionTypes": {
+      "choice": "Choice",
+      "score": "Score",
+      "noul": "Noul",
+      "choiceDescription": "고정된 목록에서 하나를 고르고 확률과 신뢰도를 반환합니다",
+      "scoreDescription": "상태를 순서가 있는 척도에 배치하고 확률과 신뢰도를 반환합니다",
+      "noulDescription": "예/아니요 진술이 참일 확률을 반환합니다"
+    },
+    "illustrative": "예시",
+    "illustrativeHint": "설명을 위해 작성했습니다. 기록된 모델 출력이 아닙니다.",
+    "sourced": "출처 있음",
+    "backToCatalog": "모든 분류기",
+    "copyDefinition": "정의 복사",
+    "copyQuestion": "질문 복사",
+    "copyOutcomes": "결과 복사",
+    "copyLink": "링크 복사",
+    "copyRequest": "요청 복사",
+    "caveats": "유의해야 할 한계",
+    "problem": "문제",
+    "goal": "목표",
+    "inputState": "입력 / 상태",
+    "decisionQuestion": "판단 질문",
+    "questionKey": "질문 키",
+    "optionsHeading": {
+      "choice": "선택지",
+      "score": "척도 단계",
+      "noul": "예와 아니요의 기준"
+    },
+    "outcomes": "허용되는 결과",
+    "outcomesDescription": "답과 그 신뢰도에 따라 코드에서 결정합니다. 임계값은 직접 정하고 검증하세요.",
+    "scenarios": "예시 시나리오",
+    "scenariosNote": "미리 정의된 데모입니다. 모델을 호출하지 않으며, 표시된 결과는 예시 판단입니다.",
+    "exampleState": "예시 상태",
+    "adaptedFrom": "{source}에서 각색",
+    "illustrativeOutcome": "결과",
+    "why": "이유",
+    "betterTogether": "함께 쓰면 좋은 분류기",
+    "betterTogetherDescription": "서로 보완하는 분류기와 각각이 여기에 더하는 역할입니다.",
+    "combinedIn": "함께 쓰이는 곳",
+    "usedInChains": "사용하는 체인",
+    "stepOf": "{total}단계 중 {number}단계",
+    "notInChains": "아직 어떤 체인에도 포함되지 않았습니다.",
+    "sources": "출처",
+    "sourcesDescription": "이 분류기의 근거가 되는 1차 문서입니다. 이 페이지의 시나리오는 예시이며 실제 운영에서 가져온 것이 아닙니다.",
+    "chainSourcesDescription": "이 체인의 근거가 되는 1차 문서입니다.",
+    "referenceKinds": {
+      "documentation": "문서",
+      "pattern": "패턴",
+      "cookbook": "쿡북",
+      "modelCard": "모델 카드",
+      "repository": "저장소"
+    },
+    "guidance": "잘 사용하려면",
+    "requestDefinition": "요청 정의",
+    "hostedJev": "Jev (TypeSafe)",
+    "selfHostedKev": "Kev (자체 호스팅)",
+    "requestSnippetNote": "요청 형식은 System One API 레퍼런스를 따르며, Kev 서버도 같은 본문을 받습니다. 자리표시자 상태를 자신의 데이터로 바꾸세요. 요청에는 자신의 API 키나 서버가 필요합니다.",
+    "decisionChain": "판단 체인",
+    "howItRuns": "동작 방식",
+    "scenarioPaths": "예시 경로",
+    "scenarioPathsNote": "미리 정의된 경로를 선택하면 체인에서 강조됩니다. 모델을 호출하지 않으며, 결과는 예시입니다.",
+    "allBranches": "모든 분기",
+    "stepLabel": "{number}단계",
+    "endsAt": "종착점",
+    "steps": "단계",
+    "entry": "시작",
+    "asks": "질문:",
+    "receives": "받는 값",
+    "fromInput": "입력",
+    "fromStep": "{number}단계에서",
+    "branches": "분기",
+    "endpoints": "종착점",
+    "terminalKinds": {
+      "automated": "자동 처리",
+      "human": "사람 검토",
+      "stop": "중단",
+      "handoff": "인계"
+    },
+    "continuesIn": "{chain}(으)로 이어짐",
+    "aboutChain": "이 체인 정보",
+    "goalAndInput": "목표와 입력",
+    "endpointDetails": "각 종착점의 의미",
+    "pathDetails": "단계 메모와 입력",
+    "stepDetails": "질문, 입력, 메모",
+    "form": {
+      "defaultReviewLabel": "검토 필요",
+      "defaultReviewWhen": "신뢰도가 낮거나 답이 불분명합니다.",
+      "defaultOptionWhen": "답은 \"{option}\"입니다.",
+      "updated": "분류기가 업데이트되었습니다",
+      "created": "분류기가 생성되었습니다",
+      "remove": "삭제",
+      "editTitle": "분류기 편집",
+      "createTitle": "분류기 만들기",
+      "steps": "단계",
+      "step": {
+        "basics": "기본",
+        "input": "입력",
+        "question": "질문",
+        "outcomes": "결과",
+        "scenarios": "시나리오",
+        "review": "검토"
+      },
+      "stepHint": {
+        "basics": "결정에 이름을 붙이고 어떤 문제를 해결하는지 적어 주세요.",
+        "input": "애플리케이션이 요청마다 보내는 상태를 설명하세요.",
+        "question": "상태에 대해 질문 하나를 하고 가능한 답을 나열하세요.",
+        "outcomes": "답을 코드가 처리할 결과에 연결하세요. 불확실한 답을 위한 결과도 하나 넣으세요.",
+        "scenarios": "예시를 추가하세요. 결과는 직접 작성하는 것이며 모델 출력이 아닙니다.",
+        "review": "저장하기 전에 분류기를 확인하세요. 서버도 같은 검사를 합니다."
+      },
+      "name": "이름",
+      "namePlaceholder": "예: 환불 가능 여부",
+      "summary": "요약",
+      "summaryPlaceholder": "분류기가 무엇을 결정하는지 한두 문장으로",
+      "category": "카테고리",
+      "problemPlaceholder": "이 결정이 없으면 무엇이 잘못되나요?",
+      "goalPlaceholder": "이 결정으로 무엇을 이뤄야 하나요?",
+      "inputSummary": "입력 요약",
+      "inputSummaryPlaceholder": "예: 주문 내역이 포함된 지원 티켓",
+      "inputFields": "입력 필드",
+      "inputFieldsHint": "상태 값의 snake_case 이름",
+      "fieldName": "필드 이름",
+      "fieldDescription": "필드 내용",
+      "addInputField": "필드 추가",
+      "questionType": "질문 유형",
+      "questionTypeHint": {
+        "choice": "목록에서 하나를 고릅니다",
+        "score": "상태를 순서가 있는 척도에 놓습니다",
+        "noul": "예/아니오 문장이 참일 확률"
+      },
+      "question": "질문",
+      "questionPlaceholder": "예: 이 티켓은 어느 팀이 처리해야 하나요?",
+      "optionsHint": {
+        "choice": "옵션 키는 snake_case여야 합니다. 각 옵션에는 같은 id의 결과가 필요합니다.",
+        "score": "단계는 0부터 낮은 순으로 번호를 매깁니다.",
+        "noul": "무엇이 예이고 무엇이 아니오인지 설명하세요."
+      },
+      "optionKey": "옵션 키",
+      "optionDescription": "옵션 의미",
+      "addOption": "옵션 추가",
+      "addOutcomesForOptions": "옵션마다 결과 추가",
+      "outcomesHint": "id는 snake_case입니다. 톤: 진행, 주의, 검토, 중지.",
+      "outcomeId": "결과 id",
+      "outcomeLabel": "라벨",
+      "outcomeTone": "톤",
+      "tones": {
+        "proceed": "진행",
+        "caution": "주의",
+        "review": "검토",
+        "stop": "중지"
+      },
+      "addOutcome": "결과 추가",
+      "onePerLine": "한 줄에 하나씩",
+      "guidanceHint": "답을 활용하는 실용적인 조언",
+      "caveatsHint": "놓치면 안 되는 한계",
+      "scenarioTitle": "시나리오 제목",
+      "scenarioOutcome": "결과",
+      "scenarioStatePlaceholder": "텍스트 또는 {\"message\": \"...\"} 같은 JSON 객체",
+      "scenarioState": "상태",
+      "scenarioRationale": "이 결과인 이유",
+      "addScenario": "시나리오 추가",
+      "tags": "키워드",
+      "tagsPlaceholder": "쉼표로 구분, 예: 환불, 결제",
+      "fixBeforeSaving": "저장하기 전에 다음 문제를 고치세요:",
+      "readyToSave": "모두 좋습니다. 사람들이 복사할 정의입니다:",
+      "back": "이전",
+      "next": "다음",
+      "save": "변경 사항 저장",
+      "create": "분류기 만들기"
+    },
+    "create": "새 분류기",
+    "edit": "편집",
+    "community": "커뮤니티",
+    "private": "비공개",
+    "unlisted": "목록에서 숨김",
+    "copyJson": "JSON 복사",
+    "suggestedDescription": "같은 카테고리: 이 분류기와 함께 쓸 수 있는 분류기입니다.",
+    "noSuggestions": "아직 관련 분류기가 없습니다.",
+    "emptyCatalog": "아직 분류기가 없습니다. 첫 번째를 만들어 보세요."
+  },
+  "bots": {
+    "description": "지침, 루틴, 스킬을 갖춘 바로 쓸 수 있는 AI 에이전트 봇입니다. OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent 또는 Grok Bot에 설치하세요.",
+    "count": "{count, plural, other {봇 #개}}",
+    "allPlatforms": "전체",
+    "searchPlaceholder": "봇 검색...",
+    "noBots": "이 플랫폼용 봇이 아직 없습니다.",
+    "scheduledCount": "{count, plural, other {예약 루틴 #개}}",
+    "eventCount": "{count, plural, other {이벤트 트리거 #개}}",
+    "backToBots": "모든 봇",
+    "instructions": "지침",
+    "routines": "루틴",
+    "noRoutines": "이 봇에는 루틴이 없습니다.",
+    "scheduled": "예약됨",
+    "eventTriggered": "이벤트 트리거",
+    "schedule": "일정",
+    "trigger": "트리거",
+    "skills": "스킬",
+    "connectors": "필요한 커넥터",
+    "connectorRegistryLink": "MCP Registry의 {name} (새 탭에서 열림)",
+    "install": "설치",
+    "installOn": "{platform}에 설치",
+    "installLinkComingSoon": "설치 링크 준비 중",
+    "hermesCommandHint": "명령어 하나로 봇을 스킬로 설치하세요:",
+    "copyCommand": "명령어 복사",
+    "installPromptHint": "이 프롬프트를 에이전트에 붙여 넣으세요. 봇 정의를 가져와 지침, 루틴, 스킬을 설정합니다.",
+    "installPromptFallbackHint": "또는 이 프롬프트를 Grok Bot에 붙여 넣어 직접 봇을 만드세요:",
+    "installPromptPlatformFallbackHint": "또는 이 프롬프트를 {platform}에 붙여넣어 직접 봇을 만드세요:",
+    "autogptPromptHint": "이 프롬프트를 AutoGPT의 Otto와의 채팅에 붙여넣으세요. Otto가 지침, 스킬, 루틴을 갖춘 Expert로 봇을 설정합니다.",
+    "openAutogpt": "AutoGPT 열기",
+    "dotsPromptHint": "이 프롬프트를 ChatGPT의 dot과의 채팅에 붙여넣으세요. dot이 봇의 지침을 따르고, 필요한 앱 연결을 요청하며, 루틴을 반복 작업으로 예약합니다.",
+    "openDots": "Dots 열기",
+    "duetPromptHint": "이 프롬프트를 Claude Duet 스레드에 붙여넣으세요. Claude Duet이 봇의 지침과 루틴을 따르고 Claude 계정의 스킬과 커넥터를 사용하므로, 없는 항목은 Claude 설정에서 추가하세요.",
+    "openDuet": "Claude Duet 열기",
+    "musePromptHint": "이 프롬프트를 Muse와의 채팅에 붙여넣으세요. Muse의 스킬은 기본 내장되어 있어, 봇의 지침을 따르고 필요한 앱 연결을 요청하며 루틴을 예약 작업으로 설정합니다.",
+    "openMuse": "Muse 열기",
+    "copyInstallPrompt": "설치 프롬프트 복사",
+    "machineReadable": "기계 판독용",
+    "create": "새 봇",
+    "edit": "편집",
+    "private": "비공개",
+    "unlisted": "목록 미표시",
+    "form": {
+      "createTitle": "봇 만들기",
+      "editTitle": "봇 편집",
+      "name": "이름",
+      "namePlaceholder": "예: 데일리 스탠드업 리포터",
+      "platform": "플랫폼",
+      "platforms": "플랫폼",
+      "platformsHint": "이 봇이 작동하는 모든 플랫폼을 선택하세요.",
+      "platformsRequired": "플랫폼을 하나 이상 선택하세요.",
+      "appearance": "아이콘 및 색상",
+      "changeAppearance": "변경",
+      "icon": "아이콘",
+      "color": "색상",
+      "defaultColor": "기본값",
+      "resetAppearance": "기본값으로 재설정",
+      "description": "짧은 설명",
+      "descriptionPlaceholder": "이 봇은 무엇을 하나요?",
+      "installUrl": "설치 URL",
+      "installUrlHint": "선택 사항. 원클릭 설치 링크(예: Grok Bot 템플릿 공유 링크).",
+      "instructionsHint": "에이전트의 시스템 프롬프트 또는 상시 지침입니다.",
+      "instructionsPlaceholder": "당신은 도움이 되는 어시스턴트로서…",
+      "routinesHint": "봇이 실행하는 예약 또는 이벤트 트리거 작업입니다.",
+      "routineName": "루틴 이름",
+      "cronPlaceholder": "Cron, 예: 0 8 * * *",
+      "eventPlaceholder": "이벤트, 예: 새 이슈가 열릴 때",
+      "triggerLabelPlaceholder": "읽기 쉬운 일정(선택), 예: 매일 08:00",
+      "routinePromptPlaceholder": "이 루틴이 실행될 때 봇이 무엇을 해야 하나요?",
+      "addRoutine": "루틴 추가",
+      "skillsHint": "봇이 사용하는 스킬입니다. 설치 소스가 있으면 추가하세요.",
+      "skillName": "스킬 이름",
+      "skillDescription": "하는 일",
+      "skillSourcePlaceholder": "설치 소스(선택)",
+      "addSkill": "스킬 추가",
+      "connectorsPlaceholder": "예: GitHub, Slack, Telegram",
+      "connectorsHint": "사용자가 연결해야 하는 계정 또는 서비스(쉼표로 구분).",
+      "remove": "제거",
+      "submit": "봇 만들기",
+      "save": "봇 저장",
+      "created": "봇이 생성되었습니다",
+      "updated": "봇이 업데이트되었습니다",
+      "pairingsHint": "이 봇과 잘 어울리는 봇을 연결하세요. 연결은 두 봇의 페이지에 모두 표시됩니다.",
+      "pairingsSearch": "연결할 봇 검색...",
+      "pairingsNoResults": "봇을 찾을 수 없습니다",
+      "pairingNotePlaceholder": "왜 잘 어울리나요? (선택 사항)",
+      "pairingNoteLabel": "{bot}이(가) 잘 어울리는 이유",
+      "removePairing": "{bot} 제거",
+      "pairingsMax": "최대 {max}개의 봇을 연결할 수 있습니다",
+      "pairingsInvalid": "연결된 봇 중 하나가 더 이상 존재하지 않습니다. 제거한 후 다시 시도하세요."
+    },
+    "colors": {
+      "slate": "슬레이트",
+      "red": "빨강",
+      "orange": "주황",
+      "amber": "호박색",
+      "lime": "라임",
+      "emerald": "에메랄드",
+      "teal": "청록",
+      "sky": "하늘색",
+      "blue": "파랑",
+      "indigo": "남색",
+      "violet": "보라",
+      "pink": "분홍"
+    },
+    "icons": {
+      "bot": "봇",
+      "sparkles": "반짝임",
+      "rocket": "로켓",
+      "brain": "두뇌",
+      "zap": "번개",
+      "mail": "메일",
+      "inbox": "받은편지함",
+      "message-square": "메시지",
+      "bell": "벨",
+      "calendar": "캘린더",
+      "clock": "시계",
+      "newspaper": "신문",
+      "megaphone": "메가폰",
+      "search": "검색",
+      "radar": "레이더",
+      "globe": "지구본",
+      "plane": "비행기",
+      "receipt": "영수증",
+      "wallet": "지갑",
+      "dollar-sign": "달러",
+      "chart": "차트",
+      "briefcase": "서류 가방",
+      "shopping-cart": "장바구니",
+      "code": "코드",
+      "terminal": "터미널",
+      "git-branch": "Git 브랜치",
+      "bug": "버그",
+      "shield": "방패",
+      "book-open": "책",
+      "graduation-cap": "학사모",
+      "lightbulb": "전구",
+      "wrench": "렌치",
+      "palette": "팔레트",
+      "camera": "카메라",
+      "music": "음악",
+      "heart": "하트",
+      "coffee": "커피"
+    },
+    "latestBots": "최신 봇",
+    "featuredTeams": "추천 봇 팀",
+    "viewAll": "모두 보기",
+    "betterTogether": "함께 쓰면 더 좋은",
+    "installAllTogether": "모두 함께 설치",
+    "installAllTitle": "{count, plural, other {봇 #개 모두 함께 설치}}",
+    "installAllDescription": "{bot}와(과) 함께 쓰기 좋은 봇을 한 번에 설정하세요.",
+    "installAllUnavailable": "이 봇들에는 아직 설치 옵션이 없습니다.",
+    "installAllLoadError": "설치 옵션을 불러오지 못했습니다. 대화 상자를 닫고 다시 시도하세요.",
+    "installAllPromptHint": "이 프롬프트를 {platform}에 붙여넣으세요. 세트의 모든 봇을 차례대로 설정합니다.",
+    "installAllAutogptPromptHint": "이 프롬프트를 AutoGPT의 Otto와의 채팅에 붙여넣으세요. Otto가 세트의 모든 봇을 차례대로 Expert로 설정합니다.",
+    "installAllDotsPromptHint": "이 프롬프트를 ChatGPT의 dot과의 채팅에 붙여넣으세요. dot이 세트의 모든 봇을 차례대로 설정합니다.",
+    "installAllDuetPromptHint": "이 프롬프트를 Claude Duet 스레드에 붙여넣으세요. Claude Duet이 세트의 모든 봇을 차례대로 설정합니다. 없는 스킬과 커넥터는 Claude 설정에서 추가하세요.",
+    "installAllMusePromptHint": "이 프롬프트를 Muse와의 채팅에 붙여넣으세요. Muse가 세트의 모든 봇을 차례대로 설정하고 필요한 앱 연결을 요청합니다.",
+    "installAllCommandHint": "세트의 각 봇을 스킬로 설치:",
+    "installAllTemplatesHint": "또는 각 {platform} 템플릿 열기:",
+    "installAllSkipped": "{platform}에서 사용할 수 없음: {bots}",
+    "copyCommands": "명령어 복사",
+    "openTemplate": "{bot} 템플릿 열기",
+    "teams": {
+      "link": "팀",
+      "create": "팀 만들기",
+      "description": "팀은 서로 작업을 넘겨주는 봇 그룹입니다. 각 상자는 하나의 팀이고, 각 화살표는 한 봇이 다음 봇에게 무엇을 넘기는지 보여줍니다. 화살표에 마우스를 올리면 인계 내용을, 팀을 선택하면 멤버를 볼 수 있습니다.",
+      "count": "{count, plural, other {팀 #개}}",
+      "searchPlaceholder": "팀 검색...",
+      "allTeams": "모든 팀",
+      "empty": "아직 팀이 없습니다. 첫 번째 팀을 만들어 보세요.",
+      "noResults": "검색과 일치하는 팀이 없습니다.",
+      "featured": "추천",
+      "graphLabel": "봇 팀과 인계",
+      "selectTeam": "{team} 세부 정보 보기",
+      "selectHint": "팀을 선택하면 멤버와 인계를 볼 수 있습니다.",
+      "closePanel": "닫기",
+      "by": "작성자: {author}",
+      "members": "멤버",
+      "handoffs": "인계 흐름",
+      "handoffLabel": "{from}이(가) {to}에게 인계",
+      "handsOffTo": "인계 대상",
+      "noHandoffLabel": "무엇을 인계하는지에 대한 설명이 없습니다",
+      "noHandoffs": "이 팀에는 아직 인계가 없습니다.",
+      "noVisibleMembers": "이 팀의 봇 중 볼 수 있는 봇이 없습니다.",
+      "openTeam": "팀 열기",
+      "backToTeams": "모든 팀",
+      "install": "팀 설치",
+      "installTitle": "{count, plural, other {이 팀의 봇 #개 모두 설치}}",
+      "installDescription": "{team}의 모든 봇과 인계를 한 번에 설정합니다.",
+      "installShort": "설치",
+      "memberOf": "팀",
+      "memberCount": "{count, plural, other {봇 #개}}",
+      "edit": "팀 편집",
+      "delete": "팀 삭제",
+      "deleteConfirm": "이 팀을 삭제할까요? 봇 자체는 그대로 유지됩니다.",
+      "deleted": "팀이 삭제되었습니다",
+      "form": {
+        "createTitle": "팀 만들기",
+        "editTitle": "팀 편집",
+        "intro": "봇을 고르고 각 봇이 팀에서 하는 일을 적은 다음, 누가 누구에게 무엇을 넘기는지 정하세요.",
+        "title": "제목",
+        "titlePlaceholder": "예: 리서치 & 게시",
+        "titleRequired": "팀 제목을 입력하세요.",
+        "description": "설명",
+        "descriptionPlaceholder": "이 팀은 함께 무엇을 하며, 작업은 어떻게 흘러가나요?",
+        "bots": "봇",
+        "botsHint": "봇을 {min}~{max}개 추가하세요.",
+        "botsSearch": "추가할 봇 검색...",
+        "botsMax": "팀에는 최대 {max}개의 봇을 넣을 수 있습니다",
+        "minBots": "봇을 {min}개 이상 추가하세요.",
+        "noResults": "봇을 찾을 수 없습니다",
+        "rolePlaceholder": "역할(선택), 예: 리서처",
+        "roleLabel": "{bot}의 역할",
+        "removeBot": "{bot} 제거",
+        "handoffs": "인계",
+        "handoffsHint": "각 핸드오프는 한 봇에서 다른 봇으로 작업을 넘깁니다. 한 봇이 여러 봇에게 넘기고 작업을 돌려받을 수도 있습니다.",
+        "from": "보내는 봇",
+        "to": "받는 봇",
+        "labelPlaceholder": "인계 내용, 예: 리서치 요약",
+        "labelLabel": "{from}이(가) {to}에게 넘기는 내용",
+        "addHandoff": "인계 추가",
+        "removeHandoff": "인계 제거",
+        "needTwoBots": "인계를 정하려면 봇을 두 개 이상 추가하세요.",
+        "handoffInvalid": "각 인계는 팀의 서로 다른 두 봇을 한 번만 연결해야 합니다.",
+        "submit": "팀 만들기",
+        "save": "팀 저장",
+        "cancel": "취소",
+        "created": "팀이 생성되었습니다",
+        "updated": "팀이 업데이트되었습니다",
+        "invalidBots": "일부 봇은 더 이상 추가할 수 없습니다. 제거한 후 다시 시도하세요.",
+        "rateLimit": "팀 변경이 너무 많습니다. 1분 후 다시 시도하세요.",
+        "descriptionHint": "Markdown을 지원합니다: **굵게**, 목록, 링크.",
+        "memberDescriptionPlaceholder": "이 봇이 팀에서 하는 일 (선택)",
+        "memberDescriptionLabel": "{bot}이(가) 팀에서 하는 일",
+        "handoffDuplicate": "이 핸드오프는 이미 목록에 있습니다.",
+        "handoffSelf": "서로 다른 봇 두 개를 고르세요.",
+        "connectEveryone": "봇을 모두와 연결",
+        "connectEveryoneHint": "선택한 봇에서 다른 모든 봇으로, 그리고 그 반대로 핸드오프를 추가합니다. 비서실장 같은 구성입니다.",
+        "invalidCategory": "해당 카테고리가 더 이상 존재하지 않습니다",
+        "invalidTags": "일부 태그가 더 이상 존재하지 않습니다",
+        "computerHint": "아이콘은 클라우드 컴퓨터, 내 컴퓨터 또는 둘 다 필요한 봇을 표시합니다."
+      },
+      "openBot": "{bot} 세부 정보 보기",
+      "botHint": "봇을 선택하면 하는 일을 보고 설치할 수 있습니다.",
+      "inTeam": "{team}에서",
+      "installBot": "설치",
+      "viewBot": "봇 페이지 열기",
+      "botLoadError": "이 봇을 불러올 수 없습니다.",
+      "backToTeam": "팀으로 돌아가기",
+      "pagination": "팀 페이지",
+      "previousPage": "이전 페이지",
+      "nextPage": "다음 페이지",
+      "unlisted": "목록 미표시",
+      "unlistedNotice": "이 팀은 목록에 표시되지 않습니다. 목록, 검색, 프로필에서 숨겨지며 작성자와 관리자만 열 수 있습니다.",
+      "unlist": "목록에서 숨기기",
+      "relist": "다시 표시",
+      "unlistedToast": "팀을 목록에서 숨겼습니다",
+      "relistedToast": "팀을 다시 표시했습니다"
+    },
+    "computer": {
+      "cloud": "클라우드 컴퓨터 필요",
+      "local": "내 컴퓨터 필요",
+      "label": "컴퓨터",
+      "hint": "봇이 실행될 컴퓨터가 필요한가요? 하나, 둘 다 또는 아무것도 선택하지 않을 수 있습니다. 각각 봇에 작은 아이콘으로 표시됩니다.",
+      "cloudHint": "자체 원격 컴퓨터, 데스크톱 또는 브라우저가 필요합니다.",
+      "localHint": "내 기기, 파일 또는 앱에 대한 접근이 필요합니다."
+    }
+  },
   "collection": {
     "title": "내 컬렉션",
     "description": "나중을 위해 저장한 프롬프트",
@@ -909,6 +1523,8 @@
     "removed": "컬렉션에서 제거됨"
   },
   "discovery": {
+    "trending": "지금 트렌딩",
+    "seeAll": "모두 보기",
     "featuredPrompts": "추천 프롬프트",
     "todaysMostUpvoted": "오늘의 인기",
     "latestPrompts": "최신 프롬프트",
@@ -917,8 +1533,8 @@
   },
   "homepage": {
     "heroTitle": "자유로운 소셜 플랫폼",
-    "heroSubtitle": "AI 프롬프트를 위한",
-    "heroDescription": "프롬프트는 모든 생성형 AI의 기반입니다. 커뮤니티에서 공유, 발견 및 수집하세요. 무료 오픈 소스 — 완전한 프라이버시로 자체 호스팅하세요.",
+    "heroSubtitle": "AI 에이전트를 위한",
+    "heroDescription": "프롬프트, 스킬, 워크플로우, 봇까지. 에이전트에 필요한 모든 것을 한곳에서. 커뮤니티에서 공유하고, 발견하고, 설치하세요. 무료 오픈 소스이며, 완전한 프라이버시로 자체 호스팅할 수 있습니다.",
     "heroFeature1": "무료 & 오픈 소스",
     "heroFeature2": "프라이버시를 위한 자체 호스팅",
     "heroFeature3": "팀 & 조직용",
@@ -1111,7 +1727,23 @@
     "categoryPlaceholder": "카테고리 슬러그 추가...",
     "tags": "태그",
     "tagPlaceholder": "태그 슬러그 추가...",
-    "generateApiKey": "MCP를 통해 프롬프트를 저장하려면 API 키를 생성하세요"
+    "generateApiKey": "MCP를 통해 프롬프트를 저장하려면 API 키를 생성하세요",
+    "clientNotes": {
+      "claudeDesktopRemote": "Claude Desktop에서 설정 → 커넥터 → 사용자 지정 커넥터 추가를 열고 이 URL을 붙여넣으세요.",
+      "claudeDesktopLocal": "claude_desktop_config.json(설정 → 개발자 → 구성 편집)에 추가한 뒤 Claude Desktop을 다시 시작하세요.",
+      "codex": "~/.codex/config.toml에 추가하세요. Codex CLI와 IDE 확장 프로그램이 함께 사용합니다.",
+      "grokBotRemote": "이 URL을 Grok Bot 채팅에 붙여넣고 MCP 서버를 연결해 달라고 요청하세요.",
+      "grokBotLocal": "채팅에서 Grok Bot에게 이 명령을 실행하는 명령형 MCP 서버를 추가해 달라고 요청하세요. Bot의 클라우드 컴퓨터에서 실행됩니다.",
+      "openclaw": "openclaw.json에 추가한 뒤 openclaw mcp doctor prompts-chat --probe로 확인하세요.",
+      "devinRemote": "Devin CLI용(~/.config/devin/mcp_config.json). Devin 웹 앱에서는 Customize → MCPs → Add custom MCP에서 HTTP를 선택하고 서버 URL을 붙여넣으세요.",
+      "devinLocal": "Devin CLI용(~/.config/devin/mcp_config.json). Devin 웹 앱에서는 STDIO 전송과 이 명령으로 사용자 지정 MCP를 추가하세요.",
+      "urlOnlyApiKey": "이 클라이언트는 URL만 받으므로 API 키가 포함되지 않습니다. 검색 및 읽기 도구는 키 없이 작동합니다."
+    },
+    "resourceHint": {
+      "skills": "스킬도 같은 서버를 사용합니다: search_skills로 Agent Skills를 찾고 get_skill로 모든 파일을 가져옵니다.",
+      "bots": "봇도 같은 서버를 사용합니다: search_bots로 봇을 찾고 get_bot으로 지침과 설치 옵션을 가져옵니다.",
+      "teams": "팀도 같은 서버를 사용합니다: list_teams로 봇 팀을 찾고 get_team으로 구성원과 인계 관계를 가져옵니다."
+    }
   },
   "footer": {
     "howTo": "사용법",
@@ -1251,7 +1883,7 @@
     "interactiveBanner": {
       "badge": "인터랙티브 버전 제공",
       "title": "더 상세하고 인터랙티브한 경험을 원하시나요?",
-      "description": "28개 챕터, 실습 연습, 실제 예제가 포함된 종합 인터랙티브 가이드로 AI 프롬프트를 마스터하세요.",
+      "description": "31개 챕터, 실습 연습, 실제 예제가 포함된 종합 인터랙티브 가이드로 AI 프롬프트를 마스터하세요.",
       "cta": "인터랙티브 북 읽기"
     },
     "generalTips": {
@@ -1720,8 +2352,8 @@
     "title": "인터랙티브 프롬프팅 북",
     "donate": "프로젝트 후원하기",
     "subtitle": "명확하고 효과적인 프롬프트를 만들기 위한 인터랙티브 가이드",
-    "metaTitle": "인터랙티브 프롬프팅 북 | AI 프롬프트 엔지니어링 무료 온라인 가이드",
-    "metaDescription": "이 무료 인터랙티브 가이드로 AI 프롬프트 엔지니어링을 마스터하세요. ChatGPT 프롬프트, 사고의 사슬 추론, Few-Shot 학습 및 고급 기술을 배우세요. 실제 예제가 포함된 28개 이상의 챕터.",
+    "metaTitle": "프롬프트 엔지니어링 가이드: 인터랙티브 프롬프팅 북",
+    "metaDescription": "이 무료 인터랙티브 가이드로 AI 프롬프트 엔지니어링을 마스터하세요. ChatGPT 프롬프트, 사고의 사슬 추론, Few-Shot 학습 및 고급 기술을 배우세요. 실제 예제가 포함된 31개 이상의 챕터.",
     "interactiveGuideBy": "인터랙티브 가이드 by",
     "authorIntro": "안녕하세요, 저는 <author>Fatih Kadir Akın</author>입니다. GitHub의 인기 <repoLink>Awesome ChatGPT Prompts</repoLink> 저장소와 <siteName>prompts.chat</siteName>의 큐레이터입니다.",
     "bookDescription": "이 포괄적인 인터랙티브 가이드에서 매력적이고 효과적인 대화를 생성하는 설득력 있는 AI 프롬프트를 만들기 위한 전문 전략을 발견할 수 있습니다. AI 모델의 작동 방식 이해부터 프롬프트 체이닝 및 에이전트 시스템과 같은 고급 기술 습득까지, 이 책은 AI 상호작용을 다음 단계로 끌어올리는 데 필요한 도구를 제공합니다.",
@@ -1743,7 +2375,7 @@
       "part4": "파트 4: 모범 사례",
       "part5": "파트 5: 사용 사례",
       "part6": "파트 6: 결론",
-      "chapters": "28개 인터랙티브 챕터"
+      "chapters": "31개 인터랙티브 챕터"
     },
     "startReading": "읽기 시작",
     "skipToChapter1": "1장으로 이동",
@@ -1801,6 +2433,7 @@
       "13-multimodal-prompting": "멀티모달 프롬프팅",
       "14-context-engineering": "컨텍스트 엔지니어링",
       "14a-loop-engineering": "루프 엔지니어링",
+      "24a-from-prompt-to-team": "프롬프트에서 팀까지",
       "25-agents-and-skills": "에이전트와 스킬",
       "15-common-pitfalls": "흔한 실수",
       "16-ethics-responsible-use": "윤리와 책임있는 사용",
@@ -1813,7 +2446,9 @@
       "23-research-analysis": "연구와 분석",
       "24-future-of-prompting": "프롬프팅의 미래",
       "27-tools-mcp-connectors": "도구, MCP, 커넥터",
-      "26-the-harnesses": "하네스"
+      "26-the-harnesses": "하네스",
+      "28-persistent-bots": "상시 가동 봇: 계속 일하는 에이전트",
+      "28a-software-development-with-ai": "AI와 함께하는 소프트웨어 개발"
     },
     "chapterDescriptions": {
       "00a-preface": "저자의 개인적인 메모",
@@ -1834,6 +2469,7 @@
       "13-multimodal-prompting": "이미지, 오디오, 비디오 작업",
       "14-context-engineering": "RAG, 임베딩, 함수 호출 및 MCP",
       "14a-loop-engineering": "행동하고 검증하고 적응하며 언제 멈출지 아는 피드백 루프 설계",
+      "24a-from-prompt-to-team": "프롬프트, 스킬, 에이전트, 봇, 팀을 쉬운 말로 풀어 보고 서로 어떻게 다른지 알아보기",
       "25-agents-and-skills": "재사용 가능한 스킬 패키지로 AI 에이전트 구축",
       "15-common-pitfalls": "피해야 할 실수",
       "16-ethics-responsible-use": "AI의 윤리적 고려사항",
@@ -1846,7 +2482,9 @@
       "23-research-analysis": "데이터 분석 및 연구 작업",
       "24-future-of-prompting": "떠오르는 트렌드와 미래 전망",
       "27-tools-mcp-connectors": "도구, MCP, 커넥터가 AI의 데이터 접근과 작업 실행을 가능하게 하는 방식",
-      "26-the-harnesses": "하네스가 모델, 프롬프트, 스킬, 도구를 연결하는 방식"
+      "26-the-harnesses": "하네스가 모델, 프롬프트, 스킬, 도구를 연결하는 방식",
+      "28-persistent-bots": "지속형 봇이 메모리, 루틴, 승인을 사용해 계속 일하는 방법",
+      "28a-software-development-with-ai": "탭 자동 완성에서 자율 에이전트까지: 바이브 코딩, 에이전틱 엔지니어링, 추론 강도, 리뷰"
     },
     "interactive": {
       "tryIt": "직접 해보기",
@@ -2241,6 +2879,185 @@
       "nodeJs": "Node.js 24.x",
       "postgresql": "PostgreSQL database",
       "npm": "npm"
+    }
+  },
+  "seo": {
+    "page": "{page}페이지",
+    "home": {
+      "title": "prompts.chat - ChatGPT, Claude, Gemini용 무료 AI 프롬프트",
+      "description": "무료 오픈 소스 AI 프롬프트 라이브러리(구 Awesome ChatGPT Prompts). ChatGPT, Claude, Gemini 등에서 바로 쓸 수 있는 수천 개의 프롬프트를 찾아 복사하고 공유하세요."
+    },
+    "prompts": {
+      "title": "프롬프트 라이브러리: 무료 ChatGPT·AI 프롬프트 모음",
+      "description": "prompts.chat 커뮤니티의 최신 무료 프롬프트를 둘러보세요. 카테고리, 태그, 유형별로 필터링하고 ChatGPT, Claude, Gemini 등에 바로 복사해 붙여넣을 수 있습니다.",
+      "searchTitle": "‘{query}’ 검색 결과"
+    },
+    "discover": {
+      "title": "최고의 AI 프롬프트 찾기: 추천·인기 프롬프트",
+      "description": "prompts.chat 커뮤니티가 엄선한 추천·인기·최다 득표 AI 프롬프트를 만나보세요. ChatGPT, Claude, Gemini, 이미지·영상 프롬프트가 매일 새로 업데이트됩니다.",
+      "heading": "AI 프롬프트 둘러보기"
+    },
+    "categories": {
+      "title": "AI 프롬프트 카테고리: 코딩, 글쓰기, 이미지 등",
+      "description": "코딩, 글쓰기, 마케팅, 비즈니스, 교육, 이미지·영상 생성 등 카테고리별로 무료 AI 프롬프트를 살펴보세요. 어떤 작업이든 딱 맞는 프롬프트를 찾을 수 있습니다.",
+      "heading": "프롬프트 카테고리"
+    },
+    "category": {
+      "title": "ChatGPT, Claude, Gemini용 {name} 프롬프트",
+      "description": "{description} ChatGPT, Claude, Gemini 등 AI 도구에서 쓸 수 있는 무료 {name} 프롬프트 {count}개를 둘러보세요.",
+      "fallbackDescription": "ChatGPT, Claude, Gemini 등 AI 도구에서 쓸 수 있는 무료 {name} 프롬프트 {count}개를 둘러보세요. prompts.chat 커뮤니티의 프롬프트를 복사하고 수정해 공유해 보세요.",
+      "heading": "{name} 프롬프트"
+    },
+    "tags": {
+      "title": "태그별 AI 프롬프트 둘러보기",
+      "description": "Python, SQL부터 Midjourney, 마케팅, 커리어까지 태그별로 무료 AI 프롬프트를 찾아보세요. 어떤 주제든 ChatGPT, Claude, Gemini, 이미지 프롬프트를 찾을 수 있습니다."
+    },
+    "tag": {
+      "title": "{name} 프롬프트",
+      "description": "{name} 태그가 달린 무료 AI 프롬프트 {count}개를 둘러보세요. ChatGPT, Claude, Gemini 등 AI 도구에서 사용하거나 나만의 프롬프트를 prompts.chat에 공유해 보세요.",
+      "heading": "{name} 프롬프트"
+    },
+    "skills": {
+      "title": "에이전트 스킬 라이브러리: Claude Code용 SKILL.md",
+      "description": "Claude Code, Codex, Cursor 등 AI 에이전트를 위한 무료 오픈 소스 에이전트 스킬(SKILL.md 파일)을 둘러보세요. prompts.chat 커뮤니티가 함께 공유하고 개선합니다.",
+      "heading": "에이전트 스킬"
+    },
+    "workflows": {
+      "title": "AI 프롬프트 워크플로우와 프롬프트 체인",
+      "description": "각 단계의 결과가 다음 단계로 이어지는 다단계 AI 프롬프트 워크플로우와 프롬프트 체인을 살펴보세요. ChatGPT, Claude, 이미지·영상 생성에 검증된 흐름을 재사용할 수 있습니다.",
+      "heading": "프롬프트 워크플로우"
+    },
+    "classifiers": {
+      "title": "AI 의사결정 모델을 위한 판단 분류기와 판단 체인",
+      "description": "TypeSafe의 Jev와 오픈 웨이트 Kev 같은 모델을 위한 재사용 가능한 판단 분류기 카탈로그입니다. 고객 지원 라우팅, 환불, 콘텐츠 검토, 에이전트 도구 라우팅, 근거 확인, 프롬프트 인젝션 신호와 이를 결합한 체인을 다룹니다.",
+      "heading": "분류기",
+      "notFound": "분류기를 찾을 수 없습니다",
+      "detailTitle": "{name} 분류기",
+      "chainTitle": "{name} 판단 체인"
+    },
+    "bots": {
+      "title": "OpenClaw, Hermes, Grok용 바로 쓰는 AI 에이전트 봇",
+      "description": "지침, 예약 루틴, 스킬을 갖춘 바로 쓸 수 있는 AI 에이전트 봇을 둘러보고 클릭 한 번으로 OpenClaw, AutoGPT, OpenAI Dots, Claude Duet, Meta Muse, Hermes Agent 또는 Grok Bot에 설치하세요.",
+      "heading": "봇"
+    },
+    "taste": {
+      "title": "AI 코딩 에이전트를 위한 코딩 취향 프로필(taste.md)",
+      "description": "Claude Code, Cursor, Codex 같은 AI 코딩 에이전트에게 선호하는 컨벤션, 프레임워크, 코딩 스타일을 알려주는 taste.md 프로필을 둘러보세요.",
+      "heading": "코딩 취향 프로필"
+    },
+    "promptmasters": {
+      "title": "프롬프트마스터: 최고의 AI 프롬프트 제작자",
+      "description": "AI 프롬프트가 받은 추천 수로 순위를 매긴 prompts.chat 최고의 프롬프트 엔지니어를 만나보세요. 전체, 월간, 주간 리더보드를 확인할 수 있습니다."
+    },
+    "developers": {
+      "title": "개발자 도구: 프롬프트 개선기, 토크나이저, 임베드",
+      "description": "prompts.chat의 무료 개발자 도구로 AI로 프롬프트를 개선하고, 토큰 수를 세고, 임베드용 프롬프트 위젯을 디자인하고, IDE 스타일 편집기에서 프롬프트를 만들어 보세요."
+    },
+    "howToWrite": {
+      "title": "효과적인 AI 프롬프트 작성법: 팁과 예시",
+      "description": "역할 프롬프트, 변수, 구조화된 출력 등에 대한 실용적인 팁, 예시, 모범 사례로 효과적인 AI 프롬프트 작성법을 배워보세요."
+    },
+    "kids": {
+      "title": "어린이를 위한 프롬프트: AI와 대화하는 법 배우기",
+      "description": "아이들이 게임처럼 즐기며 AI와 대화하는 법을 배우는 무료 학습 공간입니다. 로봇 Promi와 함께 프롬프트 랜드를 모험하며 멋진 프롬프트 쓰는 법을 배워요."
+    },
+    "support": {
+      "title": "지원 및 자주 묻는 질문"
+    },
+    "apiDocs": {
+      "title": "프롬프트 API 및 MCP 서버 문서",
+      "description": "무료 prompts.chat API와 MCP 서버로 AI 프롬프트를 프로그래밍 방식으로 검색하고 가져오세요. 엔드포인트, 파라미터, 바로 복사해 쓰는 예제를 제공합니다."
+    },
+    "selfHosting": {
+      "title": "셀프 호스팅 가이드",
+      "description": "브랜딩, 테마, 인증을 원하는 대로 설정해 나만의 비공개 prompts.chat 인스턴스를 배포하세요. 무료 오픈 소스이며 팀에서 바로 쓸 수 있습니다."
+    },
+    "privacy": {
+      "title": "개인정보 처리방침",
+      "description": "prompts.chat이 사용자의 데이터를 수집, 이용, 보호하는 방법을 안내합니다."
+    },
+    "terms": {
+      "title": "서비스 이용약관",
+      "description": "prompts.chat 이용 시 적용되는 약관입니다."
+    },
+    "profile": {
+      "title": "{name} (@{username}) - AI 프롬프트",
+      "description": "{name} (@{username}) 님이 무료 오픈 소스 프롬프트 라이브러리 prompts.chat에 공유한 AI 프롬프트 {count}개를 둘러보세요.",
+      "descriptionWithBots": "{name} (@{username}) 님이 무료 오픈 소스 프롬프트 라이브러리 prompts.chat에 공유한 AI 프롬프트 {count}개와 AI 봇 {botCount}개를 둘러보세요.",
+      "descriptionBotsOnly": "{name} (@{username}) 님이 무료 오픈 소스 프롬프트 라이브러리 prompts.chat에 공유한 AI 봇 {botCount}개를 둘러보세요."
+    },
+    "bookChapter": {
+      "title": "{chapter} - 프롬프트 엔지니어링 가이드"
+    },
+    "promptTypes": {
+      "TEXT": "ChatGPT 프롬프트",
+      "STRUCTURED": "구조화된 AI 프롬프트",
+      "IMAGE": "AI 이미지 프롬프트",
+      "VIDEO": "AI 영상 프롬프트",
+      "AUDIO": "AI 오디오 프롬프트",
+      "SKILL": "에이전트 스킬",
+      "TASTE": "코딩 취향 프로필",
+      "model": "{model} 프롬프트"
+    },
+    "botTeams": {
+      "title": "AI 봇 팀: 작업을 서로 넘겨주는 에이전트",
+      "description": "서로 작업을 넘겨주는 AI 에이전트 봇 팀을 둘러보고, 각 인계를 확인하고, 팀 전체를 OpenClaw, Hermes Agent, Grok Bot 등에 한 번에 설치하세요.",
+      "heading": "봇 팀"
+    }
+  },
+  "apiDocs": {
+    "computerRequirementFilter": "<code>CLOUD</code> 컴퓨터 또는 사용자의 <code>LOCAL</code> 컴퓨터가 필요한 봇만(둘 다 필요한 봇은 어느 쪽에도 일치), 또는 컴퓨터가 필요 없는 봇은 <code>NONE</code>",
+    "computerRequirementsInput": "<code>CLOUD</code>(봇이 자체 원격 컴퓨터, 데스크톱 또는 브라우저가 필요함)와 <code>LOCAL</code>(사용자의 기기, 파일 또는 앱이 필요함) 중 하나 또는 둘 다를 담은 목록. 빈 목록은 컴퓨터가 필요 없다는 뜻입니다. 저장된 목록을 대체합니다"
+  },
+  "actionButtons": {
+    "deployWithSpacefast": "Spacefast로 배포"
+  },
+  "widgets": {
+    "sponsored": "스폰서",
+    "spacefast": {
+      "title": "<hl>라이브 링크</hl>로 답하는 봇",
+      "description": "Spacefast MCP 커넥터를 추가하면 봇이 사이트, 보고서, 대시보드를 게시합니다. 기본적으로 비공개이며, 다시 게시해도 링크는 그대로입니다.",
+      "published": "Spacefast로 게시됨",
+      "live": "라이브",
+      "connector": "MCP 커넥터 추가",
+      "features": {
+        "privateByDefault": "기본 비공개",
+        "sameLink": "업데이트해도 같은 링크",
+        "versionHistory": "버전 기록"
+      }
+    },
+    "soundboost": {
+      "label": "AI 뮤직비디오 생성기",
+      "description": "노래를 업로드하면 그 곡을 위한 뮤직비디오가 만들어집니다.",
+      "cta": "무료 스토리보드 체험",
+      "features": {
+        "beat": "비트에 맞춘 컷",
+        "lipSync": "립싱크",
+        "fullLength": "풀 길이"
+      }
+    },
+    "ironbee": {
+      "cta": "IronBee 사용해 보기",
+      "verification": {
+        "label": "prompts.chat 풀 리퀘스트에서 테스트됨",
+        "description": "IronBee는 모든 풀 리퀘스트를 실제 브라우저에서 테스트하고 코드를 리뷰해, 병합 전에 버그를 잡아냅니다.",
+        "videoLabel": "IronBee가 prompts.chat 풀 리퀘스트에서 버그를 찾아내는 모습",
+        "features": {
+          "realBrowser": "실제 브라우저",
+          "codeReview": "코드 리뷰",
+          "everyPullRequest": "모든 풀 리퀘스트"
+        }
+      },
+      "codeReview": {
+        "label": "prompts.chat 풀 리퀘스트를 리뷰함",
+        "description": "IronBee는 모든 풀 리퀘스트를 한 줄씩 리뷰하고, 버그가 언제 드러나는지 알려 주며 수정안을 제안합니다.",
+        "videoLabel": "IronBee가 GitHub에서 prompts.chat 풀 리퀘스트를 리뷰하는 모습",
+        "features": {
+          "lineByLine": "한 줄씩",
+          "whenItBreaks": "언제 깨지는지",
+          "suggestedFix": "수정 제안"
+        }
+      }
     }
   }
 }

@@ -45,6 +45,7 @@ export interface FeaturesConfig {
   aiGeneration?: boolean;
   mcp?: boolean;
   comments?: boolean;
+  promptEnhancer?: boolean;
 }
 
 export interface Sponsor {
@@ -67,6 +68,22 @@ export interface HomepageConfig {
   };
 }
 
+export interface AnnouncementConfig {
+  // Unique id used for the localStorage dismissal key. Change it to re-show
+  // the banner to users who dismissed a previous announcement.
+  id: string;
+  // Main message; rendered on small+ screens.
+  message: string;
+  // Shorter message rendered on mobile (falls back to `message`).
+  messageShort?: string;
+  // Optional link; if provided the whole banner becomes a link.
+  href?: string;
+  // Open `href` in a new tab.
+  external?: boolean;
+  // Optional call-to-action label rendered after the message (e.g. "Learn more →").
+  cta?: string;
+}
+
 export interface PromptsConfig {
   branding: BrandingConfig;
   theme: ThemeConfig;
@@ -74,6 +91,8 @@ export interface PromptsConfig {
   i18n: I18nConfig;
   features: FeaturesConfig;
   homepage?: HomepageConfig;
+  // Site-wide announcement bar above the header. Omit to hide it.
+  announcement?: AnnouncementConfig | null;
 }
 
 export function defineConfig(config: PromptsConfig): PromptsConfig {
@@ -155,6 +174,7 @@ function applyEnvOverrides(config: PromptsConfig): PromptsConfig {
       aiGeneration: envBool('PCHAT_FEATURE_AI_GENERATION', config.features.aiGeneration ?? false),
       mcp: envBool('PCHAT_FEATURE_MCP', config.features.mcp ?? false),
       comments: envBool('PCHAT_FEATURE_COMMENTS', config.features.comments ?? true),
+      promptEnhancer: envBool('PCHAT_FEATURE_PROMPT_ENHANCER', config.features.promptEnhancer ?? true),
     },
     homepage: env.PCHAT_NAME ? {
       // If custom branding via env, use clone branding mode
@@ -162,6 +182,7 @@ function applyEnvOverrides(config: PromptsConfig): PromptsConfig {
       achievements: { enabled: false },
       sponsors: { enabled: false, items: [] },
     } : config.homepage,
+    announcement: config.announcement,
   };
 }
 
@@ -208,6 +229,7 @@ export async function getConfig(): Promise<PromptsConfig> {
         aiSearch: false,
         aiGeneration: false,
         comments: true,
+        promptEnhancer: false,
       },
     };
   }

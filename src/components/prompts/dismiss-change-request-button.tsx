@@ -22,9 +22,13 @@ import { analyticsPrompt } from "@/lib/analytics";
 interface DismissChangeRequestButtonProps {
   changeRequestId: string;
   promptId: string;
+  /** Where to go after dismissing; defaults to the prompt page */
+  redirectTo?: string;
+  /** API endpoint of the request; defaults to the prompt change request endpoint */
+  apiPath?: string;
 }
 
-export function DismissChangeRequestButton({ changeRequestId, promptId }: DismissChangeRequestButtonProps) {
+export function DismissChangeRequestButton({ changeRequestId, promptId, redirectTo, apiPath }: DismissChangeRequestButtonProps) {
   const router = useRouter();
   const t = useTranslations("changeRequests");
   const tCommon = useTranslations("common");
@@ -35,7 +39,7 @@ export function DismissChangeRequestButton({ changeRequestId, promptId }: Dismis
     setIsLoading(true);
 
     try {
-      const response = await fetch(`/api/prompts/${promptId}/changes/${changeRequestId}`, {
+      const response = await fetch(apiPath ?? `/api/prompts/${promptId}/changes/${changeRequestId}`, {
         method: "DELETE",
       });
 
@@ -44,9 +48,9 @@ export function DismissChangeRequestButton({ changeRequestId, promptId }: Dismis
         throw new Error(error.message || "Failed to dismiss change request");
       }
 
-      analyticsPrompt.changeRequest(promptId, "dismiss");
+      if (!apiPath) analyticsPrompt.changeRequest(promptId, "dismiss");
       toast.success(t("dismissed"));
-      router.push(`/prompts/${promptId}`);
+      router.push(redirectTo ?? `/prompts/${promptId}`);
       router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : tCommon("error"));

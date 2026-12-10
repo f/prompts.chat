@@ -22,7 +22,10 @@
   <a href="https://prompts.chat"><img src="https://img.shields.io/badge/Website-prompts.chat-blue?style=flat-square" alt="Website"></a>
   <a href="https://github.com/sindresorhus/awesome"><img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome"></a>
   <a href="https://huggingface.co/datasets/fka/prompts.chat"><img src="https://img.shields.io/badge/🤗-Hugging_Face-yellow?style=flat-square" alt="Hugging Face"></a>
-  <a href="https://deepwiki.com/f/prompts.chat"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
+  <a href="https://console.ironbee.ai/share/code-wiki/e86a0383-d1e9-420d-8e8c-9a381618296e"><img src="https://img.shields.io/badge/Code_Wiki-IronBee-black?style=flat-square" alt="IronBee Code Wiki"></a>
+</p>
+<p align="center">
+  <a href="https://ironbee.ai/?utm_source=github&utm_medium=badge&utm_campaign=opensource&utm_content=f/prompts.chat"><img src="https://console.ironbee.ai/badges/sponsored-by-ironbee.svg" alt="Sponsored by IronBee"></a>
 </p>
 
 <p align="center">
@@ -69,9 +72,22 @@ A curated collection of **prompts** for AI chat models. Originally created for C
 
 ---
 
+## 🤖 Bots & Bot Teams
+
+prompts.chat also hosts **always-on AI agents** and the teams they work in.
+
+- **[Bots](https://prompts.chat/bots)** — Share and discover bots (OpenClaw, Hermes Agent, Grok Bot, and more). Each bot page has install instructions per platform, the computer it needs (**cloud**, **the user's computer**, or **both**), "Better together with" pairings, upvotes, comments, and change requests.
+- **[Bot Teams](https://prompts.chat/bots/teams)** — Groups of bots that hand work off to each other, shown as an interactive graph. Upvote a team or install every bot in it at once. Featured teams appear on the homepage, and **Teams** is in the top navigation.
+- **Profiles** — User profiles have Bots and Teams tabs with counts.
+- **Moderation** — Bots and teams can be unlisted to hide them from public listings.
+
+Teams are also available as JSON: `GET /api/teams?sort=newest` (also `oldest` or `upvotes`, paginated with `page` and `perPage`).
+
+---
+
 ## 📖 The Interactive Book of Prompting
 
-Learn prompt engineering with our **free, interactive guide** — 28+ chapters covering everything from basics to advanced techniques like chain-of-thought reasoning, few-shot learning, and AI agents.
+Learn prompt engineering with our **free, interactive guide** — 31+ chapters covering everything from basics to advanced techniques like chain-of-thought reasoning, few-shot learning, and AI agents. Newer chapters cover going **from prompt to team** (prompt, skill, agent, bot, team), always-on bots, agent teams, computer use, who may give a bot work, and **software development with AI** (vibe coding vs. agentic engineering, effort settings, autonomous coding agents) — available in 17 languages.
 
 **[Start Reading →](https://fka.gumroad.com/l/art-of-chatgpt-prompting)** (Source: https://github.com/f/prompts.chat/tree/main/src/content/book)
 
@@ -173,6 +189,8 @@ Use prompts.chat as an MCP server in your AI tools.
 }
 ```
 
+Tools cover prompts and skills, plus bots (`search_bots`, `get_bot`, `save_bot`, `list_my_bots`, `get_my_bot`) and bot teams (`list_teams`, `get_team`, `save_team`).
+
 📖 [MCP Documentation](https://prompts.chat/docs/api)
 
 ---
@@ -206,6 +224,14 @@ Use prompts.chat as an MCP server in your AI tools.
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition.svg">
       <img height="35" alt="Cognition" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition.svg">
+    </picture>
+  </a>&nbsp;&nbsp;
+  <!-- IronBee (py-1) -->
+  <a href="https://ironbee.ai/?utm_source=prompts.chat">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
+      <img height="35" alt="IronBee" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
     </picture>
   </a>&nbsp;&nbsp;
   <!-- CodeRabbit (py-1) -->

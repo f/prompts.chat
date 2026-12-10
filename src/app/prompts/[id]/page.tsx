@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { formatDistanceToNow } from "@/lib/date";
-import { Clock, Edit, History, GitPullRequest, Check, X, Users, ImageIcon, Video, FileText, Shield, Trash2, Cpu, Terminal, Wrench } from "lucide-react";
+import { Edit, History, GitPullRequest, Users, ImageIcon, Video, FileText, Shield, Trash2, Cpu, Terminal, Wrench } from "lucide-react";
 import { AnimatedDate } from "@/components/ui/animated-date";
 import { ShareDropdown } from "@/components/prompts/share-dropdown";
 import { auth } from "@/lib/auth";
@@ -23,20 +23,34 @@ import { VersionCompareModal } from "@/components/prompts/version-compare-modal"
 import { VersionCompareButton } from "@/components/prompts/version-compare-button";
 import { FeaturePromptButton } from "@/components/prompts/feature-prompt-button";
 import { UnlistPromptButton } from "@/components/prompts/unlist-prompt-button";
+import { TrendingBadge } from "@/components/prompts/trending-badge";
+import { TrendingPromptButton } from "@/components/prompts/trending-prompt-button";
+import { isTrending } from "@/lib/trending";
 import { UserExamplesSection } from "@/components/prompts/user-examples-section";
 import { DelistBanner } from "@/components/prompts/delist-banner";
 import { RestorePromptButton } from "@/components/prompts/restore-prompt-button";
 import { CommentSection } from "@/components/comments";
 import { PromptFlowSection } from "@/components/prompts/prompt-flow-section";
 import { RelatedPrompts } from "@/components/prompts/related-prompts";
+import { RelatedBots } from "@/components/bots/related-bots";
+import { getRelatedSkillsAndBots } from "@/lib/related-content";
+import { ChangeRequestList } from "@/components/prompts/change-request-list";
 import { AddToCollectionButton } from "@/components/prompts/add-to-collection-button";
 import { getConfig } from "@/lib/config";
-import { StructuredData } from "@/components/seo/structured-data";
+import { JsonLd, breadcrumbSchema, promptHowToSchema, promptSchema } from "@/components/seo/structured-data";
 import { AI_MODELS } from "@/lib/works-best-with";
+import { getPromptUrl } from "@/lib/urls";
+import { buildPageMetadata, NOINDEX_ROBOTS, toMetaDescription } from "@/lib/seo";
 
 interface PromptPageProps {
   params: Promise<{ id: string }>;
 }
+
+// Flagged comments are shadow-banned: only admins and their authors see them
+const PUBLIC_COMMENT_WHERE = { deletedAt: null, flagged: false };
+
+// Most comments included in structured data; the full thread is on the page
+const MAX_SCHEMA_COMMENTS = 50;
 
 /**
  * Extracts the prompt ID from a URL parameter that may contain a slug
@@ -57,29 +71,72 @@ function extractPromptId(idParam: string): string {
 }
 
 
+// Titles that already say what they are don't get a suffix, e.g. "Information Gathering Prompt"
+const TITLE_KEYWORDS: Record<string, RegExp> = {
+  SKILL: /\bskills?\b/i,
+  TASTE: /\btaste\b/i,
+};
+const PROMPT_KEYWORD = /\bprompts?\b/i;
+
+/**
+ * Builds a search-friendly title, e.g. "Movie Critic - ChatGPT Prompt" or "Neon Portrait - Nano Banana Prompt"
+ */
+async function getPromptMetaTitle(title: string, type: string, bestWithModels: string[]): Promise<string> {
+  if ((TITLE_KEYWORDS[type] ?? PROMPT_KEYWORD).test(title)) {
+    return title;
+  }
+
+  const t = await getTranslations("seo.promptTypes");
+  const model = AI_MODELS[bestWithModels[0] as keyof typeof AI_MODELS];
+  if (model && type !== "SKILL" && type !== "TASTE") {
+    return `${title} - ${t("model", { model: model.name })}`;
+  }
+
+  const label = ["STRUCTURED", "IMAGE", "VIDEO", "AUDIO", "SKILL", "TASTE"].includes(type) ? type : "TEXT";
+  return `${title} - ${t(label)}`;
+}
+
 export async function generateMetadata({ params }: PromptPageProps): Promise<Metadata> {
   const { id: idParam } = await params;
   const id = extractPromptId(idParam);
   const prompt = await db.prompt.findUnique({
     where: { id },
-    select: { title: true, description: true, isPrivate: true, authorId: true },
+    select: {
+      title: true,
+      slug: true,
+      description: true,
+      content: true,
+      type: true,
+      bestWithModels: true,
+      isPrivate: true,
+      isUnlisted: true,
+      deletedAt: true,
+      authorId: true,
+    },
   });
 
   if (!prompt) {
-    return { title: "Prompt Not Found" };
+    return { title: "Prompt Not Found", robots: NOINDEX_ROBOTS };
   }
 
-  if (prompt.isPrivate) {
+  if (prompt.deletedAt || prompt.isPrivate) {
     const session = await auth();
-    if (!canViewPrompt(prompt, session)) {
-      return { title: "Prompt Not Found" };
-    }
+    const canView = prompt.deletedAt ? session?.user?.role === "ADMIN" : canViewPrompt(prompt, session);
+    return { title: canView ? prompt.title : "Prompt Not Found", robots: NOINDEX_ROBOTS };
   }
 
-  return {
-    title: prompt.title,
-    description: prompt.description || `View the prompt: ${prompt.title}`,
-  };
+  // Always the slugged URL, also when the page is requested as /prompts/{id}
+  const canonicalPath = getPromptUrl(id, prompt.slug);
+
+  return buildPageMetadata({
+    title: await getPromptMetaTitle(prompt.title.trim(), prompt.type, prompt.bestWithModels),
+    description: toMetaDescription(prompt.description || prompt.content),
+    path: canonicalPath,
+    openGraphType: "article",
+    image: "route",
+    // Unlisted prompts are reachable by direct link only
+    noindex: prompt.isUnlisted,
+  });
 }
 
 export default async function PromptPage({ params }: PromptPageProps) {
@@ -132,7 +189,10 @@ export default async function PromptPage({ params }: PromptPageProps) {
         },
       },
       _count: {
-        select: { votes: true },
+        select: {
+          votes: true,
+          comments: { where: PUBLIC_COMMENT_WHERE },
+        },
       },
       contributors: {
         select: {
@@ -144,6 +204,18 @@ export default async function PromptPage({ params }: PromptPageProps) {
       },
     },
   });
+
+  if (!prompt) {
+    notFound();
+  }
+
+  // Check if user can view private prompt
+  if (!canViewPrompt(prompt, session)) {
+    notFound();
+  }
+
+  // Non-canonical URLs are redirected in layout.tsx
+  const canonicalPath = getPromptUrl(prompt.id, prompt.slug);
 
   // Check if user has voted
   const userVote = session?.user
@@ -215,6 +287,10 @@ export default async function PromptPage({ params }: PromptPageProps) {
     .map((conn) => conn.target)
     .filter((p) => !p.isPrivate && !p.isUnlisted && !p.deletedAt);
 
+  const { skills: relatedSkills, bots: relatedBots } = await getRelatedSkillsAndBots(id, {
+    excludeIds: relatedPrompts.map((p) => p.id),
+  });
+
   // Check if prompt has flow connections (previous/next, not "related")
   const flowConnectionCount = await db.promptConnection.count({
     where: {
@@ -226,14 +302,22 @@ export default async function PromptPage({ params }: PromptPageProps) {
   });
   const hasFlowConnections = flowConnectionCount > 0;
 
-  if (!prompt) {
-    notFound();
-  }
-
-  // Check if user can view private prompt
-  if (!canViewPrompt(prompt, session)) {
-    notFound();
-  }
+  // Comments everyone can see (flagged ones are shadow-banned) for structured data
+  const showComments = config.features.comments !== false && !prompt.isPrivate;
+  const schemaComments = showComments
+    ? await db.comment.findMany({
+        where: { promptId: id, ...PUBLIC_COMMENT_WHERE },
+        orderBy: { createdAt: "asc" },
+        take: MAX_SCHEMA_COMMENTS,
+        select: {
+          id: true,
+          content: true,
+          createdAt: true,
+          parentId: true,
+          author: { select: { name: true, username: true } },
+        },
+      })
+    : [];
 
   // Unlisted prompts are accessible via direct link (like YouTube unlisted videos)
   // They just don't appear in public listings, search results, or feeds
@@ -261,19 +345,6 @@ export default async function PromptPage({ params }: PromptPageProps) {
   });
 
   const pendingCount = changeRequests.filter((cr) => cr.status === "PENDING").length;
-  const tChanges = await getTranslations("changeRequests");
-
-  const statusColors = {
-    PENDING: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/20",
-    APPROVED: "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20",
-    REJECTED: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
-  };
-
-  const statusIcons = {
-    PENDING: Clock,
-    APPROVED: Check,
-    REJECTED: X,
-  };
 
   // Get delist reason (cast to expected type after Prisma migration)
   const delistReason = (prompt as { delistReason?: string | null }).delistReason as
@@ -286,35 +357,59 @@ export default async function PromptPage({ params }: PromptPageProps) {
   return (
     <>
       {/* Structured Data for Rich Results */}
-      <StructuredData
-        type="prompt"
-        data={{
-          prompt: {
-            id: prompt.id,
-            name: prompt.title,
-            description: prompt.description || `AI prompt: ${prompt.title}`,
-            content: prompt.content,
-            author: prompt.author.name || prompt.author.username,
-            authorUrl: `${process.env.NEXTAUTH_URL || "https://prompts.chat"}/@${prompt.author.username}`,
-            datePublished: prompt.createdAt.toISOString(),
-            dateModified: prompt.updatedAt.toISOString(),
-            category: prompt.category?.name,
-            tags: prompt.tags.map(({ tag }) => tag.name),
-            voteCount: voteCount,
-          },
-        }}
+      <JsonLd
+        data={promptHowToSchema({
+          id: prompt.id,
+          name: prompt.title,
+          description: prompt.description || `AI prompt: ${prompt.title}`,
+          content: prompt.content,
+          author: prompt.author.name || prompt.author.username,
+          authorUrl: `${process.env.NEXTAUTH_URL || "https://prompts.chat"}/@${prompt.author.username}`,
+          datePublished: prompt.createdAt.toISOString(),
+          dateModified: prompt.updatedAt.toISOString(),
+          category: prompt.category?.name,
+          tags: prompt.tags.map(({ tag }) => tag.name),
+          voteCount: voteCount,
+          branding: config.branding,
+        })}
       />
-      <StructuredData
-        type="breadcrumb"
-        data={{
-          breadcrumbs: [
-            { name: "Home", url: "/" },
-            { name: "Prompts", url: "/prompts" },
-            ...(prompt.category ? [{ name: prompt.category.name, url: `/categories/${prompt.category.slug}` }] : []),
-            { name: prompt.title, url: `/prompts/${prompt.id}` },
-          ],
-        }}
-      />
+      {!prompt.isPrivate && (
+        <JsonLd
+          data={[
+            promptSchema({
+              path: canonicalPath,
+              title: prompt.title,
+              description: toMetaDescription(prompt.description || prompt.content),
+              content: prompt.content,
+              type: prompt.type,
+              mediaUrl: prompt.mediaUrl,
+              author: { name: prompt.author.name || prompt.author.username, username: prompt.author.username },
+              datePublished: prompt.createdAt,
+              dateModified: prompt.updatedAt,
+              category: prompt.category?.name,
+              tags: prompt.tags.map(({ tag }) => tag.name),
+              voteCount,
+              comments: schemaComments.map((comment) => ({
+                id: comment.id,
+                parentId: comment.parentId,
+                text: comment.content,
+                createdAt: comment.createdAt,
+                author: { name: comment.author.name || comment.author.username, username: comment.author.username },
+              })),
+              commentCount: showComments ? prompt._count.comments : 0,
+            }),
+            breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Prompts", path: "/prompts" },
+              ...(prompt.category?.parent
+                ? [{ name: prompt.category.parent.name, path: `/categories/${prompt.category.parent.slug}` }]
+                : []),
+              ...(prompt.category ? [{ name: prompt.category.name, path: `/categories/${prompt.category.slug}` }] : []),
+              { name: prompt.title, path: canonicalPath },
+            ]),
+          ]}
+        />
+      )}
       <div className="container max-w-4xl py-8">
         {/* Deleted Banner - shown to admins when prompt is deleted */}
       {prompt.deletedAt && isAdmin && (
@@ -365,6 +460,7 @@ export default async function PromptPage({ params }: PromptPageProps) {
               {prompt.isPrivate && (
                 <Badge variant="secondary">{t("promptPrivate")}</Badge>
               )}
+              {isTrending(prompt.trendingUntil) && <TrendingBadge />}
             </div>
           </div>
         </div>
@@ -599,6 +695,7 @@ export default async function PromptPage({ params }: PromptPageProps) {
                 isLoggedIn={!!session?.user}
                 categoryName={prompt.category?.name}
                 parentCategoryName={prompt.category?.parent?.name}
+                category={prompt.category}
                 promptId={prompt.id}
                 promptSlug={prompt.slug ?? undefined}
                 promptType={prompt.type}
@@ -613,6 +710,7 @@ export default async function PromptPage({ params }: PromptPageProps) {
                 isLoggedIn={!!session?.user}
                 categoryName={prompt.category?.name}
                 parentCategoryName={prompt.category?.parent?.name}
+                category={prompt.category}
                 promptId={prompt.id}
                 promptSlug={prompt.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}
                 promptType={prompt.type}
@@ -699,6 +797,9 @@ export default async function PromptPage({ params }: PromptPageProps) {
             <RelatedPrompts prompts={relatedPrompts} />
           )}
 
+          <RelatedPrompts prompts={relatedSkills} title={t("relatedSkills")} />
+          <RelatedBots bots={relatedBots} />
+
           {/* Comments Section */}
           {config.features.comments !== false && !prompt.isPrivate && (
             <CommentSection
@@ -714,7 +815,7 @@ export default async function PromptPage({ params }: PromptPageProps) {
         <TabsContent value="versions" className="mt-0">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-base font-semibold">{t("versionHistory")}</h3>
+              <h2 className="text-base font-semibold">{t("versionHistory")}</h2>
               <div className="flex items-center gap-2">
                 <VersionCompareModal 
                   versions={prompt.versions} 
@@ -789,68 +890,9 @@ export default async function PromptPage({ params }: PromptPageProps) {
           <TabsContent value="changes" className="mt-0">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-base font-semibold">{t("changeRequests")}</h3>
+                <h2 className="text-base font-semibold">{t("changeRequests")}</h2>
               </div>
-              <div className="divide-y border rounded-lg">
-                {changeRequests.map((cr) => {
-                  const StatusIcon = statusIcons[cr.status];
-                  const hasTitleChange = cr.proposedTitle && cr.proposedTitle !== cr.originalTitle;
-                  return (
-                    <Link 
-                      key={cr.id} 
-                      href={`/prompts/${id}/changes/${cr.id}`}
-                      className="flex items-center gap-3 px-4 py-3 hover:bg-accent/50 transition-colors first:rounded-t-lg last:rounded-b-lg"
-                    >
-                      <div className={`p-1.5 rounded-full shrink-0 ${
-                        cr.status === "PENDING" 
-                          ? "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400" 
-                          : cr.status === "APPROVED"
-                          ? "bg-green-500/10 text-green-600 dark:text-green-400"
-                          : "bg-red-500/10 text-red-600 dark:text-red-400"
-                      }`}>
-                        <StatusIcon className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium truncate">
-                            {hasTitleChange ? (
-                              <>
-                                <span className="line-through text-muted-foreground">{cr.originalTitle}</span>
-                                {" → "}
-                                <span>{cr.proposedTitle}</span>
-                              </>
-                            ) : (
-                              tChanges("contentChanges")
-                            )}
-                          </span>
-                        </div>
-                        {cr.reason && (
-                          <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
-                            {cr.reason}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-3 shrink-0">
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                          <Avatar className="h-5 w-5">
-                            <AvatarImage src={cr.author.avatar || undefined} />
-                            <AvatarFallback className="text-[9px]">
-                              {cr.author.name?.[0] || cr.author.username[0]}
-                            </AvatarFallback>
-                          </Avatar>
-                          <span className="hidden sm:inline">@{cr.author.username}</span>
-                        </div>
-                        <span className="text-xs text-muted-foreground hidden sm:inline">
-                          {formatDistanceToNow(cr.createdAt, locale)}
-                        </span>
-                        <Badge variant="outline" className={`text-[10px] px-1.5 py-0 h-5 ${statusColors[cr.status]}`}>
-                          {tChanges(cr.status.toLowerCase())}
-                        </Badge>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
+              <ChangeRequestList changeRequests={changeRequests} basePath={`/prompts/${id}`} />
             </div>
           </TabsContent>
         )}
@@ -867,6 +909,10 @@ export default async function PromptPage({ params }: PromptPageProps) {
             <FeaturePromptButton
               promptId={prompt.id}
               isFeatured={prompt.isFeatured}
+            />
+            <TrendingPromptButton
+              promptId={prompt.id}
+              trendingUntil={prompt.trendingUntil}
             />
             <UnlistPromptButton
               promptId={prompt.id}

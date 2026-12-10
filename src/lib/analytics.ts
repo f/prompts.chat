@@ -238,6 +238,132 @@ export const analyticsPrompt = {
       prompt_id: promptId,
     });
   },
+
+  setTrending: (promptId: string, days: number) => {
+    trackEvent({
+      action: "set_trending_prompt",
+      category: "prompt",
+      prompt_id: promptId,
+      value: days,
+    });
+  },
+
+  clearTrending: (promptId: string) => {
+    trackEvent({
+      action: "clear_trending_prompt",
+      category: "prompt",
+      prompt_id: promptId,
+    });
+  },
+};
+
+// ============================================================================
+// Bot Events
+// ============================================================================
+
+export const analyticsBot = {
+  view: (botId: string, botTitle?: string) => {
+    trackEvent({
+      action: "view_bot",
+      category: "bot",
+      label: botTitle,
+      bot_id: botId,
+    });
+  },
+
+  cardClick: (botId: string, position?: number) => {
+    trackEvent({
+      action: "click_bot_card",
+      category: "bot",
+      bot_id: botId,
+      position,
+    });
+  },
+
+  installClick: (botId: string, platform: string) => {
+    trackEvent({
+      action: "install_bot_click",
+      category: "bot",
+      label: platform,
+      bot_id: botId,
+      platform,
+    });
+  },
+
+  /** Outbound click to the Grok Bot template page (x.ai/bot) */
+  grokTemplateClick: (botId: string, url: string) => {
+    trackEvent({
+      action: "grok_template_click",
+      category: "bot",
+      label: url,
+      bot_id: botId,
+      outbound: true,
+      transport_type: "beacon",
+    });
+  },
+
+  copyInstall: (botId: string, platform: string, kind: "prompt" | "command" | "bundle_prompt" | "bundle_command") => {
+    trackEvent({
+      action: "copy_bot_install",
+      category: "bot",
+      label: kind,
+      bot_id: botId,
+      platform,
+    });
+  },
+
+  /** Opened "Install all together" for a bot and its paired bots */
+  installAllOpen: (botId: string, botCount: number) => {
+    trackEvent({
+      action: "open_bot_install_all",
+      category: "bot",
+      bot_id: botId,
+      value: botCount,
+    });
+  },
+
+  tabChange: (botId: string, platform: string) => {
+    trackEvent({
+      action: "bot_install_tab_change",
+      category: "bot",
+      label: platform,
+      bot_id: botId,
+      platform,
+    });
+  },
+
+  filter: (platform: string) => {
+    trackEvent({
+      action: "filter_bots",
+      category: "bot",
+      label: platform,
+      platform,
+    });
+  },
+
+  create: (platforms: string[]) => {
+    trackEvent({
+      action: "create_bot",
+      category: "bot",
+      label: platforms.join(","),
+    });
+  },
+
+  edit: (botId: string) => {
+    trackEvent({
+      action: "edit_bot",
+      category: "bot",
+      bot_id: botId,
+    });
+  },
+
+  delete: (botId: string) => {
+    trackEvent({
+      action: "delete_bot",
+      category: "bot",
+      bot_id: botId,
+    });
+  },
 };
 
 // ============================================================================
@@ -686,6 +812,22 @@ export const analyticsWidget = {
       label: actionName,
       widget_id: widgetId,
       action_url: actionUrl,
+    });
+  },
+};
+
+// ============================================================================
+// Action Button Events
+// ============================================================================
+
+export const analyticsActionButton = {
+  click: (buttonId: string, promptId: string | undefined, platform: string) => {
+    trackEvent({
+      action: "action_button_click",
+      category: "action_button",
+      label: platform,
+      button_id: buttonId,
+      prompt_id: promptId,
     });
   },
 };

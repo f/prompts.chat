@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, Star, Heart, Trophy, Users, HeartHandshake, Code, Lock, Building2, Github, GraduationCap, LogIn, Rocket, Quote, History } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getConfig } from "@/lib/config";
@@ -10,7 +11,20 @@ import { HeroCategories } from "@/components/prompts/hero-categories";
 import { CliCommand } from "@/components/layout/cli-command";
 import { ExtensionLink } from "@/components/layout/extension-link";
 import { AnimatedText } from "@/components/layout/animated-text";
-import { SponsorLink, BecomeSponsorLink, BuiltWithLink } from "@/components/layout/sponsor-link";
+import { SponsorLink, BecomeSponsorLink } from "@/components/layout/sponsor-link";
+import { BuiltWith } from "@/components/layout/built-with";
+import { WebsiteStructuredData } from "@/components/seo/structured-data";import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("seo.home");
+  return buildPageMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/",
+    absoluteTitle: true,
+    image: "route",
+  });
+}
 
 function getOrdinalSuffix(n: number): string {
   const s = ["th", "st", "nd", "rd"];
@@ -20,6 +34,7 @@ function getOrdinalSuffix(n: number): string {
 
 export default async function HomePage() {
   const tHomepage = await getTranslations("homepage");
+  const locale = await getLocale();
   const tNav = await getTranslations("nav");
   const session = await auth();
   const config = await getConfig();
@@ -50,6 +65,7 @@ export default async function HomePage() {
   // Show landing page for all users
   return (
     <div className="flex flex-col">
+      <WebsiteStructuredData />
       {/* Hero Section */}
       <section className="relative py-12 md:py-16 border-b overflow-hidden">
         {/* Background - Right Side */}
@@ -140,6 +156,8 @@ export default async function HomePage() {
               <>
                 <h1 className="space-y-0 overflow-visible">
                   <AnimatedText className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none text-balance">{tHomepage("heroTitle")}</AnimatedText>
+                  {/* Keeps the two lines apart as words in the heading's text content */}
+                  {" "}
                   <AnimatedText className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl italic font-display tracking-tight leading-none whitespace-nowrap">{tHomepage("heroSubtitle")}</AnimatedText>
                 </h1>
                 <p className="mt-6 text-muted-foreground text-lg max-w-xl">
@@ -192,13 +210,13 @@ export default async function HomePage() {
               {!useCloneBranding && (
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
                   <Link 
-                    href="https://github.com/f/prompts.chat/stargazers" 
+                    href="https://github.com/f/prompts.chat" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <Star className="h-4 w-4 text-amber-500" />
-                    <span>{tHomepage("beStargazer", { count: (githubStars + 1).toLocaleString(), ordinal: getOrdinalSuffix(githubStars + 1) })}</span>
+                    <span>{tHomepage("beStargazer", { count: (githubStars + 1).toLocaleString(locale), ordinal: getOrdinalSuffix(githubStars + 1) })}</span>
                   </Link>
                   <Link 
                     href="/about" 
@@ -282,58 +300,7 @@ export default async function HomePage() {
                 />
               ))}
             </div>
-            {!useCloneBranding && (
-              <div className="flex flex-col md:flex-row items-center justify-center gap-1.5 mt-4 pt-4 border-t text-xs text-muted-foreground">
-                <span><b>prompts.chat</b> is built with</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <BuiltWithLink href="https://wind.surf/prompts-chat" toolName="Windsurf">
-                    <Image
-                      src="/sponsors/windsurf.svg"
-                      alt="Windsurf"
-                      width={80}
-                      height={20}
-                      className="h-3 w-auto dark:invert"
-                    />
-                  </BuiltWithLink>
-                  <span>and</span>
-                  <BuiltWithLink href="https://devin.ai/?utm_source=prompts.chat" toolName="Devin">
-                    <Image
-                      src="/sponsors/devin.svg"
-                      alt="Devin"
-                      width={80}
-                      height={20}
-                      className="h-6 w-auto dark:hidden"
-                    />
-                    <Image
-                      src="/sponsors/devin-dark.svg"
-                      alt="Devin"
-                      width={80}
-                      height={20}
-                      className="h-6 w-auto hidden dark:block"
-                    />
-                  </BuiltWithLink>
-                  <span>by Cognition</span>
-                  <span className="mx-0.5">·</span>
-                  <span>hosted on</span>
-                  <Link href="https://vercel.com/oss" target="_blank" rel="noopener noreferrer" className="inline-flex items-center opacity-60 hover:opacity-100 transition-opacity">
-                    <Image
-                      src="/sponsors/vercel-oss.svg"
-                      alt="Vercel OSS Program"
-                      width={240}
-                      height={24}
-                      className="h-4.5 w-auto dark:hidden"
-                    />
-                    <Image
-                      src="/sponsors/vercel-oss-dark.svg"
-                      alt="Vercel OSS Program"
-                      width={240}
-                      height={24}
-                      className="h-4.5 w-auto hidden dark:block"
-                    />
-                  </Link>
-                </span>
-              </div>
-            )}
+            {!useCloneBranding && <BuiltWith />}
             {/* Achievements */}
             {config.homepage?.achievements?.enabled !== false && (
               <div className="mt-6 pt-6 border-t">
