@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import DeepWikiIcon from "@/../public/deepwiki.svg";
 import { useBranding } from "@/components/providers/branding-provider";
+import { IronbeeMark } from "@/components/layout/ironbee-mark";
 import { analyticsExternal } from "@/lib/analytics";
+import { IRONBEE_WIKI_LINK, ironbeeCodeWikiUrl } from "@/lib/plugins/widgets/ironbee-links";
 
 export function Footer() {
   const branding = useBranding();
@@ -22,9 +23,9 @@ export function Footer() {
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           {!branding.useCloneBranding && (
             <>
-              <Link href="https://deepwiki.com/f/prompts.chat" target="_blank" rel="noopener noreferrer" className="hover:text-foreground flex items-center gap-1" onClick={() => analyticsExternal.clickFooterLink("deepwiki")}>
-                <Image src={DeepWikiIcon} alt="" width={14} height={14} />
-                DeepWiki
+              <Link href={ironbeeCodeWikiUrl(IRONBEE_WIKI_LINK.FOOTER)} target="_blank" rel="noopener noreferrer" className="hover:text-foreground flex items-center gap-1" onClick={() => analyticsExternal.clickFooterLink("ironbee-code-wiki")}>
+                <IronbeeMark className="h-3.5 w-3.5 text-foreground" />
+                IronBee Code Wiki
               </Link>
               <Link href="/how-to-write-effective-prompts" className="hover:text-foreground">{t("howTo")}</Link>
               <Link href="/docs/self-hosting" className="hover:text-foreground">{t("docs")}</Link>

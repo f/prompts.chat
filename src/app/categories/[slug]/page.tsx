@@ -257,8 +257,21 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         </div>
       </div>
 
-      {/* Prompts */}
-      <PromptList prompts={prompts} currentPage={currentPage} totalPages={totalPages} />
+      {/* Prompts, with the widgets placed on category pages */}
+      <PromptList
+        prompts={prompts}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        widgets={{
+          context: {
+            placement: "categories",
+            filters: { q, category: category.id, categorySlug: category.slug, sort },
+            page: currentPage,
+            offset: (currentPage - 1) * CATEGORY_PROMPTS_PER_PAGE,
+          },
+          totalItems: totalPrompts,
+        }}
+      />
     </div>
   );
 }
