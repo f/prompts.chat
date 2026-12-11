@@ -363,6 +363,25 @@ Die kluge Gewohnheit ist deshalb die, die gute Köchinnen und Köche ohnehin hab
   ]}
 />
 
+### Wenn sich ein Team als Rezept entpuppt
+
+Wie viele der „Agenten-Teams“, von denen man so hört, sind wirklich Teams? Meriem Mastouri, Emna Ksontini und Amine Barrak von der University of North Carolina Wilmington und der Oakland University haben nachgesehen. In ihrem Paper [*Are They Really Multi-Agent?*](https://arxiv.org/abs/2612.05071) („Sind sie wirklich Multi-Agent-Systeme?“), eingereicht am 3. Dezember 2026, haben sie den Quellcode von 443 Open-Source-Systemen gelesen, die mit LangGraph gebaut sind, einem Werkzeugkasten zum Verbinden von KI-Schritten. Ausgewählt haben sie nur Projekte, die auch die Dateien mitliefern, um sie tatsächlich in Betrieb zu nehmen.
+
+Ihr Maßstab dafür, was als Agent zählt, lohnt sich zum Mitnehmen. Ein KI-Schritt ist ein **Agent**, wenn seine eigene Antwort den nächsten Schritt auswählt, den das System ausführt. Liefert er nur etwas ab, etwa einen Entwurf oder eine Punktzahl, und eine Regel, die der Entwickler geschrieben hat, entscheidet dann, was damit passiert, ist er kein Agent. Die Autoren stützen sich dabei auf eine Unterscheidung von Anthropic: In einem Workflow folgen die Schritte Wegen, die vorab im Code festgelegt sind, während ein Agent seinen Ablauf selbst lenkt. Mehrere KI-Aufrufe oder mehrere Prompts mit verschiedenen Berufsbezeichnungen sind also nicht automatisch mehrere Agents. Eine Küche, in der jede Köchin und jeder Koch dieselben gedruckten Schritte abarbeitet und der Teller immer denselben Weg nimmt, folgt einem Rezept, ganz gleich, wie viele Kochmützen im Raum sind.
+
+Das haben sie gefunden: 34,3 % der Systeme waren Workflows, bei denen das Modell nie den Weg wählt, und 33,0 % bestanden aus einem einzigen Agent, zusammen also 67,3 %. Nur 21,0 % hatten ein festes Team aus mehreren Agents, und 11,7 % stellten ihre Agents erst während der Laufzeit zusammen. Von den Projekten, die etwas über ihren eigenen Aufbau behaupteten, gaben 40,7 % mehr Agents an, als sie tatsächlich hatten. Und Systeme mit mehreren Agents führten deutlich häufiger Code aus, den das Modell selbst geschrieben hatte, oft ohne jede Abschirmung.
+
+Nichts davon ist ein Versagen. Es ist die Leiter, die genau so funktioniert, wie sie soll: Die meisten echten Aufgaben werden auf einer unteren Sprosse gut erledigt, und diese Sprosse zu wählen ist oft die kluge Entscheidung. Ein Kasten namens „Rechercheur“ und ein zweiter namens „Autor“, verbunden durch Pfeile, die sich nie ändern, sind ein Rezept, kein Team, solange jeder Kasten nur seinen Teil liefert und nie selbst wählt, was als Nächstes passiert. Wählt ein Kasten in seinem Inneren seine nächsten Schritte selbst, ist er ein Agent, ganz gleich, wie fest die Pfeile zwischen den Kästen aussehen. Und ein gutes Rezept gehört in jede Küche.
+
+Stell also jedem System, auch deinem eigenen, eine schlichte Frage: **Wer entscheidet, was als Nächstes passiert, das Modell oder der Code?** Wenn dir etwas als Team aus Agents angepriesen wird, schau dir an, was es tatsächlich tut, nicht die Schilder an seinen Kästen. Und denk daran: Je mehr Entscheidungen du dem Modell überlässt und je mehr Code du es ausführen lässt, desto wichtiger wird die Checkliste oben. Was es ausführt, gehört in eine Sandbox, und vor alles, was sich schwer rückgängig machen lässt, gehört die Freigabe durch einen Menschen. Das Kapitel [Die Harnesses](/book/26-the-harnesses) betrachtet dieselbe Grenze zwischen Workflows und Agents aus der Sicht derer, die solche Systeme bauen.
+
+<Quiz
+  question="Eine Hausaufgaben-App hat drei Kästen namens Planer, Schreiber und Prüfer, verbunden durch feste Pfeile. Der Planer erstellt eine Gliederung, der Schreiber macht daraus einen Absatz, und der Prüfer gibt dem Absatz eine Punktzahl von 1 bis 10. Eine Regel, die der Entwickler geschrieben hat, schickt alles unter 7 zurück an den Schreiber. Wie viele Agents hat diese App?"
+  options={["Drei, einen pro Kasten", "Zwei, den Schreiber und den Prüfer", "Einen, den Prüfer", "Keinen, es ist ein Rezept (ein Workflow)"]}
+  correctIndex={3}
+  explanation="Jeder Kasten erzeugt mit KI etwas, aber keiner wählt aus, was als Nächstes passiert. Die Pfeile wurden vorher gezogen, und selbst den Weg zurück zum Schreiber bestimmt die Regel des Entwicklers, die die Punktzahl mit 7 vergleicht. Der Code entscheidet, also ist das ein Workflow: ein Rezept, das Schritt für Schritt befolgt wird. Für eine Aufgabe wie diese ist das oft genau richtig."
+/>
+
 Wenn du dir nicht sicher bist, welche Sprosse du brauchst, kannst du eine KI bitten, es mit dir zu durchdenken. Der Prompt unten ist selbst ein gutes Beispiel für die erste Sprosse:
 
 <TryIt compact prompt={`Ich möchte Hilfe bei dieser Aufgabe: \${task:jede Woche gesunde Pausenbrote für meine zwei Kinder planen}.

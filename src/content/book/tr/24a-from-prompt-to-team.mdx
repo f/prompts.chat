@@ -363,6 +363,25 @@ O yüzden akıllıca olan, iyi aşçıların zaten edindiği alışkanlıktır: 
   ]}
 />
 
+### Ekip Sandığınız Şey Aslında Bir Tarifse
+
+Adını sıkça duyduğumuz "ajan ekiplerinin" kaçı gerçekten ekip? University of North Carolina Wilmington ve Oakland University'den Meriem Mastouri, Emna Ksontini ve Amine Barrak, 3 Aralık 2026'da arXiv'de paylaştıkları [*Are They Really Multi-Agent?*](https://arxiv.org/abs/2612.05071) ("Gerçekten Çok Ajanlı mılar?") başlıklı makalede tam da bunun peşine düştüler. Yapay zeka adımlarını birbirine bağlamaya yarayan LangGraph ile kurulmuş 443 açık kaynak sistemin kaynak kodunu tek tek okudular. Üstelik yalnızca gerçekten kurulup çalıştırılmak üzere paketlenmiş, yani kurulum dosyalarıyla birlikte gelen projeleri seçtiler.
+
+Neyin ajan sayılacağına dair ölçütleri bir kenara not etmeye değer. Bir yapay zeka adımı, ancak kendi verdiği yanıt sistemin bir sonraki adımını seçiyorsa **ajandır**. Yalnızca bir şey üretiyorsa, örneğin bir taslak ya da bir puan, ve onunla ne yapılacağına geliştiricinin yazdığı bir kural karar veriyorsa, ajan değildir. Yazarlar burada Anthropic'in yaptığı bir ayrıma dayanıyor: İş akışında adımlar önceden kodla çizilmiş yollardan ilerler; ajan ise kendi sürecini kendisi yönetir. Yani birkaç yapay zeka çağrısı ya da farklı unvanlar verilmiş birkaç prompt, kendiliğinden birkaç ajan anlamına gelmez. Her aşçının önündeki basılı adımları harfiyen izlediği, tabağın hep aynı sırayla elden ele geçtiği bir mutfak, içeride kaç aşçı şapkası olursa olsun, bir tarifi uyguluyordur.
+
+Peki ne buldular? Sistemlerin %34,3'ü iş akışıydı, yani yolu hiçbir zaman model seçmiyordu; %33,0'ı ise tek bir ajandan ibaretti. İkisi birlikte %67,3 ediyor. Sabit kadrolu, birden çok ajanlı bir ekip kuran sistemlerin oranı yalnızca %21,0'dı; %11,7'si de ajanlarını çalışırken oluşturuyordu. Kendi yapısı hakkında bir iddiada bulunan projelerin %40,7'si, aslında sahip olduğundan daha fazla ajanı olduğunu söylüyordu. Birden çok ajanlı sistemlerin modelin yazdığı kodu çalıştırma ihtimali de belirgin biçimde daha yüksekti ve bu kod çoğu zaman hiçbir korumaya alınmadan çalışıyordu.
+
+Bunların hiçbiri bir başarısızlık değil. Aksine, merdiven tam da olması gerektiği gibi işliyor: Gerçek hayattaki işlerin çoğu alt basamaklarda gayet güzel görülüyor ve o basamağı seçmek çoğu zaman en akıllıca karardır. Biri "Araştırmacı", öteki "Yazar" diye etiketlenmiş, hiç değişmeyen oklarla birbirine bağlı iki kutu, her biri yalnızca kendi payına düşeni üretip sonra ne olacağını hiç seçmediği sürece, bir ekip değil, bir tariftir. Ama kutulardan biri kendi içinde sonraki adımlarını kendisi seçiyorsa, aradaki oklar ne kadar sabit görünürse görünsün o bir ajandır. İyi bir tarif de mutfakta bulunmaz nimettir.
+
+O yüzden karşınıza çıkan her sisteme, kendi kurduğunuz da dahil, basit bir soru sorun: **Bundan sonra ne olacağına kim karar veriyor, model mi, kod mu?** Bir şey size "ajan ekibi" diye sunulduğunda, kutuların üzerindeki etiketlere değil, gerçekte ne yaptığına bakın. Ve şunu unutmayın: Modele ne kadar çok karar bırakır, ona ne kadar çok kod çalıştırtırsanız, yukarıdaki kontrol listesi o kadar önem kazanır. Çalıştırdığı her şeyi bir sandbox içinde tutun, geri alınması zor her adımın önüne de bir insanın onayını koyun. [Harness’lar](/book/26-the-harnesses) bölümü, iş akışıyla ajan arasındaki bu çizgiye bu kez sistemi kuranın gözünden bakıyor.
+
+<Quiz
+  question="Bir ödev uygulamasında Planlayıcı, Yazar ve Denetçi adlı üç kutu var ve bunlar sabit oklarla birbirine bağlı. Planlayıcı yazının ana hatlarını çıkarıyor, Yazar bunu bir paragrafa dönüştürüyor, Denetçi de paragrafa 1 ile 10 arasında bir puan veriyor. Geliştiricinin yazdığı bir kural, 7'nin altında kalan her şeyi Yazar'a geri gönderiyor. Bu uygulamada kaç ajan var?"
+  options={["Üç, her kutu için bir tane", "İki, Yazar ve Denetçi", "Bir, yalnızca Denetçi", "Hiç yok, bu bir tarif (iş akışı)"]}
+  correctIndex={3}
+  explanation="Her kutu yapay zekayla bir şey üretiyor, ama hiçbiri bundan sonra ne olacağını seçmiyor. Oklar önceden çizilmiş; Yazar'a geri dönüşe bile puanı 7 ile karşılaştıran geliştirici kuralı karar veriyor. Kararı kod verdiğine göre bu bir iş akışı, yani adım adım izlenen bir tarif. Böyle bir iş için çoğu zaman tam da doğru seçim budur."
+/>
+
 Hangi basamağa ihtiyacınız olduğundan emin değilseniz, bunu düşünmek için bir yapay zekadan yardım isteyebilirsiniz. Aşağıdaki prompt da zaten ilk basamağın güzel bir örneği:
 
 <TryIt compact prompt={`Şu iş için yardım istiyorum: \${task:iki çocuğum için her hafta sağlıklı okul beslenmesi planlamak}.
