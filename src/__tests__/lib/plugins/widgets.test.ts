@@ -178,6 +178,8 @@ describe("IronBee widgets", () => {
   const vibeCoding = { category: "cat-vibe", categorySlug: "vibe" };
   const verificationId = "ironbee-pr-verification";
   const codeReviewId = "ironbee-code-review";
+  const overviewId = "ironbee-overview";
+  const coding = { category: "cat-coding", categorySlug: "coding" };
   const ironbeeIds = (list: unknown[]) => widgetIds(list).filter((id) => id.startsWith("ironbee"));
 
   it("puts the verification card third in web development, once", () => {
@@ -193,17 +195,26 @@ describe("IronBee widgets", () => {
     expect(ironbeeIds(result)).toEqual([codeReviewId]);
   });
 
-  it("stays off other categories, the unfiltered feed, skills and tastes", () => {
-    expect(ironbeeIds(injectWidgets(items(24)))).toEqual([]);
-    expect(ironbeeIds(injectWidgets(items(24), { filters: { category: "cat-coding", categorySlug: "coding" } }))).toEqual([]);
+  it("puts the overview card third, the grid's top right, in the All view only (no category, search or tag), once, with CodeRabbit's card after it", () => {
+    const result = injectWidgets(items(100));
+    expect(widgetSlots(result, overviewId)).toEqual([2]);
+    expect(ironbeeIds(result)).toEqual([overviewId]);
+    expect(widgetSlots(result, "coderabbit-code-review")[0]).toBe(3);
+    for (const filters of [coding, { category: "cat-marketing", categorySlug: "marketing" }, { q: "code" }, { tag: "react" }]) {
+      expect(ironbeeIds(injectWidgets(items(100), { filters }))).toEqual([]);
+    }
+  });
+
+  it("stays off skills and tastes", () => {
+    expect(ironbeeIds(injectWidgets(items(24), { filters: { type: "SKILL" } }))).toEqual([]);
     expect(ironbeeIds(injectWidgets(items(24), { filters: { ...webDevelopment, type: "SKILL" } }))).toEqual([]);
     expect(ironbeeIds(injectWidgets(items(24), { filters: { ...vibeCoding, type: "TASTE" } }))).toEqual([]);
   });
 
-  it("shows on the prompts feed and category pages, not on bots or teams", () => {
+  it("shows on the prompts feed, the category cards also on their landing pages, none on bots or teams", () => {
     for (const widget of getWidgetPlugin("ironbee")!.prompts) {
       expect(widgetHasPlacement(widget, "prompts")).toBe(true);
-      expect(widgetHasPlacement(widget, "categories")).toBe(true);
+      expect(widgetHasPlacement(widget, "categories")).toBe(widget.id !== overviewId);
       expect(widgetHasPlacement(widget, "bots")).toBe(false);
       expect(widgetHasPlacement(widget, "teams")).toBe(false);
     }
@@ -213,7 +224,7 @@ describe("IronBee widgets", () => {
     const urls = Object.fromEntries(
       getWidgetPlugin("ironbee")!.prompts.map((widget) => [widget.id, [widget.actionUrl, widget.sponsor?.url]])
     );
-    for (const [id, card] of [[verificationId, "verification"], [codeReviewId, "code_review"]]) {
+    for (const [id, card] of [[verificationId, "verification"], [codeReviewId, "code_review"], [overviewId, "all_categories"]]) {
       for (const url of urls[id]) {
         const { origin, searchParams } = new URL(url!);
         expect(origin).toBe("https://ironbee.ai");

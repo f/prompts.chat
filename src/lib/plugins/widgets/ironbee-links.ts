@@ -4,8 +4,8 @@ const IRONBEE_CODE_WIKI = "https://console.ironbee.ai/share/code-wiki/e86a0383-d
 
 const UTM_SOURCE = "prompts.chat";
 
-/** Which of IronBee's two cards a visit came from, sent as utm_content */
-export const IRONBEE_CARD = { VERIFICATION: "verification", CODE_REVIEW: "code_review" } as const;
+/** Which IronBee card a visit came from, sent as utm_content */
+export const IRONBEE_CARD = { VERIFICATION: "verification", CODE_REVIEW: "code_review", OVERVIEW: "all_categories" } as const;
 export type IronbeeCard = (typeof IRONBEE_CARD)[keyof typeof IRONBEE_CARD];
 
 /** Where on the site a Code Wiki link was clicked, sent as utm_content */

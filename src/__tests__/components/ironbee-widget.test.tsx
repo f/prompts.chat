@@ -99,6 +99,24 @@ describe("IronbeeWidgetCard", () => {
     }
   });
 
+  it("shows IronBee's four products on the overview card's screen, one slide each, the first kept for less motion", () => {
+    render(withIntl(<IronbeeWidgetCard widgetId="ironbee-overview" story="overview" />));
+    const card = screen.getByTestId("ironbee-widget");
+    const copy = en.widgets.ironbee.overview;
+    for (const text of [copy.label, copy.description, ...Object.values(copy.products)]) {
+      expect(within(card).getByText(text)).toBeInTheDocument();
+    }
+    expect(card.querySelectorAll("[data-shot]")).toHaveLength(0);
+    const slides = Array.from(card.querySelectorAll<HTMLElement>("[data-product]"));
+    expect(slides.map((slide) => slide.dataset.product)).toEqual(Object.keys(copy.products));
+    expect(slides.filter((slide) => slide.dataset.key === "true").map((slide) => slide.dataset.product)).toEqual(["codeReview"]);
+    const delays = slides.map((slide) => slide.style.getPropertyValue("--ib-delay"));
+    expect(new Set(delays).size).toBe(slides.length);
+    for (const link of screen.getAllByRole("link")) {
+      expect(new URL(link.getAttribute("href")!).searchParams.get("utm_content")).toBe("all_categories");
+    }
+  });
+
   it("links every way in to ironbee.ai in a new tab and tracks clicks with the widget id", () => {
     render(withIntl(<IronbeeWidgetCard widgetId="ironbee-pr-verification-1" story="verification" />));
     expect(screen.queryByText("Code Review")).not.toBeInTheDocument();
