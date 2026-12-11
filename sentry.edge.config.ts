@@ -9,8 +9,8 @@ Sentry.init({
   // Set from NEXT_PUBLIC_SENTRY_DSN / SENTRY_DSN at build time (see src/lib/build-config.ts)
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
-  // Disable Sentry in development and when no DSN is configured
-  enabled: process.env.NODE_ENV === "production" && !!process.env.NEXT_PUBLIC_SENTRY_DSN,
+  // Disable Sentry in development, without a DSN, or when explicitly disabled at build time.
+  enabled: process.env.NODE_ENV === "production" && !!process.env.NEXT_PUBLIC_SENTRY_DSN && process.env.NEXT_PUBLIC_SENTRY_DISABLED !== "true",
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 0.1,

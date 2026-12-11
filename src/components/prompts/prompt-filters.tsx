@@ -17,10 +17,10 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { X, Sparkles, Search, SlidersHorizontal, ExternalLink, Flame } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
-import DeepWikiIcon from "@/../public/deepwiki.svg";
 import config from "@/../prompts.config";
 import { analyticsSearch } from "@/lib/analytics";
+import { IRONBEE_WIKI_LINK, ironbeeCodeWikiUrl } from "@/lib/plugins/widgets/ironbee-links";
+import { IronbeeMark } from "@/components/layout/ironbee-mark";
 
 /** The first select of the sidebar: prompt type on /prompts, platform on /bots */
 export interface PrimaryFilter {
@@ -409,14 +409,14 @@ export function PromptFilters({ categories, tags, currentFilters, aiSearchEnable
           {!config.homepage?.useCloneBranding && (
             <>
               <Link 
-                href="https://deepwiki.com/f/prompts.chat" 
+                href={ironbeeCodeWikiUrl(IRONBEE_WIKI_LINK.SIDEBAR)}
                 target="_blank" 
                 rel="noopener noreferrer"
                 prefetch={false}
                 className="hover:text-foreground flex items-center gap-1.5"
               >
-                <Image src={DeepWikiIcon} alt="" width={12} height={12} />
-                DeepWiki
+                <IronbeeMark className="h-3 w-3 text-foreground" />
+                IronBee Code Wiki
                 <ExternalLink className="h-2.5 w-2.5 ml-auto opacity-50" />
               </Link>
               <Link href="/how-to-write-effective-prompts" prefetch={false} className="hover:text-foreground">

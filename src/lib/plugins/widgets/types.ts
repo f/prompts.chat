@@ -4,10 +4,10 @@
 
 import type { ReactNode } from "react";
 
-/** Listing surfaces a widget can be injected into */
-export type WidgetPlacement = "prompts" | "bots" | "teams";
+/** Listing surfaces a widget can be injected into ("categories" is the /categories/[slug] landing page) */
+export type WidgetPlacement = "prompts" | "bots" | "teams" | "categories";
 
-export const WIDGET_PLACEMENTS: readonly WidgetPlacement[] = ["prompts", "bots", "teams"];
+export const WIDGET_PLACEMENTS: readonly WidgetPlacement[] = ["prompts", "bots", "teams", "categories"];
 
 /** Surfaces a widget appears on when it doesn't declare `placements` */
 export const DEFAULT_WIDGET_PLACEMENTS: readonly WidgetPlacement[] = ["prompts"];
