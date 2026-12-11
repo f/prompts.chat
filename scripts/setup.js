@@ -44,6 +44,9 @@ AUTH_TRUST_HOST=true
 
 # Cron Job Secret
 CRON_SECRET="${crypto.randomBytes(16).toString('hex')}"
+
+# Error reporting: keep this instance out of prompts.chat's Sentry project
+NEXT_PUBLIC_SENTRY_ENABLED=false
 `;
 
   if (config.auth.providers.includes('github')) {

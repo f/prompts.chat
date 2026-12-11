@@ -355,7 +355,7 @@ export default async function SelfHostingPage() {
 
           {/* Analytics */}
           <div className="space-y-3">
-            <h3 className="font-medium">Analytics (Optional)</h3>
+            <h3 className="font-medium">Analytics &amp; Error Reporting (Optional)</h3>
             <div className="border rounded-lg overflow-hidden">
               <Table>
                 <TableHeader>
@@ -368,6 +368,10 @@ export default async function SelfHostingPage() {
                   <TableRow>
                     <TableCell className="font-mono text-xs">GOOGLE_ANALYTICS_ID</TableCell>
                     <TableCell className="text-muted-foreground text-sm">Google Analytics measurement ID (e.g., <code className="text-xs">G-XXXXXXXXX</code>)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-mono text-xs">NEXT_PUBLIC_SENTRY_ENABLED</TableCell>
+                    <TableCell className="text-muted-foreground text-sm">Set to <code className="text-xs">false</code> to stop sending errors to prompts.chat&apos;s Sentry project, where production builds report by default. Read when the app is built.</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
