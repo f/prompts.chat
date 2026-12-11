@@ -371,7 +371,7 @@ export default async function SelfHostingPage() {
                   </TableRow>
                   <TableRow>
                     <TableCell className="font-mono text-xs">NEXT_PUBLIC_SENTRY_ENABLED</TableCell>
-                    <TableCell className="text-muted-foreground text-sm">Set to <code className="text-xs">false</code> to stop sending errors to prompts.chat&apos;s Sentry project, where production builds report by default. Read when the app is built.</TableCell>
+                    <TableCell className="text-muted-foreground text-sm">Set to <code className="text-xs">false</code> to disable error reporting even when a Sentry DSN is configured. Read when the app is built.</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>

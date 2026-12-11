@@ -1,7 +1,7 @@
 /**
  * Whether Sentry reports from this build: errors, traces, logs and replays.
  *
- * Production builds report to prompts.chat's Sentry project unless
+ * Production builds with a configured DSN report unless
  * NEXT_PUBLIC_SENTRY_ENABLED is set to anything other than "true" or "1".
  * NEXT_PUBLIC_SENTRY_DISABLED="true" also disables reporting, including in
  * the IronBee workflow. The published Docker image sets the enabled flag to

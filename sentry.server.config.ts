@@ -6,10 +6,11 @@ import * as Sentry from "@sentry/nextjs";
 import { isSentryEnabled } from "@/lib/sentry";
 
 Sentry.init({
-  dsn: "https://9c2eb3b4441745efad28a908001c30bf@o4510673866063872.ingest.de.sentry.io/4510673871306832",
+  // Set from NEXT_PUBLIC_SENTRY_DSN / SENTRY_DSN at build time (see src/lib/build-config.ts)
+  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
-  // Off in development and when either build-time Sentry switch disables it
-  enabled: isSentryEnabled(),
+  // Off without a DSN or when the build-time Sentry switches disable it
+  enabled: !!process.env.NEXT_PUBLIC_SENTRY_DSN && isSentryEnabled(),
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 0.1,
