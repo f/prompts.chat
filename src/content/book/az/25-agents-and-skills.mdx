@@ -375,6 +375,25 @@ Eyni şəkildə tək bir bacarıqdan daha böyük vahidləri də paylaşmaq olar
 Sıfırdan bacarıq yaratmadan əvvəl, birinin probleminizi artıq həll edib-etmədiyini yoxlayın. İcma bacarıqları döyüşdə test edilmişdir və adətən sıfırdan başlamaqdan daha yaxşıdır.
 </Callout>
 
+## Kontekstiniz Yeni Agentə Köçəndə
+
+Bacarıqlar daşına bilir, amma yaxşı işləyən agent təkcə bacarıqlarına söykənmir. Həftələrlə istifadə olunduqca agent daha səssiz bir bilik toplayır: vərdişləriniz və seçimləriniz, etibar etdiyiniz mənbələr, komandanızın iş üslubu, sizin yazdığınız yaxşı e-məktubun necə görünməli olduğu. Bunların hamısı birlikdə agentin *kontekstidir* və bacarıqlı modeli həqiqətən faydalı iş yoldaşına çevirən də çox vaxt elə budur. Uzun müddət bu kontekst hansı alətdən istifadə edirdinizsə, onun içində qalırdı. Yeni agentə keçmək hər şeyə sıfırdan başlamaq demək idi; qeydlərinizi heç görməmiş, işdə ilk gününü keçirən yeni həmkar kimi.
+
+Bunun dəyişməyə başladığına dair əlamətlər var. 7 dekabr 2026-cı ildə OpenAI, Microsoft, NVIDIA və Notion [Interoperable Context](https://interoperable-context.org/en/letter) ("Uyğunlaşa bilən kontekst") adlı birgə məktub dərc etdi və digər şirkətləri işçi qrupuna qoşulmağa dəvət etdi. Bu, hazır standart deyil; bir öhdəlik və dəvətdir. İmzalayanlar mövcud standartları qəbul edib genişləndirməyə və yenilərini birlikdə hazırlamağa söz verir, təməl kimi isə artıq mövcud olanları göstərir: agentləri alətlərə və məlumatlara bağlayan [MCP](/book/27-tools-mcp-connectors), layihə təlimatları üçün `AGENTS.md` ([Harness-lər](/book/26-the-harnesses) fəslində izah olunur), bu fəsildəkilərə bənzəyən Agent Skills və onları bir paketdə toplayan Agent Plugins. Məktuba görə, bunlar sadəcə başlanğıcdır. Verdiyi nümunələri təsəvvür etmək çətin deyil: kod bazası ilə necə işləməyi ilk gündən bilən yeni kodlaşdırma agentinə keçən mühəndis komandası, bir neçə agenti eyni bilik bazası və eyni bacarıqlarla işlədən dəstək komandası, yaxud yeni agenti sınayarkən sənədlərini, təlimatlarını və bacarıqlarını özü ilə gətirən bir nəfər.
+
+Məktub hər şeyin köçməli olmadığını da eyni aydınlıqla deyir. Söhbət tarixçələri, agentin yaddaşı, fərdiləşdirmə və digər daxili vəziyyətlər haqlı olaraq agentin və ya platformanın içində, gizli qala bilər; provayderlər də öz model və sistemlərinə aid xüsusi məlumatları qoruya bilər. Bir agentə güvəndiyiniz hər dəfə yadda saxlamağa dəyər bir ayrım budur:
+
+<Compare
+  before={{ label: "Geridə qalan kontekst", content: "Söhbət tarixçəniz, agentin özü öyrənib yaddaşına yazdıqları, fərdiləşdirmə və provayderin daxili işləyişi. Bunlar adətən bir agentin və ya platformanın içində yaşayır, çox vaxt da məxfilik kimi haqlı səbəblərlə." }}
+  after={{ label: "Sizinlə gələn kontekst", content: "AGENTS.md faylındakı təlimatlar, bacarıqlar qovluğu, ortaq bilik bazası, bir agentin yaradıb başqasının istifadə edə biləcəyi sənədlər və nəticələr. Bunlar istənilən agentə verə biləcəyiniz fayllar və mənbələrdir." }}
+/>
+
+Buradan çıxan praktik dərs sadədir. Vacib kontekstinizi nəzarəti sizdə olan sadə, açıq fayllarda saxlayın: necə işlədiyinizi təsvir edən `AGENTS.md`, üsullarınız üçün bacarıqlar qovluğu, bildikləriniz üçün ortaq bilik bazası. Yalnız bir məhsulun ayarlarında və ya yaddaşında yaşayan şey siz gedəndə sizinlə getməyə bilər. Yeni agenti seçməzdən əvvəl özünüzə sadə bir sual verin: ona öyrətdiklərimin hansını özümlə apara bilərəm? Köçəndə isə hər təlimat faylına və bacarığa "onsuz da işləyəcək" deyə yox, yenidən yoxlanmalı bir şey kimi baxın. Yeni agentin alətləri və harness-i fərqli ola bilər, eyni sözləri başqa cür oxuya bilər. Ona bir neçə real tapşırıq verin, nəticələri gözlədiyinizlə müqayisə edin və lazım olan yerdə düzəldin.
+
+<Callout type="tip" title="Özünüzlə Apara Biləcəyiniz Yerə Yazın">
+Agenti eyni məsələdə üçüncü dəfə düzəltdiyinizi görəndə o dərsi söhbətdən çıxarıb fayla köçürün: `AGENTS.md`-də bir sətir və ya bacarıqda bir addım. Söhbətdəki düzəliş bir sessiyaya kömək edir. Fayldakı düzəliş isə o faylı verdiyiniz hər agentə.
+</Callout>
+
 ## Ən Yaxşı Təcrübələr
 
 ### Bacarıq Yaratmaq Üçün
