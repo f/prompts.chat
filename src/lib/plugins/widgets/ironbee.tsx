@@ -1,9 +1,26 @@
 import { IRONBEE_STORY, IronbeeWidgetCard, type IronbeeStory } from "@/components/widgets/ironbee-widget-card";
 import { IRONBEE_CARD, ironbeeUrl, type IronbeeCard } from "./ironbee-links";
-import type { WidgetContext, WidgetPrompt, WidgetPlugin } from "./types";
+import type { WidgetContext, WidgetPlacement, WidgetPrompt, WidgetPlugin } from "./types";
 
-/** The third card of one category, on /prompts?category=… and on its landing page /categories/… */
-function categoryCard(id: string, categorySlug: string, story: IronbeeStory, card: IronbeeCard) {
+type Filters = WidgetContext["filters"];
+
+/** A category's card, on /prompts?category=… and on its landing page /categories/… */
+const CATEGORY_PLACEMENTS: readonly WidgetPlacement[] = ["prompts", "categories"];
+/** The overview card, on /prompts with no category chosen ("All") */
+const ALL_PLACEMENTS: readonly WidgetPlacement[] = ["prompts"];
+
+const inCategory = (slug: string) => (filters: Filters) => filters?.categorySlug === slug;
+/** No category, search or tag chosen, as for the site's other unfiltered cards */
+const inAll = (filters: Filters) => !filters?.category && !filters?.categorySlug && !filters?.q && !filters?.tag;
+
+/** The third card, the grid's top right, wherever `isFor` says */
+function ironbeeCard(
+  id: string,
+  placements: readonly WidgetPlacement[],
+  isFor: (filters: Filters) => boolean,
+  story: IronbeeStory,
+  card: IronbeeCard
+) {
   const url = ironbeeUrl(card);
   return {
     content: "",
@@ -16,7 +33,7 @@ function categoryCard(id: string, categorySlug: string, story: IronbeeStory, car
     },
     actionUrl: url,
     actionLabel: "Try IronBee",
-    placements: ["prompts", "categories"],
+    placements,
     positioning: {
       position: 2,
       mode: "once",
@@ -25,7 +42,7 @@ function categoryCard(id: string, categorySlug: string, story: IronbeeStory, car
       if (filters?.type === "SKILL" || filters?.type === "TASTE") {
         return false;
       }
-      return filters?.categorySlug === categorySlug;
+      return isFor(filters);
     },
     render: (instanceIndex: number) => (
       <IronbeeWidgetCard widgetId={instanceIndex > 0 ? `${id}-${instanceIndex}` : id} story={story} />
@@ -35,6 +52,7 @@ function categoryCard(id: string, categorySlug: string, story: IronbeeStory, car
 
 const VERIFICATION_ID = "ironbee-pr-verification";
 const CODE_REVIEW_ID = "ironbee-code-review";
+const OVERVIEW_ID = "ironbee-overview";
 
 export const ironbeeWidget: WidgetPlugin = {
   id: "ironbee",
@@ -47,7 +65,13 @@ export const ironbeeWidget: WidgetPlugin = {
       description: "IronBee tests each pull request in a real browser and reviews its code, so bugs are caught before merge.",
       tags: ["Testing", "Code Review", "Web Development"],
       category: "Web Development",
-      ...categoryCard(VERIFICATION_ID, "web-development", IRONBEE_STORY.VERIFICATION, IRONBEE_CARD.VERIFICATION),
+      ...ironbeeCard(
+        VERIFICATION_ID,
+        CATEGORY_PLACEMENTS,
+        inCategory("web-development"),
+        IRONBEE_STORY.VERIFICATION,
+        IRONBEE_CARD.VERIFICATION
+      ),
     },
     {
       id: CODE_REVIEW_ID,
@@ -56,7 +80,22 @@ export const ironbeeWidget: WidgetPlugin = {
       description: "IronBee reviews each pull request line by line, says when a bug would show up, and suggests the fix.",
       tags: ["Code Review", "Vibe Coding"],
       category: "Vibe Coding",
-      ...categoryCard(CODE_REVIEW_ID, "vibe", IRONBEE_STORY.CODE_REVIEW, IRONBEE_CARD.CODE_REVIEW),
+      ...ironbeeCard(
+        CODE_REVIEW_ID,
+        CATEGORY_PLACEMENTS,
+        inCategory("vibe"),
+        IRONBEE_STORY.CODE_REVIEW,
+        IRONBEE_CARD.CODE_REVIEW
+      ),
+    },
+    {
+      id: OVERVIEW_ID,
+      slug: "ironbee",
+      title: "IronBee: code review, verification, code wiki and code security",
+      description: "IronBee reviews and tests your pull requests, keeps a wiki of your code, and scans it for security issues.",
+      tags: ["Code Review", "Testing", "Security"],
+      category: "Development",
+      ...ironbeeCard(OVERVIEW_ID, ALL_PLACEMENTS, inAll, IRONBEE_STORY.OVERVIEW, IRONBEE_CARD.OVERVIEW),
     },
   ],
 };

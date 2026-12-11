@@ -22,13 +22,16 @@ describe.each(configs)("%s Sentry configuration", (_name, loadConfig) => {
   });
 
   it.each([
-    ["production", "https://example.test/1", undefined, true],
-    ["production", "https://example.test/1", "true", false],
-    ["production", "", undefined, false],
-    ["development", "https://example.test/1", undefined, false],
-  ])("enables only with production, a DSN and no disable flag", async (nodeEnv, dsn, disabled, enabled) => {
+    ["production", "https://example.test/1", undefined, undefined, true],
+    ["production", "https://example.test/1", undefined, "true", false],
+    ["production", "https://example.test/1", "false", undefined, false],
+    ["production", "https://example.test/1", "true", undefined, true],
+    ["production", "", "true", undefined, false],
+    ["development", "https://example.test/1", "true", undefined, false],
+  ])("combines production, DSN and build-time switches", async (nodeEnv, dsn, flag, disabled, enabled) => {
     vi.stubEnv("NODE_ENV", nodeEnv);
     vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", dsn);
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_ENABLED", flag);
     vi.stubEnv("NEXT_PUBLIC_SENTRY_DISABLED", disabled);
 
     await loadConfig();

@@ -3,6 +3,7 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
+import { isSentryEnabled } from "@/lib/sentry";
 
 // Patterns to ignore - typically from browser extensions or third-party scripts
 const ignoreErrors = [
@@ -26,8 +27,8 @@ Sentry.init({
   // Set from NEXT_PUBLIC_SENTRY_DSN / SENTRY_DSN at build time (see src/lib/build-config.ts)
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
-  // Disable Sentry in development, without a DSN, or when explicitly disabled at build time.
-  enabled: process.env.NODE_ENV === "production" && !!process.env.NEXT_PUBLIC_SENTRY_DSN && process.env.NEXT_PUBLIC_SENTRY_DISABLED !== "true",
+  // Off without a DSN or when the build-time Sentry switches disable it
+  enabled: !!process.env.NEXT_PUBLIC_SENTRY_DSN && isSentryEnabled(),
 
   // Add optional integrations for additional features
   integrations: [Sentry.replayIntegration()],

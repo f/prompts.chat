@@ -73,6 +73,10 @@ AUTH_SECRET="generate-a-random-secret"
 
 # Optional: AI-powered semantic search
 OPENAI_API_KEY="your-openai-api-key"
+
+# Error reporting: disable even when a Sentry DSN is configured.
+# This is read when the app is built.
+NEXT_PUBLIC_SENTRY_ENABLED=false
 ```
 
 ## Installation
