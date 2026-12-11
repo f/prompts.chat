@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "2mb",
     },
+    // The tsc CLI checker type-checks test files too, which next build has never done here.
+    useTypeScriptCli: false,
   },
   // Render metadata in <head> before the body streams for crawlers. Next.js only does
   // this for its built-in list of HTML-limited bots, which leaves out Googlebot and AI
