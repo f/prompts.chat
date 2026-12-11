@@ -1,16 +1,16 @@
-L'IA può accelerare i workflow di ricerca dalla revisione della letteratura all'analisi dati. Questo capitolo copre tecniche di prompting per ricerca accademica e professionale.
+L'IA può accelerare il lavoro di ricerca, dalla revisione della letteratura all'analisi dei dati. Questo capitolo presenta tecniche di prompting per ricerca accademica e professionale.
 
 <Callout type="info" title="IA nella Ricerca">
-L'IA può assistere con sintesi, analisi e scrittura—ma non può sostituire il pensiero critico, il giudizio etico o l'expertise di dominio. Verifica sempre le affermazioni e cita le fonti originali.
+L'IA può aiutare nella sintesi, nell'analisi e nella scrittura, ma non può sostituire il pensiero critico, il giudizio etico o la competenza nel settore. Verifica sempre le affermazioni e cita le fonti originali.
 </Callout>
 
 ## Revisione Letteratura & Informazioni
 
-### Do's e Don'ts: Prompt di Ricerca
+### Cosa Fare e Cosa Non Fare: Prompt di Ricerca
 
 <Compare 
   before={{ label: "❌ Richiesta vaga", content: "Riassumimi questo paper." }}
-  after={{ label: "✓ Richiesta strutturata", content: "Riassumi questo paper per la mia revisione della letteratura sul machine learning in sanità.\n\nFornisci:\n1. Tesi principale (1-2 frasi)\n2. Metodologia\n3. Findings chiave (punti elenco)\n4. Limitazioni\n5. Rilevanza per la mia ricerca\n\nLivello lettura: Studente magistrale" }}
+  after={{ label: "✓ Richiesta strutturata", content: "Riassumi questo paper per la mia revisione della letteratura sul machine learning in sanità.\n\nFornisci:\n1. Tesi principale (1-2 frasi)\n2. Metodologia\n3. Risultati chiave (punti elenco)\n4. Limiti\n5. Rilevanza per la mia ricerca\n\nLivello di lettura: Studente magistrale" }}
 />
 
 ### Riassunto Paper
@@ -22,19 +22,19 @@ L'IA può assistere con sintesi, analisi e scrittura—ma non può sostituire il
 Fornisci:
 1. **Tesi principale** - Argomento centrale (1-2 frasi)
 2. **Metodologia** - Come l'hanno affrontato
-3. **Findings chiave** - Risultati più importanti (punti elenco)
+3. **Risultati chiave** - I risultati più importanti (punti elenco)
 4. **Contributi** - Cosa c'è di nuovo/significativo
-5. **Limitazioni** - Debolezze riconosciute o evidenti
+5. **Limiti** - Debolezze riconosciute o evidenti
 6. **Rilevanza per [il mio argomento di ricerca]** - Come si connette
 
-Livello lettura: \${readingLevel:magistrale}`} />
+Livello di lettura: \${readingLevel:magistrale}`} />
 
 ### Sintesi Letteratura
 
 <TryIt compact prompt={`Sintetizza questi paper su \${topic:l'efficacia del lavoro remoto}:
 
-Paper 1: \${paper1:Rossi 2021 - ha trovato che la produttività è aumentata del 15%}
-Paper 2: \${paper2:Bianchi 2022 - ha notato sfide nella collaborazione}
+Paper 1: \${paper1:Rossi 2021 - ha rilevato un aumento della produttività del 15%}
+Paper 2: \${paper2:Bianchi 2022 - ha evidenziato difficoltà nella collaborazione}
 Paper 3: \${paper3:Verdi 2023 - il modello ibrido ha mostrato i migliori risultati}
 
 Analizza:
@@ -44,32 +44,32 @@ Analizza:
 4. **Evoluzione** - Come è progredito il pensiero?
 5. **Sintesi** - Comprensione integrata
 
-Formatta come: Paragrafo di revisione letteratura adatto per \${outputType:tesi}`} />
+Formato: Paragrafo di revisione della letteratura adatto a \${outputType:tesi}`} />
 
 ### Sviluppo Domande di Ricerca
 
-<TryIt compact prompt={`Aiutami a sviluppare domande di ricerca per \${topic:adozione IA in sanità}.
+<TryIt compact prompt={`Aiutami a sviluppare domande di ricerca per \${topic:l'adozione dell'IA in sanità}.
 
 Contesto:
 - Campo: \${field:informatica sanitaria}
-- Conoscenza attuale: \${currentKnowledge:strumenti IA esistono ma l'adozione è lenta}
+- Conoscenza attuale: \${currentKnowledge:gli strumenti di IA esistono, ma l'adozione è lenta}
 - Lacuna identificata: \${gap:comprensione limitata dei fattori di resistenza dei medici}
-- Il mio interesse: \${interest:change management organizzativo}
+- Il mio interesse: \${interest:gestione del cambiamento organizzativo}
 
 Genera:
 1. **RQ Primaria** - Domanda principale a cui rispondere
-2. **Sotto-domande** - Indagini di supporto (3-4)
-3. **Ipotesi** - Predizioni testabili (se applicabile)
+2. **Sotto-domande** - Domande di supporto (3-4)
+3. **Ipotesi** - Previsioni verificabili (se applicabile)
 
 Criteri: Le domande dovrebbero essere:
-- Rispondibili con metodi disponibili
+- Affrontabili con i metodi disponibili
 - Significative per il campo
 - Di ambito appropriato`} />
 
 ## Analisi Dati
 
-<Callout type="warning" title="L'IA Non Può Analizzare i Tuoi Dati Reali">
-L'IA può guidare la metodologia e aiutare a interpretare i risultati, ma non può accedere o elaborare i tuoi dataset reali. Non incollare mai dati di ricerca sensibili nei prompt. Usa l'IA per **guida**, non per calcoli.
+<Callout type="warning" title="Maneggia con Cura i Dati Reali">
+Un modello vede solo i dati che gli fornisci. Molti assistenti, tra cui ChatGPT, Claude e Gemini, oggi possono eseguire codice sui file che carichi, quindi possono calcolare statistiche e creare grafici a partire dal tuo dataset reale. Tratta quel lavoro come la prima bozza di un collega: **leggi il codice, controlla le assunzioni e riesegui tutto ciò che conta**. E non caricare mai dati di ricerca sensibili o identificativi, a meno che le regole della tua istituzione e la policy sui dati dello strumento non lo consentano.
 </Callout>
 
 ### Guida Analisi Statistica
@@ -77,17 +77,17 @@ L'IA può guidare la metodologia e aiutare a interpretare i risultati, ma non pu
 <TryIt compact prompt={`Aiutami ad analizzare questi dati:
 
 Descrizione dati:
-- Variabili: \${variables:età (continua), gruppo trattamento (categoriale: A/B/C), punteggio outcome (continuo)}
-- Dimensione campione: \${sampleSize:n=150 (50 per gruppo)}
-- Domanda di ricerca: \${researchQuestion:Il tipo di trattamento influisce sui punteggi outcome?}
-- Caratteristiche dati: \${characteristics:distribuzione normale, nessun valore mancante}
+- Variabili: \${variables:età (continua), gruppo di trattamento (categoriale: A/B/C), punteggio di esito (continuo)}
+- Dimensione del campione: \${sampleSize:n=150 (50 per gruppo)}
+- Domanda di ricerca: \${researchQuestion:Il tipo di trattamento influisce sui punteggi di esito?}
+- Caratteristiche dei dati: \${characteristics:distribuzione normale, nessun valore mancante}
 
 Consiglia su:
 1. **Test appropriati** - Quali test statistici usare
 2. **Assunzioni da verificare** - Prerequisiti
-3. **Come interpretare i risultati** - Cosa significano diversi outcome
-4. **Effect size** - Significatività pratica
-5. **Reporting** - Come presentare i findings
+3. **Come interpretare i risultati** - Cosa significano i diversi esiti
+4. **Dimensione dell'effetto** - Rilevanza pratica
+5. **Presentazione** - Come riportare i risultati
 
 Nota: Guida la mia analisi, non fabbricare risultati.`} />
 
@@ -96,13 +96,13 @@ Nota: Guida la mia analisi, non fabbricare risultati.`} />
 <TryIt compact prompt={`Aiutami ad analizzare queste risposte qualitative:
 
 Risposte:
-\${responses:incolla estratti di interviste o risposte questionari qui}
+\${responses:incolla qui estratti di interviste o risposte ai questionari}
 
 Usando \${method:analisi tematica}:
 
 1. **Codici iniziali** - Identifica concetti ricorrenti
 2. **Categorie** - Raggruppa codici correlati
-3. **Temi** - Pattern sovraordinati
+3. **Temi** - Schemi generali
 4. **Relazioni** - Come i temi si connettono
 5. **Citazioni rappresentative** - Evidenze per ogni tema
 
@@ -110,10 +110,10 @@ Mantieni: Voce del partecipante e contesto`} />
 
 ### Interpretazione Dati
 
-<TryIt compact prompt={`Aiutami a interpretare questi findings:
+<TryIt compact prompt={`Aiutami a interpretare questi risultati:
 
 Risultati:
-\${results:incolla output statistico o riepilogo dati qui}
+\${results:incolla qui l'output statistico o il riepilogo dei dati}
 
 Contesto:
 - Domanda di ricerca: \${researchQuestion:X predice Y?}
@@ -123,16 +123,16 @@ Contesto:
 Fornisci:
 1. **Interpretazione in linguaggio semplice** - Cosa significa questo?
 2. **Significatività statistica** - Cosa ci dicono i p-value
-3. **Significatività pratica** - Significato nel mondo reale
-4. **Confronto con letteratura** - Come si inserisce?
+3. **Rilevanza pratica** - Significato nel mondo reale
+4. **Confronto con la letteratura** - Come si inserisce?
 5. **Spiegazioni alternative** - Altre interpretazioni
-6. **Limitazioni dell'interpretazione**`} />
+6. **Limiti dell'interpretazione**`} />
 
 ## Framework di Analisi Strutturata
 
 ### Analisi PESTLE
 
-<TryIt compact prompt={`Conduci un'analisi PESTLE per \${subject:industria veicoli elettrici in Europa}.
+<TryIt compact prompt={`Conduci un'analisi PESTLE per \${subject:il settore dei veicoli elettrici in Europa}.
 
 Fattori **Politici**:
 - Politiche governative, regolamenti, stabilità politica
@@ -141,10 +141,10 @@ Fattori **Economici**:
 - Crescita economica, inflazione, tassi di cambio, disoccupazione
 
 Fattori **Sociali**:
-- Demografia, trend culturali, cambiamenti stile di vita
+- Demografia, tendenze culturali, cambiamenti nello stile di vita
 
 Fattori **Tecnologici**:
-- Innovazione, R&D, automazione, cambiamenti tecnologici
+- Innovazione, R&S, automazione, cambiamenti tecnologici
 
 Fattori **Legali**:
 - Legislazione, enti regolatori, diritto del lavoro
@@ -156,19 +156,19 @@ Per ciascuno: Stato attuale + trend + implicazioni`} />
 
 ### Analisi Causa Radice
 
-<TryIt compact prompt={`Esegui analisi causa radice per \${problem:il churn clienti è aumentato del 20% ultimo trimestre}.
+<TryIt compact prompt={`Esegui un'analisi delle cause radice per \${problem:il tasso di abbandono dei clienti è aumentato del 20% nell'ultimo trimestre}.
 
-Dichiarazione problema:
-\${problemStatement:Il tasso di churn mensile è salito dal 3% al 3.6% tra Q3 e Q4}
+Descrizione del problema:
+\${problemStatement:Il tasso di abbandono (churn) mensile è salito dal 3% al 3,6% tra il Q3 e il Q4}
 
 Usando i 5 Perché:
-1. Perché? Causa primo livello
+1. Perché? Causa di primo livello
    2. Perché? Causa più profonda
       3. Perché? Ancora più profonda
          4. Perché? Avvicinandosi alla radice
             5. Perché? Causa radice
 
-Alternativa: Categorie diagramma a lisca di pesce
+Alternativa: Categorie del diagramma a lisca di pesce
 - Persone
 - Processo
 - Attrezzature
@@ -178,15 +178,15 @@ Alternativa: Categorie diagramma a lisca di pesce
 
 Fornisci: Causa/e radice + azioni raccomandate`} />
 
-### Gap Analysis
+### Analisi dei Gap
 
-<TryIt compact prompt={`Conduci una gap analysis per \${subject:le nostre operazioni di customer support}.
+<TryIt compact prompt={`Conduci un'analisi dei gap per \${subject:il nostro servizio di assistenza clienti}.
 
 **Stato Attuale:**
-- \${currentState:Tempo risposta medio 24 ore, CSAT 3.2/5}
+- \${currentState:Tempo medio di risposta 24 ore, CSAT 3.2/5}
 
 **Stato Desiderato:**
-- \${desiredState:Tempo risposta sotto 4 ore, CSAT 4.5/5}
+- \${desiredState:Tempo di risposta sotto le 4 ore, CSAT 4.5/5}
 
 **Identificazione Gap:**
 | Area | Attuale | Desiderato | Gap | Priorità |
@@ -194,19 +194,19 @@ Fornisci: Causa/e radice + azioni raccomandate`} />
 | ... | ... | ... | ... | A/M/B |
 
 **Piano d'Azione:**
-Per ogni gap alta priorità:
+Per ogni gap ad alta priorità:
 - Azioni specifiche
 - Risorse necessarie
 - Timeline
 - Metriche di successo`} />
 
-## Supporto Scrittura Accademica
+## Supporto alla Scrittura Accademica
 
 ### Struttura Argomentazione
 
-<TryIt compact prompt={`Aiutami a strutturare un'argomentazione per \${topic:perché il lavoro remoto dovrebbe diventare policy permanente}.
+<TryIt compact prompt={`Aiutami a strutturare un'argomentazione per \${topic:perché il lavoro da remoto dovrebbe diventare una politica permanente}.
 
-Affermazione principale: \${thesis:Le organizzazioni dovrebbero adottare policy permanenti remote/ibride per i knowledge worker}
+Affermazione principale: \${thesis:Le organizzazioni dovrebbero adottare politiche permanenti di lavoro da remoto/ibrido per i lavoratori della conoscenza}
 
 Richiesto:
 1. **Premesse** - Affermazioni di supporto che portano alla conclusione
@@ -215,48 +215,48 @@ Richiesto:
 4. **Confutazioni** - Risposte alle controargomentazioni
 5. **Flusso logico** - Come si connette tutto
 
-Controlla per:
+Verifica la presenza di:
 - Fallacie logiche
 - Affermazioni non supportate
 - Lacune nel ragionamento`} />
 
 ### Sezione Metodi
 
-<TryIt compact prompt={`Aiutami a scrivere una sezione metodi per:
+<TryIt compact prompt={`Aiutami a scrivere la sezione sui metodi per:
 
 Tipo di studio: \${studyType:questionario}
 Partecipanti: \${participants:200 studenti universitari, campionamento di convenienza}
 Materiali: \${materials:questionario online con scale Likert}
-Procedura: \${procedure:i partecipanti hanno completato questionario di 20 minuti online}
+Procedura: \${procedure:i partecipanti hanno compilato un questionario online di 20 minuti}
 Analisi: \${analysis:statistiche descrittive e analisi di regressione}
 
-Standard: Segui linee guida \${standards:APA 7a edizione}
-Includi: Dettaglio sufficiente per la replica
-Tono: Voce passiva, tempo passato`} />
+Standard: Segui le linee guida \${standards:APA 7a edizione}
+Includi: Dettagli sufficienti per replicare lo studio
+Tono: Tempo passato; preferisci la forma attiva, come raccomanda l'APA 7`} />
 
 ### Sezione Discussione
 
-<TryIt compact prompt={`Aiutami a scrivere una sezione discussione.
+<TryIt compact prompt={`Aiutami a scrivere la sezione di discussione.
 
-Findings chiave:
+Risultati chiave:
 \${findings:1. Correlazione positiva significativa (r=0.45) tra X e Y\n2. Nessuna differenza significativa tra gruppi sulla misura secondaria}
 
 Struttura:
-1. **Riepilogo** - Breve riformulazione dei findings principali
-2. **Interpretazione** - Cosa significano i findings
-3. **Contesto** - Come i findings si relazionano alla letteratura esistente
+1. **Riepilogo** - Breve riformulazione dei risultati principali
+2. **Interpretazione** - Cosa significano i risultati
+3. **Contesto** - Come i risultati si relazionano alla letteratura esistente
 4. **Implicazioni** - Significatività teorica e pratica
-5. **Limitazioni** - Debolezze dello studio
+5. **Limiti** - Debolezze dello studio
 6. **Direzioni future** - Quale ricerca dovrebbe seguire
-7. **Conclusione** - Messaggio da portare a casa
+7. **Conclusione** - Messaggio chiave
 
-Evita: Esagerare i findings o introdurre nuovi risultati`} />
+Evita: Esagerare i risultati o introdurre nuovi risultati`} />
 
 ## Analisi Critica
 
 ### Valutazione Fonti
 
-<TryIt compact prompt={`Valuta questa fonte per uso accademico:
+<TryIt compact prompt={`Valuta questa fonte per un uso accademico:
 
 Fonte: \${source:incolla citazione o link qui}
 Riepilogo contenuto: \${summary:breve descrizione di cosa afferma la fonte}
@@ -264,7 +264,7 @@ Riepilogo contenuto: \${summary:breve descrizione di cosa afferma la fonte}
 Valuta usando criteri CRAAP:
 - **Attualità**: Quando pubblicato? Aggiornato? Abbastanza attuale?
 - **Rilevanza**: Si relaziona al mio argomento? Livello appropriato?
-- **Autorità**: Credenziali autore? Reputazione editore?
+- **Autorità**: Credenziali dell'autore? Reputazione dell'editore?
 - **Accuratezza**: Supportato da evidenze? Peer-reviewed?
 - **Scopo**: Perché è stato scritto? Bias evidente?
 
@@ -281,7 +281,7 @@ Identifica:
 1. **Affermazione principale** - Cosa viene argomentato
 2. **Evidenze di supporto** - Cosa lo sostiene
 3. **Assunzioni** - Premesse non dichiarate
-4. **Struttura logica** - Come segue la conclusione
+4. **Struttura logica** - Come si arriva alla conclusione
 5. **Punti di forza** - Cosa è convincente
 6. **Debolezze** - Lacune logiche o fallacie
 7. **Interpretazioni alternative**
@@ -292,32 +292,32 @@ Fornisci: Valutazione equa e bilanciata`} />
 
 ### Agisci come Assistente di Ricerca
 
-<TryIt compact prompt={`Voglio che tu agisca come assistente di ricerca. Aiutami a esplorare argomenti, trovare informazioni, sintetizzare fonti e sviluppare argomentazioni. Fai domande di chiarimento, suggerisci aree rilevanti da investigare, e aiutami a pensare criticamente alle evidenze. Sii approfondito ma riconosci i limiti della tua conoscenza.`} />
+<TryIt compact prompt={`Voglio che tu agisca come assistente di ricerca. Aiutami a esplorare argomenti, trovare informazioni, sintetizzare fonti e sviluppare argomentazioni. Fai domande di chiarimento, suggerisci aree rilevanti da approfondire e aiutami a pensare criticamente alle evidenze. Sii approfondito ma riconosci i limiti della tua conoscenza.`} />
 
-### Agisci come Data Analyst
+### Agisci come Analista di Dati
 
-<TryIt compact prompt={`Voglio che tu agisca come data analyst. Descriverò dataset e domande di ricerca, e tu suggerirai approcci di analisi, aiuterai a interpretare risultati e identificherai potenziali problemi. Concentrati su metodologia solida e comunicazione chiara dei findings.`} />
+<TryIt compact prompt={`Voglio che tu agisca come analista di dati. Descriverò dataset e domande di ricerca, e tu suggerirai approcci di analisi, aiuterai a interpretare risultati e identificherai potenziali problemi. Concentrati su una metodologia solida e su una comunicazione chiara dei risultati.`} />
 
-### Agisci come Peer Reviewer
+### Agisci come Revisore Paritario
 
-<TryIt compact prompt={`Voglio che tu agisca come peer reviewer accademico. Condividerò manoscritti o sezioni, e tu fornirai feedback costruttivo su metodologia, argomentazione, scrittura e contributo al campo. Sii rigoroso ma supportivo, notando sia punti di forza che aree di miglioramento.`} />
+<TryIt compact prompt={`Voglio che tu agisca come revisore accademico in un processo di peer review. Condividerò manoscritti o sezioni, e tu fornirai feedback costruttivo su metodologia, argomentazione, scrittura e contributo al campo. Sii rigoroso ma incoraggiante, evidenziando sia i punti di forza sia le aree di miglioramento.`} />
 
 ## Riepilogo
 
 <Callout type="tip" title="Tecniche Chiave">
-Dichiara chiaramente contesto e obiettivi di ricerca, specifica il framework analitico da usare, richiedi riconoscimento delle limitazioni, chiedi ragionamento basato su evidenze, e mantieni rigore e onestà accademica.
+Esplicita chiaramente contesto e obiettivi della ricerca, specifica il framework analitico da usare, chiedi che i limiti vengano riconosciuti, chiedi un ragionamento basato sulle evidenze e mantieni rigore e onestà accademica.
 </Callout>
 
 <Quiz 
   question="Qual è la cosa più importante da ricordare quando si usa l'IA per la ricerca?"
   options={[
     "L'IA può sostituire il bisogno di fonti primarie",
-    "L'analisi IA è sempre accurata e aggiornata",
-    "Verifica sempre le affermazioni IA in modo indipendente e cita le fonti originali",
-    "L'IA può accedere e analizzare i tuoi dataset reali"
+    "L'analisi dell'IA è sempre accurata e aggiornata",
+    "Verifica sempre in modo indipendente le affermazioni dell'IA e cita le fonti originali",
+    "Le statistiche calcolate dall'IA non hanno mai bisogno di verifiche"
   ]}
   correctIndex={2}
-  explanation="L'IA può assistere con sintesi e struttura, ma può allucinare citazioni, avere informazioni obsolete, e non può accedere ai tuoi dati reali. Verifica sempre le affermazioni rispetto alle fonti primarie e mantieni l'integrità accademica."
+  explanation="L'IA può aiutare nella sintesi e nella struttura, ma può inventare citazioni, basarsi su informazioni obsolete e sbagliare anche quando esegue calcoli sui tuoi dati. Verifica sempre le affermazioni rispetto alle fonti primarie e mantieni l'integrità accademica."
 />
 
-Ricorda: L'IA può assistere la ricerca ma non può sostituire il pensiero critico, il giudizio etico o l'expertise di dominio. Verifica sempre le affermazioni in modo indipendente.
+Ricorda: l'IA può supportare la ricerca, ma non può sostituire il pensiero critico, il giudizio etico o la competenza nel settore. Verifica sempre le affermazioni in modo indipendente.

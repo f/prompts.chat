@@ -10,7 +10,7 @@ AI blinkt uit in het opstellen, analyseren en structureren—waardoor jij je kun
 
 <Compare 
   before={{ label: "❌ Vaag verzoek", content: "Schrijf een e-mail naar mijn baas over het project." }}
-  after={{ label: "✓ Volledige context", content: "Schrijf een e-mail naar mijn manager (Sarah) om haar bij te praten over het Q4 marketingproject.\n\nBelangrijke punten: We liggen op schema voor de deadline van 15 november, het leveranciersprobleem is opgelost, we hebben haar goedkeuring nodig voor de budgetverhoging van €5.000.\nToon: Professioneel maar vriendelijk (we hebben een goede relatie)\nHoud het onder de 150 woorden met een duidelijke vraag aan het einde." }}
+  after={{ label: "✓ Volledige context", content: "Schrijf een e-mail naar mijn manager (Sarah) om haar bij te praten over het Q4-marketingproject.\n\nBelangrijke punten: We liggen op schema voor de deadline van 15 november, het probleem met de leverancier is opgelost en we hebben haar goedkeuring nodig voor de budgetverhoging van €5.000.\nToon: Professioneel maar vriendelijk (we hebben een goede relatie)\nHoud het onder de 150 woorden met een duidelijke vraag aan het einde." }}
 />
 
 ### E-mails Opstellen
@@ -30,15 +30,15 @@ Beperkingen:
 
 **Voorbeelden per doel:**
 
-<TryIt compact prompt={`\${emailType:Vergaderverzoek}: Schrijf een e-mail om een vergadering aan te vragen met een potentiële klant om partnerschapsmogelijkheden te bespreken. Houd het kort en maak het makkelijk om ja te zeggen.`} />
+<TryIt compact prompt={`\${emailType:Vergaderverzoek}: Schrijf een e-mail aan een potentiële klant met het verzoek om een afspraak, om de mogelijkheden voor een samenwerking te bespreken. Houd het kort en maak het makkelijk om ja te zeggen.`} />
 
-<TryIt compact prompt={`\${emailType:Moeilijk Gesprek}: Schrijf een e-mail waarin je het voorstel van een leverancier afwijst terwijl je de relatie behoudt voor toekomstige mogelijkheden. Wees duidelijk maar diplomatiek.`} />
+<TryIt compact prompt={`\${emailType:Moeilijk Gesprek}: Schrijf een e-mail waarin je het voorstel van een leverancier afwijst zonder de relatie voor toekomstige samenwerking te schaden. Wees duidelijk maar diplomatiek.`} />
 
-<TryIt compact prompt={`\${emailType:Statusupdate}: Schrijf een projectstatus-e-mail naar stakeholders. Het project loopt 2 weken achter op schema door scopewijzigingen. Presenteer de situatie professioneel met een herstelplan.`} />
+<TryIt compact prompt={`\${emailType:Statusupdate}: Schrijf een projectstatus-e-mail naar stakeholders. Het project loopt 2 weken achter op schema doordat de scope is gewijzigd. Presenteer de situatie professioneel met een herstelplan.`} />
 
 ### Presentatie-inhoud
 
-<TryIt compact prompt={`Maak presentatie-inhoud voor \${topic:Q4 verkoopstrategie}.
+<TryIt compact prompt={`Maak presentatie-inhoud voor \${topic:Q4-verkoopstrategie}.
 
 Publiek: \${audience:directie}
 Duur: \${duration:15 minuten}
@@ -52,13 +52,13 @@ Lever voor elke slide:
 - Visuele suggestie (grafiek/afbeelding/diagram)
 
 Structuur:
-1. Haak/Aandachtstrekker
+1. Opening/Aandachtstrekker
 2. Probleem/Kans
 3. Oplossing/Aanbeveling
 4. Bewijs/Onderbouwing
-5. Call to action`} />
+5. Oproep tot actie`} />
 
-### Rapportage Schrijven
+### Rapporten Schrijven
 
 <TryIt compact prompt={`Schrijf een \${reportType:aanbevelings}rapport over \${topic:uitbreiden naar Europese markten}.
 
@@ -93,16 +93,16 @@ Context:
 
 Lever:
 
-**Sterktes** (interne positieven)
+**Sterktes** (interne pluspunten)
 - Minimaal 4 punten met korte toelichting
 
-**Zwaktes** (interne negatieven)
+**Zwaktes** (interne minpunten)
 - Minimaal 4 punten met korte toelichting
 
-**Kansen** (externe positieven)
+**Kansen** (externe pluspunten)
 - Minimaal 4 punten met korte toelichting
 
-**Bedreigingen** (externe negatieven)
+**Bedreigingen** (externe minpunten)
 - Minimaal 4 punten met korte toelichting
 
 **Strategische Implicaties**
@@ -124,12 +124,12 @@ Criteria die voor mij belangrijk zijn:
 - \${criterion3:kosten} (gewicht: gemiddeld)
 
 Lever:
-1. Score elke optie tegen elk criterium (1-5)
+1. Score voor elke optie op elk criterium (1-5)
 2. Gewogen analyse
-3. Voor- en nadelen samenvatting per optie
+3. Samenvatting van voor- en nadelen per optie
 4. Risicobeoordeling
 5. Aanbeveling met onderbouwing
-6. Vragen om te overwegen voordat je beslist`} />
+6. Vragen om over na te denken voordat je beslist`} />
 
 ### Concurrentieanalyse
 
@@ -148,13 +148,15 @@ Vergelijk met ons:
 - Kansen in de markt
 - Concurrentiebedreigingen
 
-Aanbeveling: Acties om onze concurrentiepositie te verbeteren`} />
+Aanbeveling: Acties om onze concurrentiepositie te verbeteren
+
+Markeer cijfers waar je niet zeker van bent of die verouderd kunnen zijn (prijzen, marktaandeel), zodat ik ze kan controleren aan de hand van actuele bronnen.`} />
 
 ## Planning & Strategie
 
 ### Doelen Stellen (OKR's)
 
-<TryIt compact prompt={`Help me OKR's op te stellen voor \${scope:Q1 marketingteam}.
+<TryIt compact prompt={`Help me OKR's op te stellen voor \${scope:het marketingteam in Q1}.
 
 Context:
 - Bedrijfsdoelen: \${companyGoals:omzet 25% verhogen ten opzichte van vorig jaar}
@@ -177,52 +179,52 @@ Zorg dat KR's zijn:
 
 ### Projectplanning
 
-<TryIt compact prompt={`Maak een projectplan voor \${project:website herontwerp}.
+<TryIt compact prompt={`Maak een projectplan voor \${project:herontwerp van de website}.
 
 Scope: \${scope:nieuwe homepage, productpagina's, checkout-flow}
 Tijdlijn: \${timeline:3 maanden}
-Team: \${team:2 developers, 1 designer, 1 PM}
+Team: \${team:2 ontwikkelaars, 1 ontwerper, 1 projectmanager}
 Budget: \${budget:€50.000}
 
 Lever:
 1. **Projectfases** met mijlpalen
 2. **Work breakdown structure** (hoofdtaken)
-3. **Tijdlijn** (Gantt-stijl beschrijving)
+3. **Tijdlijn** (beschrijving in de stijl van een Gantt-diagram)
 4. **Afhankelijkheden** (wat blokkeert wat)
-5. **Risico's** (potentiële problemen en mitigatie)
+5. **Risico's** (mogelijke problemen en maatregelen)
 6. **Succescriteria** (hoe we weten dat we klaar zijn)`} />
 
 ### Vergaderagenda
 
 <TryIt compact prompt={`Maak een agenda voor \${meetingType:kwartaalplanning}.
 
-Doel: \${purpose:afstemmen op Q2 prioriteiten en resourcetoewijzing}
+Doel: \${purpose:afstemming over de Q2-prioriteiten en de verdeling van middelen}
 Deelnemers: \${attendees:afdelingshoofden, CEO, COO}
 Duur: \${duration:90 minuten}
 
 Format:
-| Tijd | Onderwerp | Eigenaar | Doel |
-|------|-----------|----------|------|
-| 5 min | Opening | Facilitator | Context |
+| Tijd | Onderwerp | Verantwoordelijke | Doel |
+|------|-----------|-------------------|------|
+| 5 min | Opening | Gespreksleider | Context |
 | ... | ... | ... | ... |
 
 Inclusief:
-- Tijdtoewijzingen
-- Duidelijke eigenaar voor elk item
-- Specifieke verwachte uitkomsten
+- Tijdsindeling per punt
+- Duidelijke verantwoordelijke voor elk agendapunt
+- Concreet verwachte uitkomsten
 - Benodigde voorbereiding
-- Template voor opvolgacties`} />
+- Sjabloon voor actiepunten`} />
 
 ## Productiviteitsworkflows
 
 ### Taakprioritering
 
-<TryIt compact prompt={`Help me mijn taken te prioriteren met de Eisenhower Matrix.
+<TryIt compact prompt={`Help me mijn taken te prioriteren met de Eisenhower-matrix.
 
 Mijn taken:
 \${tasks:1. Kwartaalrapport voorbereiden (deadline vrijdag)\n2. Sollicitaties beoordelen\n3. Leveranciers-e-mails beantwoorden\n4. Teamuitje plannen\n5. LinkedIn-profiel bijwerken}
 
-Categoriseer elk in:
+Deel elke taak in:
 1. **Urgent + Belangrijk** (Eerst doen)
 2. **Belangrijk, Niet Urgent** (Inplannen)
 3. **Urgent, Niet Belangrijk** (Delegeren)
@@ -235,22 +237,22 @@ Lever vervolgens:
 
 ### Procesdocumentatie
 
-<TryIt compact prompt={`Documenteer dit bedrijfsproces: \${processName:klant terugbetalingsverzoek}.
+<TryIt compact prompt={`Documenteer dit bedrijfsproces: \${processName:terugbetalingsverzoek van een klant}.
 
 Maak:
 1. **Procesoverzicht** (1 alinea)
 2. **Trigger** (wat start dit proces)
 3. **Stappen** (genummerd, met verantwoordelijke partij)
-4. **Beslispunten** (als X dan Y format)
+4. **Beslispunten** (in de vorm: als X, dan Y)
 5. **Outputs** (wat dit proces oplevert)
 6. **Betrokken systemen** (tools/software)
 7. **Uitzonderingen** (randgevallen en afhandeling)
 
 Format: Duidelijk genoeg voor een nieuwe medewerker om te volgen`} />
 
-### Standaard Operationele Procedure
+### Standaardwerkprocedure (SOP)
 
-<TryIt compact prompt={`Schrijf een SOP voor \${task:nieuwe medewerkers onboarden in Slack}.
+<TryIt compact prompt={`Schrijf een SOP voor \${task:nieuwe medewerkers wegwijs maken in Slack}.
 
 Publiek: \${audience:HR-beheerders}
 Complexiteit: \${complexity:basisgebruikers}
@@ -259,19 +261,19 @@ Inclusief:
 1. Doel en scope
 2. Voorwaarden/vereisten
 3. Stapsgewijze instructies
-4. Screenshots/visuele placeholders
+4. Plaatshouders voor screenshots/afbeeldingen
 5. Kwaliteitscontrolepunten
 6. Veelvoorkomende fouten en probleemoplossing
 7. Gerelateerde SOP's/documenten
 8. Versiegeschiedenis`} />
 
-## Communicatietemplates
+## Communicatiesjablonen
 
-### Stakeholder Update
+### Update voor Stakeholders
 
-<TryIt compact prompt={`Schrijf een stakeholder update voor \${project:CRM-migratieproject}.
+<TryIt compact prompt={`Schrijf een update voor stakeholders over het \${project:CRM-migratieproject}.
 
-Status: \${status:risicovol}
+Status: \${status:in gevaar}
 Periode: \${period:Week van 6-10 januari}
 
 Format:
@@ -280,8 +282,8 @@ Format:
 **Status:** 🟢/🟡/🔴
 
 **Voortgang deze periode:**
-- Prestatie 1
-- Prestatie 2
+- Resultaat 1
+- Resultaat 2
 
 **Doelen volgende periode:**
 - Doel 1
@@ -297,22 +299,22 @@ Format:
 
 <TryIt compact prompt={`Schrijf een bericht om feedback te vragen op \${deliverable:het nieuwe productroadmap-document}.
 
-Context: \${context:Dit zal onze Q2 prioriteiten bepalen, ik wil zeker weten dat ik niets heb gemist}
+Context: \${context:Dit bepaalt onze Q2-prioriteiten en ik wil zeker weten dat ik niets heb gemist}
 Specifieke aandachtsgebieden voor feedback: \${feedbackAreas:haalbaarheid tijdlijn, resourcetoewijzing, ontbrekende features}
 Deadline: \${deadline:vrijdag einde werkdag}
 
 Toon: Professioneel maar niet te formeel
 Maak het makkelijk om te reageren met specifieke vragen`} />
 
-## Prompt Templates van prompts.chat
+## Promptsjablonen van prompts.chat
 
 ### Fungeer als Bedrijfsadviseur
 
-<TryIt compact prompt={`Ik wil dat je fungeert als bedrijfsadviseur. Ik zal zakelijke situaties en uitdagingen beschrijven, en jij geeft strategisch advies, denkraamwerken voor problemen en uitvoerbare aanbevelingen. Gebruik gevestigde bedrijfsprincipes terwijl je praktisch en specifiek blijft.`} />
+<TryIt compact prompt={`Ik wil dat je fungeert als bedrijfsadviseur. Ik zal zakelijke situaties en uitdagingen beschrijven, en jij geeft strategisch advies, denkraamwerken voor problemen en uitvoerbare aanbevelingen. Baseer je op beproefde bedrijfskundige principes en blijf daarbij praktisch en concreet.`} />
 
 ### Fungeer als Vergaderfacilitator
 
-<TryIt compact prompt={`Ik wil dat je fungeert als vergaderfacilitator. Help me effectieve vergaderingen te plannen en te leiden. Maak agenda's, stel discussiekaders voor, help gesprekken samen te vatten en stel follow-up communicatie op. Focus op het productief en actiegericht maken van vergaderingen.`} />
+<TryIt compact prompt={`Ik wil dat je fungeert als vergaderfacilitator. Help me effectieve vergaderingen te plannen en te leiden. Maak agenda's, stel discussiekaders voor, help gesprekken samen te vatten en stel follow-up communicatie op. Zorg dat vergaderingen productief en actiegericht worden.`} />
 
 ## Samenvatting
 
@@ -326,7 +328,7 @@ Specificeer het publiek en hun behoeften, definieer het gewenste resultaat duide
     "Alleen het onderwerp dat je wilt bespreken",
     "Ontvanger, doel, belangrijke punten en gewenste toon",
     "Alleen de naam van de ontvanger",
-    "Een template van internet"
+    "Een sjabloon van internet"
   ]}
   correctIndex={1}
   explanation="Effectieve zakelijke e-mails hebben context nodig: aan wie je schrijft, waarom, wat moet worden gecommuniceerd en de juiste toon. AI kan je professionele relaties of organisatorische context niet afleiden."
