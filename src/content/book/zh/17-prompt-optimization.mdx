@@ -1,7 +1,7 @@
-一个好的提示词能完成任务。一个优化过的提示词能高效地完成任务——更快、更便宜、更稳定。本章将教你如何从多个维度系统性地改进提示词。
+好的提示词能把事情做成；优化过的提示词则能把事情做得更高效：更快、更省钱、更稳定。本章将教你如何从多个维度系统性地改进提示词。
 
 <Callout type="tip" title="试试提示词增强器">
-想要自动优化你的提示词？使用我们的[提示词增强器](/developers#enhancer)工具。它会分析你的提示词，应用优化技术，并展示类似的社区提示词供你参考。
+想要自动优化你的提示词？使用我们的[提示词增强器](/developers#enhancer)工具。它会分析你的提示词、应用优化技巧，并展示类似的社区提示词供你参考。
 </Callout>
 
 ## 优化的权衡
@@ -10,26 +10,26 @@
 
 <InfoGrid items={[
   { label: "质量 vs. 成本", description: "更高的质量通常需要更多 token 或更好的模型", example: "添加示例可以提高准确性，但会增加 token 数量", exampleType: "text", color: "blue" },
-  { label: "速度 vs. 质量", description: "更快的模型可能会牺牲一些能力", example: "GPT-4 比 GPT-4o-mini 更智能但更慢", exampleType: "text", color: "purple" },
-  { label: "一致性 vs. 创造性", description: "较低的 temperature = 更可预测但创造性更低", example: "事实性内容用 0.2，头脑风暴用 0.8", exampleType: "text", color: "green" },
-  { label: "简单性 vs. 稳健性", description: "边缘情况处理会增加复杂性", example: "简单的提示词在异常输入时会失败", exampleType: "text", color: "amber" }
+  { label: "速度 vs. 质量", description: "更快的模型可能会牺牲一些能力", example: "旗舰模型（GPT-6.2 Astra、Claude Opus 5.5）比小模型（GPT-6 Luna、Claude Haiku 5.5）推理得更深入，但回答得更慢", exampleType: "text", color: "purple" },
+  { label: "一致性 vs. 创造性", description: "较低的温度 = 更可预测，但创造性更低", example: "事实性内容用 0.2，头脑风暴用 0.8", exampleType: "text", color: "green" },
+  { label: "简单性 vs. 稳健性", description: "边缘情况处理会增加复杂性", example: "简单的提示词遇到不寻常的输入时容易失灵", exampleType: "text", color: "amber" }
 ]} />
 
 ## 衡量重要指标
 
-在优化之前，先定义成功。对于你的用例来说，"更好"意味着什么？
+在优化之前，先定义成功。对于你的用例来说，“更好”意味着什么？
 
 <InfoGrid items={[
   { label: "准确性", description: "输出正确的频率有多高？", example: "90% 的代码建议可以无错误编译", exampleType: "text", color: "blue" },
   { label: "相关性", description: "是否回答了实际被问到的问题？", example: "回复直接回答问题 vs. 跑题", exampleType: "text", color: "blue" },
   { label: "完整性", description: "是否涵盖了所有要求？", example: "输出中包含所有 5 个要求的部分", exampleType: "text", color: "blue" },
   { label: "延迟", description: "响应到达需要多长时间？", example: "聊天应用 p50 < 2秒，p95 < 5秒", exampleType: "text", color: "purple" },
-  { label: "Token 效率", description: "相同结果需要多少 token？", example: "500 tokens vs. 1500 tokens 达到相同输出", exampleType: "text", color: "purple" },
+  { label: "Token 效率", description: "相同结果需要多少 token？", example: "达到同等输出，用 500 个 token vs. 用 1500 个 token", exampleType: "text", color: "purple" },
   { label: "一致性", description: "相似输入的输出有多相似？", example: "相同问题得到结构相似的答案", exampleType: "text", color: "green" }
 ]} />
 
 <Callout type="info" title="p50 和 p95 是什么意思？">
-百分位指标显示响应时间分布。**p50**（中位数）意味着 50% 的请求比这个值更快。**p95** 意味着 95% 更快——它能捕捉到慢速异常值。如果你的 p50 是 1 秒但 p95 是 10 秒，大多数用户体验良好，但有 5% 的用户会感到延迟困扰。
+百分位指标反映响应时间的分布。**p50**（中位数）意味着 50% 的请求比这个值更快。**p95** 意味着 95% 的请求更快，它能捕捉到慢速异常值。如果你的 p50 是 1 秒但 p95 是 10 秒，大多数用户体验良好，但有 5% 的用户会感到延迟困扰。
 </Callout>
 
 <TryIt 
@@ -51,24 +51,24 @@
 
 ## Token 优化
 
-Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相同的内容。
+Token 既花钱，又增加延迟。下面介绍如何用更少的 token 表达同样的意思。
 
 ### 压缩原则
 
 <Compare 
-  before={{ label: "冗长版（67 tokens）", content: "I would like you to please help me with the following task. I need you to take the text that I'm going to provide below and create a summary of it. The summary should capture the main points and be concise. Please make sure to include all the important information. Here is the text:\n\n[text]" }}
-  after={{ label: "简洁版（12 tokens）", content: "Summarize this text, capturing main points concisely:\n\n[text]" }}
+  before={{ label: "冗长版（约 60 个 token）", content: "我想请你帮我完成下面这项任务。我需要你阅读我将在下方提供的文本，并为它写一份摘要。摘要应该抓住要点，并且简明扼要。请务必包含所有重要信息。文本如下：\n\n[文本]" }}
+  after={{ label: "简洁版（约 15 个 token）", content: "简明总结这段文本的要点：\n\n[文本]" }}
 />
 
-**相同结果，减少 82% 的 token。**
+**结果相同，token 减少约 75%。**
 
 ### Token 节省技巧
 
 <InfoGrid items={[
-  { label: "删除客套话", description: "\"Please\" 和 \"Thank you\" 增加 token 但不会改善输出", example: "\"Please summarize\" → \"Summarize\"", color: "green" },
-  { label: "消除冗余", description: "不要重复自己或陈述显而易见的事情", example: "\"Write a summary that summarizes\" → \"Summarize\"", color: "green" },
-  { label: "使用缩写", description: "在意思明确的地方使用缩写", example: "\"for example\" → \"e.g.\"", color: "green" },
-  { label: "通过位置引用", description: "指向内容而不是重复它", example: "\"the text above\" 而不是重新引用", color: "green" }
+  { label: "删除客套话", description: "“请”和“谢谢”会增加 token，却不会改善输出", example: "“请帮我总结一下” → “总结”", color: "green" },
+  { label: "消除冗余", description: "不要重复，也不要陈述显而易见的事", example: "“写一份总结来总结一下” → “总结”", color: "green" },
+  { label: "使用缩写", description: "在意思明确的地方使用缩写", example: "“例如” → “如”", color: "green" },
+  { label: "通过位置引用", description: "指向已有内容，而不是再重复一遍", example: "用“上文”代替重新引用", color: "green" }
 ]} />
 
 <TryIt 
@@ -84,7 +84,7 @@ Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相�
 2. 消除冗余
 3. 使用简洁的措辞
 4. 保留所有关键指令和约束
-5. 保持清晰——不要为了简短而牺牲理解
+5. 保持清晰：不要为了简短而牺牲可理解性
 
 提供：
 - **压缩版本**：优化后的提示词
@@ -94,25 +94,29 @@ Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相�
 
 ## 质量优化
 
-有时你需要更好的输出，而不是更便宜的输出。以下是如何提高质量。
+有时你需要的是更好的输出，而不是更便宜的输出。下面介绍如何提高质量。
 
 ### 准确性提升技巧
 
 <InfoGrid items={[
-  { label: "添加验证", description: "让模型检查自己的工作", example: "\"...then verify your answer is correct\"", color: "blue" },
-  { label: "请求置信度", description: "让不确定性明确化", example: "\"Rate your confidence 1-10 and explain any uncertainty\"", color: "blue" },
-  { label: "多种方法", description: "获取不同的视角，然后选择", example: "\"Provide 3 approaches and recommend the best one\"", color: "blue" },
-  { label: "明确推理", description: "强制逐步思考", example: "\"Think step by step and show your reasoning\"", color: "blue" }
+  { label: "添加验证", description: "让模型检查自己的工作", example: "“……然后验证你的答案是否正确”", color: "blue" },
+  { label: "请求置信度", description: "让不确定性明确化", example: "“用 1-10 分评估你的置信度，并说明任何不确定之处”", color: "blue" },
+  { label: "多种方法", description: "获取不同的视角，然后选择", example: "“给出 3 种方法，并推荐最好的一种”", color: "blue" },
+  { label: "明确推理", description: "强制逐步思考", example: "“一步一步地思考，并展示你的推理过程”", color: "blue" }
 ]} />
 
 ### 一致性提升技巧
 
 <InfoGrid items={[
   { label: "详细格式规范", description: "准确展示输出应该是什么样子", example: "包含模板或 schema", exampleType: "text", color: "purple" },
-  { label: "少样本示例", description: "提供 2-3 个理想输出的示例", example: "\"Here's what good looks like: [examples]\"", color: "purple" },
-  { label: "降低 Temperature", description: "减少随机性以获得更可预测的输出", example: "Temperature 0.3-0.5 以获得一致的结果", exampleType: "text", color: "purple" },
-  { label: "输出验证", description: "为关键字段添加验证步骤", example: "\"Verify all required fields are present\"", color: "purple" }
+  { label: "少样本示例", description: "提供 2-3 个理想输出的示例", example: "“好的输出是这样的：[示例]”", color: "purple" },
+  { label: "降低温度", description: "减少随机性（适用于仍支持该参数的模型）", example: "温度设为 0.3-0.5，以获得一致的结果", exampleType: "text", color: "purple" },
+  { label: "输出验证", description: "为关键字段添加验证步骤", example: "“确认所有必填字段都已存在”", color: "purple" }
 ]} />
+
+<Callout type="info" title="无法设置温度时">
+如今许多推理模型已不再允许设置温度。OpenAI 的 GPT-6.2 系列模型不接受该参数，Anthropic 在最新的 API 版本中已将其移除，Google 的 Gemini 4 系列模型则会直接忽略它。使用这些模型时，一致性只能来自提示词本身：精确的格式规范、几个好的示例，以及一个验证步骤。在仍可设置温度的模型上，较低的值会让输出更可预测。
+</Callout>
 
 <TryIt 
   title="质量增强器"
@@ -124,40 +128,40 @@ Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相�
 
 **我看到的质量问题**：\${qualityIssue}
 
-添加适当的质量提升器：
+添加适当的质量提升元素：
 1. 如果问题是准确性 → 添加验证步骤
 2. 如果问题是一致性 → 添加格式规范或示例
 3. 如果问题是相关性 → 添加上下文和约束
 4. 如果问题是完整性 → 添加明确的要求
 
-提供增强后的提示词，并解释每个添加项。`}
+给出增强后的提示词，并逐条解释新增的内容。`}
 />
 
 ## 延迟优化
 
-当速度很重要时，每毫秒都很关键。
+当速度至关重要时，每一毫秒都很关键。
 
 ### 按速度需求选择模型
 
 <InfoGrid items={[
-  { label: "实时（< 500ms）", description: "使用最小有效模型 + 积极缓存", example: "GPT-4o-mini、Claude Haiku、缓存响应", exampleType: "text", color: "red" },
-  { label: "交互式（< 2s）", description: "快速模型，启用流式输出", example: "GPT-4o-mini 配合流式输出", exampleType: "text", color: "amber" },
-  { label: "可容忍（< 10s）", description: "中等模型，平衡质量/速度", example: "GPT-4o、Claude Sonnet", exampleType: "text", color: "green" },
-  { label: "异步/批量", description: "使用最佳模型，后台处理", example: "GPT-4、Claude Opus 用于离线处理", exampleType: "text", color: "blue" }
+  { label: "实时（< 500ms）", description: "使用够用的最小模型 + 积极缓存", example: "GPT-6 Luna、Claude Haiku 5.5、缓存的响应", exampleType: "text", color: "red" },
+  { label: "交互式（< 2s）", description: "快速模型，启用流式输出", example: "Gemini 3.5 Flash-Lite，开启流式输出并调低推理强度（reasoning effort）", exampleType: "text", color: "amber" },
+  { label: "可容忍（< 10s）", description: "中等模型，平衡质量/速度", example: "GPT-6.2 Sol、Claude Sonnet 5.5", exampleType: "text", color: "green" },
+  { label: "异步/批量", description: "使用最佳模型，后台处理", example: "通过批处理 API 调用 Gemini 4 Carbon、Claude Opus 5.5", exampleType: "text", color: "blue" }
 ]} />
 
 ### 速度优化技巧
 
 <InfoGrid items={[
   { label: "更短的提示词", description: "更少的输入 token = 更快的处理", example: "压缩提示词，删除不必要的上下文", exampleType: "text", color: "cyan" },
-  { label: "限制输出", description: "设置 max_tokens 防止响应过长", example: "摘要使用 max_tokens: 500", exampleType: "text", color: "cyan" },
-  { label: "使用流式输出", description: "更快获得第一个 token，更好的用户体验", example: "任何超过 100 tokens 的响应都使用流式", exampleType: "text", color: "cyan" },
-  { label: "积极缓存", description: "不要重复计算相同的查询", example: "缓存常见问题、模板输出", exampleType: "text", color: "cyan" }
+  { label: "限制输出", description: "设置输出 token 上限，防止响应失控变长", example: "摘要设为 500 个 token；对推理模型要给思考过程留出余量，因为思考通常也计入上限", exampleType: "text", color: "cyan" },
+  { label: "使用流式输出", description: "更快获得第一个 token，更好的用户体验", example: "任何超过 100 个 token 的响应都使用流式输出", exampleType: "text", color: "cyan" },
+  { label: "积极缓存", description: "不要重复计算相同的查询", example: "缓存常见回答，并把固定不变的指令放在开头，以便服务商的提示词缓存可以复用它们", exampleType: "text", color: "cyan" }
 ]} />
 
 ## 成本优化
 
-在规模化运营时，小的节省会累积成显著的预算影响。
+规模一大，小小的节省也会累积成可观的预算差异。
 
 ### 理解成本
 
@@ -168,16 +172,16 @@ Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相�
 ### 成本降低策略
 
 <InfoGrid items={[
-  { label: "模型路由", description: "只在需要时使用昂贵的模型", example: "简单问题 → GPT-4o-mini，复杂问题 → GPT-4", exampleType: "text", color: "green" },
+  { label: "模型路由", description: "只在需要时使用昂贵的模型", example: "简单问题 → 小模型，复杂问题 → 旗舰模型", exampleType: "text", color: "green" },
   { label: "提示词效率", description: "更短的提示词 = 更低的每次请求成本", example: "减少 50% 的 token = 节省 50% 的输入成本", exampleType: "text", color: "green" },
-  { label: "输出控制", description: "当不需要完整细节时限制响应长度", example: "\"Answer in 2-3 sentences\" vs. 无限制", color: "green" },
-  { label: "批处理", description: "将相关查询合并到单个请求中", example: "在一个提示词中分析 10 个项目 vs. 10 次单独调用", exampleType: "text", color: "green" },
+  { label: "输出控制", description: "当不需要完整细节时限制响应长度", example: "“用 2-3 句话回答” vs. 不加限制", color: "green" },
+  { label: "批处理", description: "将相关查询合并到单个请求中", example: "在一个提示词中分析 10 个项目 vs. 10 次单独调用；对于不急的任务，批处理 API 的价格大约只有一半", exampleType: "text", color: "green" },
   { label: "预过滤", description: "不要发送不需要 AI 的请求", example: "在昂贵的分类之前使用关键词匹配", exampleType: "text", color: "green" }
 ]} />
 
 ## 优化循环
 
-优化是迭代的。这是一个系统性的过程：
+优化是一个迭代的过程。下面是一套系统化的流程：
 
 ### 第一步：建立基准
 
@@ -187,7 +191,7 @@ Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相�
   { label: "提示词文档", description: "保存精确的提示词文本，包括系统提示词和任何模板", example: "像管理代码一样对提示词进行版本控制", exampleType: "text", color: "blue" },
   { label: "测试集", description: "创建 20-50 个代表性输入，涵盖常见情况和边缘情况", example: "包含简单、中等和困难的示例", exampleType: "text", color: "blue" },
   { label: "质量指标", description: "根据你的成功标准对每个输出评分", example: "准确率 %、相关性评分、格式合规性", exampleType: "text", color: "purple" },
-  { label: "性能指标", description: "测量每个测试用例的 token 和时间", example: "平均输入：450 tokens，平均输出：200 tokens，p50 延迟：1.2s", exampleType: "text", color: "purple" }
+  { label: "性能指标", description: "测量每个测试用例的 token 和时间", example: "平均输入：450 个 token，平均输出：200 个 token，p50 延迟：1.2 秒", exampleType: "text", color: "purple" }
 ]} />
 
 <TryIt 
@@ -213,7 +217,7 @@ Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相�
 
 3. **要跟踪的指标**：
    - 针对此用例的质量指标
-   - 效率指标（tokens、延迟）
+   - 效率指标（token、延迟）
    - 如何对每个指标评分
 
 4. **基准假设**：我预期当前性能是多少？
@@ -234,11 +238,11 @@ Token 花费金钱并增加延迟。以下是如何用更少的 token 表达相�
 
 ### 第四步：分析并决策
 
-有效吗？保留更改。有害吗？还原。中性的？还原（简单更好）。
+有效吗？保留更改。变差了吗？还原。没有变化？也还原（越简单越好）。
 
 ### 第五步：重复
 
-根据你学到的内容生成新的假设。持续迭代，直到达到目标或收益递减。
+根据学到的东西提出新的假设。持续迭代，直到达到目标或收益递减。
 
 ## 优化清单
 

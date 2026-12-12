@@ -1,80 +1,80 @@
-Een goede prompt doet het werk. Een geoptimaliseerde prompt doet het werk efficiënt—sneller, goedkoper, consistenter. Dit hoofdstuk leert je hoe je prompts systematisch kunt verbeteren over meerdere dimensies.
+Een goede prompt doet het werk. Een geoptimaliseerde prompt doet het werk efficiënt: sneller, goedkoper, consistenter. In dit hoofdstuk leer je hoe je prompts systematisch op meerdere fronten verbetert.
 
 <Callout type="tip" title="Probeer de Prompt Enhancer">
-Wil je je prompts automatisch optimaliseren? Gebruik onze [Prompt Enhancer](/developers#enhancer) tool. Het analyseert je prompt, past optimalisatietechnieken toe en toont je vergelijkbare community prompts ter inspiratie.
+Wil je je prompts automatisch optimaliseren? Gebruik onze [Prompt Enhancer](/developers#enhancer)-tool. Die analyseert je prompt, past optimalisatietechnieken toe en toont je vergelijkbare communityprompts ter inspiratie.
 </Callout>
 
-## De Optimalisatie Afwegingen
+## De afwegingen bij optimalisatie
 
-Elke optimalisatie brengt afwegingen met zich mee. Deze begrijpen helpt je bewuste keuzes te maken:
-
-<InfoGrid items={[
-  { label: "Kwaliteit vs. Kosten", description: "Hogere kwaliteit vereist vaak meer tokens of betere modellen", example: "Voorbeelden toevoegen verbetert nauwkeurigheid maar verhoogt het aantal tokens", exampleType: "text", color: "blue" },
-  { label: "Snelheid vs. Kwaliteit", description: "Snellere modellen kunnen wat capaciteit opofferen", example: "GPT-4 is slimmer maar langzamer dan GPT-4o-mini", exampleType: "text", color: "purple" },
-  { label: "Consistentie vs. Creativiteit", description: "Lagere temperature = voorspelbaarder maar minder creatief", example: "Temperature 0.2 voor feiten, 0.8 voor brainstormen", exampleType: "text", color: "green" },
-  { label: "Eenvoud vs. Robuustheid", description: "Afhandeling van randgevallen voegt complexiteit toe", example: "Eenvoudige prompts falen bij ongebruikelijke invoer", exampleType: "text", color: "amber" }
-]} />
-
-## Meten Wat Ertoe Doet
-
-Voordat je optimaliseert, definieer succes. Wat betekent "beter" voor jouw use case?
+Elke optimalisatie brengt afwegingen met zich mee. Als je die begrijpt, kun je bewuste keuzes maken:
 
 <InfoGrid items={[
-  { label: "Nauwkeurigheid", description: "Hoe vaak is de output correct?", example: "90% van de code-suggesties compileert zonder fouten", exampleType: "text", color: "blue" },
-  { label: "Relevantie", description: "Beantwoordt het wat er daadwerkelijk gevraagd werd?", example: "Respons beantwoordt direct de vraag vs. afdwalingen", exampleType: "text", color: "blue" },
-  { label: "Volledigheid", description: "Worden alle vereisten gedekt?", example: "Alle 5 gevraagde secties opgenomen in output", exampleType: "text", color: "blue" },
-  { label: "Latency", description: "Hoe lang duurt het voordat het antwoord aankomt?", example: "p50 < 2s, p95 < 5s voor chat-applicaties", exampleType: "text", color: "purple" },
-  { label: "Token Efficiëntie", description: "Hoeveel tokens voor hetzelfde resultaat?", example: "500 tokens vs. 1500 tokens voor equivalente output", exampleType: "text", color: "purple" },
-  { label: "Consistentie", description: "Hoe vergelijkbaar zijn outputs voor vergelijkbare invoer?", example: "Dezelfde vraag krijgt structureel vergelijkbare antwoorden", exampleType: "text", color: "green" }
+  { label: "Kwaliteit vs. kosten", description: "Hogere kwaliteit vereist vaak meer tokens of betere modellen", example: "Voorbeelden toevoegen verbetert de nauwkeurigheid, maar verhoogt het aantal tokens", exampleType: "text", color: "blue" },
+  { label: "Snelheid vs. kwaliteit", description: "Snellere modellen leveren soms wat capaciteit in", example: "Een vlaggenschipmodel (GPT-6.2 Astra, Claude Opus 5.5) redeneert grondiger, maar antwoordt trager dan een klein model (GPT-6 Luna, Claude Haiku 5.5)", exampleType: "text", color: "purple" },
+  { label: "Consistentie vs. creativiteit", description: "Lagere temperature = voorspelbaarder, maar minder creatief", example: "Temperature 0.2 voor feiten, 0.8 voor brainstormen", exampleType: "text", color: "green" },
+  { label: "Eenvoud vs. robuustheid", description: "Het afhandelen van randgevallen maakt alles complexer", example: "Eenvoudige prompts falen bij ongebruikelijke invoer", exampleType: "text", color: "amber" }
 ]} />
 
-<Callout type="info" title="Wat Betekenen p50 en p95?">
-Percentielmetrieken tonen de verdeling van responstijden. **p50** (mediaan) betekent dat 50% van de verzoeken sneller is dan deze waarde. **p95** betekent dat 95% sneller is—het vangt langzame uitschieters op. Als je p50 1s is maar p95 10s, zijn de meeste gebruikers tevreden maar ervaart 5% frustrerende vertragingen.
+## Meten wat ertoe doet
+
+Bepaal voordat je gaat optimaliseren wat succes is. Wat betekent "beter" voor jouw toepassing?
+
+<InfoGrid items={[
+  { label: "Nauwkeurigheid", description: "Hoe vaak is de output correct?", example: "90% van de codesuggesties compileert zonder fouten", exampleType: "text", color: "blue" },
+  { label: "Relevantie", description: "Gaat het antwoord in op wat er echt gevraagd werd?", example: "Het antwoord gaat direct in op de vraag in plaats van af te dwalen", exampleType: "text", color: "blue" },
+  { label: "Volledigheid", description: "Wordt aan alle eisen voldaan?", example: "Alle 5 gevraagde secties staan in de output", exampleType: "text", color: "blue" },
+  { label: "Latency", description: "Hoe lang duurt het voordat het antwoord binnenkomt?", example: "p50 < 2s, p95 < 5s voor chatapplicaties", exampleType: "text", color: "purple" },
+  { label: "Token-efficiëntie", description: "Hoeveel tokens kost hetzelfde resultaat?", example: "500 tokens vs. 1500 tokens voor gelijkwaardige output", exampleType: "text", color: "purple" },
+  { label: "Consistentie", description: "Hoe vergelijkbaar zijn de outputs bij vergelijkbare invoer?", example: "Dezelfde vraag krijgt structureel vergelijkbare antwoorden", exampleType: "text", color: "green" }
+]} />
+
+<Callout type="info" title="Wat betekenen p50 en p95?">
+Percentielmetrieken tonen hoe responstijden verdeeld zijn. **p50** (mediaan) betekent dat 50% van de verzoeken sneller is dan deze waarde. **p95** betekent dat 95% sneller is; zo komen trage uitschieters in beeld. Als je p50 1s is maar je p95 10s, zijn de meeste gebruikers tevreden, maar heeft 5% last van frustrerende vertragingen.
 </Callout>
 
 <TryIt 
-  title="Definieer Je Succesmetrieken"
-  description="Gebruik dit sjabloon om te verduidelijken waarvoor je optimaliseert voordat je wijzigingen aanbrengt."
-  prompt={`Help me succesmetrieken te definiëren voor mijn prompt optimalisatie.
+  title="Definieer je succesmetrieken"
+  description="Gebruik dit sjabloon om helder te krijgen waarvoor je optimaliseert, voordat je iets verandert."
+  prompt={`Help me succesmetrieken te definiëren voor het optimaliseren van mijn prompt.
 
-**Mijn use case**: \${useCase}
-**Huidige pijnpunten**: \${painPoints}
+**Mijn toepassing**: \${useCase}
+**Huidige knelpunten**: \${painPoints}
 
-Voor deze use case, help me te definiëren:
+Help me voor deze toepassing het volgende te bepalen:
 
-1. **Primaire metriek**: Welke enkele metriek is het belangrijkst?
+1. **Primaire metriek**: Welke metriek is het allerbelangrijkst?
 2. **Secundaire metrieken**: Wat moet ik nog meer bijhouden?
 3. **Acceptabele afwegingen**: Wat kan ik opofferen voor de primaire metriek?
 4. **Rode lijnen**: Welk kwaliteitsniveau is onaanvaardbaar?
-5. **Hoe te meten**: Praktische manieren om elke metriek te evalueren`}
+5. **Meetmethode**: Praktische manieren om elke metriek te evalueren`}
 />
 
-## Token Optimalisatie
+## Tokenoptimalisatie
 
-Tokens kosten geld en voegen latency toe. Hier leer je hoe je hetzelfde kunt zeggen met minder tokens.
+Tokens kosten geld en verhogen de latency. Zo zeg je hetzelfde met minder tokens.
 
-### Het Compressieprincipe
+### Het compressieprincipe
 
 <Compare 
-  before={{ label: "Uitgebreid (67 tokens)", content: "I would like you to please help me with the following task. I need you to take the text that I'm going to provide below and create a summary of it. The summary should capture the main points and be concise. Please make sure to include all the important information. Here is the text:\n\n[text]" }}
-  after={{ label: "Beknopt (12 tokens)", content: "Summarize this text, capturing main points concisely:\n\n[text]" }}
+  before={{ label: "Omslachtig (~60 tokens)", content: "Ik zou graag willen dat je me alsjeblieft helpt met de volgende taak. Ik wil dat je de tekst die ik hieronder ga geven neemt en er een samenvatting van maakt. De samenvatting moet de hoofdpunten bevatten en beknopt zijn. Zorg er alsjeblieft voor dat je alle belangrijke informatie opneemt. Hier is de tekst:\n\n[tekst]" }}
+  after={{ label: "Beknopt (~15 tokens)", content: "Vat deze tekst beknopt samen, met de hoofdpunten:\n\n[tekst]" }}
 />
 
-**Hetzelfde resultaat, 82% minder tokens.**
+**Hetzelfde resultaat, ongeveer 75% minder tokens.**
 
-### Token-Besparende Technieken
+### Technieken om tokens te besparen
 
 <InfoGrid items={[
-  { label: "Schrap Beleefdheidsfrases", description: "\"Alstublieft\" en \"Dank u\" voegen tokens toe zonder de output te verbeteren", example: "\"Vat alstublieft samen\" → \"Vat samen\"", color: "green" },
-  { label: "Elimineer Redundantie", description: "Herhaal jezelf niet en vermeld niet het voor de hand liggende", example: "\"Schrijf een samenvatting die samenvat\" → \"Vat samen\"", color: "green" },
-  { label: "Gebruik Afkortingen", description: "Waar de betekenis duidelijk is, verkort", example: "\"bijvoorbeeld\" → \"bijv.\"", color: "green" },
-  { label: "Refereer op Positie", description: "Verwijs naar content in plaats van het te herhalen", example: "\"de tekst hierboven\" in plaats van opnieuw citeren", color: "green" }
+  { label: "Schrap beleefdheidsfrases", description: "\"Alsjeblieft\" en \"Bedankt\" kosten tokens zonder de output te verbeteren", example: "\"Vat alsjeblieft samen\" → \"Vat samen\"", color: "green" },
+  { label: "Elimineer redundantie", description: "Herhaal jezelf niet en benoem niet wat voor de hand ligt", example: "\"Schrijf een samenvatting die samenvat\" → \"Vat samen\"", color: "green" },
+  { label: "Gebruik afkortingen", description: "Kort af waar de betekenis duidelijk is", example: "\"bijvoorbeeld\" → \"bijv.\"", color: "green" },
+  { label: "Verwijs naar de positie", description: "Verwijs naar content in plaats van die te herhalen", example: "\"de tekst hierboven\" in plaats van opnieuw citeren", color: "green" }
 ]} />
 
 <TryIt 
-  title="Prompt Compressor"
-  description="Plak een uitgebreide prompt om een token-geoptimaliseerde versie te krijgen."
-  prompt={`Comprimeer deze prompt met behoud van betekenis en effectiviteit:
+  title="Promptcompressor"
+  description="Plak een omslachtige prompt in en krijg een versie die zuiniger met tokens omgaat."
+  prompt={`Comprimeer deze prompt, met behoud van betekenis en effectiviteit:
 
 Originele prompt:
 "\${verbosePrompt}"
@@ -82,118 +82,122 @@ Originele prompt:
 Instructies:
 1. Verwijder onnodige beleefdheidsfrases en opvulwoorden
 2. Elimineer redundantie
-3. Gebruik beknopte formulering
+3. Formuleer beknopt
 4. Behoud alle essentiële instructies en beperkingen
-5. Behoud duidelijkheid—offer begrip niet op voor beknoptheid
+5. Behoud de duidelijkheid: offer begrijpelijkheid niet op voor beknoptheid
 
 Lever:
 - **Gecomprimeerde versie**: De geoptimaliseerde prompt
-- **Tokenreductie**: Geschat percentage bespaard
-- **Wat werd verwijderd**: Korte uitleg van wat werd verwijderd en waarom het veilig was om te verwijderen`}
+- **Tokenreductie**: Geschat bespaard percentage
+- **Wat er is geschrapt**: Korte uitleg van wat er is verwijderd en waarom dat veilig kon`}
 />
 
 ## Kwaliteitsoptimalisatie
 
-Soms heb je betere outputs nodig, geen goedkopere. Hier leer je hoe je kwaliteit verbetert.
+Soms heb je betere outputs nodig, geen goedkopere. Zo verbeter je de kwaliteit.
 
-### Nauwkeurigheidsverbeteraars
-
-<InfoGrid items={[
-  { label: "Voeg Verificatie Toe", description: "Vraag het model zijn eigen werk te controleren", example: "\"...verifieer dan dat je antwoord correct is\"", color: "blue" },
-  { label: "Vraag om Vertrouwen", description: "Maak onzekerheid expliciet", example: "\"Beoordeel je vertrouwen 1-10 en leg eventuele onzekerheid uit\"", color: "blue" },
-  { label: "Meerdere Benaderingen", description: "Krijg verschillende perspectieven, kies dan", example: "\"Geef 3 benaderingen en beveel de beste aan\"", color: "blue" },
-  { label: "Expliciete Redenering", description: "Dwing stap-voor-stap denken af", example: "\"Denk stap voor stap en toon je redenering\"", color: "blue" }
-]} />
-
-### Consistentieverbeteraars
+### Nauwkeurigheid verhogen
 
 <InfoGrid items={[
-  { label: "Gedetailleerde Formaatspecificaties", description: "Toon precies hoe de output eruit moet zien", example: "Voeg een sjabloon of schema toe", exampleType: "text", color: "purple" },
-  { label: "Few-Shot Voorbeelden", description: "Geef 2-3 voorbeelden van ideale output", example: "\"Zo ziet goed eruit: [voorbeelden]\"", color: "purple" },
-  { label: "Lagere Temperature", description: "Verminder willekeur voor voorspelbaardere output", example: "Temperature 0.3-0.5 voor consistente resultaten", exampleType: "text", color: "purple" },
-  { label: "Output Validatie", description: "Voeg een validatiestap toe voor kritieke velden", example: "\"Verifieer dat alle vereiste velden aanwezig zijn\"", color: "purple" }
+  { label: "Voeg verificatie toe", description: "Vraag het model zijn eigen werk te controleren", example: "\"...verifieer daarna dat je antwoord correct is\"", color: "blue" },
+  { label: "Vraag om zekerheid", description: "Maak onzekerheid expliciet", example: "\"Geef aan hoe zeker je bent op een schaal van 1-10 en licht eventuele onzekerheid toe\"", color: "blue" },
+  { label: "Meerdere benaderingen", description: "Verzamel verschillende perspectieven en kies dan", example: "\"Geef 3 benaderingen en beveel de beste aan\"", color: "blue" },
+  { label: "Expliciete redenering", description: "Dwing stapsgewijs denken af", example: "\"Denk stap voor stap en toon je redenering\"", color: "blue" }
 ]} />
+
+### Consistentie verhogen
+
+<InfoGrid items={[
+  { label: "Gedetailleerde formaatspecificaties", description: "Laat precies zien hoe de output eruit moet zien", example: "Voeg een sjabloon of schema toe", exampleType: "text", color: "purple" },
+  { label: "Few-shot-voorbeelden", description: "Geef 2-3 voorbeelden van ideale output", example: "\"Zo ziet een goed antwoord eruit: [voorbeelden]\"", color: "purple" },
+  { label: "Lagere temperature", description: "Verminder de willekeur, bij modellen die dat nog toelaten", example: "Temperature 0.3-0.5 voor consistente resultaten", exampleType: "text", color: "purple" },
+  { label: "Outputvalidatie", description: "Voeg een validatiestap toe voor kritieke velden", example: "\"Verifieer dat alle vereiste velden aanwezig zijn\"", color: "purple" }
+]} />
+
+<Callout type="info" title="Als temperature geen optie is">
+Bij veel huidige redeneermodellen kun je de temperature niet meer instellen. GPT-6.2 van OpenAI accepteert de parameter niet, de nieuwste API-versie van Anthropic heeft hem geschrapt en Gemini 4 van Google negeert hem. Bij deze modellen komt consistentie uit de prompt zelf: nauwkeurige formaatspecificaties, een paar goede voorbeelden en een validatiestap. Waar temperature nog beschikbaar is, maken lagere waarden de output voorspelbaarder.
+</Callout>
 
 <TryIt 
   title="Kwaliteitsverbeteraar"
-  description="Voeg kwaliteitsverbeterende elementen toe aan je prompt."
-  prompt={`Verbeter deze prompt voor hogere kwaliteit outputs:
+  description="Voeg kwaliteitsverhogende elementen toe aan je prompt."
+  prompt={`Verbeter deze prompt zodat hij output van hogere kwaliteit oplevert:
 
 Originele prompt:
 "\${originalPrompt}"
 
 **Welk kwaliteitsprobleem ik zie**: \${qualityIssue}
 
-Voeg gepaste kwaliteitsverbeteraars toe:
+Voeg passende kwaliteitsverbeteraars toe:
 1. Als nauwkeurigheid het probleem is → voeg verificatiestappen toe
 2. Als consistentie het probleem is → voeg formaatspecificaties of voorbeelden toe
 3. Als relevantie het probleem is → voeg context en beperkingen toe
-4. Als volledigheid het probleem is → voeg expliciete vereisten toe
+4. Als volledigheid het probleem is → voeg expliciete eisen toe
 
-Lever de verbeterde prompt met uitleg voor elke toevoeging.`}
+Lever de verbeterde prompt, met uitleg bij elke toevoeging.`}
 />
 
-## Latency Optimalisatie
+## Latency-optimalisatie
 
-Wanneer snelheid ertoe doet, telt elke milliseconde.
+Als snelheid ertoe doet, telt elke milliseconde.
 
-### Modelselectie op Snelheidsbehoefte
+### Modelkeuze op basis van benodigde snelheid
 
 <InfoGrid items={[
-  { label: "Real-time (< 500ms)", description: "Gebruik kleinste effectieve model + agressieve caching", example: "GPT-4o-mini, Claude Haiku, gecachte responses", exampleType: "text", color: "red" },
-  { label: "Interactief (< 2s)", description: "Snelle modellen, streaming ingeschakeld", example: "GPT-4o-mini met streaming", exampleType: "text", color: "amber" },
-  { label: "Tolerant (< 10s)", description: "Mid-tier modellen, balans kwaliteit/snelheid", example: "GPT-4o, Claude Sonnet", exampleType: "text", color: "green" },
-  { label: "Async/Batch", description: "Gebruik beste model, verwerk op achtergrond", example: "GPT-4, Claude Opus voor offline verwerking", exampleType: "text", color: "blue" }
+  { label: "Realtime (< 500ms)", description: "Gebruik het kleinste model dat volstaat + agressieve caching", example: "GPT-6 Luna, Claude Haiku 5.5, gecachete antwoorden", exampleType: "text", color: "red" },
+  { label: "Interactief (< 2s)", description: "Snelle modellen, streaming ingeschakeld", example: "Gemini 3.5 Flash-Lite met streaming en een lage redeneerinspanning", exampleType: "text", color: "amber" },
+  { label: "Tolerant (< 10s)", description: "Middenklassemodellen, balans tussen kwaliteit en snelheid", example: "GPT-6.2 Sol, Claude Sonnet 5.5", exampleType: "text", color: "green" },
+  { label: "Async/batch", description: "Gebruik het beste model, verwerk op de achtergrond", example: "Gemini 4 Carbon, Claude Opus 5.5 via een batch-API", exampleType: "text", color: "blue" }
 ]} />
 
 ### Snelheidstechnieken
 
 <InfoGrid items={[
-  { label: "Kortere Prompts", description: "Minder input tokens = snellere verwerking", example: "Comprimeer prompts, verwijder onnodige context", exampleType: "text", color: "cyan" },
-  { label: "Beperk Output", description: "Stel max_tokens in om doorlopende responses te voorkomen", example: "max_tokens: 500 voor samenvattingen", exampleType: "text", color: "cyan" },
-  { label: "Gebruik Streaming", description: "Krijg eerste tokens sneller, betere UX", example: "Stream voor elke response > 100 tokens", exampleType: "text", color: "cyan" },
-  { label: "Cache Agressief", description: "Bereken identieke queries niet opnieuw", example: "Cache veelvoorkomende vragen, sjabloon outputs", exampleType: "text", color: "cyan" }
+  { label: "Kortere prompts", description: "Minder inputtokens = snellere verwerking", example: "Comprimeer prompts, verwijder onnodige context", exampleType: "text", color: "cyan" },
+  { label: "Beperk de output", description: "Stel een limiet op outputtokens in om ontsporende antwoorden te voorkomen", example: "500 tokens voor samenvattingen; laat bij redeneermodellen ruimte voor het denkwerk, dat meestal meetelt voor de limiet", exampleType: "text", color: "cyan" },
+  { label: "Gebruik streaming", description: "Eerste tokens komen sneller binnen, betere UX", example: "Stream elk antwoord > 100 tokens", exampleType: "text", color: "cyan" },
+  { label: "Cache agressief", description: "Bereken identieke queries niet opnieuw", example: "Cache veelgegeven antwoorden en zet vaste instructies vooraan, zodat de promptcaching van de provider ze kan hergebruiken", exampleType: "text", color: "cyan" }
 ]} />
 
 ## Kostenoptimalisatie
 
-Op schaal vermenigvuldigen kleine besparingen tot significante budgetimpact.
+Op grote schaal tellen kleine besparingen op tot een flinke post op het budget.
 
-### Kosten Begrijpen
+### Kosten begrijpen
 
-Gebruik deze calculator om je API-kosten over verschillende modellen te schatten:
+Gebruik deze calculator om je API-kosten voor verschillende modellen te schatten:
 
 <CostCalculatorDemo />
 
-### Kostenreductiestrategieën
+### Strategieën om kosten te verlagen
 
 <InfoGrid items={[
-  { label: "Model Routing", description: "Gebruik dure modellen alleen wanneer nodig", example: "Eenvoudige vragen → GPT-4o-mini, Complex → GPT-4", exampleType: "text", color: "green" },
-  { label: "Prompt Efficiëntie", description: "Kortere prompts = lagere kosten per verzoek", example: "50% tokens verminderen = 50% input kostenbesparing", exampleType: "text", color: "green" },
-  { label: "Output Controle", description: "Beperk responslengte wanneer volledig detail niet nodig is", example: "\"Antwoord in 2-3 zinnen\" vs. onbeperkt", color: "green" },
-  { label: "Batching", description: "Combineer gerelateerde queries in enkele verzoeken", example: "Analyseer 10 items in één prompt vs. 10 aparte calls", exampleType: "text", color: "green" },
-  { label: "Pre-filtering", description: "Stuur geen verzoeken die geen AI nodig hebben", example: "Keyword matching vóór dure classificatie", exampleType: "text", color: "green" }
+  { label: "Modelroutering", description: "Gebruik dure modellen alleen wanneer nodig", example: "Eenvoudige vragen → een klein model, complexe → een vlaggenschipmodel", exampleType: "text", color: "green" },
+  { label: "Promptefficiëntie", description: "Kortere prompts = lagere kosten per verzoek", example: "50% minder tokens = 50% lagere inputkosten", exampleType: "text", color: "green" },
+  { label: "Outputcontrole", description: "Beperk de lengte van het antwoord als niet elk detail nodig is", example: "\"Antwoord in 2-3 zinnen\" vs. onbeperkt", color: "green" },
+  { label: "Batching", description: "Combineer verwante queries in één verzoek", example: "Analyseer 10 items in één prompt vs. 10 aparte calls; batch-API's rekenen ongeveer de helft voor taken die kunnen wachten", exampleType: "text", color: "green" },
+  { label: "Voorfiltering", description: "Stuur geen verzoeken die geen AI nodig hebben", example: "Keyword-matching vóór dure classificatie", exampleType: "text", color: "green" }
 ]} />
 
-## De Optimalisatielus
+## De optimalisatielus
 
-Optimalisatie is iteratief. Hier is een systematisch proces:
+Optimalisatie is iteratief. Dit is een systematisch proces:
 
-### Stap 1: Stel een Baseline Vast
+### Stap 1: Stel een baseline vast
 
-Je kunt niet verbeteren wat je niet meet. Voordat je iets verandert, documenteer je startpunt grondig.
+Je kunt niet verbeteren wat je niet meet. Documenteer je startpunt grondig voordat je iets verandert.
 
 <InfoGrid items={[
-  { label: "Prompt Documentatie", description: "Sla de exacte prompt tekst op, inclusief system prompts en eventuele sjablonen", example: "Versiebeheer je prompts zoals code", exampleType: "text", color: "blue" },
-  { label: "Testset", description: "Maak 20-50 representatieve inputs die veelvoorkomende gevallen en randgevallen dekken", example: "Voeg makkelijke, gemiddelde en moeilijke voorbeelden toe", exampleType: "text", color: "blue" },
-  { label: "Kwaliteitsmetrieken", description: "Scoor elke output tegen je succescriteria", example: "Nauwkeurigheid %, relevantiescore, formaatcompliance", exampleType: "text", color: "purple" },
-  { label: "Prestatiemetrieken", description: "Meet tokens en timing voor elke testcase", example: "Gem. input: 450 tokens, Gem. output: 200 tokens, p50 latency: 1.2s", exampleType: "text", color: "purple" }
+  { label: "Promptdocumentatie", description: "Sla de exacte prompttekst op, inclusief systeemprompts en eventuele sjablonen", example: "Zet je prompts onder versiebeheer, net als code", exampleType: "text", color: "blue" },
+  { label: "Testset", description: "Maak 20-50 representatieve inputs die zowel veelvoorkomende gevallen als randgevallen dekken", example: "Neem makkelijke, gemiddelde en moeilijke voorbeelden op", exampleType: "text", color: "blue" },
+  { label: "Kwaliteitsmetrieken", description: "Beoordeel elke output aan de hand van je succescriteria", example: "Nauwkeurigheid in %, relevantiescore, naleving van het formaat", exampleType: "text", color: "purple" },
+  { label: "Prestatiemetrieken", description: "Meet tokens en responstijd voor elke testcase", example: "Gem. input: 450 tokens, gem. output: 200 tokens, p50-latency: 1.2s", exampleType: "text", color: "purple" }
 ]} />
 
 <TryIt 
-  title="Baseline Documentatie Sjabloon"
-  description="Gebruik dit om een uitgebreide baseline te creëren voordat je optimaliseert."
-  prompt={`Maak een baseline documentatie voor mijn prompt optimalisatieproject.
+  title="Sjabloon voor baselinedocumentatie"
+  description="Gebruik dit om vóór het optimaliseren een uitgebreide baseline vast te leggen."
+  prompt={`Maak een baselinedocumentatie voor mijn promptoptimalisatieproject.
 
 **Huidige prompt**:
 "\${currentPrompt}"
@@ -202,68 +206,68 @@ Je kunt niet verbeteren wat je niet meet. Voordat je iets verandert, documenteer
 
 **Huidige problemen die ik zie**: \${currentIssues}
 
-Genereer een baseline documentatiesjabloon met:
+Genereer een sjabloon voor de baselinedocumentatie met:
 
-1. **Prompt Snapshot**: De exacte prompt tekst (voor versiebeheer)
+1. **Promptsnapshot**: De exacte prompttekst (voor versiebeheer)
 
-2. **Testcases**: Stel 10 representatieve test inputs voor die ik zou moeten gebruiken, met:
+2. **Testcases**: Stel 10 representatieve testinputs voor die het volgende dekken:
    - 3 typische/makkelijke cases
-   - 4 gemiddelde complexiteit cases  
+   - 4 cases van gemiddelde complexiteit
    - 3 randgevallen of moeilijke inputs
 
-3. **Te Volgen Metrieken**:
-   - Kwaliteitsmetrieken specifiek voor deze use case
+3. **Bij te houden metrieken**:
+   - Kwaliteitsmetrieken specifiek voor deze toepassing
    - Efficiëntiemetrieken (tokens, latency)
-   - Hoe elke metriek te scoren
+   - Hoe elke metriek gescoord wordt
 
-4. **Baseline Hypothese**: Wat verwacht ik dat de huidige prestatie is?
+4. **Baselinehypothese**: Hoe goed presteert de huidige prompt naar verwachting?
 
-5. **Succescriteria**: Welke cijfers zouden me tevreden stellen met de optimalisatie?`}
+5. **Succescriteria**: Bij welke cijfers ben ik tevreden over de optimalisatie?`}
 />
 
-### Stap 2: Formuleer een Hypothese
+### Stap 2: Formuleer een hypothese
 
 <Compare 
   before={{ label: "Vaag doel", content: "Ik wil mijn prompt beter maken." }}
-  after={{ label: "Testbare hypothese", content: "Als ik 2 few-shot voorbeelden toevoeg, zal de nauwkeurigheid verbeteren van 75% naar 85% omdat het model het verwachte patroon leert." }}
+  after={{ label: "Testbare hypothese", content: "Als ik 2 few-shot-voorbeelden toevoeg, stijgt de nauwkeurigheid van 75% naar 85%, omdat het model het verwachte patroon leert." }}
 />
 
-### Stap 3: Test Één Wijziging
+### Stap 3: Test één wijziging
 
-Verander één ding tegelijk. Voer beide versies uit op dezelfde test inputs. Meet de metrieken die ertoe doen.
+Verander steeds maar één ding. Voer beide versies uit op dezelfde testinputs. Meet de metrieken die ertoe doen.
 
-### Stap 4: Analyseer en Besluit
+### Stap 4: Analyseer en beslis
 
-Werkte het? Behoud de wijziging. Deed het pijn? Draai terug. Was het neutraal? Draai terug (eenvoudiger is beter).
+Werkte het? Houd de wijziging. Ging het erop achteruit? Draai haar terug. Was het neutraal? Draai haar ook terug (eenvoudiger is beter).
 
 ### Stap 5: Herhaal
 
-Genereer nieuwe hypotheses op basis van wat je hebt geleerd. Blijf itereren tot je je doelen bereikt of afnemende meeropbrengsten ervaart.
+Formuleer nieuwe hypotheses op basis van wat je hebt geleerd. Blijf itereren tot je je doelen haalt of tot verdere verbeteringen nauwelijks nog iets opleveren.
 
-## Optimalisatie Checklist
+## Checklist voor optimalisatie
 
 <Checklist 
-  title="Voordat je een Geoptimaliseerde Prompt Deployt"
+  title="Voordat je een geoptimaliseerde prompt in gebruik neemt"
   items={[
     { text: "Duidelijke succesmetrieken gedefinieerd" },
-    { text: "Baseline prestatie gemeten" },
+    { text: "Baselineprestaties gemeten" },
     { text: "Wijzigingen getest op representatieve inputs" },
-    { text: "Geverifieerd dat kwaliteit niet is achteruitgegaan" },
+    { text: "Gecontroleerd dat de kwaliteit niet is achteruitgegaan" },
     { text: "Afhandeling van randgevallen gecontroleerd" },
-    { text: "Kosten berekend op verwachte schaal" },
+    { text: "Kosten berekend bij het verwachte volume" },
     { text: "Latency getest onder belasting" },
     { text: "Gedocumenteerd wat er is veranderd en waarom" }
   ]}
 />
 
 <Quiz 
-  question="Je hebt een prompt die goed werkt maar te veel kost op schaal. Wat is het EERSTE wat je moet doen?"
+  question="Je hebt een prompt die goed werkt, maar op grote schaal te veel kost. Wat moet je als EERSTE doen?"
   options={[
-    "Direct overschakelen naar een goedkoper model",
-    "Woorden uit de prompt verwijderen om tokens te verminderen",
+    "Direct overstappen op een goedkoper model",
+    "Woorden uit de prompt verwijderen om tokens te besparen",
     "Meten welk deel van de prompt de meeste tokens gebruikt",
     "Caching toevoegen voor alle verzoeken"
   ]}
   correctIndex={2}
-  explanation="Voordat je optimaliseert, meet. Je moet begrijpen waar de tokens naartoe gaan voordat je ze effectief kunt verminderen. De prompt heeft misschien onnodige context, uitgebreide instructies, of genereert langere outputs dan nodig. Meting vertelt je waar je je optimalisatie-inspanningen op moet richten."
+  explanation="Eerst meten, dan optimaliseren. Je moet begrijpen waar de tokens naartoe gaan voordat je ze effectief kunt verminderen. Misschien bevat de prompt onnodige context of omslachtige instructies, of genereert hij langere outputs dan nodig. Metingen laten zien waar je je optimalisatie op moet richten."
 />

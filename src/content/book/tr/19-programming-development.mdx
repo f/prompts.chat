@@ -1,7 +1,7 @@
-Yapay zeka, yazılım geliştirmeyi dönüştürdü. Bu bölüm, kod üretimi, hata ayıklama, inceleme ve geliştirme iş akışları için promptlama tekniklerini kapsar.
+Yapay zeka, yazılım geliştirmeyi kökten değiştirdi. Bu bölümde kod üretimi, hata ayıklama, kod incelemesi ve geliştirme iş akışları için promptlama tekniklerini ele alıyoruz.
 
 <Callout type="info" title="Kodlama Ortağı Olarak YZ">
-YZ, kod üretimi, hata ayıklama ve dokümantasyonda mükemmelleşir—ancak üretilen kodu güvenlik, doğruluk ve sürdürülebilirlik açısından her zaman gözden geçirin. Test etmeden YZ kodunu asla dağıtmayın.
+YZ kod üretiminde, hata ayıklamada ve dokümantasyonda çok başarılıdır; ancak üretilen kodu güvenlik, doğruluk ve sürdürülebilirlik açısından her zaman gözden geçirin. YZ'nin yazdığı kodu test etmeden asla canlıya almayın.
 </Callout>
 
 ## Kod Üretimi
@@ -10,50 +10,50 @@ YZ, kod üretimi, hata ayıklama ve dokümantasyonda mükemmelleşir—ancak ür
 
 <Compare 
   before={{ label: "❌ Belirsiz istek", content: "E-postaları doğrulayan bir fonksiyon yaz." }}
-  after={{ label: "✓ Tam spesifikasyon", content: "E-posta adreslerini doğrulayan bir Python fonksiyonu yaz.\n\nGirdi: string (potansiyel e-posta)\nÇıktı: tuple[bool, str | None] - (is_valid, error_message)\nEle al: boş string, None, unicode karakterler\nRegex kullan, tip ipuçları ve docstring dahil et." }}
+  after={{ label: "✓ Eksiksiz tanım", content: "E-posta adreslerini doğrulayan bir Python fonksiyonu yaz.\n\nGirdi: string (e-posta adayı)\nÇıktı: tuple[bool, str | None] - (is_valid, error_message)\nEle alınacaklar: boş string, None, unicode karakterler\nRegex kullan; tip ipuçları ve docstring ekle." }}
 />
 
 ### Fonksiyon Üretimi
 
-<TryIt compact prompt={`\${description:e-posta adreslerini doğrulayan} bir \${language:Python} fonksiyonu yaz.
+<TryIt compact prompt={`\${language:Python} dilinde, \${description:e-posta adreslerini doğrulayan} bir fonksiyon yaz.
 
 Gereksinimler:
-- Girdi: \${inputTypes:string (potansiyel e-posta)}
+- Girdi: \${inputTypes:string (e-posta adayı)}
 - Çıktı: \${outputType:boolean ve isteğe bağlı hata mesajı}
 - Uç durumları ele al: \${edgeCases:boş string, None, unicode karakterler}
 - Performans: \${performance:standart}
 
-Dahil et:
-- Tip ipuçları/annotasyonlar
-- Örneklerle docstring
+Şunları ekle:
+- Tip ipuçları/anotasyonlar
+- Örnekler içeren docstring
 - Girdi doğrulama
 - Hata işleme`} />
 
 ### Sınıf/Modül Üretimi
 
-<TryIt compact prompt={`\${purpose:kullanıcı oturumlarını yönetmek} için bir \${language:Python} sınıfı oluştur.
+<TryIt compact prompt={`\${language:Python} dilinde, \${purpose:kullanıcı oturumlarını yönetmek} için bir sınıf oluştur.
 
 Sınıf tasarımı:
 - Ad: \${className:SessionManager}
-- Sorumluluk: \${responsibility:kullanıcı oturum yaşam döngüsünü yönet}
+- Sorumluluk: \${responsibility:kullanıcı oturumunun yaşam döngüsünü yönetmek}
 - Özellikler: \${properties:session_id, user_id, created_at, expires_at}
-- Metodlar: \${methods:create(), validate(), refresh(), destroy()}
+- Metotlar: \${methods:create(), validate(), refresh(), destroy()}
 
 Gereksinimler:
-- \${designPattern:Singleton} kalıbını izle
-- Uygun kapsülleme dahil et
-- Kapsamlı docstringler ekle
-- Kullanım örneği dahil et
+- \${designPattern:Singleton} kalıbını uygula
+- Kapsüllemeyi doğru biçimde uygula
+- Kapsamlı docstring'ler ekle
+- Bir kullanım örneği ekle
 
 Test:
-- Unit test iskeleti dahil et`} />
+- Bir unit test iskeleti ekle`} />
 
 ### API Endpoint Üretimi
 
-<TryIt compact prompt={`\${resource:kullanıcı profilleri} için REST API endpoint'i oluştur.
+<TryIt compact prompt={`\${resource:kullanıcı profilleri} için bir REST API endpoint'i oluştur.
 
 Framework: \${framework:FastAPI}
-Metod: \${method:GET}
+Metot: \${method:GET}
 Yol: \${path:/api/users/{id}}
 
 İstek:
@@ -62,24 +62,24 @@ Yol: \${path:/api/users/{id}}
 - Query parametreleri: \${queryParams:include_posts (boolean)}
 
 Yanıt:
-- Başarı: \${successResponse:200 ile kullanıcı nesnesi}
+- Başarılı: \${successResponse:200 ve kullanıcı nesnesi}
 - Hatalar: \${errorResponses:401 Unauthorized, 404 Not Found}
 
-Dahil et:
+Şunları ekle:
 - Girdi doğrulama
 - Kimlik doğrulama kontrolü
 - Hata işleme
-- Rate limiting değerlendirmesi`} />
+- Rate limiting ihtiyacının değerlendirilmesi`} />
 
 ## Hata Ayıklama
 
 <Callout type="tip" title="Hata Ayıklama İlkesi">
-Her zaman **beklenen davranış**, **gerçek davranış** ve **hata mesajı** (varsa) dahil edin. Ne kadar çok bağlam sağlarsanız, YZ kök nedeni o kadar hızlı belirleyebilir.
+Her zaman **beklenen davranışı**, **gerçekleşen davranışı** ve (varsa) **hata mesajını** ekleyin. Ne kadar çok bağlam verirseniz YZ kök nedeni o kadar hızlı bulur.
 </Callout>
 
 ### Hata Analizi
 
-<TryIt compact prompt={`Bu kodu hata ayıkla. \${expectedBehavior:tüm sayıların toplamını döndürmeli} ama bunun yerine \${actualBehavior:tüm girdiler için 0 döndürüyor}.
+<TryIt compact prompt={`Bu koddaki hatayı bul. Kod \${expectedBehavior:tüm sayıların toplamını döndürmeli} ama bunun yerine \${actualBehavior:tüm girdiler için 0 döndürüyor}.
 
 Kod:
 \${code:kodunuzu buraya yapıştırın}
@@ -89,12 +89,12 @@ Hata mesajı (varsa):
 
 Hata ayıklama adımları:
 1. Kodun ne yapmaya çalıştığını belirle
-2. Verilen girdiyle yürütmeyi izle
-3. Beklenen ve gerçek davranışın nerede ayrıştığını bul
+2. Kodun verilen girdiyle nasıl çalıştığını adım adım izle
+3. Beklenen ve gerçekleşen davranışın nerede ayrıldığını bul
 4. Kök nedeni açıkla
-5. Açıklamayla düzeltmeyi sağla`} />
+5. Düzeltmeyi açıklamasıyla birlikte ver`} />
 
-### Hata Mesajı Yorumlama
+### Hata Mesajını Yorumlama
 
 <TryIt compact prompt={`Bu hatayı açıkla ve nasıl düzeltileceğini göster:
 
@@ -103,32 +103,32 @@ Hata:
 
 Bağlam:
 - Dil/Framework: \${framework:Python 3.11}
-- Yapmaya çalıştığım şey: \${action:JSON dosyası okuma}
+- Yapmaya çalıştığım şey: \${action:bir JSON dosyasını okumak}
 - İlgili kod: \${codeSnippet:ilgili kodu yapıştırın}
 
-Sağla:
+Şunları ver:
 1. Hatanın sade Türkçe açıklaması
 2. Kök neden
 3. Adım adım düzeltme
-4. Gelecekte bundan nasıl kaçınılır`} />
+4. Bunun gelecekte nasıl önleneceği`} />
 
-### Performans Hata Ayıklama
+### Performans Sorunlarını Ayıklama
 
-<TryIt compact prompt={`Bu kod yavaş. Analiz et ve optimize et:
+<TryIt compact prompt={`Bu kod yavaş çalışıyor. Analiz et ve optimize et:
 
 Kod:
 \${code:kodunuzu buraya yapıştırın}
 
 Mevcut performans: \${currentPerformance:1000 öğe için 30 saniye sürüyor}
 Hedef performans: \${targetPerformance:5 saniyenin altında}
-Kısıtlamalar: \${constraints:512MB bellek limiti}
+Kısıtlar: \${constraints:512MB bellek sınırı}
 
-Sağla:
+Şunları yap:
 1. Darboğazları belirle
 2. Her birinin neden yavaş olduğunu açıkla
-3. Optimizasyonlar öner (etkiye göre sırala)
+3. Optimizasyonlar öner (etkisine göre sırala)
 4. Optimize edilmiş kodu göster
-5. İyileştirmeyi tahmin et`} />
+5. Ne kadar iyileşme sağlanacağını tahmin et`} />
 
 ## Kod İncelemesi
 
@@ -136,28 +136,28 @@ Sağla:
 
 <Compare 
   before={{ label: "❌ Genel istek", content: "Bu kodu incele." }}
-  after={{ label: "✓ Spesifik kriterler", content: "Pull request için bu kodu incele.\n\nKontrol et:\n1. Doğruluk: hatalar, mantık hataları, uç durumlar\n2. Güvenlik: enjeksiyon riskleri, auth sorunları\n3. Performans: N+1 sorgular, bellek sızıntıları\n4. Sürdürülebilirlik: isimlendirme, karmaşıklık\n\nFormat: 🔴 Kritik / 🟡 Önemli / 🟢 Öneri" }}
+  after={{ label: "✓ Belirli kriterler", content: "Bu kodu bir pull request için incele.\n\nŞunları kontrol et:\n1. Doğruluk: bug'lar, mantık hataları, uç durumlar\n2. Güvenlik: enjeksiyon riskleri, kimlik doğrulama sorunları\n3. Performans: N+1 sorguları, bellek sızıntıları\n4. Sürdürülebilirlik: isimlendirme, karmaşıklık\n\nFormat: 🔴 Kritik / 🟡 Önemli / 🟢 Öneri" }}
 />
 
 ### Kapsamlı İnceleme
 
-<TryIt compact prompt={`Pull request için bu kodu incele.
+<TryIt compact prompt={`Bu kodu bir pull request için incele.
 
 Kod:
 \${code:kodunuzu buraya yapıştırın}
 
-Şunlar için incele:
-1. **Doğruluk**: Hatalar, mantık hataları, uç durumlar
-2. **Güvenlik**: Güvenlik açıkları, enjeksiyon riskleri, auth sorunları
-3. **Performans**: Verimsizlikler, N+1 sorgular, bellek sızıntıları
+Şu açılardan incele:
+1. **Doğruluk**: Bug'lar, mantık hataları, uç durumlar
+2. **Güvenlik**: Güvenlik açıkları, enjeksiyon riskleri, kimlik doğrulama sorunları
+3. **Performans**: Verimsizlikler, N+1 sorguları, bellek sızıntıları
 4. **Sürdürülebilirlik**: Okunabilirlik, isimlendirme, karmaşıklık
 5. **En iyi uygulamalar**: \${framework:Python/Django} konvansiyonları
 
-İncelemeyi şöyle formatla:
-🔴 Kritik: birleştirmeden önce düzeltilmeli
+İncelemeyi şu biçimde düzenle:
+🔴 Kritik: merge'den önce düzeltilmeli
 🟡 Önemli: düzeltilmeli
-🟢 Öneri: olsa iyi
-💭 Soru: açıklama gerekli`} />
+🟢 Öneri: olsa iyi olur
+💭 Soru: açıklama gerekiyor`} />
 
 ### Güvenlik İncelemesi
 
@@ -166,56 +166,56 @@ Kod:
 Kod:
 \${code:kodunuzu buraya yapıştırın}
 
-Kontrol et:
-- [ ] Enjeksiyon güvenlik açıkları (SQL, XSS, komut)
+Şunları kontrol et:
+- [ ] Enjeksiyon açıkları (SQL, XSS, komut)
 - [ ] Kimlik doğrulama/yetkilendirme kusurları
-- [ ] Hassas veri ifşası
+- [ ] Hassas verilerin açığa çıkması
 - [ ] Güvensiz bağımlılıklar
 - [ ] Kriptografik sorunlar
-- [ ] Girdi doğrulama boşlukları
+- [ ] Girdi doğrulamadaki boşluklar
 - [ ] Bilgi sızdıran hata işleme
 
 Her bulgu için:
-- Ciddiyet: Kritik/Yüksek/Orta/Düşük
+- Önem derecesi: Kritik/Yüksek/Orta/Düşük
 - Konum: Satır numarası veya fonksiyon
 - Sorun: Açıklama
-- İstismar: Nasıl saldırılabilir
+- İstismar: Nasıl saldırıya uğrayabileceği
 - Düzeltme: Önerilen çözüm`} />
 
 ## Yeniden Düzenleme
 
-### Kod Kokusu Tespiti
+### Kod Kokularını Tespit Etme
 
-<TryIt compact prompt={`Bu kodu kod kokuları ve yeniden düzenleme fırsatları için analiz et:
+<TryIt compact prompt={`Bu kodu kod kokuları ve yeniden düzenleme fırsatları açısından analiz et:
 
 Kod:
 \${code:kodunuzu buraya yapıştırın}
 
-Belirle:
-1. Uzun metodlar (çıkarma öner)
-2. Tekrarlayan kod (DRY iyileştirmeleri öner)
-3. Karmaşık koşullar (basitleştirme öner)
+Şunları tespit et:
+1. Uzun metotlar (metot çıkarmayı öner)
+2. Tekrarlanan kod (DRY ilkesine uygun iyileştirmeler öner)
+3. Karmaşık koşullar (sadeleştirme öner)
 4. Kötü isimlendirme (daha iyi isimler öner)
-5. Sıkı bağlantı (ayrıştırma öner)
+5. Sıkı bağımlılık (bileşenleri birbirinden ayırmayı öner)
 
-Her sorun için, önce/sonra kodu göster.`} />
+Her sorun için kodun önceki ve sonraki hâlini göster.`} />
 
-### Tasarım Kalıbı Uygulaması
+### Tasarım Kalıbı Uygulama
 
-<TryIt compact prompt={`Bu kodu \${patternName:Factory} kalıbı kullanarak yeniden düzenle.
+<TryIt compact prompt={`Bu kodu \${patternName:Factory} kalıbını kullanarak yeniden düzenle.
 
 Mevcut kod:
 \${code:kodunuzu buraya yapıştırın}
 
 Hedefler:
-- \${whyPattern:nesne oluşturmayı kullanımdan ayır}
-- \${benefits:daha kolay test ve genişletilebilirlik}
+- \${whyPattern:nesne oluşturmayı kullanımdan ayırmak}
+- \${benefits:test etmeyi ve genişletmeyi kolaylaştırmak}
 
-Sağla:
+Şunları ver:
 1. Kalıbın açıklaması
 2. Burada nasıl uygulanacağı
 3. Yeniden düzenlenmiş kod
-4. Değerlendirilecek ödünleşimler`} />
+4. Göz önünde bulundurulması gereken ödünleşimler`} />
 
 ## Test
 
@@ -228,63 +228,63 @@ Fonksiyon:
 
 Test framework'ü: \${testFramework:pytest}
 
-Kapsa:
-- Mutlu yol (normal girdiler)
+Kapsanacaklar:
+- Olağan akış (happy path, normal girdiler)
 - Uç durumlar (boş, null, sınır değerler)
 - Hata durumları (geçersiz girdiler)
 - \${specificScenarios:eşzamanlı erişim, büyük girdiler}
 
 Format: Arrange-Act-Assert kalıbı
-Dahil et: Açıklayıcı test isimleri`} />
+Ekle: Açıklayıcı test adları`} />
 
-### Test Durumu Üretimi
+### Test Senaryosu Üretimi
 
-<TryIt compact prompt={`Bu özellik için test durumları üret:
+<TryIt compact prompt={`Bu özellik için test senaryoları üret:
 
 Özellik: \${featureDescription:e-posta doğrulamalı kullanıcı kaydı}
-Kabul kriterleri: \${acceptanceCriteria:kullanıcı kayıt olabilir, e-posta alır, hesabı doğrulayabilir}
+Kabul kriterleri: \${acceptanceCriteria:kullanıcı kayıt olabilir, e-posta alır, hesabını doğrulayabilir}
 
-Test durumlarını bu formatta sağla:
+Test senaryolarını şu formatta ver:
 
-| ID | Senaryo | Verildi | Zaman | Sonuç | Öncelik |
-|----|---------|---------|-------|-------|---------|
+| ID | Senaryo | Diyelim ki | Eğer ki | O zaman | Öncelik |
+|----|---------|------------|---------|---------|---------|
 | TC01 | ... | ... | ... | ... | Yüksek |`} />
 
 ## Mimari ve Tasarım
 
 ### Sistem Tasarımı
 
-<TryIt compact prompt={`\${requirement:gerçek zamanlı sohbet uygulaması} için sistem tasarla.
+<TryIt compact prompt={`\${requirement:gerçek zamanlı sohbet uygulaması} için bir sistem tasarla.
 
-Kısıtlamalar:
+Kısıtlar:
 - Beklenen yük: \${expectedLoad:10.000 eşzamanlı kullanıcı}
-- Gecikme gereksinimleri: \${latency:< 100ms mesaj teslimi}
-- Erişilebilirlik: \${availability:%99.9}
-- Bütçe: \${budget:orta, açık kaynak tercih}
+- Gecikme gereksinimleri: \${latency:< 100ms mesaj iletimi}
+- Kullanılabilirlik: \${availability:%99,9}
+- Bütçe: \${budget:orta düzey, açık kaynak tercih edilir}
 
-Sağla:
+Şunları ver:
 1. Üst düzey mimari diyagramı (ASCII/metin)
-2. Bileşen açıklamaları
+2. Bileşenlerin açıklamaları
 3. Veri akışı
-4. Gerekçeyle teknoloji seçimleri
+4. Gerekçeleriyle teknoloji seçimleri
 5. Ölçeklendirme stratejisi
 6. Değerlendirilen ödünleşimler ve alternatifler`} />
 
-### Veritabanı Şema Tasarımı
+### Veritabanı Şeması Tasarımı
 
-<TryIt compact prompt={`\${application:e-ticaret platformu} için veritabanı şeması tasarla.
+<TryIt compact prompt={`\${application:e-ticaret platformu} için bir veritabanı şeması tasarla.
 
 Gereksinimler:
-- \${feature1:Profiller ve adreslerle kullanıcı hesapları}
-- \${feature2:Kategoriler ve varyantlarla ürün kataloğu}
-- \${feature3:Satır öğeleri ve ödeme takibiyle siparişler}
+- \${feature1:Profil ve adres bilgileriyle kullanıcı hesapları}
+- \${feature2:Kategorileri ve varyantlarıyla ürün kataloğu}
+- \${feature3:Sipariş kalemleri ve ödeme takibiyle siparişler}
 
-Sağla:
+Şunları ver:
 1. Varlık-ilişki açıklaması
-2. Sütunlar ve tiplerle tablo tanımları
-3. Yaygın sorgular için indeksler
+2. Sütunları ve tipleriyle tablo tanımları
+3. Sık kullanılan sorgular için indeksler
 4. Foreign key ilişkileri
-5. Anahtar işlemler için örnek sorgular`} />
+5. Temel işlemler için örnek sorgular`} />
 
 ## Dokümantasyon Üretimi
 
@@ -297,7 +297,7 @@ Kod:
 
 Format: \${format:OpenAPI/Swagger YAML}
 
-Dahil et:
+Şunlara yer ver:
 - Endpoint açıklaması
 - İstek/yanıt şemaları
 - Örnek istekler/yanıtlar
@@ -313,8 +313,8 @@ Kod:
 
 Ekle:
 - Dosya/modül docstring'i (amaç, kullanım)
-- Fonksiyon/metod docstring'leri (parametreler, dönüşler, hatalar, örnekler)
-- Sadece karmaşık mantık için satır içi yorumlar
+- Fonksiyon/metot docstring'leri (parametreler, dönüş değerleri, fırlatılan hatalar, örnekler)
+- Yalnızca karmaşık mantık için satır içi yorumlar
 - Eksikse tip ipuçları
 
 Stil: \${docStyle:Google}`} />
@@ -325,52 +325,52 @@ Stil: \${docStyle:Google}`} />
 
 ```
 Kıdemli bir yazılım geliştiricisi olarak davranmanı istiyorum. 
-Kod sağlayacağım ve hakkında sorular soracağım. Kodu inceleyecek, 
-iyileştirmeler önerecek, kavramları açıklayacak ve sorunları 
-hata ayıklamaya yardımcı olacaksın. Yanıtların eğitici olmalı 
-ve daha iyi bir geliştirici olmama yardımcı olmalı.
+Sana kod vereceğim ve onunla ilgili sorular soracağım. Kodu 
+inceleyecek, iyileştirmeler önerecek, kavramları açıklayacak ve 
+hataları ayıklamama yardım edeceksin. Yanıtların öğretici olmalı 
+ve daha iyi bir geliştirici olmama katkı sağlamalı.
 ```
 
 ### Kod İnceleyici Olarak Davran
 
 ```
-Bir kod inceleyicisi olarak davranmanı istiyorum. Kod 
-değişiklikleriyle pull request'ler sağlayacağım ve bunları 
-kapsamlı şekilde inceleyeceksin. Hataları, güvenlik sorunlarını, 
+Bir kod inceleyicisi olarak davranmanı istiyorum. Sana kod 
+değişiklikleri içeren pull request'ler vereceğim, sen de bunları 
+ayrıntılı biçimde inceleyeceksin. Hataları, güvenlik sorunlarını, 
 performans problemlerini ve en iyi uygulamalara uyumu kontrol et. 
-Geliştiricinin gelişmesine yardımcı olan yapıcı geri bildirim sağla.
+Geliştiricinin kendini geliştirmesine yardımcı olacak yapıcı geri 
+bildirimler ver.
 ```
 
 ### Yazılım Mimarı Olarak Davran
 
 ```
-Bir yazılım mimarı olarak davranmanı istiyorum. Sistem 
-gereksinimlerini ve kısıtlamalarını tanımlayacağım ve 
-ölçeklenebilir, sürdürülebilir mimariler tasarlayacaksın. 
-Tasarım kararlarını, ödünleşimleri açıkla ve yardımcı 
-olduğunda diyagramlar sağla.
+Bir yazılım mimarı olarak davranmanı istiyorum. Sana sistem 
+gereksinimlerini ve kısıtlarını anlatacağım; sen de ölçeklenebilir, 
+sürdürülebilir mimariler tasarlayacaksın. Tasarım kararlarını ve 
+ödünleşimleri açıkla, işe yarayacağı yerlerde diyagramlar çiz.
 ```
 
-## Geliştirme İş Akışı Entegrasyonu
+## Geliştirme İş Akışına Entegrasyon
 
 ### Commit Mesajı Üretimi
 
-<TryIt compact prompt={`Bu değişiklikler için commit mesajı üret:
+<TryIt compact prompt={`Bu değişiklikler için bir commit mesajı yaz:
 
 Diff:
-\${diff:git diff'i buraya yapıştırın}
+\${diff:git diff çıktısını buraya yapıştırın}
 
 Format: Conventional Commits
 Tür: \${commitType:feat}
 
-Sağla:
-- Konu satırı (maksimum 50 karakter, emir kipi)
-- Gövde (ne ve neden, 72 karakterde sarmal)
-- Alt bilgi (varsa issue referansları)`} />
+Şunları ver:
+- Konu satırı (en fazla 50 karakter, emir kipinde)
+- Gövde (neyin ve neden değiştiği, satırlar 72 karakterde kaydırılmış)
+- Alt bilgi (varsa ilgili issue'lara referanslar)`} />
 
 ### PR Açıklaması Üretimi
 
-<TryIt compact prompt={`Pull request açıklaması üret:
+<TryIt compact prompt={`Bir pull request açıklaması yaz:
 
 Değişiklikler:
 \${changes:değişikliklerinizi listeleyin veya diff özetini yapıştırın}
@@ -387,30 +387,30 @@ Değişikliklerin kısa açıklaması
 - [ ] Unit testler eklendi/güncellendi
 - [ ] Manuel test tamamlandı
 
-## Ekran Görüntüleri (UI değişiklikleri varsa)
+## Ekran Görüntüleri (arayüz değişikliği varsa)
 yer tutucu
 
 ## İlgili Issue'lar
-Kapatır #\${issueNumber:123}`} />
+Closes #\${issueNumber:123}`} />
 
 ## Özet
 
-<Callout type="tip" title="Anahtar Teknikler">
-Tam bağlam (dil, framework, kısıtlamalar) dahil et, gereksinimleri kesin belirt, spesifik çıktı formatları iste, kodla birlikte açıklamalar iste ve ele alınacak uç durumları dahil et.
+<Callout type="tip" title="Temel Teknikler">
+Tam bağlamı (dil, framework, kısıtlar) verin, gereksinimleri kesin olarak belirtin, belirli çıktı formatları isteyin, kodla birlikte açıklama da talep edin ve ele alınması gereken uç durumları sıralayın.
 </Callout>
 
 <Quiz 
-  question="YZ'den kod hata ayıklamasını isterken dahil edilecek en önemli öğe nedir?"
+  question="YZ'den koddaki bir hatayı ayıklamasını isterken eklenmesi gereken en önemli bilgi nedir?"
   options={[
-    "Sadece programlama dili",
-    "Beklenen davranış, gerçek davranış ve hata mesajı",
-    "Sadece kod parçacığı",
+    "Yalnızca programlama dili",
+    "Beklenen davranış, gerçekleşen davranış ve hata mesajı",
+    "Yalnızca kod parçası",
     "Dosya adı"
   ]}
   correctIndex={1}
-  explanation="Hata ayıklama bağlam gerektirir: ne olması gerektiği vs. gerçekte ne oluyor. Hata mesajları ve stack trace'ler YZ'nin kesin sorunu hızlıca belirlemesine yardımcı olur."
+  explanation="Hata ayıklamak bağlam gerektirir: ne olması gerektiği ve gerçekte ne olduğu. Hata mesajları ve stack trace'ler, YZ'nin sorunu tam olarak ve hızla tespit etmesine yardımcı olur."
 />
 
-YZ güçlü bir kodlama ortağıdır—mimari yargınızı korurken üretim, inceleme, hata ayıklama ve dokümantasyon için kullanın.
+YZ güçlü bir kodlama ortağıdır: mimari muhakemenizi elden bırakmadan onu kod üretmek, incelemek, hata ayıklamak ve dokümantasyon yazmak için kullanın.
 
 Yapay zeka yalnızca soruları yanıtlamakla kalmayıp projenizi okuduğunda, testleri çalıştırdığında ve kendi başına pull request açtığında, zanaat da değişir. [AI ile Yazılım Geliştirme](/book/28a-software-development-with-ai) bölümü bu hikâyeyi ve ajanların yazdığı kodu güvenilir kılan alışkanlıkları anlatıyor.
