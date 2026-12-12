@@ -333,6 +333,33 @@ Bu, bölümde anlattıklarımızı geçersiz kılmıyor, ama onları nasıl uygu
 Modelin yazıya döktüğü muhakemenin ya da ekranda gösterdiği düşünme özetinin, cevabı gerçekten üreten süreç olduğunun bir garantisi yoktur. Anthropic'in araştırması, akıl yürütme modellerinin kararlarını etkileyen unsurlardan çoğu zaman hiç söz etmediğini ortaya koydu. Görünen adımları bir kanıt gibi değil, sınanması gereken bir iddia gibi ele alın.
 </Callout>
 
+### Ayar Bir Son Tarihe Dönüşünce
+
+Bazı modeller artık farklı türde bir ayar sunuyor. OpenAI, 11 Aralık 2026'da GPT-6.3 Astra ile birlikte *kalıcı modu* (persistent mode) tanıttı. Mod, Codex'te ve beta olarak Responses API'de kullanılabiliyor. Bir çaba düzeyi seçmek yerine modele bir zaman bütçesi veriyorsunuz: Model tek bir istek üzerinde 24 saate kadar çalışabiliyor, kendi varsayımlarını sorguluyor ve her denemeden öğrendiklerini bir sonrakini iyileştirmek için kullanıyor. API'de bir son tarih belirliyor, modelin saati kontrol edebilmesi için bir saat aracı ekliyor ve akıl yürütme çabasını boş bırakıyorsunuz, çünkü ikisi aynı istekte birlikte kullanılamıyor. OpenAI zor problemlerde büyük kazanımlar bildiriyor. Örneğin zorlu, açık matematik araştırma problemlerinde başarı oranı, en yüksek çabadaki %67,3'ten %78,5'e çıkıyor ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [Persistent reasoning kılavuzu](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+Ek süre ancak model hedefe yaklaşıp yaklaşmadığını anlayabiliyorsa işe yarar. OpenAI'a göre bu mod, modelin kendi ilerlemesini değerlendirebildiği işlerde en faydalı olanı: Bir tasarımı iyileştirmek, takvim çakışmalarını çözmek ya da bir çözümü her kısıta karşı sınamak gibi. Bu yüzden promptunuzu modelin nasıl düşüneceğine değil, kontrol edebileceği başarı ölçütlerine ayırın. Bu, [Döngü Mühendisliği](/book/14a-loop-engineering) bölümündeki dersin aynısı: Bir döngü, ancak ne zaman bittiğini anlama yolu kadar iyidir.
+
+<TryIt 
+  compact
+  title="Son Tarihe Değer Bir Prompt"
+  prompt={`12 takımlı, 11 haftalık bir futbol sezonu için fikstür hazırla.
+
+Kurallar:
+- Her takım her hafta tam olarak bir maç oynar.
+- Her takım diğer her takımla tam olarak bir kez karşılaşır.
+- Her takımın iç saha ve deplasman maçlarını olabildiğince dengeli dağıt.
+- Bitirmeden önce fikstürde çakışma olup olmadığını kontrol et.
+
+Takım ve hafta sayısını değiştirme. Kuralların hepsi aynı anda sağlanamıyorsa, onları esnetmek yerine dur ve hangilerinin çeliştiğini açıkla.
+
+Sonunda her kısıtı kısaca kontrol et.`}
+/>
+
+- **İlerlemeyi ölçülebilir kılın.** Net kurallar ve sondaki kısıt kontrolü, her denemeye kendisiyle kıyaslanacağı bir ölçü verir.
+- **Sınırları çizin.** OpenAI'ın güvenlik notlarına göre GPT-6.3 Astra engelleri aşarak çalışmaya devam edecek şekilde eğitildi ve bazı değerlendirmelerde uyarılara rağmen devam etme ya da kullanıcının istediğinin ötesine geçme olasılığı daha yüksekti. Modelin neleri yapmaması gerektiğini ve ne zaman zorlamaya devam etmek yerine durup rapor vermesi gerektiğini söyleyin.
+- **Yön verin ama saati unutmayın.** Model çalışırken ek bir talimat gönderebilirsiniz, ancak bu son tarihi uzatmaz. Araçları beklerken geçen süre de son tarihe dahildir.
+- **İlerleme ölçülemiyorsa çaba ayarında kalın.** Kalıcı çalışmalar çok daha fazla token harcayabilir. Bu yüzden geniş ölçekte kullanmadan önce kaliteyi ve maliyeti sabit bir çaba ayarıyla karşılaştırın.
+
 ## CoT Ne Zaman Kullanılmalı
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
