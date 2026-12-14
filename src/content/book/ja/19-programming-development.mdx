@@ -10,66 +10,66 @@ AIはコード生成、デバッグ、ドキュメント作成に優れていま
 
 <Compare 
   before={{ label: "❌ 曖昧なリクエスト", content: "メールを検証する関数を書いて。" }}
-  after={{ label: "✓ 完全な仕様", content: "メールアドレスを検証するPython関数を書いてください。\n\n入力: 文字列（メールアドレス候補）\n出力: tuple[bool, str | None] - (is_valid, error_message)\n処理すべきケース: 空文字列、None、Unicode文字\nregexを使用し、型ヒントとdocstringを含めてください。" }}
+  after={{ label: "✓ 完全な仕様", content: "メールアドレスを検証するPython関数を書いてください。\n\n入力：文字列（メールアドレス候補）\n出力：tuple[bool, str | None] - (is_valid, error_message)\n処理すべきケース：空文字列、None、Unicode文字\nregexを使用し、型ヒントとdocstringを含めてください。" }}
 />
 
 ### 関数の生成
 
-<TryIt compact prompt={`Write a \${language:Python} function that \${description:validates email addresses}.
+<TryIt compact prompt={`\${language:Python}で、\${description:メールアドレスを検証する}関数を書いてください。
 
-Requirements:
-- Input: \${inputTypes:string (potential email)}
-- Output: \${outputType:boolean and optional error message}
-- Handle edge cases: \${edgeCases:empty string, None, unicode characters}
-- Performance: \${performance:standard}
+要件：
+- 入力：\${inputTypes:文字列（メールアドレス候補）}
+- 出力：\${outputType:真偽値と、必要に応じたエラーメッセージ}
+- 処理すべきエッジケース：\${edgeCases:空文字列、None、Unicode文字}
+- パフォーマンス：\${performance:標準}
 
-Include:
-- Type hints/annotations
-- Docstring with examples
-- Input validation
-- Error handling`} />
+含めるもの：
+- 型ヒント/型注釈
+- 使用例付きのdocstring
+- 入力検証
+- エラー処理`} />
 
 ### クラス/モジュールの生成
 
-<TryIt compact prompt={`Create a \${language:Python} class for \${purpose:managing user sessions}.
+<TryIt compact prompt={`\${language:Python}で、\${purpose:ユーザーセッションを管理する}ためのクラスを作成してください。
 
-Class design:
-- Name: \${className:SessionManager}
-- Responsibility: \${responsibility:handle user session lifecycle}
-- Properties: \${properties:session_id, user_id, created_at, expires_at}
-- Methods: \${methods:create(), validate(), refresh(), destroy()}
+クラス設計：
+- 名前：\${className:SessionManager}
+- 責務：\${responsibility:ユーザーセッションのライフサイクルを扱う}
+- プロパティ：\${properties:session_id, user_id, created_at, expires_at}
+- メソッド：\${methods:create(), validate(), refresh(), destroy()}
 
-Requirements:
-- Follow \${designPattern:Singleton} pattern
-- Include proper encapsulation
-- Add comprehensive docstrings
-- Include usage example
+要件：
+- \${designPattern:Singleton}パターンに従う
+- 適切なカプセル化を行う
+- 充実したdocstringを付ける
+- 使用例を含める
 
-Testing:
-- Include unit test skeleton`} />
+テスト：
+- ユニットテストの雛形を含める`} />
 
 ### APIエンドポイントの生成
 
-<TryIt compact prompt={`Create a REST API endpoint for \${resource:user profiles}.
+<TryIt compact prompt={`\${resource:ユーザープロフィール}用のREST APIエンドポイントを作成してください。
 
-Framework: \${framework:FastAPI}
-Method: \${method:GET}
-Path: \${path:/api/users/{id}}
+フレームワーク：\${framework:FastAPI}
+メソッド：\${method:GET}
+パス：\${path:/api/users/{id}}
 
-Request:
-- Headers: \${headers:Authorization Bearer token}
-- Body schema: \${bodySchema:N/A for GET}
-- Query params: \${queryParams:include_posts (boolean)}
+リクエスト：
+- ヘッダー：\${headers:Authorization Bearerトークン}
+- ボディのスキーマ：\${bodySchema:GETのため不要}
+- クエリパラメータ：\${queryParams:include_posts（boolean）}
 
-Response:
-- Success: \${successResponse:200 with user object}
-- Errors: \${errorResponses:401 Unauthorized, 404 Not Found}
+レスポンス：
+- 成功時：\${successResponse:200とユーザーオブジェクト}
+- エラー時：\${errorResponses:401 Unauthorized、404 Not Found}
 
-Include:
-- Input validation
-- Authentication check
-- Error handling
-- Rate limiting consideration`} />
+含めるもの：
+- 入力検証
+- 認証チェック
+- エラー処理
+- レート制限への配慮`} />
 
 ## デバッグ
 
@@ -79,56 +79,56 @@ Include:
 
 ### バグの分析
 
-<TryIt compact prompt={`Debug this code. It should \${expectedBehavior:return the sum of all numbers} but instead \${actualBehavior:returns 0 for all inputs}.
+<TryIt compact prompt={`このコードをデバッグしてください。本来は\${expectedBehavior:すべての数値の合計を返す}はずなのに、実際には\${actualBehavior:どの入力に対しても0を返します}。
 
-Code:
-\${code:paste your code here}
+コード：
+\${code:ここにコードを貼り付け}
 
-Error message (if any):
-\${error:none}
+エラーメッセージ（ある場合）：
+\${error:なし}
 
-Steps to debug:
-1. Identify what the code is trying to do
-2. Trace through execution with the given input
-3. Find where expected and actual behavior diverge
-4. Explain the root cause
-5. Provide the fix with explanation`} />
+デバッグの手順：
+1. コードが何をしようとしているかを把握する
+2. 与えられた入力で実行の流れを追う
+3. 期待される動作と実際の動作が食い違う箇所を見つける
+4. 根本原因を説明する
+5. 説明を添えて修正案を示す`} />
 
 ### エラーメッセージの解釈
 
-<TryIt compact prompt={`Explain this error and how to fix it:
+<TryIt compact prompt={`このエラーの意味と直し方を説明してください：
 
-Error:
-\${errorMessage:paste error message or stack trace here}
+エラー：
+\${errorMessage:ここにエラーメッセージまたはスタックトレースを貼り付け}
 
-Context:
-- Language/Framework: \${framework:Python 3.11}
-- What I was trying to do: \${action:reading a JSON file}
-- Relevant code: \${codeSnippet:paste relevant code}
+状況：
+- 言語/フレームワーク：\${framework:Python 3.11}
+- やろうとしていたこと：\${action:JSONファイルの読み込み}
+- 関連するコード：\${codeSnippet:関連するコードを貼り付け}
 
-Provide:
-1. Plain English explanation of the error
-2. Root cause
-3. Step-by-step fix
-4. How to prevent this in the future`} />
+以下を示してください：
+1. エラーの平易な説明
+2. 根本原因
+3. ステップごとの修正方法
+4. 今後同じ問題を防ぐ方法`} />
 
 ### パフォーマンスのデバッグ
 
-<TryIt compact prompt={`This code is slow. Analyze and optimize:
+<TryIt compact prompt={`このコードは遅いです。分析して最適化してください：
 
-Code:
-\${code:paste your code here}
+コード：
+\${code:ここにコードを貼り付け}
 
-Current performance: \${currentPerformance:takes 30 seconds for 1000 items}
-Target performance: \${targetPerformance:under 5 seconds}
-Constraints: \${constraints:memory limit 512MB}
+現在のパフォーマンス：\${currentPerformance:1000件の処理に30秒かかる}
+目標のパフォーマンス：\${targetPerformance:5秒未満}
+制約：\${constraints:メモリ上限512MB}
 
-Provide:
-1. Identify bottlenecks
-2. Explain why each is slow
-3. Suggest optimizations (ranked by impact)
-4. Show optimized code
-5. Estimate improvement`} />
+以下を示してください：
+1. ボトルネックの特定
+2. それぞれが遅い理由の説明
+3. 最適化案（効果の大きい順）
+4. 最適化したコード
+5. 改善幅の見積もり`} />
 
 ## コードレビュー
 
@@ -136,188 +136,188 @@ Provide:
 
 <Compare 
   before={{ label: "❌ 一般的なリクエスト", content: "このコードをレビューして。" }}
-  after={{ label: "✓ 具体的な基準", content: "このコードをプルリクエスト用にレビューしてください。\n\n以下をチェック:\n1. 正確性: バグ、ロジックエラー、エッジケース\n2. セキュリティ: インジェクションリスク、認証問題\n3. パフォーマンス: N+1クエリ、メモリリーク\n4. 保守性: 命名、複雑性\n\nフォーマット: 🔴 重大 / 🟡 重要 / 🟢 提案" }}
+  after={{ label: "✓ 具体的な基準", content: "このコードをプルリクエスト用にレビューしてください。\n\n以下をチェック：\n1. 正確性：バグ、ロジックエラー、エッジケース\n2. セキュリティ：インジェクションリスク、認証問題\n3. パフォーマンス：N+1クエリ、メモリリーク\n4. 保守性：命名、複雑性\n\nフォーマット：🔴 重大 / 🟡 重要 / 🟢 提案" }}
 />
 
 ### 包括的なレビュー
 
-<TryIt compact prompt={`Review this code for a pull request.
+<TryIt compact prompt={`このコードをプルリクエスト用にレビューしてください。
 
-Code:
-\${code:paste your code here}
+コード：
+\${code:ここにコードを貼り付け}
 
-Review for:
-1. **Correctness**: Bugs, logic errors, edge cases
-2. **Security**: Vulnerabilities, injection risks, auth issues
-3. **Performance**: Inefficiencies, N+1 queries, memory leaks
-4. **Maintainability**: Readability, naming, complexity
-5. **Best practices**: \${framework:Python/Django} conventions
+レビューの観点：
+1. **正確性**：バグ、ロジックエラー、エッジケース
+2. **セキュリティ**：脆弱性、インジェクションのリスク、認証の問題
+3. **パフォーマンス**：非効率な処理、N+1クエリ、メモリリーク
+4. **保守性**：読みやすさ、命名、複雑さ
+5. **ベストプラクティス**：\${framework:Python/Django}の慣習
 
-Format your review as:
-🔴 Critical: must fix before merge
-🟡 Important: should fix
-🟢 Suggestion: nice to have
-💭 Question: clarification needed`} />
+レビューは次の形式で書いてください：
+🔴 重大：マージ前に必ず修正
+🟡 重要：修正すべき
+🟢 提案：できれば対応
+💭 質問：確認が必要`} />
 
 ### セキュリティレビュー
 
-<TryIt compact prompt={`Perform a security review of this code:
+<TryIt compact prompt={`このコードのセキュリティレビューを行ってください：
 
-Code:
-\${code:paste your code here}
+コード：
+\${code:ここにコードを貼り付け}
 
-Check for:
-- [ ] Injection vulnerabilities (SQL, XSS, command)
-- [ ] Authentication/authorization flaws
-- [ ] Sensitive data exposure
-- [ ] Insecure dependencies
-- [ ] Cryptographic issues
-- [ ] Input validation gaps
-- [ ] Error handling that leaks info
+チェック項目：
+- [ ] インジェクションの脆弱性（SQL、XSS、コマンド）
+- [ ] 認証/認可の欠陥
+- [ ] 機密データの露出
+- [ ] 安全でない依存関係
+- [ ] 暗号化に関する問題
+- [ ] 入力検証の抜け
+- [ ] 情報を漏らすエラー処理
 
-For each finding:
-- Severity: Critical/High/Medium/Low
-- Location: Line number or function
-- Issue: Description
-- Exploit: How it could be attacked
-- Fix: Recommended remediation`} />
+各指摘について：
+- 深刻度：Critical/High/Medium/Low
+- 場所：行番号または関数
+- 問題：内容の説明
+- 悪用方法：どのように攻撃されうるか
+- 修正：推奨される対策`} />
 
 ## リファクタリング
 
 ### コードスメルの検出
 
-<TryIt compact prompt={`Analyze this code for code smells and refactoring opportunities:
+<TryIt compact prompt={`このコードを分析し、コードスメルとリファクタリングの余地を見つけてください：
 
-Code:
-\${code:paste your code here}
+コード：
+\${code:ここにコードを貼り付け}
 
-Identify:
-1. Long methods (suggest extraction)
-2. Duplicate code (suggest DRY improvements)
-3. Complex conditionals (suggest simplification)
-4. Poor naming (suggest better names)
-5. Tight coupling (suggest decoupling)
+特定するもの：
+1. 長すぎるメソッド（抽出を提案）
+2. 重複したコード（DRYにする改善を提案）
+3. 複雑な条件分岐（簡素化を提案）
+4. わかりにくい命名（より良い名前を提案）
+5. 密結合（疎結合化を提案）
 
-For each issue, show before/after code.`} />
+各問題について、修正前後のコードを示してください。`} />
 
 ### デザインパターンの適用
 
-<TryIt compact prompt={`Refactor this code using the \${patternName:Factory} pattern.
+<TryIt compact prompt={`このコードを\${patternName:Factory}パターンを使ってリファクタリングしてください。
 
-Current code:
-\${code:paste your code here}
+現在のコード：
+\${code:ここにコードを貼り付け}
 
-Goals:
-- \${whyPattern:decouple object creation from usage}
-- \${benefits:easier testing and extensibility}
+目的：
+- \${whyPattern:オブジェクトの生成と利用を切り離す}
+- \${benefits:テストしやすく、拡張しやすくする}
 
-Provide:
-1. Explanation of the pattern
-2. How it applies here
-3. Refactored code
-4. Trade-offs to consider`} />
+以下を示してください：
+1. パターンの説明
+2. ここでどう当てはまるか
+3. リファクタリング後のコード
+4. 考慮すべきトレードオフ`} />
 
 ## テスト
 
 ### ユニットテストの生成
 
-<TryIt compact prompt={`Write unit tests for this function:
+<TryIt compact prompt={`この関数のユニットテストを書いてください：
 
-Function:
-\${code:paste your function here}
+関数：
+\${code:ここに関数を貼り付け}
 
-Testing framework: \${testFramework:pytest}
+テストフレームワーク：\${testFramework:pytest}
 
-Cover:
-- Happy path (normal inputs)
-- Edge cases (empty, null, boundary values)
-- Error cases (invalid inputs)
-- \${specificScenarios:concurrent access, large inputs}
+カバーする範囲：
+- 正常系（通常の入力）
+- エッジケース（空、null、境界値）
+- 異常系（不正な入力）
+- \${specificScenarios:同時アクセス、大きな入力}
 
-Format: Arrange-Act-Assert pattern
-Include: Descriptive test names`} />
+形式：Arrange-Act-Assertパターン
+含めるもの：内容がわかるテスト名`} />
 
 ### テストケースの生成
 
-<TryIt compact prompt={`Generate test cases for this feature:
+<TryIt compact prompt={`この機能のテストケースを作成してください：
 
-Feature: \${featureDescription:user registration with email verification}
-Acceptance criteria: \${acceptanceCriteria:user can sign up, receives email, can verify account}
+機能：\${featureDescription:メール認証付きのユーザー登録}
+受け入れ基準：\${acceptanceCriteria:ユーザーが登録でき、メールを受け取り、アカウントを認証できる}
 
-Provide test cases in this format:
+テストケースは次の形式で示してください：
 
-| ID | Scenario | Given | When | Then | Priority |
+| ID | シナリオ | 前提条件 | 操作 | 期待結果 | 優先度 |
 |----|----------|-------|------|------|----------|
-| TC01 | ... | ... | ... | ... | High |`} />
+| TC01 | ... | ... | ... | ... | 高 |`} />
 
 ## アーキテクチャと設計
 
 ### システム設計
 
-<TryIt compact prompt={`Design a system for \${requirement:real-time chat application}.
+<TryIt compact prompt={`\${requirement:リアルタイムチャットアプリケーション}のシステムを設計してください。
 
-Constraints:
-- Expected load: \${expectedLoad:10,000 concurrent users}
-- Latency requirements: \${latency:< 100ms message delivery}
-- Availability: \${availability:99.9%}
-- Budget: \${budget:moderate, prefer open source}
+制約：
+- 想定負荷：\${expectedLoad:同時接続ユーザー10,000人}
+- レイテンシ要件：\${latency:メッセージ配信100ms未満}
+- 可用性：\${availability:99.9%}
+- 予算：\${budget:中程度、オープンソースを優先}
 
-Provide:
-1. High-level architecture diagram (ASCII/text)
-2. Component descriptions
-3. Data flow
-4. Technology choices with rationale
-5. Scaling strategy
-6. Trade-offs and alternatives considered`} />
+以下を示してください：
+1. 全体のアーキテクチャ図（ASCII/テキスト）
+2. 各コンポーネントの説明
+3. データの流れ
+4. 技術選定とその理由
+5. スケーリング戦略
+6. トレードオフと検討した代替案`} />
 
 ### データベーススキーマ設計
 
-<TryIt compact prompt={`Design a database schema for \${application:e-commerce platform}.
+<TryIt compact prompt={`\${application:ECプラットフォーム}のデータベーススキーマを設計してください。
 
-Requirements:
-- \${feature1:User accounts with profiles and addresses}
-- \${feature2:Product catalog with categories and variants}
-- \${feature3:Orders with line items and payment tracking}
+要件：
+- \${feature1:プロフィールと住所を持つユーザーアカウント}
+- \${feature2:カテゴリとバリエーションを持つ商品カタログ}
+- \${feature3:明細と支払い状況の追跡を含む注文}
 
-Provide:
-1. Entity-relationship description
-2. Table definitions with columns and types
-3. Indexes for common queries
-4. Foreign key relationships
-5. Sample queries for key operations`} />
+以下を示してください：
+1. エンティティ間の関係の説明
+2. カラムと型を含むテーブル定義
+3. よく使うクエリのためのインデックス
+4. 外部キーの関係
+5. 主要な操作のサンプルクエリ`} />
 
 ## ドキュメント生成
 
 ### APIドキュメント
 
-<TryIt compact prompt={`Generate API documentation from this code:
+<TryIt compact prompt={`このコードからAPIドキュメントを生成してください：
 
-Code:
-\${code:paste your endpoint code here}
+コード：
+\${code:ここにエンドポイントのコードを貼り付け}
 
-Format: \${format:OpenAPI/Swagger YAML}
+形式：\${format:OpenAPI/Swagger YAML}
 
-Include:
-- Endpoint description
-- Request/response schemas
-- Example requests/responses
-- Error codes
-- Authentication requirements`} />
+含めるもの：
+- エンドポイントの説明
+- リクエスト/レスポンスのスキーマ
+- リクエスト/レスポンスの例
+- エラーコード
+- 認証要件`} />
 
 ### インラインドキュメント
 
-<TryIt compact prompt={`Add comprehensive documentation to this code:
+<TryIt compact prompt={`このコードに充実したドキュメントを追加してください：
 
-Code:
-\${code:paste your code here}
+コード：
+\${code:ここにコードを貼り付け}
 
-Add:
-- File/module docstring (purpose, usage)
-- Function/method docstrings (params, returns, raises, examples)
-- Inline comments for complex logic only
-- Type hints if missing
+追加するもの：
+- ファイル/モジュールのdocstring（目的、使い方）
+- 関数/メソッドのdocstring（引数、戻り値、送出する例外、使用例）
+- 複雑なロジックにだけインラインコメント
+- 不足している型ヒント
 
-Style: \${docStyle:Google}`} />
+スタイル：\${docStyle:Google}`} />
 
 ## prompts.chatのプロンプトテンプレート
 
@@ -353,42 +353,42 @@ Style: \${docStyle:Google}`} />
 
 ### コミットメッセージの生成
 
-<TryIt compact prompt={`Generate a commit message for these changes:
+<TryIt compact prompt={`これらの変更のコミットメッセージを生成してください：
 
-Diff:
-\${diff:paste git diff here}
+差分：
+\${diff:ここにgit diffを貼り付け}
 
-Format: Conventional Commits
-Type: \${commitType:feat}
+形式：Conventional Commits
+タイプ：\${commitType:feat}
 
-Provide:
-- Subject line (50 chars max, imperative mood)
-- Body (what and why, wrapped at 72 chars)
-- Footer (references issues if applicable)`} />
+以下を示してください：
+- 件名（最大50文字、命令形）
+- 本文（何をなぜ変えたか、72文字で折り返す）
+- フッター（該当する場合はissueを参照）`} />
 
 ### PR説明文の生成
 
-<TryIt compact prompt={`Generate a pull request description:
+<TryIt compact prompt={`プルリクエストの説明文を生成してください：
 
-Changes:
-\${changes:list your changes or paste diff summary}
+変更内容：
+\${changes:変更点を列挙するか、差分の概要を貼り付け}
 
-Template:
-## Summary
-Brief description of changes
+テンプレート：
+## 概要
+変更内容の簡単な説明
 
-## Changes Made
-- Change 1
-- Change 2
+## 変更点
+- 変更1
+- 変更2
 
-## Testing
-- [ ] Unit tests added/updated
-- [ ] Manual testing completed
+## テスト
+- [ ] ユニットテストを追加/更新した
+- [ ] 手動テストを完了した
 
-## Screenshots (if UI changes)
-placeholder
+## スクリーンショット（UIを変更した場合）
+プレースホルダー
 
-## Related Issues
+## 関連するIssue
 Closes #\${issueNumber:123}`} />
 
 ## まとめ

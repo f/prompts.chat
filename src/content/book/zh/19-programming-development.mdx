@@ -15,61 +15,61 @@ AI 擅长代码生成、调试和文档编写——但务必审查生成的代�
 
 ### 函数生成
 
-<TryIt compact prompt={`Write a \${language:Python} function that \${description:validates email addresses}.
+<TryIt compact prompt={`用 \${language:Python} 写一个函数，用于\${description:验证邮箱地址}。
 
-Requirements:
-- Input: \${inputTypes:string (potential email)}
-- Output: \${outputType:boolean and optional error message}
-- Handle edge cases: \${edgeCases:empty string, None, unicode characters}
-- Performance: \${performance:standard}
+要求：
+- 输入：\${inputTypes:字符串（可能的邮箱地址）}
+- 输出：\${outputType:布尔值，以及可选的错误信息}
+- 处理边界情况：\${edgeCases:空字符串、None、Unicode 字符}
+- 性能：\${performance:标准}
 
-Include:
-- Type hints/annotations
-- Docstring with examples
-- Input validation
-- Error handling`} />
+包含：
+- 类型提示/类型注解
+- 带示例的文档字符串
+- 输入验证
+- 错误处理`} />
 
 ### 类/模块生成
 
-<TryIt compact prompt={`Create a \${language:Python} class for \${purpose:managing user sessions}.
+<TryIt compact prompt={`用 \${language:Python} 创建一个类，用于\${purpose:管理用户会话}。
 
-Class design:
-- Name: \${className:SessionManager}
-- Responsibility: \${responsibility:handle user session lifecycle}
-- Properties: \${properties:session_id, user_id, created_at, expires_at}
-- Methods: \${methods:create(), validate(), refresh(), destroy()}
+类设计：
+- 名称：\${className:SessionManager}
+- 职责：\${responsibility:处理用户会话的生命周期}
+- 属性：\${properties:session_id, user_id, created_at, expires_at}
+- 方法：\${methods:create(), validate(), refresh(), destroy()}
 
-Requirements:
-- Follow \${designPattern:Singleton} pattern
-- Include proper encapsulation
-- Add comprehensive docstrings
-- Include usage example
+要求：
+- 遵循 \${designPattern:Singleton} 模式
+- 做好封装
+- 添加完善的文档字符串
+- 包含使用示例
 
-Testing:
-- Include unit test skeleton`} />
+测试：
+- 包含单元测试骨架`} />
 
 ### API 端点生成
 
-<TryIt compact prompt={`Create a REST API endpoint for \${resource:user profiles}.
+<TryIt compact prompt={`为\${resource:用户资料}创建一个 REST API 端点。
 
-Framework: \${framework:FastAPI}
-Method: \${method:GET}
-Path: \${path:/api/users/{id}}
+框架：\${framework:FastAPI}
+方法：\${method:GET}
+路径：\${path:/api/users/{id}}
 
-Request:
-- Headers: \${headers:Authorization Bearer token}
-- Body schema: \${bodySchema:N/A for GET}
-- Query params: \${queryParams:include_posts (boolean)}
+请求：
+- 请求头：\${headers:Authorization Bearer token}
+- 请求体 schema：\${bodySchema:GET 请求不需要}
+- 查询参数：\${queryParams:include_posts（布尔值）}
 
-Response:
-- Success: \${successResponse:200 with user object}
-- Errors: \${errorResponses:401 Unauthorized, 404 Not Found}
+响应：
+- 成功：\${successResponse:200，返回用户对象}
+- 错误：\${errorResponses:401 Unauthorized、404 Not Found}
 
-Include:
-- Input validation
-- Authentication check
-- Error handling
-- Rate limiting consideration`} />
+包含：
+- 输入验证
+- 身份验证检查
+- 错误处理
+- 对速率限制的考虑`} />
 
 ## 调试
 
@@ -79,56 +79,56 @@ Include:
 
 ### Bug 分析
 
-<TryIt compact prompt={`Debug this code. It should \${expectedBehavior:return the sum of all numbers} but instead \${actualBehavior:returns 0 for all inputs}.
+<TryIt compact prompt={`调试这段代码。它本应\${expectedBehavior:返回所有数字之和}，实际却\${actualBehavior:对所有输入都返回 0}。
 
-Code:
-\${code:paste your code here}
+代码：
+\${code:在此粘贴你的代码}
 
-Error message (if any):
-\${error:none}
+错误信息（如有）：
+\${error:无}
 
-Steps to debug:
-1. Identify what the code is trying to do
-2. Trace through execution with the given input
-3. Find where expected and actual behavior diverge
-4. Explain the root cause
-5. Provide the fix with explanation`} />
+调试步骤：
+1. 弄清代码想要做什么
+2. 用给定的输入跟踪执行过程
+3. 找出预期行为与实际行为出现分歧的地方
+4. 解释根本原因
+5. 给出修复方案并加以说明`} />
 
 ### 错误信息解读
 
-<TryIt compact prompt={`Explain this error and how to fix it:
+<TryIt compact prompt={`解释这个错误以及如何修复：
 
-Error:
-\${errorMessage:paste error message or stack trace here}
+错误：
+\${errorMessage:在此粘贴错误信息或堆栈跟踪}
 
-Context:
-- Language/Framework: \${framework:Python 3.11}
-- What I was trying to do: \${action:reading a JSON file}
-- Relevant code: \${codeSnippet:paste relevant code}
+背景：
+- 语言/框架：\${framework:Python 3.11}
+- 我当时想做的事：\${action:读取一个 JSON 文件}
+- 相关代码：\${codeSnippet:粘贴相关代码}
 
-Provide:
-1. Plain English explanation of the error
-2. Root cause
-3. Step-by-step fix
-4. How to prevent this in the future`} />
+请提供：
+1. 用通俗易懂的语言解释这个错误
+2. 根本原因
+3. 分步修复方法
+4. 今后如何避免这个问题`} />
 
 ### 性能调试
 
-<TryIt compact prompt={`This code is slow. Analyze and optimize:
+<TryIt compact prompt={`这段代码很慢。请分析并优化：
 
-Code:
-\${code:paste your code here}
+代码：
+\${code:在此粘贴你的代码}
 
-Current performance: \${currentPerformance:takes 30 seconds for 1000 items}
-Target performance: \${targetPerformance:under 5 seconds}
-Constraints: \${constraints:memory limit 512MB}
+当前性能：\${currentPerformance:处理 1000 个条目需要 30 秒}
+目标性能：\${targetPerformance:5 秒以内}
+约束条件：\${constraints:内存上限 512MB}
 
-Provide:
-1. Identify bottlenecks
-2. Explain why each is slow
-3. Suggest optimizations (ranked by impact)
-4. Show optimized code
-5. Estimate improvement`} />
+请提供：
+1. 找出性能瓶颈
+2. 解释每处为什么慢
+3. 提出优化建议（按影响大小排序）
+4. 展示优化后的代码
+5. 估算改进幅度`} />
 
 ## 代码审查
 
@@ -141,183 +141,183 @@ Provide:
 
 ### 综合审查
 
-<TryIt compact prompt={`Review this code for a pull request.
+<TryIt compact prompt={`为 Pull Request 审查这段代码。
 
-Code:
-\${code:paste your code here}
+代码：
+\${code:在此粘贴你的代码}
 
-Review for:
-1. **Correctness**: Bugs, logic errors, edge cases
-2. **Security**: Vulnerabilities, injection risks, auth issues
-3. **Performance**: Inefficiencies, N+1 queries, memory leaks
-4. **Maintainability**: Readability, naming, complexity
-5. **Best practices**: \${framework:Python/Django} conventions
+审查内容：
+1. **正确性**：bug、逻辑错误、边界情况
+2. **安全性**：漏洞、注入风险、认证问题
+3. **性能**：低效之处、N+1 查询、内存泄漏
+4. **可维护性**：可读性、命名、复杂度
+5. **最佳实践**：\${framework:Python/Django} 的惯例
 
-Format your review as:
-🔴 Critical: must fix before merge
-🟡 Important: should fix
-🟢 Suggestion: nice to have
-💭 Question: clarification needed`} />
+按以下格式给出审查意见：
+🔴 严重：合并前必须修复
+🟡 重要：应该修复
+🟢 建议：最好能改
+💭 疑问：需要澄清`} />
 
 ### 安全审查
 
-<TryIt compact prompt={`Perform a security review of this code:
+<TryIt compact prompt={`对这段代码进行安全审查：
 
-Code:
-\${code:paste your code here}
+代码：
+\${code:在此粘贴你的代码}
 
-Check for:
-- [ ] Injection vulnerabilities (SQL, XSS, command)
-- [ ] Authentication/authorization flaws
-- [ ] Sensitive data exposure
-- [ ] Insecure dependencies
-- [ ] Cryptographic issues
-- [ ] Input validation gaps
-- [ ] Error handling that leaks info
+检查：
+- [ ] 注入漏洞（SQL、XSS、命令注入）
+- [ ] 身份验证/授权缺陷
+- [ ] 敏感数据泄露
+- [ ] 不安全的依赖
+- [ ] 加密问题
+- [ ] 输入验证漏洞
+- [ ] 会泄露信息的错误处理
 
-For each finding:
-- Severity: Critical/High/Medium/Low
-- Location: Line number or function
-- Issue: Description
-- Exploit: How it could be attacked
-- Fix: Recommended remediation`} />
+对每个发现：
+- 严重程度：严重/高/中/低
+- 位置：行号或函数
+- 问题：具体描述
+- 利用方式：可能如何被攻击
+- 修复：建议的补救措施`} />
 
 ## 重构
 
 ### 代码异味检测
 
-<TryIt compact prompt={`Analyze this code for code smells and refactoring opportunities:
+<TryIt compact prompt={`分析这段代码中的代码异味和可重构之处：
 
-Code:
-\${code:paste your code here}
+代码：
+\${code:在此粘贴你的代码}
 
-Identify:
-1. Long methods (suggest extraction)
-2. Duplicate code (suggest DRY improvements)
-3. Complex conditionals (suggest simplification)
-4. Poor naming (suggest better names)
-5. Tight coupling (suggest decoupling)
+找出：
+1. 过长的方法（建议提取）
+2. 重复代码（建议按 DRY 原则改进）
+3. 复杂的条件判断（建议简化）
+4. 糟糕的命名（建议更好的名称）
+5. 紧耦合（建议解耦）
 
-For each issue, show before/after code.`} />
+对每个问题，展示修改前后的代码。`} />
 
 ### 设计模式应用
 
-<TryIt compact prompt={`Refactor this code using the \${patternName:Factory} pattern.
+<TryIt compact prompt={`使用 \${patternName:Factory} 模式重构这段代码。
 
-Current code:
-\${code:paste your code here}
+当前代码：
+\${code:在此粘贴你的代码}
 
-Goals:
-- \${whyPattern:decouple object creation from usage}
-- \${benefits:easier testing and extensibility}
+目标：
+- \${whyPattern:将对象的创建与使用解耦}
+- \${benefits:更易于测试和扩展}
 
-Provide:
-1. Explanation of the pattern
-2. How it applies here
-3. Refactored code
-4. Trade-offs to consider`} />
+请提供：
+1. 该模式的解释
+2. 它在这里如何适用
+3. 重构后的代码
+4. 需要考虑的权衡`} />
 
 ## 测试
 
 ### 单元测试生成
 
-<TryIt compact prompt={`Write unit tests for this function:
+<TryIt compact prompt={`为这个函数编写单元测试：
 
-Function:
-\${code:paste your function here}
+函数：
+\${code:在此粘贴你的函数}
 
-Testing framework: \${testFramework:pytest}
+测试框架：\${testFramework:pytest}
 
-Cover:
-- Happy path (normal inputs)
-- Edge cases (empty, null, boundary values)
-- Error cases (invalid inputs)
-- \${specificScenarios:concurrent access, large inputs}
+覆盖：
+- 正常路径（常规输入）
+- 边界情况（空值、null、边界值）
+- 错误情况（无效输入）
+- \${specificScenarios:并发访问、大规模输入}
 
-Format: Arrange-Act-Assert pattern
-Include: Descriptive test names`} />
+格式：Arrange-Act-Assert 模式
+包含：描述性的测试名称`} />
 
 ### 测试用例生成
 
-<TryIt compact prompt={`Generate test cases for this feature:
+<TryIt compact prompt={`为这个功能生成测试用例：
 
-Feature: \${featureDescription:user registration with email verification}
-Acceptance criteria: \${acceptanceCriteria:user can sign up, receives email, can verify account}
+功能：\${featureDescription:带邮箱验证的用户注册}
+验收标准：\${acceptanceCriteria:用户可以注册、收到邮件并验证账户}
 
-Provide test cases in this format:
+按以下格式提供测试用例：
 
-| ID | Scenario | Given | When | Then | Priority |
+| ID | 场景 | 前置条件 | 操作 | 预期结果 | 优先级 |
 |----|----------|-------|------|------|----------|
-| TC01 | ... | ... | ... | ... | High |`} />
+| TC01 | ... | ... | ... | ... | 高 |`} />
 
 ## 架构与设计
 
 ### 系统设计
 
-<TryIt compact prompt={`Design a system for \${requirement:real-time chat application}.
+<TryIt compact prompt={`为\${requirement:实时聊天应用}设计一个系统。
 
-Constraints:
-- Expected load: \${expectedLoad:10,000 concurrent users}
-- Latency requirements: \${latency:< 100ms message delivery}
-- Availability: \${availability:99.9%}
-- Budget: \${budget:moderate, prefer open source}
+约束条件：
+- 预期负载：\${expectedLoad:10,000 个并发用户}
+- 延迟要求：\${latency:消息投递 < 100ms}
+- 可用性：\${availability:99.9%}
+- 预算：\${budget:中等，优先使用开源方案}
 
-Provide:
-1. High-level architecture diagram (ASCII/text)
-2. Component descriptions
-3. Data flow
-4. Technology choices with rationale
-5. Scaling strategy
-6. Trade-offs and alternatives considered`} />
+请提供：
+1. 高层架构图（ASCII/文本）
+2. 各组件说明
+3. 数据流
+4. 技术选型及理由
+5. 扩展策略
+6. 权衡及考虑过的替代方案`} />
 
 ### 数据库模式设计
 
-<TryIt compact prompt={`Design a database schema for \${application:e-commerce platform}.
+<TryIt compact prompt={`为\${application:电商平台}设计数据库模式。
 
-Requirements:
-- \${feature1:User accounts with profiles and addresses}
-- \${feature2:Product catalog with categories and variants}
-- \${feature3:Orders with line items and payment tracking}
+需求：
+- \${feature1:包含个人资料和地址的用户账户}
+- \${feature2:包含分类和规格变体的商品目录}
+- \${feature3:包含订单明细和支付跟踪的订单}
 
-Provide:
-1. Entity-relationship description
-2. Table definitions with columns and types
-3. Indexes for common queries
-4. Foreign key relationships
-5. Sample queries for key operations`} />
+请提供：
+1. 实体关系描述
+2. 包含列和类型的表定义
+3. 常用查询的索引
+4. 外键关系
+5. 关键操作的示例查询`} />
 
 ## 文档生成
 
 ### API 文档
 
-<TryIt compact prompt={`Generate API documentation from this code:
+<TryIt compact prompt={`根据这段代码生成 API 文档：
 
-Code:
-\${code:paste your endpoint code here}
+代码：
+\${code:在此粘贴你的端点代码}
 
-Format: \${format:OpenAPI/Swagger YAML}
+格式：\${format:OpenAPI/Swagger YAML}
 
-Include:
-- Endpoint description
-- Request/response schemas
-- Example requests/responses
-- Error codes
-- Authentication requirements`} />
+包含：
+- 端点描述
+- 请求/响应 schema
+- 请求/响应示例
+- 错误码
+- 身份验证要求`} />
 
 ### 内联文档
 
-<TryIt compact prompt={`Add comprehensive documentation to this code:
+<TryIt compact prompt={`为这段代码添加完善的文档：
 
-Code:
-\${code:paste your code here}
+代码：
+\${code:在此粘贴你的代码}
 
-Add:
-- File/module docstring (purpose, usage)
-- Function/method docstrings (params, returns, raises, examples)
-- Inline comments for complex logic only
-- Type hints if missing
+添加：
+- 文件/模块文档字符串（用途、用法）
+- 函数/方法文档字符串（参数、返回值、抛出的异常、示例）
+- 仅为复杂逻辑添加行内注释
+- 补充缺失的类型提示
 
-Style: \${docStyle:Google}`} />
+风格：\${docStyle:Google}`} />
 
 ## 来自 prompts.chat 的提示词模板
 
@@ -350,42 +350,42 @@ Pull Request，你将对其进行全面审查。检查 bug、安全问题、
 
 ### 提交信息生成
 
-<TryIt compact prompt={`Generate a commit message for these changes:
+<TryIt compact prompt={`为这些更改生成一条提交信息：
 
-Diff:
-\${diff:paste git diff here}
+Diff：
+\${diff:在此粘贴 git diff}
 
-Format: Conventional Commits
-Type: \${commitType:feat}
+格式：Conventional Commits
+类型：\${commitType:feat}
 
-Provide:
-- Subject line (50 chars max, imperative mood)
-- Body (what and why, wrapped at 72 chars)
-- Footer (references issues if applicable)`} />
+请提供：
+- 标题行（最多 50 个字符，使用祈使语气）
+- 正文（说明改了什么、为什么改，每行 72 个字符换行）
+- 页脚（如适用，引用相关 issue）`} />
 
 ### PR 描述生成
 
-<TryIt compact prompt={`Generate a pull request description:
+<TryIt compact prompt={`生成一份 Pull Request 描述：
 
-Changes:
-\${changes:list your changes or paste diff summary}
+更改内容：
+\${changes:列出你的更改或粘贴 diff 摘要}
 
-Template:
-## Summary
-Brief description of changes
+模板：
+## 概述
+简要描述更改内容
 
-## Changes Made
-- Change 1
-- Change 2
+## 所做更改
+- 更改 1
+- 更改 2
 
-## Testing
-- [ ] Unit tests added/updated
-- [ ] Manual testing completed
+## 测试
+- [ ] 已添加/更新单元测试
+- [ ] 已完成手动测试
 
-## Screenshots (if UI changes)
-placeholder
+## 截图（如涉及 UI 更改）
+占位符
 
-## Related Issues
+## 相关 Issue
 Closes #\${issueNumber:123}`} />
 
 ## 总结
@@ -408,4 +408,4 @@ Closes #\${issueNumber:123}`} />
 
 AI 是强大的编程伙伴——将其用于代码生成、审查、调试和文档编写，同时保持你自己的架构判断力。
 
-当 AI 不只是回答问题，而是自己读你的项目、跑测试、提交拉取请求时，这门手艺也随之改变。[用 AI 开发软件](/book/28a-software-development-with-ai)讲述了这段故事，以及让智能体写出的代码值得信赖的那些习惯。
+当 AI 不只是回答问题，而是自己读你的项目、跑测试、提交 Pull Request 时，这门手艺也随之改变。[用 AI 开发软件](/book/28a-software-development-with-ai)讲述了这段故事，以及让智能体写出的代码值得信赖的那些习惯。

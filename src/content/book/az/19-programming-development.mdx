@@ -1,54 +1,54 @@
-Süni intellekt, proqram inkişafını dəyişdirdi. Bu bölmə, kod istehsalı, sazlama, nəzərdən keçirmə və inkişaf iş axışları üçün promptlama texnikalarını əhatə edir.
+Süni intellekt proqram təminatının hazırlanmasını kökündən dəyişdi. Bu bölmədə kod yaratma, sazlama, kod yoxlaması və iş prosesləri üçün prompt texnikalarından danışılır.
 
-<Callout type="info" title="Kodlaşdırma Ortağı Olaraq Sİ">
-Sİ, kod istehsalı, sazlama və sənədləşdirmədə mükəmməldir—amma istehsal edilən kodu təhlükəsizlik, düzgünlük və davamlılıq baxımından həmişə nəzərdən keçirin. Test etmədən Sİ kodunu heç vaxt yerləşdirməyin.
+<Callout type="info" title="Proqramlaşdırma Tərəfdaşı Kimi Sİ">
+Sİ kod yazmaqda, sazlamada və sənədləşdirmədə çox güclüdür, amma yaratdığı kodu həmişə təhlükəsizlik, düzgünlük və gələcəkdə dəstəklənmə rahatlığı baxımından yoxlayın. Sİ-nin yazdığı kodu test etmədən heç vaxt istifadəyə verməyin.
 </Callout>
 
-## Kod İstehsalı
+## Kod Yaratma
 
-### Edilməli və Edilməməli Olanlar: Kod Promptları
+### Nə Etməli, Nə Etməməli: Kod Promptları
 
 <Compare 
-  before={{ label: "❌ Qeyri-müəyyən istək", content: "E-poçtları doğrulayan bir funksiya yaz." }}
-  after={{ label: "✓ Tam spesifikasiya", content: "E-poçt ünvanlarını doğrulayan bir Python funksiyası yaz.\n\nGiriş: string (potensial e-poçt)\nÇıxış: tuple[bool, str | None] - (is_valid, error_message)\nİdarə et: boş string, None, unicode simvollar\nRegex istifadə et, tip ipucları və docstring daxil et." }}
+  before={{ label: "❌ Qeyri-müəyyən istək", content: "E-poçtları yoxlayan funksiya yaz." }}
+  after={{ label: "✓ Tam spesifikasiya", content: "E-poçt ünvanlarını yoxlayan Python funksiyası yaz.\n\nGiriş: string (ehtimal olunan e-poçt)\nÇıxış: tuple[bool, str | None] - (is_valid, error_message)\nNəzərə al: boş string, None, unicode simvollar\nRegex işlət, tip annotasiyaları və docstring əlavə et." }}
 />
 
-### Funksiya İstehsalı
+### Funksiya Yaratma
 
-<TryIt compact prompt={`\${description:e-poçt ünvanlarını doğrulayan} bir \${language:Python} funksiyası yaz.
+<TryIt compact prompt={`\${language:Python} dilində elə funksiya yaz ki, \${description:e-poçt ünvanlarını yoxlasın}.
 
 Tələblər:
-- Giriş: \${inputTypes:string (potensial e-poçt)}
-- Çıxış: \${outputType:boolean və isteğə bağlı xəta mesajı}
-- Uç halları idarə et: \${edgeCases:boş string, None, unicode simvollar}
+- Giriş: \${inputTypes:string (ehtimal olunan e-poçt)}
+- Çıxış: \${outputType:boolean və istəyə bağlı xəta mesajı}
+- Kənar halları nəzərə al: \${edgeCases:boş string, None, unicode simvollar}
 - Performans: \${performance:standart}
 
 Daxil et:
-- Tip ipucları/annotasiyalar
+- Tip annotasiyaları
 - Nümunələrlə docstring
-- Giriş doğrulaması
-- Xəta idarəetməsi`} />
+- Girişin yoxlanması
+- Xətaların emalı`} />
 
-### Sinif/Modul İstehsalı
+### Sinif/Modul Yaratma
 
-<TryIt compact prompt={`\${purpose:istifadəçi sessiyalarını idarə etmək} üçün bir \${language:Python} sinfi yarat.
+<TryIt compact prompt={`\${language:Python} dilində \${purpose:istifadəçi sessiyalarını idarə etmək} üçün sinif yarat.
 
-Sinif dizaynı:
+Sinfin dizaynı:
 - Ad: \${className:SessionManager}
-- Məsuliyyət: \${responsibility:istifadəçi sessiya həyat dövrünü idarə et}
-- Xüsusiyyətlər: \${properties:session_id, user_id, created_at, expires_at}
+- Vəzifəsi: \${responsibility:istifadəçi sessiyasının həyat dövrünü idarə etmək}
+- Xassələr: \${properties:session_id, user_id, created_at, expires_at}
 - Metodlar: \${methods:create(), validate(), refresh(), destroy()}
 
 Tələblər:
-- \${designPattern:Singleton} nümunəsini izlə
-- Müvafiq inkapsulyasiya daxil et
-- Əhatəli docstringlər əlavə et
-- İstifadə nümunəsi daxil et
+- \${designPattern:Singleton} şablonuna əməl et
+- Düzgün inkapsulyasiya tətbiq et
+- Ətraflı docstring-lər əlavə et
+- İstifadə nümunəsi əlavə et
 
 Test:
-- Unit test skeleti daxil et`} />
+- Unit testlərin skeletini əlavə et`} />
 
-### API Endpoint İstehsalı
+### API Endpoint Yaratma
 
 <TryIt compact prompt={`\${resource:istifadəçi profilləri} üçün REST API endpoint-i yarat.
 
@@ -56,30 +56,30 @@ Framework: \${framework:FastAPI}
 Metod: \${method:GET}
 Yol: \${path:/api/users/{id}}
 
-İstək:
-- Headerlər: \${headers:Authorization Bearer token}
-- Body sxemi: \${bodySchema:GET üçün keçərli deyil}
+Sorğu:
+- Header-lər: \${headers:Authorization Bearer token}
+- Body sxemi: \${bodySchema:GET üçün tətbiq olunmur}
 - Query parametrləri: \${queryParams:include_posts (boolean)}
 
 Cavab:
-- Uğur: \${successResponse:200 ilə istifadəçi obyekti}
+- Uğurlu: \${successResponse:istifadəçi obyekti ilə 200}
 - Xətalar: \${errorResponses:401 Unauthorized, 404 Not Found}
 
 Daxil et:
-- Giriş doğrulaması
-- Kimlik doğrulaması yoxlaması
-- Xəta idarəetməsi
-- Rate limiting nəzərdən keçirilməsi`} />
+- Girişin yoxlanması
+- Autentifikasiya yoxlaması
+- Xətaların emalı
+- Sorğu limitinin (rate limiting) nəzərə alınması`} />
 
 ## Sazlama
 
 <Callout type="tip" title="Sazlama Prinsipi">
-Həmişə **gözlənilən davranış**, **faktiki davranış** və **xəta mesajı** (varsa) daxil edin. Nə qədər çox kontekst təmin etsəniz, Sİ kök səbəbi o qədər sürətli müəyyən edə bilər.
+Həmişə **gözlənilən davranışı**, **faktiki davranışı** və (varsa) **xəta mesajını** əlavə edin. Nə qədər çox kontekst versəniz, Sİ əsl səbəbi bir o qədər tez tapar.
 </Callout>
 
-### Xəta Təhlili
+### Xətanın Təhlili
 
-<TryIt compact prompt={`Bu kodu sazla. \${expectedBehavior:bütün ədədlərin cəmini qaytarmalıdır} amma bunun əvəzinə \${actualBehavior:bütün girişlər üçün 0 qaytarır}.
+<TryIt compact prompt={`Bu kodu sazla. O, \${expectedBehavior:bütün ədədlərin cəmini qaytarmalıdır}, amma əvəzində \${actualBehavior:bütün girişlər üçün 0 qaytarır}.
 
 Kod:
 \${code:kodunuzu bura yapışdırın}
@@ -89,12 +89,12 @@ Xəta mesajı (varsa):
 
 Sazlama addımları:
 1. Kodun nə etməyə çalışdığını müəyyən et
-2. Verilən girişlə icranı izlə
+2. Verilmiş girişlə icranı addım-addım izlə
 3. Gözlənilən və faktiki davranışın harada ayrıldığını tap
-4. Kök səbəbi izah et
-5. İzahla düzəlişi təmin et`} />
+4. Əsl səbəbi izah et
+5. Düzəlişi izahı ilə birlikdə təqdim et`} />
 
-### Xəta Mesajı Şərhi
+### Xəta Mesajının Şərhi
 
 <TryIt compact prompt={`Bu xətanı izah et və necə düzəldiləcəyini göstər:
 
@@ -103,123 +103,123 @@ Xəta:
 
 Kontekst:
 - Dil/Framework: \${framework:Python 3.11}
-- Etməyə çalışdığım şey: \${action:JSON faylı oxumaq}
-- Əlaqəli kod: \${codeSnippet:əlaqəli kodu yapışdırın}
+- Nə etməyə çalışırdım: \${action:JSON faylını oxumaq}
+- Aidiyyəti olan kod: \${codeSnippet:aidiyyəti olan kodu yapışdırın}
 
-Təmin et:
-1. Xətanın sadə Azərbaycan dilində izahı
-2. Kök səbəb
+Təqdim et:
+1. Xətanın sadə dildə izahı
+2. Əsl səbəb
 3. Addım-addım düzəliş
-4. Gələcəkdə bundan necə qaçınmaq`} />
+4. Gələcəkdə bunun qarşısını necə almaq olar`} />
 
-### Performans Sazlaması
+### Performans Problemlərinin Sazlanması
 
-<TryIt compact prompt={`Bu kod yavaşdır. Təhlil et və optimallaşdır:
+<TryIt compact prompt={`Bu kod yavaş işləyir. Təhlil et və optimallaşdır:
 
 Kod:
 \${code:kodunuzu bura yapışdırın}
 
-Cari performans: \${currentPerformance:1000 element üçün 30 saniyə çəkir}
+Hazırkı performans: \${currentPerformance:1000 element üçün 30 saniyə çəkir}
 Hədəf performans: \${targetPerformance:5 saniyədən az}
 Məhdudiyyətlər: \${constraints:512MB yaddaş limiti}
 
-Təmin et:
+Təqdim et:
 1. Darboğazları müəyyən et
 2. Hər birinin niyə yavaş olduğunu izah et
-3. Optimallaşdırmalar təklif et (təsirə görə sırala)
+3. Optimallaşdırmalar təklif et (təsirinə görə sırala)
 4. Optimallaşdırılmış kodu göstər
-5. Yaxşılaşmanı təxmin et`} />
+5. Gözlənilən yaxşılaşmanı qiymətləndir`} />
 
-## Kod Nəzərdən Keçirmə
+## Kod Yoxlaması
 
-### Edilməli və Edilməməli Olanlar: Kod Nəzərdən Keçirmə Promptları
+### Nə Etməli, Nə Etməməli: Kod Yoxlaması Promptları
 
 <Compare 
-  before={{ label: "❌ Ümumi istək", content: "Bu kodu nəzərdən keçir." }}
-  after={{ label: "✓ Spesifik meyarlar", content: "Pull request üçün bu kodu nəzərdən keçir.\n\nYoxla:\n1. Düzgünlük: xətalar, məntiq səhvləri, uç hallar\n2. Təhlükəsizlik: enjeksiyon riskləri, auth problemləri\n3. Performans: N+1 sorğular, yaddaş sızıntıları\n4. Davamlılıq: adlandırma, mürəkkəblik\n\nFormat: 🔴 Kritik / 🟡 Vacib / 🟢 Təklif" }}
+  before={{ label: "❌ Ümumi istək", content: "Bu koda bax." }}
+  after={{ label: "✓ Konkret meyarlar", content: "Pull request üçün bu kodu yoxla.\n\nBunlara bax:\n1. Düzgünlük: baqlar, məntiq xətaları, kənar hallar\n2. Təhlükəsizlik: inyeksiya riskləri, autentifikasiya problemləri\n3. Performans: N+1 sorğular, yaddaş sızmaları\n4. Dəstəklənmə rahatlığı: adlandırma, mürəkkəblik\n\nFormat: 🔴 Kritik / 🟡 Vacib / 🟢 Təklif" }}
 />
 
-### Əhatəli Nəzərdən Keçirmə
+### Hərtərəfli Yoxlama
 
-<TryIt compact prompt={`Pull request üçün bu kodu nəzərdən keçir.
+<TryIt compact prompt={`Pull request üçün bu kodu yoxla.
 
 Kod:
 \${code:kodunuzu bura yapışdırın}
 
-Bunlar üçün nəzərdən keçir:
-1. **Düzgünlük**: Xətalar, məntiq səhvləri, uç hallar
-2. **Təhlükəsizlik**: Təhlükəsizlik boşluqları, enjeksiyon riskləri, auth problemləri
-3. **Performans**: Səmərəsizliklər, N+1 sorğular, yaddaş sızıntıları
-4. **Davamlılıq**: Oxunaqlılıq, adlandırma, mürəkkəblik
+Bunları yoxla:
+1. **Düzgünlük**: Baqlar, məntiq xətaları, kənar hallar
+2. **Təhlükəsizlik**: Zəifliklər, inyeksiya riskləri, autentifikasiya problemləri
+3. **Performans**: Səmərəsiz yerlər, N+1 sorğular, yaddaş sızmaları
+4. **Dəstəklənmə rahatlığı**: Oxunaqlılıq, adlandırma, mürəkkəblik
 5. **Ən yaxşı təcrübələr**: \${framework:Python/Django} konvensiyaları
 
-Nəzərdən keçirməni belə formatla:
-🔴 Kritik: birləşdirməzdən əvvəl düzəldilməlidir
-🟡 Vacib: düzəldilməlidir
-🟢 Təklif: olsa yaxşıdır
+Rəyini belə formatla:
+🔴 Kritik: birləşdirməzdən əvvəl mütləq düzəldilməlidir
+🟡 Vacib: düzəldilməsi məsləhətdir
+🟢 Təklif: olsa yaxşı olar
 💭 Sual: aydınlaşdırma lazımdır`} />
 
-### Təhlükəsizlik Nəzərdən Keçirməsi
+### Təhlükəsizlik Yoxlaması
 
-<TryIt compact prompt={`Bu kodun təhlükəsizlik nəzərdən keçirməsini et:
+<TryIt compact prompt={`Bu kodun təhlükəsizlik yoxlamasını apar:
 
 Kod:
 \${code:kodunuzu bura yapışdırın}
 
 Yoxla:
-- [ ] Enjeksiyon təhlükəsizlik boşluqları (SQL, XSS, əmr)
-- [ ] Kimlik doğrulaması/səlahiyyət qüsurları
-- [ ] Həssas məlumat ifşası
-- [ ] Təhlükəsiz olmayan asılılıqlar
+- [ ] İnyeksiya zəiflikləri (SQL, XSS, əmr)
+- [ ] Autentifikasiya/avtorizasiya qüsurları
+- [ ] Həssas məlumatların ifşası
+- [ ] Təhlükəli asılılıqlar
 - [ ] Kriptoqrafik problemlər
-- [ ] Giriş doğrulaması boşluqları
-- [ ] Məlumat sızdıran xəta idarəetməsi
+- [ ] Girişin yoxlanmasında boşluqlar
+- [ ] Məlumat sızdıran xəta emalı
 
 Hər tapıntı üçün:
-- Ciddililik: Kritik/Yüksək/Orta/Aşağı
+- Ciddilik dərəcəsi: Kritik/Yüksək/Orta/Aşağı
 - Yer: Sətir nömrəsi və ya funksiya
-- Problem: İzahat
-- İstismar: Necə hücum edilə bilər
-- Düzəliş: Təklif olunan həll`} />
+- Problem: Təsviri
+- İstismar: Ona necə hücum edilə bilər
+- Düzəliş: Tövsiyə olunan həll`} />
 
-## Yenidən Strukturlaşdırma
+## Refaktorinq
 
-### Kod Qoxusu Aşkarlanması
+### "Kod Qoxularının" Aşkarlanması
 
-<TryIt compact prompt={`Bu kodu kod qoxuları və yenidən strukturlaşdırma fürsətləri üçün təhlil et:
+<TryIt compact prompt={`Bu kodu "kod qoxuları" və refaktorinq imkanları baxımından təhlil et:
 
 Kod:
 \${code:kodunuzu bura yapışdırın}
 
 Müəyyən et:
-1. Uzun metodlar (çıxarma təklif et)
-2. Təkrarlanan kod (DRY yaxşılaşdırmaları təklif et)
+1. Uzun metodlar (ayrıca funksiyalara çıxarmağı təklif et)
+2. Təkrarlanan kod (DRY prinsipinə uyğun yaxşılaşdırmalar təklif et)
 3. Mürəkkəb şərtlər (sadələşdirmə təklif et)
-4. Pis adlandırma (daha yaxşı adlar təklif et)
-5. Sıx bağlantı (ayırma təklif et)
+4. Zəif adlandırma (daha yaxşı adlar təklif et)
+5. Sıx bağlılıq (ayırmağı təklif et)
 
-Hər problem üçün, əvvəl/sonra kodu göstər.`} />
+Hər problem üçün kodun əvvəlki və sonrakı halını göstər.`} />
 
-### Dizayn Nümunəsi Tətbiqi
+### Dizayn Şablonunun Tətbiqi
 
-<TryIt compact prompt={`Bu kodu \${patternName:Factory} nümunəsi istifadə edərək yenidən strukturlaşdır.
+<TryIt compact prompt={`Bu kodu \${patternName:Factory} şablonundan istifadə edərək refaktorinq et.
 
-Cari kod:
+Hazırkı kod:
 \${code:kodunuzu bura yapışdırın}
 
-Hədəflər:
-- \${whyPattern:obyekt yaratmanı istifadədən ayır}
-- \${benefits:daha asan test və genişlənə bilmə}
+Məqsədlər:
+- \${whyPattern:obyektin yaradılmasını onun istifadəsindən ayırmaq}
+- \${benefits:daha asan test və genişləndirmə}
 
-Təmin et:
-1. Nümunənin izahı
-2. Burada necə tətbiq ediləcəyi
-3. Yenidən strukturlaşdırılmış kod
-4. Nəzərdən keçiriləcək tarazlaşmalar`} />
+Təqdim et:
+1. Şablonun izahı
+2. Onun burada necə tətbiq olunduğu
+3. Refaktorinq olunmuş kod
+4. Nəzərə alınmalı kompromislər`} />
 
-## Test
+## Testləşdirmə
 
-### Unit Test İstehsalı
+### Unit Testlərin Yaradılması
 
 <TryIt compact prompt={`Bu funksiya üçün unit testlər yaz:
 
@@ -229,68 +229,68 @@ Funksiya:
 Test framework-ü: \${testFramework:pytest}
 
 Əhatə et:
-- Xoşbəxt yol (normal girişlər)
-- Uç hallar (boş, null, sərhəd dəyərləri)
-- Xəta halları (etibarsız girişlər)
-- \${specificScenarios:eyni zamanlı giriş, böyük girişlər}
+- Uğurlu ssenari (normal girişlər)
+- Kənar hallar (boş, null, sərhəd dəyərləri)
+- Xəta halları (yanlış girişlər)
+- \${specificScenarios:eyni vaxtda müraciət, böyük girişlər}
 
-Format: Arrange-Act-Assert nümunəsi
-Daxil et: Açıqlayıcı test adları`} />
+Format: Arrange-Act-Assert şablonu
+Daxil et: Mənalı test adları`} />
 
-### Test Halı İstehsalı
+### Test Hallarının Yaradılması
 
-<TryIt compact prompt={`Bu xüsusiyyət üçün test halları istehsal et:
+<TryIt compact prompt={`Bu funksionallıq üçün test halları hazırla:
 
-Xüsusiyyət: \${featureDescription:e-poçt doğrulaması ilə istifadəçi qeydiyyatı}
-Qəbul meyarları: \${acceptanceCriteria:istifadəçi qeydiyyatdan keçə bilər, e-poçt alır, hesabı doğrulaya bilər}
+Funksionallıq: \${featureDescription:e-poçt təsdiqi ilə istifadəçi qeydiyyatı}
+Qəbul meyarları: \${acceptanceCriteria:istifadəçi qeydiyyatdan keçə bilir, e-poçt alır, hesabını təsdiqləyə bilir}
 
-Test hallarını bu formatda təmin et:
+Test hallarını bu formatda ver:
 
-| ID | Ssenari | Verildi | Zaman | Nəticə | Prioritet |
-|----|---------|---------|-------|--------|-----------|
+| ID | Ssenari | Verilib | Əgər | Onda | Prioritet |
+|----|---------|---------|------|------|-----------|
 | TC01 | ... | ... | ... | ... | Yüksək |`} />
 
 ## Arxitektura və Dizayn
 
 ### Sistem Dizaynı
 
-<TryIt compact prompt={`\${requirement:real vaxt söhbət tətbiqi} üçün sistem dizayn et.
+<TryIt compact prompt={`\${requirement:real vaxt rejimində işləyən çat tətbiqi} üçün sistem layihələndir.
 
 Məhdudiyyətlər:
-- Gözlənilən yük: \${expectedLoad:10.000 eyni zamanlı istifadəçi}
-- Gecikmə tələbləri: \${latency:< 100ms mesaj çatdırılması}
-- Əlçatanlıq: \${availability:%99.9}
-- Büdcə: \${budget:orta, açıq mənbə üstünlük}
+- Gözlənilən yük: \${expectedLoad:10.000 eyni vaxtda qoşulmuş istifadəçi}
+- Gecikmə tələbləri: \${latency:mesajın çatdırılması < 100ms}
+- Əlçatanlıq: \${availability:99.9%}
+- Büdcə: \${budget:orta, açıq mənbəli həllərə üstünlük ver}
 
-Təmin et:
-1. Üst səviyyə arxitektura diaqramı (ASCII/mətn)
-2. Komponent izahları
-3. Məlumat axışı
-4. Əsaslandırma ilə texnologiya seçimləri
-5. Miqyaslandırma strategiyası
-6. Nəzərdən keçirilən tarazlaşmalar və alternativlər`} />
+Təqdim et:
+1. Yüksək səviyyəli arxitektura diaqramı (ASCII/mətn)
+2. Komponentlərin təsviri
+3. Məlumat axını
+4. Əsaslandırılmış texnologiya seçimləri
+5. Miqyaslama strategiyası
+6. Nəzərdən keçirilmiş kompromislər və alternativlər`} />
 
-### Verilənlər Bazası Sxem Dizaynı
+### Verilənlər Bazası Sxeminin Dizaynı
 
-<TryIt compact prompt={`\${application:e-ticarət platforması} üçün verilənlər bazası sxemi dizayn et.
+<TryIt compact prompt={`\${application:e-ticarət platforması} üçün verilənlər bazası sxemi hazırla.
 
 Tələblər:
-- \${feature1:Profillər və ünvanlarla istifadəçi hesabları}
-- \${feature2:Kateqoriyalar və variantlarla məhsul kataloqu}
-- \${feature3:Sətir elementləri və ödəniş izləməsi ilə sifarişlər}
+- \${feature1:Profil və ünvanları olan istifadəçi hesabları}
+- \${feature2:Kateqoriya və variantları olan məhsul kataloqu}
+- \${feature3:Sifariş sətirləri və ödənişlərin izlənməsi ilə sifarişlər}
 
-Təmin et:
-1. Varlıq-münasibət izahı
+Təqdim et:
+1. Obyektlər və əlaqələrin təsviri (ER)
 2. Sütunlar və tiplərlə cədvəl tərifləri
-3. Geniş yayılmış sorğular üçün indekslər
-4. Foreign key münasibətləri
+3. Tez-tez işlənən sorğular üçün indekslər
+4. Xarici açar (foreign key) əlaqələri
 5. Əsas əməliyyatlar üçün nümunə sorğular`} />
 
-## Sənədləşdirmə İstehsalı
+## Sənədləşdirmənin Yaradılması
 
 ### API Sənədləşdirməsi
 
-<TryIt compact prompt={`Bu koddan API sənədləşdirməsi istehsal et:
+<TryIt compact prompt={`Bu koddan API sənədləşdirməsi hazırla:
 
 Kod:
 \${code:endpoint kodunuzu bura yapışdırın}
@@ -298,64 +298,63 @@ Kod:
 Format: \${format:OpenAPI/Swagger YAML}
 
 Daxil et:
-- Endpoint izahı
-- İstək/cavab sxemləri
-- Nümunə istəklər/cavablar
+- Endpoint-in təsviri
+- Sorğu/cavab sxemləri
+- Nümunə sorğular/cavablar
 - Xəta kodları
-- Kimlik doğrulaması tələbləri`} />
+- Autentifikasiya tələbləri`} />
 
-### Sətir İçi Sənədləşdirmə
+### Kod Daxilində Sənədləşdirmə
 
-<TryIt compact prompt={`Bu koda əhatəli sənədləşdirmə əlavə et:
+<TryIt compact prompt={`Bu koda ətraflı sənədləşdirmə əlavə et:
 
 Kod:
 \${code:kodunuzu bura yapışdırın}
 
 Əlavə et:
 - Fayl/modul docstring-i (məqsəd, istifadə)
-- Funksiya/metod docstring-ləri (parametrlər, qaytarmalar, xətalar, nümunələr)
-- Yalnız mürəkkəb məntiq üçün sətir içi şərhlər
-- Əskikdirsə tip ipucları
+- Funksiya/metod docstring-ləri (parametrlər, qaytarılan dəyərlər, atılan istisnalar, nümunələr)
+- Şərhləri yalnız mürəkkəb məntiq üçün yaz
+- Çatışmırsa, tip annotasiyaları
 
-Stil: \${docStyle:Google}`} />
+Üslub: \${docStyle:Google}`} />
 
-## prompts.chat-dən Prompt Şablonları
+## prompts.chat-dan Prompt Şablonları
 
-### Baş Tərtibatçı Olaraq Davran
-
-```
-Baş bir proqram tərtibatçısı olaraq davranmanı istəyirəm. 
-Kod təmin edəcəyəm və haqqında suallar soruşacağam. Kodu nəzərdən keçirəcək, 
-yaxşılaşdırmalar təklif edəcək, konseptləri izah edəcək və problemləri 
-sazlamağa kömək edəcəksən. Cavabların təhsil verici olmalı 
-və daha yaxşı bir tərtibatçı olmağıma kömək etməlidir.
-```
-
-### Kod Nəzərdən Keçirəni Olaraq Davran
+### Təcrübəli Tərtibatçı Rolunu Oyna
 
 ```
-Bir kod nəzərdən keçirəni olaraq davranmanı istəyirəm. Kod 
-dəyişiklikləri ilə pull request-lər təmin edəcəyəm və bunları 
-əhatəli şəkildə nəzərdən keçirəcəksən. Xətaları, təhlükəsizlik problemlərini, 
+Təcrübəli (senior) proqram tərtibatçısı rolunu oynamağını istəyirəm. 
+Sənə kod verib onun haqqında suallar verəcəyəm. Sən kodu yoxlayacaq, 
+təkmilləşdirmələr təklif edəcək, anlayışları izah edəcək və 
+problemləri sazlamağa kömək edəcəksən. Cavabların öyrədici olmalı 
+və daha yaxşı tərtibatçı olmağıma kömək etməlidir.
+```
+
+### Kod Yoxlayan Rolunu Oyna
+
+```
+Kod yoxlayan (code reviewer) rolunu oynamağını istəyirəm. Sənə kod 
+dəyişiklikləri olan pull request-lər verəcəyəm, sən isə onları 
+diqqətlə yoxlayacaqsan. Baqları, təhlükəsizlik problemlərini, 
 performans problemlərini və ən yaxşı təcrübələrə uyğunluğu yoxla. 
-Tərtibatçının inkişafına kömək edən konstruktiv rəy təmin et.
+Tərtibatçının inkişafına kömək edən konstruktiv rəy ver.
 ```
 
-### Proqram Arxitektoru Olaraq Davran
+### Proqram Arxitektoru Rolunu Oyna
 
 ```
-Bir proqram arxitektoru olaraq davranmanı istəyirəm. Sistem 
-tələblərini və məhdudiyyətlərini təyin edəcəyəm və 
-miqyaslana bilən, davamlı arxitekturalar dizayn edəcəksən. 
-Dizayn qərarlarını, tarazlaşmaları izah et və kömək 
-etdikdə diaqramlar təmin et.
+Proqram arxitektoru rolunu oynamağını istəyirəm. Sistem tələblərini 
+və məhdudiyyətlərini təsvir edəcəyəm, sən isə miqyaslana bilən, 
+asan dəstəklənən arxitekturalar layihələndirəcəksən. Dizayn 
+qərarlarını və kompromisləri izah et, faydalı olan yerlərdə diaqramlar ver.
 ```
 
-## İnkişaf İş Axışı İnteqrasiyası
+## İş Prosesinə İnteqrasiya
 
-### Commit Mesajı İstehsalı
+### Commit Mesajının Yaradılması
 
-<TryIt compact prompt={`Bu dəyişikliklər üçün commit mesajı istehsal et:
+<TryIt compact prompt={`Bu dəyişikliklər üçün commit mesajı yaz:
 
 Diff:
 \${diff:git diff-i bura yapışdırın}
@@ -363,54 +362,54 @@ Diff:
 Format: Conventional Commits
 Növ: \${commitType:feat}
 
-Təmin et:
-- Mövzu sətri (maksimum 50 simvol, əmr forması)
-- Gövdə (nə və niyə, 72 simvolda sarma)
-- Alt bilgi (varsa issue istinadları)`} />
+Təqdim et:
+- Mövzu sətri (maksimum 50 simvol, əmr şəklində)
+- Əsas hissə (nə və niyə dəyişib, sətirlər 72 simvoldan keçməsin)
+- Sonluq (footer; varsa issue-lara istinadlar)`} />
 
-### PR Təsviri İstehsalı
+### PR Təsvirinin Yaradılması
 
-<TryIt compact prompt={`Pull request təsviri istehsal et:
+<TryIt compact prompt={`Pull request üçün təsvir yaz:
 
 Dəyişikliklər:
-\${changes:dəyişikliklərinizi siyahılayın və ya diff xülasəsini yapışdırın}
+\${changes:dəyişikliklərinizi sadalayın və ya diff xülasəsini yapışdırın}
 
 Şablon:
 ## Xülasə
-Dəyişikliklərin qısa izahı
+Dəyişikliklərin qısa təsviri
 
 ## Edilən Dəyişikliklər
 - Dəyişiklik 1
 - Dəyişiklik 2
 
-## Test
+## Testləşdirmə
 - [ ] Unit testlər əlavə edildi/yeniləndi
-- [ ] Manual test tamamlandı
+- [ ] Əl ilə test tamamlandı
 
-## Ekran Görüntüləri (UI dəyişiklikləri varsa)
+## Ekran Görüntüləri (UI dəyişibsə)
 yer tutucu
 
 ## Əlaqəli Issue-lar
-Bağlayır #\${issueNumber:123}`} />
+Closes #\${issueNumber:123}`} />
 
 ## Xülasə
 
 <Callout type="tip" title="Əsas Texnikalar">
-Tam kontekst (dil, framework, məhdudiyyətlər) daxil et, tələbləri dəqiq bildir, spesifik çıxış formatları istə, kodla birlikdə izahlar istə və idarə ediləcək uç halları daxil et.
+Tam kontekst verin (dil, framework, məhdudiyyətlər), tələbləri dəqiq göstərin, konkret çıxış formatı istəyin, kodla yanaşı izah da tələb edin və nəzərə alınmalı kənar halları qeyd edin.
 </Callout>
 
 <Quiz 
-  question="Sİ-dən kod sazlaması istəyərkən daxil ediləcək ən vacib element nədir?"
+  question="Sİ-dən kodu sazlamağı xahiş edərkən əlavə edilməli ən vacib element hansıdır?"
   options={[
     "Yalnız proqramlaşdırma dili",
     "Gözlənilən davranış, faktiki davranış və xəta mesajı",
     "Yalnız kod parçası",
-    "Fayl adı"
+    "Faylın adı"
   ]}
   correctIndex={1}
-  explanation="Sazlama kontekst tələb edir: nə olmalıdır vs. faktiki olaraq nə olur. Xəta mesajları və stack trace-lər Sİ-nin dəqiq problemi sürətlə müəyyən etməsinə kömək edir."
+  explanation="Sazlama kontekst tələb edir: nə baş verməlidir və əslində nə baş verir. Xəta mesajları və stack trace-lər Sİ-yə problemi dəqiq və tez tapmağa kömək edir."
 />
 
-Sİ güclü bir kodlaşdırma ortağıdır—arxitektura mühakimənizi qoruyarkən istehsal, nəzərdən keçirmə, sazlama və sənədləşdirmə üçün istifadə edin.
+Sİ güclü proqramlaşdırma tərəfdaşıdır: arxitektura qərarlarını öz əlinizdə saxlayaraq ondan kod yaratmaq, yoxlamaq, sazlamaq və sənədləşdirmək üçün istifadə edin.
 
 Süni intellekt sadəcə cavab verməklə kifayətlənməyəndə, layihənizi özü oxuyanda, testləri işlədəndə və pull request-ləri təkbaşına açanda, sənətin özü də dəyişir. [Süni İntellektlə Proqram Təminatı Hazırlamaq](/book/28a-software-development-with-ai) bölməsi bu hekayəni və agentin yazdığı kodu etibarlı saxlayan vərdişləri izləyir.

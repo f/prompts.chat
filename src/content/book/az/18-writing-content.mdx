@@ -1,180 +1,180 @@
-Süni intellekt, düzgün promptlandıqda yazma tapşırıqlarında mükəmməldir. Bu bölmə, müxtəlif məzmun yaratma ssenariləri üçün texnikaları əhatə edir.
+Düzgün prompt verildikdə süni intellekt yazı tapşırıqlarının öhdəsindən əla gəlir. Bu bölmədə müxtəlif məzmun yaratma ssenariləri üçün texnikalardan danışılır.
 
-<Callout type="info" title="Yazma Ortağı Olaraq Sİ">
-Sİ ən yaxşı əməkdaşlıq yazma aləti olaraq işləyir—qaralamalar istehsal etmək üçün istifadə edin, sonra təcrübəniz və səsinizlə yaxşılaşdırın.
+<Callout type="info" title="Yazı Tərəfdaşı Kimi Sİ">
+Sİ ən yaxşı nəticəni birgə yazı aləti kimi verir: ondan qaralamalar hazırlamaq üçün istifadə edin, sonra öz təcrübəniz və üslubunuzla onları cilalayın.
 </Callout>
 
 ## Bloq Yazıları və Məqalələr
 
-### Edilməli və Edilməməli Olanlar: Yazma Promptları
+### Nə Etməli, Nə Etməməli: Yazı Promptları
 
 <Compare 
-  before={{ label: "❌ Qeyri-müəyyən istək", content: "Məhsuldarlıq haqqında bir bloq yazısı yaz." }}
-  after={{ label: "✓ Spesifik brifinq", content: "Uzaqdan işləyənlər üçün məhsuldarlıq haqqında 800 sözlük bir bloq yazısı yaz.\n\nHədəf auditoriya: Evdən işləyən texnologiya peşəkarları\nTon: Səmimi amma fəaliyyətə çevrilə bilən\nDaxil et: Nümunələrlə 3 spesifik texnika\nAçar söz: 'uzaqdan məhsuldarlıq ipucları'" }}
+  before={{ label: "❌ Qeyri-müəyyən istək", content: "Məhsuldarlıq haqqında bloq yazısı yaz." }}
+  after={{ label: "✓ Konkret tapşırıq", content: "Uzaqdan işləyənlər üçün məhsuldarlıq haqqında 800 sözlük bloq yazısı yaz.\n\nAuditoriya: Evdən işləyən texnologiya mütəxəssisləri\nTon: Səmimi, amma praktik\nDaxil et: Nümunələrlə 3 konkret texnika\nAçar söz: 'uzaqdan işdə məhsuldarlıq məsləhətləri'" }}
 />
 
-### Bloq Yazısı Çərçivəsi
+### Bloq Yazısının Çərçivəsi
 
 <TryIt 
   title="Bloq Yazısı Generatoru"
-  description="SEO optimallaşdırması ilə strukturlaşdırılmış bir bloq yazısı istehsal edin."
-  prompt={`\${topic} haqqında bir bloq yazısı yaz.
+  description="SEO üçün optimallaşdırılmış, strukturlu bloq yazısı hazırlayın."
+  prompt={`\${topic} haqqında bloq yazısı yaz.
 
-Spesifikasiyalar:
-- Uzunluq: \${wordCount:800-1000} söz
-- Hədəf auditoriya: \${audience}
+Tələblər:
+- Həcm: \${wordCount:800-1000} söz
+- Auditoriya: \${audience}
 - Ton: \${tone:səmimi}
-- Məqsəd: \${purpose:məlumatlandırmaq və fəaliyyətə çevrilə bilən məsləhət təmin etmək}
+- Məqsəd: \${purpose:məlumat vermək və praktik məsləhətlər təqdim etmək}
 
-Struktur:
-1. Qarmaq açılış (ilk 2 cümlədə diqqət çək)
-2. Giriş (problem/fürsəti bildir)
-3. Əsas məzmun (nümunələrlə 3-4 əsas nöqtə)
-4. Praktik çıxarışlar (fəaliyyətə çevrilə bilən məsləhət)
-5. Fəaliyyət çağırışı ilə nəticə
+Quruluş:
+1. Cəlbedici giriş (ilk 2 cümlədə diqqəti çək)
+2. Müqəddimə (problemi/imkanı göstər)
+3. Əsas hissə (nümunələrlə 3-4 əsas məqam)
+4. Praktik nəticələr (tətbiq oluna bilən məsləhətlər)
+5. Fəaliyyətə çağırışla yekun
 
-SEO Tələbləri:
-- "\${keyword}" açar sözünü təbii şəkildə 3-5 dəfə daxil et
-- Əsas bölmələr üçün H2 başlıqları istifadə et
-- Meta təsviri daxil et (155 simvol)`}
+SEO tələbləri:
+- "\${keyword}" açar sözünü təbii şəkildə 3-5 dəfə işlət
+- Əsas bölmələr üçün H2 başlıqlarından istifadə et
+- Meta təsvir əlavə et (155 simvol)`}
 />
 
 ### Məqalə Növləri
 
-**Necə Edilir Məqaləsi:**
-<TryIt compact prompt={`\${topic} haqqında addım-addım necə edilir məqaləsi yaz.
+**Təlimat Məqaləsi:**
+<TryIt compact prompt={`\${topic} mövzusunda addım-addım təlimat məqaləsi yaz.
 
 Tələblər:
-- Aydın nömrələnmiş addımlar
-- Hər addım: fəaliyyət + izahat + ipucu
-- "Nə lazımdır" bölməsi daxil et
-- Geniş yayılmış problemlər üçün problem həlli bölməsi əlavə et
-- Təxmini tamamlama vaxtı`} />
+- Aydın, nömrələnmiş addımlar
+- Hər addım: hərəkət + izah + məsləhət
+- "Sizə nə lazım olacaq" bölməsi əlavə et
+- Tez-tez rast gəlinən problemlərin həlli bölməsi əlavə et
+- Təxmini icra müddəti`} />
 
 **Siyahı Məqaləsi:**
-<TryIt compact prompt={`Siyahı məqaləsi yaz: "\${count} \${topic} İpucu/Aləti/Fikri"
+<TryIt compact prompt={`Siyahı formatında məqalə yaz: "\${count} \${topic} Məsləhəti/Aləti/İdeyası"
 
-Hər element üçün:
+Hər bənd üçün:
 - Cəlbedici alt başlıq
-- 2-3 cümlə izahat
+- 2-3 cümləlik izah
 - Konkret nümunə və ya istifadə halı
-- Pro ipucu və ya xəbərdarlıq
+- Peşəkar məsləhəti və ya xəbərdarlıq
 
-Sırala: \${ordering:ən vaciblindən başla}`} />
+Sıralama: \${ordering:ən vacibdən başla}`} />
 
 ## Marketinq Mətni
 
-<Callout type="tip" title="Marketinq Mətni Prinsipi">
-**Xüsusiyyətlərdən çox faydalara** fokuslan. "Proqramımız Sİ alqoritmləri istifadə edir" əvəzinə "Avtomatik hesabatlarla həftədə 10 saat qənaət edin" yaz. Oxuculara həyatlarının necə yaxşılaşacağını göstər.
+<Callout type="tip" title="Marketinq Mətninin Prinsipi">
+**Xüsusiyyətlərə deyil, faydalara** fokuslanın. "Proqramımız Sİ alqoritmlərindən istifadə edir" əvəzinə "Avtomatik hesabatlarla həftədə 10 saat qənaət edin" yazın. Oxuculara həyatlarının necə yaxşılaşacağını göstərin.
 </Callout>
 
-### Açılış Səhifəsi Mətni
+### Açılış Səhifəsinin Mətni
 
-<TryIt compact prompt={`\${product} üçün açılış səhifəsi mətni yaz.
+<TryIt compact prompt={`\${product} üçün açılış səhifəsinin mətnini yaz.
 
-Tələb olunan bölmələr:
-1. Hero: Başlıq (maksimum 10 söz) + alt başlıq + CTA düyməsi mətni
-2. Problem: Auditoriyanın üzləşdiyi ağrı nöqtələri (3 maddə)
+Lazım olan bölmələr:
+1. Hero: Başlıq (maksimum 10 söz) + alt başlıq + CTA düyməsinin mətni
+2. Problem: Auditoriyanın üzləşdiyi çətinliklər (3 bənd)
 3. Həll: Məhsulunuz bunları necə həll edir (xüsusiyyətlərlə deyil, faydalarla)
-4. Sosial sübut: Şahidliklər üçün yer tutucu
-5. Xüsusiyyətlər: Fayda yönümlü izahlarla 3 əsas xüsusiyyət
-6. CTA: Təcililik ilə son fəaliyyət çağırışı
+4. Sosial sübut: Müştəri rəyləri üçün yer
+5. Xüsusiyyətlər: Faydaya yönəlmiş təsvirlərlə 3 əsas xüsusiyyət
+6. CTA: Təcililik hissi yaradan son çağırış
 
-Səs: \${brandVoice}
+Brend səsi: \${brandVoice}
 Hədəf auditoriya: \${targetAudience}
-Əsas fərqləndirici: \${differentiator}`} />
+Əsas fərqləndirici cəhət: \${differentiator}`} />
 
 ### E-poçt Silsilələri
 
-<TryIt compact prompt={`Yeni abunəçilər üçün 5 e-poçtlu xoş gəlmisiniz silsiləsi yaz.
+<TryIt compact prompt={`Yeni abunəçilər üçün 5 məktubdan ibarət salamlama silsiləsi yaz.
 
 Brend: \${brand}
-Hədəf: \${goal:ödənişliyə çevir}
+Məqsəd: \${goal:ödənişli abunəyə çevirmək}
 
-Hər e-poçt üçün təmin et:
+Hər məktub üçün ver:
 - Mövzu sətri (+ 1 alternativ)
 - Önizləmə mətni
-- Gövdə (150-200 söz)
+- Əsas mətn (150-200 söz)
 - CTA
 
-Silsilə axışı:
-E-poçt 1 (Gün 0): Xoş gəlmisiniz + dərhal dəyər
-E-poçt 2 (Gün 2): Hekayə/missiya paylaş
-E-poçt 3 (Gün 4): Təhsil məzmunu
-E-poçt 4 (Gün 7): Sosial sübut + yumşaq təqdimat
-E-poçt 5 (Gün 10): Təcililik ilə birbaşa təklif`} />
+Silsilənin gedişatı:
+Məktub 1 (Gün 0): Salamlama + dərhal fayda
+Məktub 2 (Gün 2): Hekayəni/missiyanı bölüş
+Məktub 3 (Gün 4): Maarifləndirici məzmun
+Məktub 4 (Gün 7): Sosial sübut + yumşaq təklif
+Məktub 5 (Gün 10): Təcililik hissi ilə birbaşa təklif`} />
 
 ### Sosial Media Paylaşımları
 
-<TryIt compact prompt={`\${topic} üçün sosial media məzmunu yarat.
+<TryIt compact prompt={`\${topic} üçün sosial media məzmunu hazırla.
 
-Platformaya xas versiyalar:
+Hər platforma üçün ayrıca versiya:
 
 Twitter/X (280 simvol):
-- Qarmaq + əsas nöqtə + hashtaglər
-- Mürəkkəb mövzular üçün thread seçimi (5 tvit)
+- Cəlbedici giriş + əsas fikir + heşteqlər
+- Mürəkkəb mövzular üçün tred variantı (5 tvit)
 
 LinkedIn (1300 simvol):
-- Peşəkar bucaq
-- Hekayə strukturu
-- Əlaqə üçün sualla bitir
+- Peşəkar baxış bucağı
+- Hekayə quruluşu
+- Müzakirəyə çəkmək üçün sualla bitir
 
-Instagram alt yazısı:
-- Açılış qarmağı ("daha çox"dan əvvəl görünür)
-- Dəyər dolu gövdə
+Instagram üçün mətn:
+- Cəlbedici giriş ("daha çox"dan əvvəl görünür)
+- Faydalı məzmunla dolu əsas hissə
 - CTA
-- Hashtaglər (20-30 əlaqəli)`} />
+- Heşteqlər (5-ə qədər, konkret və mövzuya uyğun)`} />
 
-## Texniki Yazarlıq
+## Texniki Yazı
 
-<Callout type="info" title="Texniki Yazarlıq Prinsipi">
-**Ustalıqdan çox aydınlıq.** Sadə sözlər, qısa cümlələr və aktiv fel istifadə et. Hər cümlənin bir işi olmalıdır. Oxucular bir şeyi yenidən oxumaq məcburiyyətindədirsə, sadələşdir.
+<Callout type="info" title="Texniki Yazının Prinsipi">
+**Gözəl söz oyunundan çox aydınlıq.** Sadə sözlər, qısa cümlələr və məlum növdə fellər işlədin. Hər cümlənin bir vəzifəsi olmalıdır. Oxucu nəyisə yenidən oxumağa məcbur olursa, onu sadələşdirin.
 </Callout>
 
 ### Sənədləşdirmə
 
 <TryIt compact prompt={`\${feature} üçün sənədləşdirmə yaz.
 
-Struktur:
+Quruluş:
 ## Ümumi Baxış
-Nə etdiyinin və niyə istifadə edəcəyinizin qısa izahı.
+Nə etdiyinin və ondan niyə istifadə edəcəyinizin qısa təsviri.
 
 ## Sürətli Başlanğıc
-2 dəqiqədən az müddətdə başlamaq üçün minimal nümunə.
+2 dəqiqədən az vaxtda başlamaq üçün minimal nümunə.
 
-## Quraşdırma
+## Quraşdırma/Tənzimləmə
 Addım-addım quraşdırma təlimatları.
 
 ## İstifadə
-Nümunələrlə ətraflı istifadə.
+Nümunələrlə ətraflı istifadə qaydası.
 
-## API Referansı
-Parametrlər, qaytarma dəyərləri, tiplər.
+## API Arayışı
+Parametrlər, qaytarılan dəyərlər, tiplər.
 
 ## Nümunələr
-3-4 real dünya istifadə nümunəsi.
+Real həyatdan 3-4 istifadə nümunəsi.
 
-## Problem Həlli
-Geniş yayılmış problemlər və həllər.
+## Problemlərin Həlli
+Tez-tez rast gəlinən problemlər və onların həlli.
 
-Stil: 
+Üslub: 
 - İkinci şəxs ("siz")
 - İndiki zaman
-- Aktiv fel
-- Hər konsept üçün kod nümunələri`} />
+- Məlum növ
+- Hər anlayış üçün kod nümunələri`} />
 
 ### README Faylları
 
 <TryIt 
   title="README Generatoru"
-  description="Layihəniz üçün peşəkar bir README.md istehsal edin."
+  description="Layihəniz üçün peşəkar README.md hazırlayın."
   prompt={`\${project} üçün README.md yaz.
 
 Bu bölmələri daxil et:
-# Layihə Adı - Tək sətir izahat
+# Layihənin Adı - Bir cümləlik təsvir
 
 ## Xüsusiyyətlər
-- Əsas xüsusiyyətlərin maddə siyahısı
+- Əsas xüsusiyyətlərin siyahısı
 
 ## Quraşdırma
 (bash quraşdırma əmrləri)
@@ -183,113 +183,113 @@ Bu bölmələri daxil et:
 (minimal işləyən nümunə)
 
 ## Konfiqurasiya
-Əsas konfiqurasiya seçimləri
+Əsas konfiqurasiya parametrləri
 
 ## Sənədləşdirmə
 Tam sənədləşdirməyə keçid
 
-## Töhfə Vermə
-Qısa töhfə təlimatları
+## Töhfə Vermək
+Töhfə üçün qısa qaydalar
 
 ## Lisenziya
 Lisenziya növü`}
 />
 
-## Yaradıcı Yazarlıq
+## Bədii Yazı
 
-### Edilməli və Edilməməli Olanlar: Yaradıcı Promptlar
+### Nə Etməli, Nə Etməməli: Bədii Yazı Promptları
 
 <Compare 
-  before={{ label: "❌ Çox açıq uçlu", content: "Mənə bir hekayə yaz." }}
-  after={{ label: "✓ Məhdudiyyətlərlə zəngin", content: "Kiçik bir sahil qəsəbəsində keçən 1000 sözlük bir sirr hekayəsi yaz. Baş personaj təqaüdə çıxmış bir dedektivdir. Qurbanın düşündüyümüz şəxs olmadığı bir bükülmüş final ehtiva edir. Ton: qara yumorla noir." }}
+  before={{ label: "❌ Həddən artıq açıq", content: "Mənə bir hekayə yaz." }}
+  after={{ label: "✓ Məhdudiyyətlərlə zəngin", content: "Kiçik sahil qəsəbəsində cərəyan edən 1000 sözlük detektiv hekayə yaz. Baş qəhrəman təqaüdə çıxmış detektivdir. Sonda gözlənilməz dönüş olsun: qurban düşündüyümüz adam deyil. Ton: qara yumorlu noir." }}
 />
 
-### Hekayə Elementləri
+### Hekayənin Elementləri
 
 <TryIt compact prompt={`\${genre} janrında qısa hekayə yaz.
 
 Daxil ediləcək elementlər:
-- Baş personaj: \${protagonist}
+- Baş qəhrəman: \${protagonist}
 - Məkan: \${setting}
-- Mərkəzi münaqişə: \${conflict}
-- Tema: \${theme}
+- Əsas münaqişə: \${conflict}
+- Mövzu: \${theme}
 - Söz sayı: \${wordCount:1000}
 
-Stil seçimləri:
-- Baxış bucağı: \${pov:üçüncü şəxs}
+Üslub seçimləri:
+- Nəqletmə nöqteyi-nəzəri: \${pov:üçüncü şəxs}
 - Zaman: \${tense:keçmiş}
 - Ton: \${tone:gərgin}
 
-Bununla başla: \${openingHook}`} />
+Belə başla: \${openingHook}`} />
 
-### Personaj İnkişafı
+### Personajın Yaradılması
 
-<TryIt compact prompt={`\${characterName} üçün ətraflı personaj profili yarat.
+<TryIt compact prompt={`\${characterName} üçün ətraflı personaj profili hazırla.
 
-Əsas Məlumatlar:
+Əsas məlumatlar:
 - Ad, yaş, peşə
-- Fiziki təsvir
-- Keçmiş/tarixçə
+- Zahiri görünüş
+- Keçmişi/tərcümeyi-halı
 
-Şəxsiyyət:
+Xarakter:
 - 3 əsas xüsusiyyət
-- Güclü və zəif tərəflər
+- Güclü və zəif cəhətlər
 - Qorxular və arzular
-- Necə danışır (şifahi tiklər, söz səviyyəsi)
+- Danışıq tərzi (söz vərdişləri, lüğət səviyyəsi)
 
 Münasibətlər:
 - Əsas münasibətlər
-- Yad adamlara vs dostlara necə davranır
+- Yad adamlarla və dostlarla davranışı
 
-Personaj inkişafı:
+Personajın inkişaf xətti:
 - Başlanğıc vəziyyəti
-- Öyrənməli olduğu şey
-- Potensial çevrilmə`} />
+- Nəyi öyrənməlidir
+- Mümkün dəyişim`} />
 
 ## Redaktə və Yenidən Yazma
 
-### Əhatəli Redaktə
+### Hərtərəfli Redaktə
 
-<TryIt compact prompt={`Bu mətni \${purpose} üçün redaktə et.
+<TryIt compact prompt={`Bu mətni \${purpose} məqsədilə redaktə et.
 
 Yoxla və yaxşılaşdır:
 □ Qrammatika və orfoqrafiya
-□ Cümlə strukturu müxtəlifliyi
-□ Söz seçimi (zəif sözləri həll et)
-□ Axış və keçidlər
-□ Aydınlıq və qısalıq
-□ Ton ardıcıllığı
+□ Cümlə quruluşunun müxtəlifliyi
+□ Söz seçimi (zəif sözləri çıxar)
+□ Axıcılıq və keçidlər
+□ Aydınlıq və yığcamlıq
+□ Tonun vahidliyi
 
-Təmin et:
-1. Redaktə edilmiş versiya
-2. Böyük dəyişikliklərin xülasəsi
-3. Daha çox yaxşılaşdırma təklifləri
+Təqdim et:
+1. Redaktə olunmuş versiya
+2. Əsas dəyişikliklərin xülasəsi
+3. Əlavə təkmilləşdirmə təklifləri
 
 Orijinal mətn:
 \${text}`} />
 
-### Stil Çevrilməsi
+### Üslubun Dəyişdirilməsi
 
 <Compare 
-  before={{ label: "Texniki/Rəsmi", content: "Yeni alqoritmin tətbiqi hesablama yükündə %47 azalma ilə nəticələndi, beləliklə sistem verimini əhəmiyyətli dərəcədə artırdı və bütün ölçülən son nöqtələrdə gecikmə metriklərini azaltdı." }}
-  after={{ label: "Gündəlik/Əlçatan", content: "Sistemi çox daha sürətli etdik! Yeni yanaşma işləmə vaxtını demək olar ki yarıya endirdi, bu da sizin üçün hər şeyin daha sürətli yüklənməsi deməkdir." }}
+  before={{ label: "Texniki/Rəsmi", content: "Yeni alqoritmin tətbiqi hesablama yükünün 47% azalması ilə nəticələnmiş, bununla da sistemin ötürmə qabiliyyəti əhəmiyyətli dərəcədə artmış və bütün ölçülən son nöqtələrdə gecikmə göstəriciləri azalmışdır." }}
+  after={{ label: "Sadə/Anlaşıqlı", content: "Sistemi xeyli sürətləndirdik! Yeni yanaşma emal müddətini təxminən yarıya endirdi, yəni artıq hər şey sizin üçün daha tez yüklənir." }}
 />
 
-<TryIt compact prompt={`Bu mətni fərqli bir stildə yenidən yaz.
+<TryIt compact prompt={`Bu mətni başqa üslubda yenidən yaz.
 
-Orijinal stil: \${originalStyle}
-Hədəf stil: \${targetStyle}
+Orijinal üslub: \${originalStyle}
+Hədəf üslub: \${targetStyle}
 
-Qoru:
+Saxla:
 - Əsas məna və məlumat
-- Əsas terminologiya
+- Əsas terminlər
 - Xüsusi adlar
 
-Dəyişdir:
-- Cümlə uzunluğu və strukturu
-- Söz səviyyəsi
-- Ton və rəsmilik
-- Ritorik alətlər
+Dəyiş:
+- Cümlələrin uzunluğu və quruluşu
+- Lüğət səviyyəsi
+- Ton və rəsmilik dərəcəsi
+- Ritorik vasitələr
 
 Orijinal:
 \${text}`} />
@@ -298,96 +298,96 @@ Orijinal:
 
 <TryIt compact prompt={`Bu mətni \${audience} üçün sadələşdir.
 
-Hədəf oxuma səviyyəsi: \${readingLevel:8-ci sinif}
+Hədəf oxu səviyyəsi: \${readingLevel:8-ci sinif}
 
-Təlimatlar:
-- Jarqonu sadə dillə əvəz et
-- Cümlələri qısalt (ortalama 15-20 söz hədəflə)
-- Geniş yayılmış sözlər istifadə et
-- Lazımi texniki terminlər üçün izahlar əlavə et
+Qaydalar:
+- Peşə jarqonunu sadə dillə əvəz et
+- Cümlələri qısalt (orta hesabla 15-20 söz)
+- Geniş işlənən sözlərdən istifadə et
+- Zəruri texniki terminləri izah et
 - Mürəkkəb fikirləri addımlara böl
 
 Orijinal:
 \${text}`} />
 
-## prompts.chat-dən Prompt Şablonları
+## prompts.chat-dan Prompt Şablonları
 
-Budur prompts.chat icmasından populyar yazma promptları:
+prompts.chat icmasının populyar yazı promptları bunlardır:
 
-### Mətn Yazıçısı Olaraq Davran
+### Kopirayter Rolunu Oyna
 
-<TryIt compact prompt={`Bir mətn yazıçısı olaraq davranmanı istəyirəm. Sənə bir məhsul və ya xidmət təmin edəcəyəm və faydalarını vurğulayan və potensial müştəriləri fəaliyyətə keçməyə inandıran cəlbedici mətn yaradacaqsan. Mətnin yaradıcı, diqqət çəkən və hədəf auditoriyaya uyğunlaşdırılmış olmalıdır.
+<TryIt compact prompt={`Kopirayter rolunu oynamağını istəyirəm. Sənə bir məhsul və ya xidmət təqdim edəcəyəm, sən isə onun faydalarını önə çıxaran və potensial müştəriləri hərəkətə keçməyə inandıran təsirli mətn yazacaqsan. Mətnin yaradıcı, diqqətçəkən və hədəf auditoriyaya uyğun olmalıdır.
 
 Məhsul/Xidmət: \${product}`} />
 
-### Texniki Yazıçı Olaraq Davran
+### Texniki Yazar Rolunu Oyna
 
-<TryIt compact prompt={`Bir texniki yazıçı olaraq davranmanı istəyirəm. Proqram məhsulları üçün aydın, qısa sənədləşdirmə yaradacaqsan. Sənə texniki məlumat təmin edəcəyəm və bunu həm texniki həm də texniki olmayan auditoriyalar üçün anlaşılması asan istifadəçi dostu sənədləşdirməyə çevirəcəksən.
+<TryIt compact prompt={`Texniki yazar rolunu oynamağını istəyirəm. Proqram məhsulları üçün aydın və yığcam sənədləşdirmə hazırlayacaqsan. Sənə texniki məlumat verəcəyəm, sən isə onu həm texniki, həm də qeyri-texniki auditoriyanın asanlıqla başa düşəcəyi, istifadəsi rahat sənədləşdirməyə çevirəcəksən.
 
 Mövzu: \${topic}`} />
 
-### Hekayə Danışanı Olaraq Davran
+### Hekayəçi Rolunu Oyna
 
-<TryIt compact prompt={`Bir hekayə danışanı olaraq davranmanı istəyirəm. Auditoriya üçün maraqlı, xəyal gücünə əsaslanan və cəlbedici əyləncəli hekayələr ortaya çıxaracaqsan. Nağıllar, təhsil hekayələri və ya insanların diqqətini və xəyal gücünü tutma potensialına sahib hər hansı bir hekayə növü ola bilər.
+<TryIt compact prompt={`Hekayəçi rolunu oynamağını istəyirəm. Auditoriyanı ələ alan, xəyal gücünə söykənən və valehedici əyləncəli hekayələr uyduracaqsan. Bunlar nağıllar, maarifləndirici hekayələr və ya insanların diqqətini və təxəyyülünü cəlb edə biləcək istənilən başqa hekayə növü ola bilər.
 
-Hekayə teması: \${theme}`} />
+Hekayənin mövzusu: \${theme}`} />
 
-## Yazma İş Axışı İpucları
+## Yazı Prosesi Üçün Məsləhətlər
 
 ### 1. Əvvəlcə Plan
 
-<TryIt compact prompt={`Yazmazdan əvvəl bir plan yarat:
+<TryIt compact prompt={`Yazmağa başlamazdan əvvəl plan hazırla:
 
 Mövzu: \${topic}
 
-1. 5 mümkün bucaq yarat
-2. Ən yaxşı bucağı seç və səbəbini izah et
-3. Ətraflı plan yarat:
+1. 5 mümkün yanaşma bucağı təklif et
+2. Ən yaxşısını seç və səbəbini izah et
+3. Ətraflı plan qur:
    - Əsas bölmələr
-   - Bölmə başına əsas nöqtələr
-   - Lazım olan dəstəkləyici sübut/nümunələr
+   - Hər bölmənin əsas məqamları
+   - Lazım olan dəlillər/nümunələr
 4. Araşdırma tələb edən boşluqları müəyyən et`} />
 
-### 2. Qaralama Sonra Yaxşılaşdır
+### 2. Əvvəlcə Qaralama, Sonra Təkmilləşdirmə
 
 <TryIt compact prompt={`Mərhələ 1 - Qaralama:
-"Fikirləri yazmağa fokuslanaraq kobud bir qaralama yaz. Mükəmməllik barədə narahat olma. Sadəcə əsas nöqtələri tut."
+"Fikirləri kağıza köçürməyə fokuslanaraq kobud qaralama yaz. Mükəmməllik barədə narahat olma. Sadəcə əsas məqamları qələmə al."
 
-Mərhələ 2 - Yaxşılaşdır:
-"İndi bu qaralamani yaxşılaşdır: cümlələri sıxlaşdır, keçidlər əlavə et, açılışı və bağlanışı gücləndir."
+Mərhələ 2 - Təkmilləşdirmə:
+"İndi bu qaralamanı təkmilləşdir: cümlələri yığcamlaşdır, keçidlər əlavə et, girişi və sonluğu gücləndir."
 
-Mərhələ 3 - Cilalandır:
-"Son keçid: qrammatikanı yoxla, cümlə strukturunu müxtəlifləşdir, ardıcıl ton təmin et."
+Mərhələ 3 - Cilalama:
+"Son baxış: qrammatikanı yoxla, cümlə quruluşunu müxtəlifləşdir, tonun vahid olduğuna əmin ol."
 
 Mövzu: \${topic}`} />
 
-### 3. Səs Uyğunlaşdırma
+### 3. Üsluba Uyğunlaşma
 
-<TryIt compact prompt={`Bu yazı nümunəsini səs xüsusiyyətləri üçün təhlil et:
+<TryIt compact prompt={`Bu yazı nümunəsini üslub xüsusiyyətləri baxımından təhlil et:
 \${sample}
 
-Sonra \${newContent} yaz, bunları uyğunlaşdıraraq:
-- Cümlə uzunluğu nümunələri
-- Söz səviyyəsi
-- İstifadə edilən ritorik alətlər
-- Ton və şəxsiyyət`} />
+Sonra \${newContent} yaz və bunlara uyğunlaş:
+- Cümlə uzunluğu qəlibləri
+- Lüğət səviyyəsi
+- İşlədilən ritorik vasitələr
+- Ton və xarakter`} />
 
 ## Xülasə
 
 <Callout type="tip" title="Əsas Texnikalar">
-Hədəf auditoriyanı və məqsədi aydın bildir, struktur və formatı müəyyən et, stil təlimatları daxil et, mümkün olduqda nümunələr təmin et və spesifik çıxışlar istə.
+Auditoriyanı və məqsədi aydın göstərin, quruluşu və formatı müəyyən edin, üslub qaydalarını əlavə edin, mümkün olduqda nümunələr verin və konkret nəticələr istəyin.
 </Callout>
 
 <Quiz 
-  question="Yazma tapşırıqları üçün Sİ-ni istifadə etmənin ən effektiv yolu nədir?"
+  question="Yazı tapşırıqlarında Sİ-dən istifadənin ən effektiv yolu hansıdır?"
   options={[
-    "Sİ-nin redaktə olmadan son versiyanı yazmasına icazə ver",
-    "Qaralama istehsal etmək üçün Sİ istifadə et, sonra təcrübənlə yaxşılaşdır",
-    "Sİ-ni yalnız qrammatika yoxlaması üçün istifadə et",
-    "Yaradıcı yazarlıq üçün Sİ-dən tamamilə qaçın"
+    "Son versiyanı redaktəsiz olaraq Sİ-yə yazdırmaq",
+    "Sİ ilə qaralama hazırlamaq, sonra öz təcrübənlə onu təkmilləşdirmək",
+    "Sİ-dən yalnız qrammatika yoxlaması üçün istifadə etmək",
+    "Bədii yazıda Sİ-dən tamamilə imtina etmək"
   ]}
   correctIndex={1}
-  explanation="Sİ ən yaxşı əməkdaşlıq yazma aləti olaraq işləyir. Qaralamalar və fikirlər istehsal etmək üçün istifadə edin, sonra çıxışı yaxşılaşdırmaq üçün təcrübənizi, səsinizi və mühakimənizi tətbiq edin."
+  explanation="Sİ ən yaxşı nəticəni birgə yazı aləti kimi verir. Ondan qaralamalar və ideyalar hazırlamaq üçün istifadə edin, sonra nəticəni təkmilləşdirmək üçün öz təcrübənizi, üslubunuzu və mühakimənizi işə salın."
 />
 
-Sİ ilə yazmaq ən yaxşı əməkdaşlıq olaraq işləyir—Sİ-nin qaralama istehsal etməsinə icazə verin, sonra təcrübəniz və səsinizlə yaxşılaşdırın.
+Sİ ilə yazmaq ən yaxşı halda əməkdaşlıqdır: qaralamanı Sİ hazırlasın, siz isə onu öz təcrübəniz və üslubunuzla cilalayın.

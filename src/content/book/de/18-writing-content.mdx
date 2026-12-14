@@ -1,7 +1,7 @@
-KI zeichnet sich bei Schreibaufgaben aus, wenn sie richtig geprompted wird. Dieses Kapitel behandelt Techniken für verschiedene Content-Erstellungs-Szenarien.
+Mit den richtigen Prompts ist KI bei Schreibaufgaben in ihrem Element. Dieses Kapitel behandelt Techniken für verschiedene Szenarien der Content-Erstellung.
 
 <Callout type="info" title="KI als Schreibpartner">
-KI funktioniert am besten als kollaboratives Schreibwerkzeug – verwende sie, um Entwürfe zu generieren, dann verfeinere mit deiner Expertise und Stimme.
+KI funktioniert am besten als kollaboratives Schreibwerkzeug: Lass sie Entwürfe generieren und verfeinere diese dann mit deiner Expertise und deiner eigenen Stimme.
 </Callout>
 
 ## Blogposts und Artikel
@@ -10,130 +10,130 @@ KI funktioniert am besten als kollaboratives Schreibwerkzeug – verwende sie, u
 
 <Compare 
   before={{ label: "❌ Vage Anfrage", content: "Schreib einen Blogpost über Produktivität." }}
-  after={{ label: "✓ Spezifisches Briefing", content: "Schreib einen 800-Wörter-Blogpost über Produktivität für Remote-Arbeiter.\n\nZielgruppe: Tech-Fachleute, die von zu Hause arbeiten\nTon: Konversationell aber umsetzbar\nEnthält: 3 spezifische Techniken mit Beispielen\nKeyword: 'Remote-Produktivitätstipps'" }}
+  after={{ label: "✓ Spezifisches Briefing", content: "Schreib einen Blogpost mit 800 Wörtern über Produktivität für Remote-Mitarbeiter.\n\nZielgruppe: Tech-Fachleute, die von zu Hause arbeiten\nTon: Im Plauderton, aber praxisnah\nEnthalten: 3 konkrete Techniken mit Beispielen\nKeyword: 'Remote-Produktivitätstipps'" }}
 />
 
 ### Blogpost-Framework
 
 <TryIt 
   title="Blogpost-Generator"
-  description="Generiere einen strukturierten Blogpost mit SEO-Optimierung."
+  description="Generiere einen strukturierten, SEO-optimierten Blogpost."
   prompt={`Schreib einen Blogpost über \${topic}.
 
 Spezifikationen:
 - Länge: \${wordCount:800-1000} Wörter
 - Zielgruppe: \${audience}
-- Ton: \${tone:konversationell}
-- Zweck: \${purpose:informieren und umsetzbare Ratschläge geben}
+- Ton: \${tone:im Plauderton}
+- Zweck: \${purpose:informieren und praxisnahe Ratschläge geben}
 
 Struktur:
-1. Hook-Eröffnung (Aufmerksamkeit in den ersten 2 Sätzen gewinnen)
-2. Einleitung (Problem/Gelegenheit benennen)
-3. Hauptinhalt (3-4 Schlüsselpunkte mit Beispielen)
-4. Praktische Takeaways (umsetzbare Ratschläge)
+1. Einstieg mit Hook (Aufmerksamkeit in den ersten 2 Sätzen gewinnen)
+2. Einleitung (Problem/Chance benennen)
+3. Hauptteil (3-4 Kernpunkte mit Beispielen)
+4. Praktische Erkenntnisse (umsetzbare Ratschläge)
 5. Fazit mit Call-to-Action
 
 SEO-Anforderungen:
-- Keyword "\${keyword}" natürlich 3-5 mal einbauen
-- H2-Überschriften für Hauptabschnitte verwenden
+- Keyword "\${keyword}" natürlich 3- bis 5-mal einbauen
+- H2-Überschriften für die Hauptabschnitte verwenden
 - Meta-Beschreibung einfügen (155 Zeichen)`}
 />
 
 ### Artikeltypen
 
 **How-To-Artikel:**
-<TryIt compact prompt={`Schreib einen Schritt-für-Schritt-How-To-Artikel über \${topic}.
+<TryIt compact prompt={`Schreib einen How-To-Artikel mit Schritt-für-Schritt-Anleitung zu \${topic}.
 
 Anforderungen:
-- Klare nummerierte Schritte
+- Klare, nummerierte Schritte
 - Jeder Schritt: Aktion + Erklärung + Tipp
-- "Was du brauchst"-Abschnitt einfügen
-- Fehlerbehebungs-Abschnitt für häufige Probleme hinzufügen
-- Geschätzte Zeit zum Abschließen`} />
+- Abschnitt "Was du brauchst" einfügen
+- Abschnitt zur Fehlerbehebung bei häufigen Problemen hinzufügen
+- Geschätzter Zeitaufwand`} />
 
 **Listicle:**
 <TryIt compact prompt={`Schreib einen Listicle: "\${count} \${topic} Tipps/Tools/Ideen"
 
 Für jeden Punkt:
-- Einprägsame Unterüberschrift
-- 2-3 Sätze Erklärung
+- Einprägsame Zwischenüberschrift
+- Erklärung in 2-3 Sätzen
 - Konkretes Beispiel oder Anwendungsfall
-- Pro-Tipp oder Vorbehalt
+- Profi-Tipp oder Einschränkung
 
-Sortiert nach: \${ordering:wichtigstes zuerst}`} />
+Reihenfolge: \${ordering:Wichtigstes zuerst}`} />
 
-## Marketing Copy
+## Marketingtexte
 
-<Callout type="tip" title="Marketing Copy Prinzip">
-Fokussiere auf **Nutzen statt Features**. Statt „Unsere Software verwendet KI-Algorithmen", schreibe „Spare 10 Stunden pro Woche mit automatisierten Berichten." Zeige Lesern, wie ihr Leben verbessert wird.
+<Callout type="tip" title="Grundprinzip für Marketingtexte">
+Stelle den **Nutzen vor die Features**. Schreibe statt „Unsere Software verwendet KI-Algorithmen" lieber „Spare 10 Stunden pro Woche mit automatisierten Berichten". Zeige deinen Lesern, wie sich ihr Leben verbessert.
 </Callout>
 
-### Landing Page Copy
+### Texte für Landingpages
 
-<TryIt compact prompt={`Schreib Landing Page Copy für \${product}.
+<TryIt compact prompt={`Schreib die Texte für eine Landingpage zu \${product}.
 
 Benötigte Abschnitte:
-1. Hero: Headline (max. 10 Wörter) + Subheadline + CTA-Button-Text
-2. Problem: Pain Points, denen die Zielgruppe gegenübersteht (3 Stichpunkte)
+1. Hero: Headline (max. 10 Wörter) + Subheadline + Text für den CTA-Button
+2. Problem: Pain Points der Zielgruppe (3 Stichpunkte)
 3. Lösung: Wie dein Produkt diese löst (mit Nutzen, nicht Features)
 4. Social Proof: Platzhalter für Testimonials
-5. Features: 3 Schlüssel-Features mit nutzenfokussierten Beschreibungen
-6. CTA: Finaler Call-to-Action mit Dringlichkeit
+5. Features: 3 zentrale Features mit nutzenorientierten Beschreibungen
+6. CTA: Abschließender Call-to-Action mit Dringlichkeit
 
-Stimme: \${brandVoice}
+Markenstimme: \${brandVoice}
 Zielgruppe: \${targetAudience}
-Hauptunterscheidungsmerkmal: \${differentiator}`} />
+Wichtigstes Alleinstellungsmerkmal: \${differentiator}`} />
 
 ### E-Mail-Sequenzen
 
-<TryIt compact prompt={`Schreib eine 5-E-Mail-Willkommenssequenz für neue Abonnenten.
+<TryIt compact prompt={`Schreib eine Willkommenssequenz aus 5 E-Mails für neue Abonnenten.
 
 Marke: \${brand}
-Ziel: \${goal:zu zahlend konvertieren}
+Ziel: \${goal:Umwandlung in zahlende Kunden}
 
-Für jede E-Mail liefere:
+Liefere für jede E-Mail:
 - Betreffzeile (+ 1 Alternative)
 - Vorschautext
-- Body (150-200 Wörter)
+- Haupttext (150-200 Wörter)
 - CTA
 
-Sequenz-Ablauf:
-E-Mail 1 (Tag 0): Willkommen + sofortiger Wert
+Ablauf der Sequenz:
+E-Mail 1 (Tag 0): Willkommen + sofortiger Mehrwert
 E-Mail 2 (Tag 2): Geschichte/Mission teilen
-E-Mail 3 (Tag 4): Bildungsinhalt
-E-Mail 4 (Tag 7): Social Proof + sanfter Pitch
+E-Mail 3 (Tag 4): Lehrreicher Inhalt
+E-Mail 4 (Tag 7): Social Proof + dezenter Pitch
 E-Mail 5 (Tag 10): Direktes Angebot mit Dringlichkeit`} />
 
-### Social Media Posts
+### Social-Media-Posts
 
-<TryIt compact prompt={`Erstelle Social-Media-Inhalt für \${topic}.
+<TryIt compact prompt={`Erstelle Social-Media-Inhalte zu \${topic}.
 
-Plattform-spezifische Versionen:
+Plattformspezifische Versionen:
 
 Twitter/X (280 Zeichen):
-- Hook + Schlüsselpunkt + Hashtags
+- Hook + Kernaussage + Hashtags
 - Thread-Option (5 Tweets) für komplexe Themen
 
 LinkedIn (1300 Zeichen):
 - Professioneller Blickwinkel
 - Story-Struktur
-- Ende mit Frage für Engagement
+- Mit einer Frage enden, um Engagement zu fördern
 
 Instagram-Caption:
-- Eröffnungs-Hook (zeigt vor „mehr")
-- Wertvoller Body
+- Hook zum Einstieg (sichtbar vor „mehr")
+- Gehaltvoller Haupttext
 - CTA
-- Hashtags (20-30 relevante)`} />
+- Hashtags (bis zu 5, spezifisch und relevant)`} />
 
 ## Technisches Schreiben
 
-<Callout type="info" title="Technisches Schreiben Prinzip">
-**Klarheit vor Cleverness.** Verwende einfache Wörter, kurze Sätze und aktive Stimme. Jeder Satz sollte eine Aufgabe haben. Wenn Leser etwas erneut lesen müssen, vereinfache es.
+<Callout type="info" title="Grundprinzip des technischen Schreibens">
+**Klarheit vor Raffinesse.** Verwende einfache Wörter, kurze Sätze und aktive Formulierungen. Jeder Satz sollte genau eine Aufgabe haben. Wenn Leser etwas zweimal lesen müssen, vereinfache es.
 </Callout>
 
 ### Dokumentation
 
-<TryIt compact prompt={`Schreib Dokumentation für \${feature}.
+<TryIt compact prompt={`Schreib eine Dokumentation für \${feature}.
 
 Struktur:
 ## Übersicht
@@ -143,7 +143,7 @@ Kurze Beschreibung, was es macht und warum du es verwenden würdest.
 Minimales Beispiel, um in unter 2 Minuten loszulegen.
 
 ## Installation/Setup
-Schritt-für-Schritt-Setup-Anweisungen.
+Schritt-für-Schritt-Anleitung für das Setup.
 
 ## Verwendung
 Detaillierte Verwendung mit Beispielen.
@@ -152,7 +152,7 @@ Detaillierte Verwendung mit Beispielen.
 Parameter, Rückgabewerte, Typen.
 
 ## Beispiele
-3-4 reale Anwendungsbeispiele.
+3-4 Anwendungsbeispiele aus der Praxis.
 
 ## Fehlerbehebung
 Häufige Probleme und Lösungen.
@@ -160,7 +160,7 @@ Häufige Probleme und Lösungen.
 Stil: 
 - Zweite Person („du")
 - Präsens
-- Aktive Stimme
+- Aktiv statt Passiv
 - Code-Beispiele für jedes Konzept`} />
 
 ### README-Dateien
@@ -170,14 +170,14 @@ Stil:
   description="Generiere eine professionelle README.md für dein Projekt."
   prompt={`Schreib eine README.md für \${project}.
 
-Füge diese Abschnitte ein:
-# Projektname - Einzeilige Beschreibung
+Mit diesen Abschnitten:
+# Projektname - Beschreibung in einer Zeile
 
 ## Features
-- Stichpunktliste der Schlüssel-Features
+- Stichpunktliste der wichtigsten Features
 
 ## Installation
-(bash Installations-Befehle)
+(Installationsbefehle für bash)
 
 ## Schnellstart
 (minimales funktionierendes Beispiel)
@@ -189,7 +189,7 @@ Wichtige Konfigurationsoptionen
 Link zur vollständigen Doku
 
 ## Beitragen
-Kurze Beitragsrichtlinien
+Kurze Richtlinien für Beiträge
 
 ## Lizenz
 Lizenztyp`}
@@ -201,22 +201,22 @@ Lizenztyp`}
 
 <Compare 
   before={{ label: "❌ Zu offen", content: "Schreib mir eine Geschichte." }}
-  after={{ label: "✓ Reich an Einschränkungen", content: "Schreib eine 1000-Wörter-Krimi-Geschichte in einer kleinen Küstenstadt. Der Protagonist ist ein pensionierter Detektiv. Füge ein überraschendes Ende ein, bei dem das Opfer nicht der ist, für den wir es hielten. Ton: Noir mit dunklem Humor." }}
+  after={{ label: "✓ Mit klaren Vorgaben", content: "Schreib eine Kriminalgeschichte mit 1000 Wörtern, die in einer kleinen Küstenstadt spielt. Der Protagonist ist ein pensionierter Detektiv. Baue ein überraschendes Ende ein, bei dem sich herausstellt, dass das Opfer nicht die Person ist, für die wir es hielten. Ton: Noir mit schwarzem Humor." }}
 />
 
 ### Story-Elemente
 
-<TryIt compact prompt={`Schreib eine \${genre} Kurzgeschichte.
+<TryIt compact prompt={`Schreib eine Kurzgeschichte im Genre \${genre}.
 
-Einzuschließende Elemente:
+Diese Elemente sollen vorkommen:
 - Protagonist: \${protagonist}
-- Setting: \${setting}
+- Schauplatz: \${setting}
 - Zentraler Konflikt: \${conflict}
 - Thema: \${theme}
 - Wortanzahl: \${wordCount:1000}
 
-Stil-Präferenzen:
-- POV: \${pov:dritte Person}
+Stilvorgaben:
+- Erzählperspektive: \${pov:dritte Person}
 - Tempus: \${tense:Vergangenheit}
 - Ton: \${tone:spannend}
 
@@ -228,42 +228,42 @@ Beginne mit: \${openingHook}`} />
 
 Grundinformationen:
 - Name, Alter, Beruf
-- Physische Beschreibung
-- Hintergrund/Geschichte
+- Äußere Erscheinung
+- Hintergrund/Vorgeschichte
 
 Persönlichkeit:
-- 3 Kerneigenschaften
+- 3 zentrale Eigenschaften
 - Stärken und Schwächen
 - Ängste und Wünsche
-- Wie sie sprechen (verbale Ticks, Vokabular-Level)
+- Sprechweise (sprachliche Eigenheiten, Wortschatz)
 
 Beziehungen:
-- Schlüsselbeziehungen
-- Wie sie Fremde vs. Freunde behandeln
+- Wichtigste Beziehungen
+- Umgang mit Fremden vs. Freunden
 
-Charakterbogen:
+Entwicklungsbogen:
 - Ausgangszustand
-- Was sie lernen müssen
-- Potenzielle Transformation`} />
+- Was die Figur lernen muss
+- Mögliche Wandlung`} />
 
 ## Bearbeiten und Umschreiben
 
 ### Umfassendes Lektorat
 
-<TryIt compact prompt={`Bearbeite diesen Text für \${purpose}.
+<TryIt compact prompt={`Überarbeite diesen Text mit Blick auf \${purpose}.
 
 Prüfe und verbessere:
 □ Grammatik und Rechtschreibung
-□ Satzstruktur-Variation
-□ Wortwahl (eliminiere schwache Wörter)
-□ Fluss und Übergänge
+□ Abwechslungsreicher Satzbau
+□ Wortwahl (schwache Wörter streichen)
+□ Lesefluss und Übergänge
 □ Klarheit und Prägnanz
-□ Ton-Konsistenz
+□ Einheitlicher Ton
 
 Liefere:
-1. Bearbeitete Version
+1. Überarbeitete Version
 2. Zusammenfassung der wichtigsten Änderungen
-3. Vorschläge für weitere Verbesserung
+3. Vorschläge für weitere Verbesserungen
 
 Originaltext:
 \${text}`} />
@@ -271,8 +271,8 @@ Originaltext:
 ### Stiltransformation
 
 <Compare 
-  before={{ label: "Technisch/Formal", content: "Die Implementierung des neuen Algorithmus resultierte in einer 47%igen Reduktion des Rechenaufwands, wodurch der Systemdurchsatz signifikant erhöht und die Latenzmetriken über alle gemessenen Endpunkte hinweg reduziert wurden." }}
-  after={{ label: "Locker/Zugänglich", content: "Wir haben das System viel schneller gemacht! Der neue Ansatz hat die Verarbeitungszeit fast halbiert, was bedeutet, dass alles für dich schneller lädt." }}
+  before={{ label: "Technisch/Formal", content: "Die Implementierung des neuen Algorithmus führte zu einer Reduktion des Rechenaufwands um 47%, wodurch der Systemdurchsatz signifikant erhöht und die Latenzmetriken über alle gemessenen Endpunkte hinweg reduziert wurden." }}
+  after={{ label: "Locker/Zugänglich", content: "Wir haben das System viel schneller gemacht! Der neue Ansatz hat die Verarbeitungszeit fast halbiert. Bei dir lädt jetzt also alles schneller." }}
 />
 
 <TryIt compact prompt={`Schreibe diesen Text in einem anderen Stil um.
@@ -281,13 +281,13 @@ Ursprünglicher Stil: \${originalStyle}
 Zielstil: \${targetStyle}
 
 Beibehalten:
-- Kernbedeutung und Information
-- Schlüsselterminologie
+- Kernaussage und Informationen
+- Zentrale Fachbegriffe
 - Eigennamen
 
 Ändern:
 - Satzlänge und -struktur
-- Vokabular-Level
+- Wortschatzniveau
 - Ton und Formalität
 - Rhetorische Mittel
 
@@ -302,9 +302,9 @@ Ziel-Leseniveau: \${readingLevel:8. Klasse}
 
 Richtlinien:
 - Ersetze Fachjargon durch einfache Sprache
-- Kürze Sätze (strebe 15-20 Wörter im Durchschnitt an)
+- Kürze die Sätze (im Schnitt 15-20 Wörter)
 - Verwende gängige Wörter
-- Füge Erklärungen für notwendige Fachbegriffe hinzu
+- Erkläre notwendige Fachbegriffe
 - Zerlege komplexe Ideen in Schritte
 
 Original:
@@ -312,82 +312,82 @@ Original:
 
 ## Prompt-Vorlagen von prompts.chat
 
-Hier sind beliebte Schreib-Prompts aus der prompts.chat Community:
+Hier sind beliebte Schreib-Prompts aus der prompts.chat-Community:
 
 ### Agiere als Copywriter
 
-<TryIt compact prompt={`Ich möchte, dass du als Copywriter agierst. Ich werde dir ein Produkt oder eine Dienstleistung nennen, und du wirst überzeugende Copy erstellen, die deren Vorteile hervorhebt und potenzielle Kunden zur Handlung bewegt. Deine Copy sollte kreativ, aufmerksamkeitserregend und auf die Zielgruppe zugeschnitten sein.
+<TryIt compact prompt={`Ich möchte, dass du als Copywriter agierst. Ich nenne dir ein Produkt oder eine Dienstleistung, und du erstellst überzeugende Texte, die die Vorteile hervorheben und potenzielle Kunden zum Handeln bewegen. Deine Texte sollten kreativ und aufmerksamkeitsstark sein und auf die Zielgruppe zugeschnitten.
 
 Produkt/Dienstleistung: \${product}`} />
 
 ### Agiere als Technical Writer
 
-<TryIt compact prompt={`Ich möchte, dass du als Technical Writer agierst. Du wirst klare, prägnante Dokumentation für Softwareprodukte erstellen. Ich werde dir technische Informationen geben, und du wirst diese in benutzerfreundliche Dokumentation umwandeln, die sowohl für technische als auch nicht-technische Zielgruppen leicht zu verstehen ist.
+<TryIt compact prompt={`Ich möchte, dass du als Technical Writer agierst. Du erstellst klare, prägnante Dokumentation für Softwareprodukte. Ich gebe dir technische Informationen, und du verwandelst sie in benutzerfreundliche Dokumentation, die sowohl für technische als auch für nicht-technische Zielgruppen leicht verständlich ist.
 
 Thema: \${topic}`} />
 
 ### Agiere als Geschichtenerzähler
 
-<TryIt compact prompt={`Ich möchte, dass du als Geschichtenerzähler agierst. Du wirst unterhaltsame Geschichten entwickeln, die fesselnd, fantasievoll und faszinierend für das Publikum sind. Es können Märchen, Lehrgeschichten oder jede andere Art von Geschichte sein, die das Potenzial hat, die Aufmerksamkeit und Fantasie der Menschen zu fesseln.
+<TryIt compact prompt={`Ich möchte, dass du als Geschichtenerzähler agierst. Du denkst dir unterhaltsame Geschichten aus, die fesselnd und fantasievoll sind und das Publikum in ihren Bann ziehen. Das können Märchen, lehrreiche Geschichten oder jede andere Art von Geschichte sein, die die Aufmerksamkeit und Fantasie der Menschen wecken kann.
 
-Geschichte-Thema: \${theme}`} />
+Thema der Geschichte: \${theme}`} />
 
-## Schreib-Workflow-Tipps
+## Tipps für den Schreib-Workflow
 
-### 1. Zuerst Gliederung
+### 1. Zuerst die Gliederung
 
-<TryIt compact prompt={`Vor dem Schreiben, erstelle eine Gliederung:
+<TryIt compact prompt={`Erstelle vor dem Schreiben eine Gliederung:
 
 Thema: \${topic}
 
 1. Generiere 5 mögliche Blickwinkel
-2. Wähle den besten Blickwinkel und erkläre warum
-3. Erstelle detaillierte Gliederung mit:
-   - Hauptabschnitte
-   - Schlüsselpunkte pro Abschnitt
-   - Benötigte unterstützende Belege/Beispiele
+2. Wähle den besten Blickwinkel und erkläre, warum
+3. Erstelle eine detaillierte Gliederung mit:
+   - Hauptabschnitten
+   - Kernpunkten pro Abschnitt
+   - Benötigten Belegen/Beispielen
 4. Identifiziere Lücken, die Recherche erfordern`} />
 
 ### 2. Erst entwerfen, dann verfeinern
 
 <TryIt compact prompt={`Phase 1 - Entwurf:
-"Schreib einen Rohentwurf mit Fokus darauf, Ideen festzuhalten. Mach dir keine Sorgen über Perfektion. Erfasse einfach die Schlüsselpunkte."
+"Schreib einen Rohentwurf, bei dem es nur darum geht, die Ideen festzuhalten. Er muss nicht perfekt sein. Erfasse einfach die wichtigsten Punkte."
 
 Phase 2 - Verfeinern:
-"Jetzt verbessere diesen Entwurf: straffe Sätze, füge Übergänge hinzu, stärke Anfang und Ende."
+"Verbessere jetzt diesen Entwurf: Straffe die Sätze, füge Übergänge hinzu, stärke Anfang und Schluss."
 
-Phase 3 - Polieren:
-"Letzter Durchgang: prüfe Grammatik, variiere Satzstruktur, stelle konsistenten Ton sicher."
+Phase 3 - Feinschliff:
+"Letzter Durchgang: Prüfe die Grammatik, variiere den Satzbau, sorge für einen einheitlichen Ton."
 
 Thema: \${topic}`} />
 
-### 3. Stimme anpassen
+### 3. Die Stimme treffen
 
-<TryIt compact prompt={`Analysiere diese Schreibprobe auf Stimm-Charakteristiken:
+<TryIt compact prompt={`Analysiere die charakteristische Stimme dieser Schreibprobe:
 \${sample}
 
-Dann schreibe \${newContent} passend zu:
-- Satzlängen-Muster
-- Vokabular-Level
+Schreibe dann \${newContent} und übernimm dabei:
+- Muster bei der Satzlänge
+- Wortschatzniveau
 - Verwendete rhetorische Mittel
 - Ton und Persönlichkeit`} />
 
 ## Zusammenfassung
 
-<Callout type="tip" title="Schlüsseltechniken">
-Spezifiziere Zielgruppe und Zweck klar, definiere Struktur und Format, füge Stilrichtlinien ein, liefere Beispiele wenn möglich und fordere spezifische Ergebnisse an.
+<Callout type="tip" title="Zentrale Techniken">
+Benenne Zielgruppe und Zweck klar, lege Struktur und Format fest, gib Stilrichtlinien vor, liefere wenn möglich Beispiele und fordere konkrete Ergebnisse an.
 </Callout>
 
 <Quiz 
   question="Was ist der effektivste Weg, KI für Schreibaufgaben zu nutzen?"
   options={[
     "KI die finale Version ohne Bearbeitung schreiben lassen",
-    "KI verwenden, um Entwürfe zu generieren, dann mit deiner Expertise verfeinern",
-    "KI nur für Grammatikprüfung verwenden",
-    "KI für kreatives Schreiben komplett vermeiden"
+    "Mit KI Entwürfe generieren und sie dann mit deiner Expertise verfeinern",
+    "KI nur für die Grammatikprüfung verwenden",
+    "KI beim kreativen Schreiben komplett meiden"
   ]}
   correctIndex={1}
-  explanation="KI funktioniert am besten als kollaboratives Schreibwerkzeug. Verwende sie, um Entwürfe und Ideen zu generieren, dann wende deine Expertise, Stimme und Urteilsvermögen an, um die Ausgabe zu verfeinern."
+  explanation="KI funktioniert am besten als kollaboratives Schreibwerkzeug. Lass sie Entwürfe und Ideen generieren und bring dann deine Expertise, deine Stimme und dein Urteilsvermögen ein, um das Ergebnis zu verfeinern."
 />
 
-Schreiben mit KI funktioniert am besten als Zusammenarbeit – lass KI Entwürfe generieren, dann verfeinere mit deiner Expertise und Stimme.
+Schreiben mit KI funktioniert am besten als Zusammenarbeit: Lass die KI Entwürfe generieren und verfeinere sie dann mit deiner Expertise und deiner Stimme.

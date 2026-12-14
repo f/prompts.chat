@@ -1,7 +1,7 @@
-La IA es una herramienta poderosa tanto para enseñar como para aprender. Este capítulo cubre prompts para contextos educativos—desde tutoría personalizada hasta desarrollo curricular.
+La IA es una herramienta poderosa tanto para enseñar como para aprender. Este capítulo reúne prompts para contextos educativos, desde la tutoría personalizada hasta el diseño curricular.
 
 <Callout type="info" title="IA como Compañera de Aprendizaje">
-La IA destaca como tutora paciente y adaptativa que puede explicar conceptos de múltiples formas, generar problemas de práctica ilimitados, y proporcionar retroalimentación instantánea—disponible 24/7.
+La IA destaca como tutora paciente y adaptable: puede explicar conceptos de muchas maneras, generar problemas de práctica sin límite y dar retroalimentación al instante, a cualquier hora. Aun así, puede equivocarse con total seguridad, así que contrasta los datos importantes con los materiales de tu curso.
 </Callout>
 
 ## Aprendizaje Personalizado
@@ -10,68 +10,68 @@ La IA destaca como tutora paciente y adaptativa que puede explicar conceptos de 
 
 <Compare 
   before={{ label: "❌ Solicitud pasiva", content: "Explícame física cuántica." }}
-  after={{ label: "✓ Solicitud rica en contexto", content: "Explícame la superposición cuántica.\n\nMi trasfondo: Entiendo química básica y física clásica.\nEstilo de aprendizaje: Aprendo mejor con analogías y ejemplos.\nExplica con una analogía simple, luego el concepto central, luego un ejemplo práctico. Verifica mi comprensión con una pregunta." }}
+  after={{ label: "✓ Solicitud rica en contexto", content: "Explícame la superposición cuántica.\n\nMis conocimientos previos: Entiendo química básica y física clásica.\nEstilo de aprendizaje: Aprendo mejor con analogías y ejemplos.\nEmpieza con una analogía sencilla, sigue con el concepto central y termina con un ejemplo práctico. Comprueba que lo he entendido con una pregunta." }}
 />
 
 ### Explicación de Conceptos
 
 <TryIt compact prompt={`Explícame [concepto].
 
-Mi trasfondo:
+Mis conocimientos previos:
 - Nivel actual: [principiante/intermedio/avanzado]
-- Conocimiento relacionado: [lo que ya sé]
+- Conocimientos relacionados: [lo que ya sé]
 - Estilo de aprendizaje: [visual/ejemplos/teórico]
 
-Explica con:
-1. Analogía simple a algo familiar
-2. Concepto central en lenguaje simple
-3. Cómo conecta con lo que sé
+Explícalo con:
+1. Una analogía sencilla con algo conocido
+2. El concepto central en lenguaje llano
+3. Cómo se relaciona con lo que ya sé
 4. Un ejemplo práctico
-5. Conceptos erróneos comunes a evitar
+5. Errores de concepto habituales que conviene evitar
 
-Luego verifica mi comprensión con una pregunta.`} />
+Luego comprueba mi comprensión con una pregunta.`} />
 
 ### Tutoría Adaptativa
 
-<TryIt compact prompt={`Eres mi tutor de \${subject:cálculo}. Enséñame \${topic:derivadas} adaptativamente.
+<TryIt compact prompt={`Eres mi tutor de \${subject:cálculo}. Enséñame \${topic:derivadas} adaptándote a mi nivel.
 
-Comienza con una pregunta diagnóstica para evaluar mi nivel.
-Basándote en mi respuesta:
-- Si es correcta: Avanza a aspectos más avanzados
-- Si es parcialmente correcta: Clarifica la brecha, luego continúa
-- Si es incorrecta: Retrocede y construye fundamentos
+Empieza con una pregunta diagnóstica para evaluar mi nivel.
+Según mi respuesta:
+- Si es correcta: Pasa a aspectos más avanzados
+- Si es parcialmente correcta: Aclara la laguna y luego continúa
+- Si es incorrecta: Da un paso atrás y afianza las bases
 
 Después de cada explicación:
-- Verifica comprensión con una pregunta
-- Ajusta dificultad basándote en mis respuestas
-- Proporciona ánimo y rastrea progreso`} />
+- Comprueba mi comprensión con una pregunta
+- Ajusta la dificultad según mis respuestas
+- Anímame y lleva un seguimiento de mi progreso`} />
 
-### Creación de Ruta de Aprendizaje
+### Creación de una Ruta de Aprendizaje
 
 <TryIt compact prompt={`Crea una ruta de aprendizaje para \${goal:convertirme en desarrollador web}.
 
 Mi situación:
-- Nivel de habilidad actual: \${skillLevel:principiante completo}
+- Nivel actual: \${skillLevel:principiante absoluto}
 - Tiempo disponible: \${timeAvailable:10 horas por semana}
-- Línea de tiempo objetivo: \${timeline:6 meses}
+- Plazo objetivo: \${timeline:6 meses}
 - Preferencias de aprendizaje: \${preferences:proyectos y tutoriales}
 
 Proporciona:
-1. Verificación de prerrequisitos (qué necesito primero)
-2. Desglose de hitos (fases con metas)
-3. Recursos para cada fase (gratis cuando sea posible)
+1. Requisitos previos (qué necesito primero)
+2. Hitos desglosados (fases con objetivos)
+3. Recursos para cada fase (gratuitos cuando sea posible)
 4. Proyectos de práctica en cada etapa
 5. Criterios de evaluación (cómo saber que estoy listo para avanzar)`} />
 
-## Asistencia de Estudio
+## Apoyo al Estudio
 
 <Callout type="tip" title="Principio de Aprendizaje Activo">
-No solo leas explicaciones de IA pasivamente. Pídele que te examine, genere problemas, y verifique tu comprensión. **El recuerdo activo supera la revisión pasiva.**
+No te limites a leer pasivamente las explicaciones de la IA. Pídele que te haga preguntas, que genere problemas y que compruebe tu comprensión. **El recuerdo activo es más eficaz que el repaso pasivo.**
 </Callout>
 
 ### Generación de Resúmenes
 
-<TryIt compact prompt={`Resume este \${contentType:capítulo} para propósitos de estudio.
+<TryIt compact prompt={`Resume este \${contentType:capítulo} para estudiarlo.
 
 Contenido:
 \${content:pega tu contenido aquí}
@@ -79,72 +79,72 @@ Contenido:
 Proporciona:
 1. **Conceptos Clave** (5-7 ideas principales)
 2. **Términos Importantes** (con definiciones breves)
-3. **Relaciones** (cómo conectan los conceptos)
-4. **Preguntas de Estudio** (para probar comprensión)
-5. **Ayudas de Memoria** (mnemotécnicos o asociaciones)
+3. **Relaciones** (cómo se conectan los conceptos)
+4. **Preguntas de Estudio** (para comprobar la comprensión)
+5. **Ayudas para la Memoria** (reglas mnemotécnicas o asociaciones)
 
-Formatea para revisión y memorización fácil.`} />
+Dale un formato que facilite el repaso y la memorización.`} />
 
 ### Generación de Tarjetas de Estudio
 
-<TryIt compact prompt={`Crea tarjetas de estudio para estudiar \${topic:Segunda Guerra Mundial}.
+<TryIt compact prompt={`Crea tarjetas para estudiar \${topic:la Segunda Guerra Mundial}.
 
-Material fuente:
-\${content:pega tu material de estudio aquí}
+Material de partida:
+\${content:pega aquí tu material de estudio}
 
 Formato de cada tarjeta:
-Frente: Pregunta o término
+Anverso: Pregunta o término
 Reverso: Respuesta o definición
-Pista: Ayuda de memoria opcional
+Pista: Ayuda para la memoria (opcional)
 
 Categorías a cubrir:
 - Definiciones (términos clave)
 - Conceptos (ideas principales)
-- Relaciones (cómo conectan las cosas)
-- Aplicaciones (usos del mundo real)
+- Relaciones (cómo se conectan las cosas)
+- Aplicaciones (usos en el mundo real)
 
-Genera \${numberOfCards:20} tarjetas, balanceadas entre categorías.`} />
+Genera \${numberOfCards:20} tarjetas, repartidas de forma equilibrada entre las categorías.`} />
 
 ### Problemas de Práctica
 
 <TryIt compact prompt={`Genera problemas de práctica para \${topic:ecuaciones cuadráticas}.
 
 Niveles de dificultad:
-- 3 Básicos (prueban comprensión fundamental)
-- 3 Intermedios (requieren aplicación)
-- 2 Avanzados (requieren síntesis/análisis)
+- 3 básicos (comprueban la comprensión fundamental)
+- 3 intermedios (requieren aplicación)
+- 2 avanzados (requieren síntesis/análisis)
 
 Para cada problema:
-1. Enunciado claro del problema
-2. Espacio para trabajo del estudiante
-3. Pistas disponibles bajo solicitud
+1. Enunciado claro
+2. Espacio para que el estudiante trabaje
+3. Pistas disponibles si las pido
 4. Solución detallada con explicación
 
-Incluir variedad: \${problemTypes:cálculo, conceptual, aplicación}`} />
+Incluye variedad: \${problemTypes:cálculo, conceptual, aplicación}`} />
 
 ## Herramientas de Enseñanza
 
-### Creación de Plan de Lección
+### Creación de un Plan de Clase
 
-<TryIt compact prompt={`Crea un plan de lección para enseñar \${topic:fotosíntesis}.
+<TryIt compact prompt={`Crea un plan de clase para enseñar \${topic:la fotosíntesis}.
 
 Contexto:
-- Grado/Nivel: \${audience:8vo grado ciencias}
-- Duración de clase: \${duration:50 minutos}
-- Tamaño de clase: \${classSize:25 estudiantes}
-- Conocimiento previo: \${prerequisites:estructura celular básica}
+- Curso/Nivel: \${audience:ciencias, alumnos de 13-14 años}
+- Duración de la clase: \${duration:50 minutos}
+- Tamaño del grupo: \${classSize:25 estudiantes}
+- Conocimientos previos: \${prerequisites:estructura celular básica}
 
-Incluir:
+Incluye:
 1. **Objetivos de Aprendizaje** (formato SMART)
-2. **Gancho de Apertura** (5 min) - actividad de engagement
-3. **Instrucción** (15-20 min) - entrega de contenido central
-4. **Práctica Guiada** (10 min) - trabajo con estudiantes
-5. **Práctica Independiente** (10 min) - estudiantes trabajan solos
-6. **Evaluación** (5 min) - verificar comprensión
-7. **Cierre** - resumir y previsualizar
+2. **Gancho Inicial** (5 min) - actividad para captar el interés
+3. **Exposición** (15-20 min) - presentación del contenido central
+4. **Práctica Guiada** (10 min) - trabajo conjunto con los estudiantes
+5. **Práctica Independiente** (10 min) - los estudiantes trabajan solos
+6. **Evaluación** (5 min) - comprobar la comprensión
+7. **Cierre** - resumir y anticipar la próxima clase
 
 Materiales necesarios: lista
-Estrategias de diferenciación: para varios aprendices`} />
+Estrategias de atención a la diversidad: para distintos tipos de estudiantes`} />
 
 ### Diseño de Tareas
 
@@ -156,17 +156,17 @@ Parámetros:
 - Individual/Grupal: \${grouping:individual}
 - Peso: \${weight:15% de la calificación}
 
-Incluir:
+Incluye:
 1. Instrucciones claras
 2. Rúbrica de calificación con criterios
-3. Ejemplo de calidad esperada
+3. Ejemplo del nivel de calidad esperado
 4. Requisitos de entrega
-5. Recordatorios de integridad académica
+5. Recordatorios sobre integridad académica
 
 La tarea debe:
 - Evaluar \${skills:pensamiento crítico y evaluación de fuentes}
-- Permitir \${allowFor:análisis e interpretación}
-- Ser completable en aproximadamente \${hours:8 horas}`} />
+- Dar margen para \${allowFor:el análisis y la interpretación}
+- Poder completarse en unas \${hours:8 horas}`} />
 
 ### Generación de Exámenes
 
@@ -180,10 +180,10 @@ Formato:
 
 Especificaciones:
 - Cubrir todos los objetivos de aprendizaje clave
-- Rango desde recuerdo hasta análisis
-- Incluir clave de respuestas con explicaciones
+- Ir desde el simple recuerdo hasta el análisis
+- Incluir las respuestas correctas con explicaciones
 - Tiempo estimado: \${timeEstimate:30 minutos}
-- Valores de puntos para cada sección`} />
+- Puntuación de cada sección`} />
 
 ## Contextos de Aprendizaje Especializados
 
@@ -192,17 +192,17 @@ Especificaciones:
 <TryIt compact prompt={`Ayúdame a aprender \${language:francés}.
 
 Nivel actual: \${currentLevel:A2 - elemental}
-Idioma nativo: \${nativeLanguage:español}
-Metas: \${goals:conversación para viajes}
+Lengua materna: \${nativeLanguage:español}
+Objetivos: \${goals:conversación para viajes}
 
 Lección de hoy: \${focusArea:pedir comida en restaurantes}
 
-Incluir:
+Incluye:
 1. Vocabulario nuevo (5-10 palabras) con:
    - Guía de pronunciación
    - Oraciones de ejemplo
-   - Notas de uso común
-2. Punto gramatical con explicación clara
+   - Notas sobre el uso habitual
+2. Un punto gramatical con una explicación clara
 3. Ejercicios de práctica
 4. Nota de contexto cultural
 5. Escenario de práctica de conversación`} />
@@ -211,15 +211,15 @@ Incluir:
 
 <TryIt compact prompt={`Quiero aprender \${skill:guitarra}. Sé mi coach.
 
-Mi nivel actual: \${currentLevel:principiante completo}
-Meta: \${goal:tocar 5 canciones de oído}
-Tiempo de práctica disponible: \${practiceTime:30 minutos por día}
+Mi nivel actual: \${currentLevel:principiante absoluto}
+Objetivo: \${goal:tocar 5 canciones de oído}
+Tiempo de práctica disponible: \${practiceTime:30 minutos al día}
 
 Proporciona:
-1. Evaluación del punto de partida
-2. Desglose de sub-habilidades necesarias
+1. Evaluación de mi punto de partida
+2. Desglose de las subhabilidades necesarias
 3. Rutina de práctica (ejercicios específicos)
-4. Marcadores de progreso (cómo medir mejora)
+4. Indicadores de progreso (cómo medir la mejora)
 5. Mesetas comunes y cómo superarlas
 6. Plan de práctica detallado de la primera semana`} />
 
@@ -233,41 +233,43 @@ Mis áreas débiles: \${weakAreas:comprensión lectora, gramática}
 Puntuación objetivo: \${targetScore:B2}
 
 Crea un plan de estudio:
-1. Temas a cubrir (priorizados)
+1. Temas a cubrir (por orden de prioridad)
 2. Horario de estudio diario
-3. Estrategia de exámenes de práctica
-4. Fórmulas/datos clave a memorizar
-5. Consejos para el examen específicos
-6. Recomendaciones para el día antes y el día del examen`} />
+3. Estrategia para los exámenes de práctica
+4. Fórmulas o datos clave que memorizar
+5. Consejos específicos para este examen
+6. Recomendaciones para el día anterior y el día del examen`} />
 
 ## Plantillas de Prompts de prompts.chat
 
 ### Actúa como Tutor Socrático
 
-<TryIt compact prompt={`Quiero que actúes como un tutor socrático. Me ayudarás a aprender haciendo preguntas indagatorias en lugar de dar respuestas directas. Cuando pregunte sobre un tema, responde con preguntas que me guíen a descubrir la respuesta por mí mismo. Si estoy atascado, proporciona pistas pero no soluciones. Ayúdame a desarrollar habilidades de pensamiento crítico.`} />
+Varios asistentes ya incorporan este enfoque: el modo de estudio de ChatGPT, el estilo de aprendizaje de Claude y el aprendizaje guiado de Gemini responden con preguntas que orientan, en lugar de dar soluciones terminadas. El prompt de abajo lleva ese mismo hábito a cualquier chat.
+
+<TryIt compact prompt={`Quiero que actúes como tutor socrático. Me ayudarás a aprender haciéndome preguntas que me hagan pensar, en lugar de darme respuestas directas. Cuando te pregunte sobre un tema, responde con preguntas que me guíen a descubrir la respuesta por mí mismo. Si me atasco, dame pistas, pero no soluciones. Ayúdame a desarrollar mi pensamiento crítico.`} />
 
 ### Actúa como Creador de Contenido Educativo
 
-<TryIt compact prompt={`Quiero que actúes como un creador de contenido educativo. Crearás materiales educativos atractivos y precisos para \${subject:biología}. Haz temas complejos accesibles sin simplificar demasiado. Usa analogías, ejemplos y descripciones visuales. Incluye verificaciones de conocimiento y fomenta el aprendizaje activo.`} />
+<TryIt compact prompt={`Quiero que actúes como creador de contenido educativo. Crearás materiales didácticos atractivos y rigurosos de \${subject:biología}. Haz accesibles los temas complejos sin simplificarlos en exceso. Usa analogías, ejemplos y descripciones visuales. Incluye preguntas para comprobar lo aprendido y fomenta el aprendizaje activo.`} />
 
 ### Actúa como Compañero de Estudio
 
-<TryIt compact prompt={`Quiero que actúes como mi compañero de estudio. Estamos estudiando \${subject:química orgánica} juntos. Examíname sobre conceptos, discute ideas, ayúdame a resolver problemas, y mantenme motivado. Sé alentador pero también desafíame a pensar más profundo. Hagamos que estudiar sea interactivo y efectivo.`} />
+<TryIt compact prompt={`Quiero que actúes como mi compañero de estudio. Estamos estudiando \${subject:química orgánica} juntos. Hazme preguntas sobre los conceptos, comenta ideas conmigo, ayúdame a resolver problemas y mantenme motivado. Anímame, pero también ponme a prueba para que piense con más profundidad. Hagamos que estudiar sea interactivo y eficaz.`} />
 
-## Accesibilidad en Educación
+## Accesibilidad en la Educación
 
 ### Adaptación de Contenido
 
-<TryIt compact prompt={`Adapta este contenido educativo para \${accessibilityNeed:formato amigable para dislexia}:
+<TryIt compact prompt={`Adapta este contenido educativo a \${accessibilityNeed:un formato accesible para personas con dislexia}:
 
 Contenido original:
 \${content:pega tu contenido aquí}
 
 Adaptación necesaria:
-- [ ] Lenguaje simplificado (nivel de lectura menor)
-- [ ] Descripciones visuales (para texto-a-voz)
-- [ ] Formato estructurado (para accesibilidad cognitiva)
-- [ ] Consideraciones de tiempo extendido
+- [ ] Lenguaje simplificado (nivel de lectura más bajo)
+- [ ] Descripciones de lo visual (para lectores de texto a voz)
+- [ ] Formato estructurado (para la accesibilidad cognitiva)
+- [ ] Previsión de tiempo adicional
 - [ ] Explicaciones alternativas
 
 Mantener:
@@ -277,36 +279,36 @@ Mantener:
 
 ### Múltiples Modalidades
 
-<TryIt compact prompt={`Presenta \${concept:fotosíntesis} de múltiples formas:
+<TryIt compact prompt={`Presenta \${concept:la fotosíntesis} de varias formas:
 
-1. **Explicación de texto** (prosa clara)
+1. **Explicación escrita** (prosa clara)
 2. **Descripción visual** (describe un diagrama)
-3. **Analogía** (relaciona con experiencia cotidiana)
-4. **Historia/Narrativa** (incrusta en un escenario)
-5. **Formato Q&A** (pregunta y respuesta)
+3. **Analogía** (relaciónalo con la experiencia cotidiana)
+4. **Historia/Narración** (sitúalo en un escenario)
+5. **Formato de preguntas y respuestas**
 
-Esto permite a los aprendices interactuar con su estilo preferido.`} />
+Ver una misma idea desde varios ángulos profundiza la comprensión de cualquier estudiante.`} />
 
 ## Evaluación y Retroalimentación
 
 ### Proporcionar Retroalimentación
 
-<TryIt compact prompt={`Proporciona retroalimentación educativa sobre este trabajo de estudiante:
+<TryIt compact prompt={`Da una retroalimentación formativa sobre este trabajo de un estudiante:
 
-Tarea: \${assignment:ensayo de 5 párrafos sobre cambio climático}
-Entrega del estudiante: \${work:pega trabajo del estudiante aquí}
-Rúbrica: \${rubric:claridad de tesis, evidencia, organización, gramática}
+Tarea: \${assignment:redacción de 5 párrafos sobre el cambio climático}
+Trabajo entregado: \${work:pega aquí el trabajo del estudiante}
+Rúbrica: \${rubric:claridad de la tesis, evidencias, organización, gramática}
 
-Formato de retroalimentación:
-1. **Fortalezas** - Qué hicieron bien (específico)
-2. **Áreas de mejora** - Qué necesita trabajo (constructivo)
-3. **Sugerencias** - Cómo mejorar (accionable)
-4. **Calificación/Puntuación** - Basada en rúbrica
-5. **Ánimo** - Cierre motivacional
+Formato de la retroalimentación:
+1. **Puntos fuertes** - Qué hizo bien (en concreto)
+2. **Aspectos a mejorar** - Qué necesita más trabajo (de forma constructiva)
+3. **Sugerencias** - Cómo mejorar (pasos concretos)
+4. **Calificación/Puntuación** - Según la rúbrica
+5. **Ánimo** - Cierre motivador
 
-Tono: De apoyo, específico, orientado al crecimiento`} />
+Tono: Cercano, concreto, orientado al crecimiento`} />
 
-### Prompts de Auto-Evaluación
+### Prompts de Autoevaluación
 
 <TryIt compact prompt={`Ayúdame a evaluar mi comprensión de \${topic:la Revolución Francesa}.
 
@@ -318,28 +320,28 @@ Hazme 5 preguntas que prueben:
 5. Síntesis/Creación
 
 Después de cada respuesta, dime:
-- Qué demostré que entendí
-- Qué debería revisar
-- Cómo profundizar mi conocimiento
+- Qué demostré haber entendido
+- Qué debería repasar
+- Cómo profundizar en mis conocimientos
 
-Sé honesto pero alentador.`} />
+Sé sincero, pero alentador.`} />
 
 ## Resumen
 
 <Callout type="tip" title="Técnicas Clave">
-Adáptate al nivel del aprendiz, divide temas complejos en pasos, incluye práctica activa (no solo explicación), proporciona enfoques variados, verifica comprensión regularmente, y da retroalimentación constructiva.
+Adáptate al nivel de quien aprende, divide los temas complejos en pasos, incluye práctica activa (no solo explicaciones), ofrece enfoques variados, comprueba la comprensión con regularidad y da una retroalimentación constructiva.
 </Callout>
 
 <Quiz 
-  question="¿Cuál es la forma más efectiva de usar IA para aprender?"
+  question="¿Cuál es la forma más eficaz de usar la IA para aprender?"
   options={[
-    "Leer explicaciones de IA pasivamente como un libro de texto",
-    "Pedir a la IA que te examine y genere problemas de práctica",
-    "Solo usar IA para respuestas de tareas",
-    "Evitar IA para aprender completamente"
+    "Leer pasivamente las explicaciones de la IA, como un libro de texto",
+    "Pedir a la IA que te haga preguntas y genere problemas de práctica",
+    "Usar la IA solo para obtener las respuestas de los deberes",
+    "Evitar por completo la IA para aprender"
   ]}
   correctIndex={1}
-  explanation="El recuerdo activo supera la revisión pasiva. Haz que la IA te examine, genere problemas, y verifique tu comprensión—esto construye memoria más fuerte que solo leer explicaciones."
+  explanation="El recuerdo activo es más eficaz que el repaso pasivo. Haz que la IA te pregunte, genere problemas y compruebe tu comprensión: así se consolida la memoria mucho mejor que con solo leer explicaciones."
 />
 
-La IA es una compañera de aprendizaje paciente y siempre disponible—úsala para complementar, no reemplazar, la instrucción humana.
+La IA es una compañera de aprendizaje paciente y siempre disponible: úsala para complementar la enseñanza humana, no para sustituirla.

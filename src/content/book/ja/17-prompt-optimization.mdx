@@ -1,7 +1,7 @@
-良いプロンプトは仕事を完了させます。最適化されたプロンプトは仕事を効率的に完了させます—より速く、より安く、より一貫して。この章では、複数の側面からプロンプトを体系的に改善する方法を学びます。
+良いプロンプトは仕事をこなします。最適化されたプロンプトは、それを効率よく、つまりより速く、より安く、より安定してこなします。この章では、複数の観点からプロンプトを体系的に改善する方法を学びます。
 
 <Callout type="tip" title="Prompt Enhancerを試してみましょう">
-プロンプトを自動的に最適化したいですか？[Prompt Enhancer](/developers#enhancer)ツールをお使いください。プロンプトを分析し、最適化技術を適用し、インスピレーションを得るための類似したコミュニティプロンプトを表示します。
+プロンプトを自動的に最適化したいですか？[Prompt Enhancer](/developers#enhancer)ツールをお使いください。プロンプトを分析して最適化のテクニックを適用し、参考になる類似のコミュニティプロンプトも表示します。
 </Callout>
 
 ## 最適化のトレードオフ
@@ -10,9 +10,9 @@
 
 <InfoGrid items={[
   { label: "品質 vs. コスト", description: "高品質にはより多くのトークンやより優れたモデルが必要になることが多いです", example: "例を追加すると精度は向上しますが、トークン数が増加します", exampleType: "text", color: "blue" },
-  { label: "速度 vs. 品質", description: "高速なモデルは一部の能力を犠牲にする場合があります", example: "GPT-4はGPT-4o-miniより賢いですが、遅いです", exampleType: "text", color: "purple" },
-  { label: "一貫性 vs. 創造性", description: "温度が低い = より予測可能ですが、創造性が低下します", example: "事実には温度0.2、ブレインストーミングには0.8", exampleType: "text", color: "green" },
-  { label: "シンプルさ vs. 堅牢性", description: "エッジケースの処理は複雑さを増します", example: "シンプルなプロンプトは異常な入力で失敗します", exampleType: "text", color: "amber" }
+  { label: "速度 vs. 品質", description: "高速なモデルは一部の能力を犠牲にする場合があります", example: "フラッグシップモデル（GPT-6.2 Astra、Claude Opus 5.5）は小型モデル（GPT-6 Luna、Claude Haiku 5.5）より深く推論しますが、応答は遅くなります", exampleType: "text", color: "purple" },
+  { label: "一貫性 vs. 創造性", description: "温度が低い = 予測しやすくなりますが、創造性は下がります", example: "事実には温度0.2、ブレインストーミングには0.8", exampleType: "text", color: "green" },
+  { label: "シンプルさ vs. 堅牢性", description: "エッジケースの処理は複雑さを増します", example: "シンプルなプロンプトは想定外の入力でつまずきます", exampleType: "text", color: "amber" }
 ]} />
 
 ## 重要な指標を測定する
@@ -29,7 +29,7 @@
 ]} />
 
 <Callout type="info" title="p50とp95とは何ですか？">
-パーセンタイル指標は応答時間の分布を示します。**p50**（中央値）は、リクエストの50%がこの値より速いことを意味します。**p95**は95%がより速いことを意味し、遅い外れ値を捉えます。p50が1秒でp95が10秒の場合、ほとんどのユーザーは満足していますが、5%のユーザーはストレスを感じる遅延を経験しています。
+パーセンタイル指標は応答時間の分布を示します。**p50**（中央値）は、リクエストの50%がこの値より速いことを意味します。**p95**は95%がより速いことを意味し、遅い外れ値を捉えます。p50が1秒でp95が10秒の場合、ほとんどのユーザーは満足していても、5%のユーザーはいらだつほどの遅延を経験しています。
 </Callout>
 
 <TryIt 
@@ -37,38 +37,38 @@
   description="変更を加える前に、何を最適化しているかを明確にするために、このテンプレートを使用してください。"
   prompt={`プロンプト最適化の成功指標を定義するのを手伝ってください。
 
-**私のユースケース**: \${useCase}
-**現在の問題点**: \${painPoints}
+**私のユースケース**：\${useCase}
+**現在の問題点**：\${painPoints}
 
 このユースケースについて、以下を定義するのを手伝ってください：
 
-1. **主要指標**: 最も重要な単一の指標は何ですか？
-2. **副次指標**: 他に何を追跡すべきですか？
-3. **許容できるトレードオフ**: 主要指標のために何を犠牲にできますか？
-4. **譲れない基準**: どの品質レベルが許容できませんか？
-5. **測定方法**: 各指標を評価する実用的な方法`}
+1. **主要指標**：最も重要な単一の指標は何ですか？
+2. **副次指標**：他に何を追跡すべきですか？
+3. **許容できるトレードオフ**：主要指標のために何を犠牲にできますか？
+4. **譲れない基準**：どの品質レベルが許容できませんか？
+5. **測定方法**：各指標を評価する実用的な方法`}
 />
 
 ## トークン最適化
 
-トークンはコストがかかり、レイテンシを増加させます。ここでは、より少ないトークンで同じことを伝える方法を説明します。
+トークンにはお金がかかり、レイテンシも増えます。ここでは、より少ないトークンで同じことを伝える方法を説明します。
 
 ### 圧縮の原則
 
 <Compare 
-  before={{ label: "冗長（67トークン）", content: "I would like you to please help me with the following task. I need you to take the text that I'm going to provide below and create a summary of it. The summary should capture the main points and be concise. Please make sure to include all the important information. Here is the text:\n\n[text]" }}
-  after={{ label: "簡潔（12トークン）", content: "Summarize this text, capturing main points concisely:\n\n[text]" }}
+  before={{ label: "冗長（約60トークン）", content: "次のタスクを手伝っていただけますでしょうか。これから下に貼り付けるテキストを読んで、その要約を作成していただきたいです。要約では主なポイントを押さえ、簡潔にまとめてください。重要な情報はすべて含めるようにお願いします。テキストは以下のとおりです：\n\n[テキスト]" }}
+  after={{ label: "簡潔（約15トークン）", content: "このテキストを、主なポイントを押さえて簡潔に要約してください：\n\n[テキスト]" }}
 />
 
-**同じ結果で、82%のトークン削減。**
+**同じ結果で、トークンは約75%少なくなります。**
 
 ### トークン節約テクニック
 
 <InfoGrid items={[
-  { label: "丁寧語を削除", description: "「Please」や「Thank you」は出力を改善することなくトークンを追加します", example: "\"Please summarize\" → \"Summarize\"", color: "green" },
-  { label: "冗長性を排除", description: "繰り返しや明白なことを述べないようにします", example: "\"Write a summary that summarizes\" → \"Summarize\"", color: "green" },
-  { label: "略語を使用", description: "意味が明確な場合は略語を使用します", example: "\"for example\" → \"e.g.\"", color: "green" },
-  { label: "位置で参照", description: "内容を繰り返す代わりに、位置で指し示します", example: "再引用する代わりに「the text above」", color: "green" }
+  { label: "前置きや挨拶を省く", description: "「お願いします」「ありがとうございます」は出力を良くすることなくトークンを増やします", example: "「要約していただけますか」→「要約して」", color: "green" },
+  { label: "冗長性を排除", description: "同じことを繰り返したり、わかりきったことを書いたりしないようにします", example: "「要約をまとめた要約を書いて」→「要約して」", color: "green" },
+  { label: "略語を使用", description: "意味が明確な場合は略語を使用します", example: "「たとえば」→「例：」", color: "green" },
+  { label: "位置で参照", description: "内容を繰り返す代わりに、位置で指し示します", example: "再引用する代わりに「上記のテキスト」", color: "green" }
 ]} />
 
 <TryIt 
@@ -80,39 +80,43 @@
 "\${verbosePrompt}"
 
 指示：
-1. 不要な丁寧語やフィラーワードを削除する
+1. 不要な前置きや挨拶、つなぎ言葉を削除する
 2. 冗長性を排除する
 3. 簡潔な表現を使用する
 4. すべての重要な指示と制約を保持する
-5. 明確さを維持する—簡潔さのために理解を犠牲にしない
+5. 明確さを維持する（短さのためにわかりやすさを犠牲にしない）
 
 以下を提供してください：
-- **圧縮版**: 最適化されたプロンプト
-- **トークン削減**: 推定節約率
-- **削除したもの**: 何を削除し、なぜ削除しても安全だったかの簡単な説明`}
+- **圧縮版**：最適化されたプロンプト
+- **トークン削減**：推定節約率
+- **削除したもの**：何を削除し、なぜ削除しても安全だったかの簡単な説明`}
 />
 
 ## 品質最適化
 
-より安いものではなく、より良い出力が必要な場合もあります。ここでは品質を向上させる方法を説明します。
+安さよりも、出力の質を上げたい場合もあります。ここでは品質を向上させる方法を説明します。
 
 ### 精度向上テクニック
 
 <InfoGrid items={[
-  { label: "検証を追加", description: "モデルに自身の作業をチェックさせます", example: "\"...then verify your answer is correct\"", color: "blue" },
-  { label: "確信度を要求", description: "不確実性を明示的にします", example: "\"Rate your confidence 1-10 and explain any uncertainty\"", color: "blue" },
-  { label: "複数のアプローチ", description: "異なる視点を得てから選択します", example: "\"Provide 3 approaches and recommend the best one\"", color: "blue" },
-  { label: "明示的な推論", description: "段階的な思考を強制します", example: "\"Think step by step and show your reasoning\"", color: "blue" }
+  { label: "検証を追加", description: "モデルに自身の作業をチェックさせます", example: "「……その後、答えが正しいか検証してください」", color: "blue" },
+  { label: "確信度を要求", description: "不確実性を明示的にします", example: "「確信度を1〜10で評価し、不確かな点があれば説明してください」", color: "blue" },
+  { label: "複数のアプローチ", description: "異なる視点を得てから選択します", example: "「3つのアプローチを示し、最適なものを推奨してください」", color: "blue" },
+  { label: "明示的な推論", description: "段階的な思考を強制します", example: "「ステップバイステップで考え、推論過程を示してください」", color: "blue" }
 ]} />
 
 ### 一貫性向上テクニック
 
 <InfoGrid items={[
   { label: "詳細なフォーマット仕様", description: "出力がどのように見えるべきかを正確に示します", example: "テンプレートやスキーマを含める", exampleType: "text", color: "purple" },
-  { label: "Few-Shotの例", description: "理想的な出力の2〜3個の例を提供します", example: "\"Here's what good looks like: [examples]\"", color: "purple" },
-  { label: "温度を下げる", description: "より予測可能な出力のためにランダム性を減らします", example: "一貫した結果には温度0.3〜0.5", exampleType: "text", color: "purple" },
-  { label: "出力検証", description: "重要なフィールドに検証ステップを追加します", example: "\"Verify all required fields are present\"", color: "purple" }
+  { label: "Few-Shotの例", description: "理想的な出力の2〜3個の例を提供します", example: "「良い出力の例は次のとおりです：[例]」", color: "purple" },
+  { label: "温度を下げる", description: "ランダム性を減らします（まだ設定できるモデルの場合）", example: "一貫した結果には温度0.3〜0.5", exampleType: "text", color: "purple" },
+  { label: "出力検証", description: "重要なフィールドに検証ステップを追加します", example: "「必須フィールドがすべて揃っているか確認してください」", color: "purple" }
 ]} />
+
+<Callout type="info" title="温度を設定できない場合">
+現在の推論モデルの多くは、温度を設定できなくなっています。OpenAIのGPT-6.2モデルは温度を受け付けず、Anthropicは最新のAPIバージョンで温度を廃止し、GoogleのGemini 4モデルは温度を無視します。こうしたモデルでは、一貫性はプロンプトそのものから生まれます。正確なフォーマット仕様、いくつかの良い例、そして検証ステップです。温度をまだ設定できるモデルでは、値を低くすると出力が予測しやすくなります。
+</Callout>
 
 <TryIt 
   title="品質向上ツール"
@@ -122,7 +126,7 @@
 元のプロンプト：
 "\${originalPrompt}"
 
-**見られる品質の問題**: \${qualityIssue}
+**気になっている品質の問題**：\${qualityIssue}
 
 適切な品質向上要素を追加してください：
 1. 精度が問題の場合 → 検証ステップを追加
@@ -130,34 +134,34 @@
 3. 関連性が問題の場合 → コンテキストと制約を追加
 4. 完全性が問題の場合 → 明示的な要件を追加
 
-各追加の説明とともに、強化されたプロンプトを提供してください。`}
+強化したプロンプトを、追加した各要素の説明とともに提示してください。`}
 />
 
 ## レイテンシ最適化
 
-速度が重要な場合、すべてのミリ秒が重要です。
+速度が重要な場面では、1ミリ秒も無駄にできません。
 
 ### 速度要件によるモデル選択
 
 <InfoGrid items={[
-  { label: "リアルタイム（< 500ms）", description: "最小限の効果的なモデル + 積極的なキャッシングを使用", example: "GPT-4o-mini、Claude Haiku、キャッシュされた応答", exampleType: "text", color: "red" },
-  { label: "インタラクティブ（< 2秒）", description: "高速モデル、ストリーミング有効", example: "ストリーミング付きのGPT-4o-mini", exampleType: "text", color: "amber" },
-  { label: "許容範囲（< 10秒）", description: "中間層モデル、品質と速度のバランス", example: "GPT-4o、Claude Sonnet", exampleType: "text", color: "green" },
-  { label: "非同期/バッチ", description: "最良のモデルを使用し、バックグラウンドで処理", example: "オフライン処理にGPT-4、Claude Opus", exampleType: "text", color: "blue" }
+  { label: "リアルタイム（< 500ms）", description: "十分に機能する最小のモデル + 積極的なキャッシュを使用", example: "GPT-6 Luna、Claude Haiku 5.5、キャッシュされた応答", exampleType: "text", color: "red" },
+  { label: "インタラクティブ（< 2秒）", description: "高速モデル、ストリーミング有効", example: "ストリーミングを有効にし、推論の度合い（reasoning effort）を低く設定したGemini 3.5 Flash-Lite", exampleType: "text", color: "amber" },
+  { label: "許容範囲（< 10秒）", description: "中位のモデルで品質と速度のバランスを取る", example: "GPT-6.2 Sol、Claude Sonnet 5.5", exampleType: "text", color: "green" },
+  { label: "非同期/バッチ", description: "最良のモデルを使用し、バックグラウンドで処理", example: "バッチAPI経由のGemini 4 Carbon、Claude Opus 5.5", exampleType: "text", color: "blue" }
 ]} />
 
 ### 高速化テクニック
 
 <InfoGrid items={[
   { label: "短いプロンプト", description: "入力トークンが少ない = 処理が速い", example: "プロンプトを圧縮し、不要なコンテキストを削除", exampleType: "text", color: "cyan" },
-  { label: "出力を制限", description: "暴走する応答を防ぐためにmax_tokensを設定", example: "要約にはmax_tokens: 500", exampleType: "text", color: "cyan" },
+  { label: "出力を制限", description: "応答が際限なく長くなるのを防ぐため、出力トークンの上限を設定", example: "要約なら500トークン。推論モデルでは、思考に使われるトークンも通常この上限に含まれるため、その分の余裕を残す", exampleType: "text", color: "cyan" },
   { label: "ストリーミングを使用", description: "最初のトークンをより速く取得し、UXを向上", example: "100トークン以上の応答にはストリーミング", exampleType: "text", color: "cyan" },
-  { label: "積極的にキャッシュ", description: "同一のクエリを再計算しない", example: "よくある質問やテンプレート出力をキャッシュ", exampleType: "text", color: "cyan" }
+  { label: "積極的にキャッシュ", description: "同一のクエリを再計算しない", example: "よくある回答をキャッシュし、変わらない指示をプロンプトの先頭に置いて、プロバイダーのプロンプトキャッシュで再利用できるようにする", exampleType: "text", color: "cyan" }
 ]} />
 
 ## コスト最適化
 
-大規模では、小さな節約が大きな予算への影響に拡大します。
+大規模に運用すると、小さな節約が積み重なって予算に大きく響きます。
 
 ### コストを理解する
 
@@ -168,16 +172,16 @@
 ### コスト削減戦略
 
 <InfoGrid items={[
-  { label: "モデルルーティング", description: "高価なモデルは必要な時だけ使用", example: "シンプルな質問 → GPT-4o-mini、複雑なもの → GPT-4", exampleType: "text", color: "green" },
+  { label: "モデルルーティング", description: "高価なモデルは必要な時だけ使用", example: "シンプルな質問 → 小型モデル、複雑な質問 → フラッグシップモデル", exampleType: "text", color: "green" },
   { label: "プロンプト効率", description: "短いプロンプト = リクエストあたりのコストが低い", example: "トークンを50%削減 = 入力コスト50%節約", exampleType: "text", color: "green" },
   { label: "出力制御", description: "完全な詳細が必要ない場合は応答長を制限", example: "「2〜3文で回答」vs. 無制限", color: "green" },
-  { label: "バッチング", description: "関連するクエリを単一のリクエストにまとめる", example: "10個の項目を1つのプロンプトで分析 vs. 10回の個別呼び出し", exampleType: "text", color: "green" },
+  { label: "バッチング", description: "関連するクエリを単一のリクエストにまとめる", example: "10個の項目を1つのプロンプトで分析 vs. 10回の個別呼び出し。急がないジョブなら、バッチAPIで料金がおよそ半額になる", exampleType: "text", color: "green" },
   { label: "事前フィルタリング", description: "AIが必要ないリクエストは送信しない", example: "高価な分類の前にキーワードマッチング", exampleType: "text", color: "green" }
 ]} />
 
 ## 最適化ループ
 
-最適化は反復的なプロセスです。ここに体系的なプロセスを示します：
+最適化は反復的な作業です。体系的な進め方を以下に示します：
 
 ### ステップ1：ベースラインを確立する
 
@@ -187,7 +191,7 @@
   { label: "プロンプトの文書化", description: "システムプロンプトやテンプレートを含む正確なプロンプトテキストを保存", example: "プロンプトをコードのようにバージョン管理する", exampleType: "text", color: "blue" },
   { label: "テストセット", description: "一般的なケースとエッジケースをカバーする20〜50個の代表的な入力を作成", example: "簡単、中程度、難しい例を含める", exampleType: "text", color: "blue" },
   { label: "品質指標", description: "成功基準に対して各出力をスコアリング", example: "精度%、関連性スコア、フォーマット準拠", exampleType: "text", color: "purple" },
-  { label: "パフォーマンス指標", description: "各テストケースのトークンとタイミングを測定", example: "平均入力: 450トークン、平均出力: 200トークン、p50レイテンシ: 1.2秒", exampleType: "text", color: "purple" }
+  { label: "パフォーマンス指標", description: "各テストケースのトークンとタイミングを測定", example: "平均入力：450トークン、平均出力：200トークン、p50レイテンシ：1.2秒", exampleType: "text", color: "purple" }
 ]} />
 
 <TryIt 
@@ -198,15 +202,15 @@
 **現在のプロンプト**：
 "\${currentPrompt}"
 
-**プロンプトの目的**: \${promptPurpose}
+**プロンプトの目的**：\${promptPurpose}
 
-**現在見られる問題**: \${currentIssues}
+**現在見られる問題**：\${currentIssues}
 
 以下を含むベースライン文書テンプレートを生成してください：
 
-1. **プロンプトスナップショット**: 正確なプロンプトテキスト（バージョン管理用）
+1. **プロンプトスナップショット**：正確なプロンプトテキスト（バージョン管理用）
 
-2. **テストケース**: 使用すべき10個の代表的なテスト入力を提案してください：
+2. **テストケース**：使用すべき10個の代表的なテスト入力を提案してください：
    - 3個の典型的/簡単なケース
    - 4個の中程度の複雑さのケース
    - 3個のエッジケースまたは難しい入力
@@ -216,16 +220,16 @@
    - 効率指標（トークン、レイテンシ）
    - 各指標のスコアリング方法
 
-4. **ベースライン仮説**: 現在のパフォーマンスはどの程度だと予想しますか？
+4. **ベースライン仮説**：現在のパフォーマンスはどの程度だと予想しますか？
 
-5. **成功基準**: どの数値なら最適化に満足できますか？`}
+5. **成功基準**：どの数値なら最適化に満足できますか？`}
 />
 
 ### ステップ2：仮説を立てる
 
 <Compare 
   before={{ label: "曖昧な目標", content: "プロンプトをより良くしたい。" }}
-  after={{ label: "テスト可能な仮説", content: "2つのfew-shot例を追加すれば、モデルが期待されるパターンを学習するため、精度が75%から85%に向上するだろう。" }}
+  after={{ label: "テスト可能な仮説", content: "Few-shotの例を2つ追加すれば、モデルが期待されるパターンを学習するため、精度が75%から85%に向上するだろう。" }}
 />
 
 ### ステップ3：1つの変更をテストする
@@ -234,11 +238,11 @@
 
 ### ステップ4：分析して決定する
 
-うまくいきましたか？変更を維持します。悪化しましたか？元に戻します。中立でしたか？元に戻します（シンプルな方が良いです）。
+うまくいきましたか？それなら変更を残します。悪化しましたか？元に戻します。変化がありませんでしたか？それも元に戻します（シンプルな方が良いからです）。
 
 ### ステップ5：繰り返す
 
-学んだことに基づいて新しい仮説を生成します。目標に到達するか、収穫逓減に達するまで反復を続けます。
+学んだことをもとに新しい仮説を立てます。目標に到達するか、収穫逓減に達するまで反復を続けます。
 
 ## 最適化チェックリスト
 
