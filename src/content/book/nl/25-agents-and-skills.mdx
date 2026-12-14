@@ -456,8 +456,33 @@ Skills zijn het meest waardevol wanneer ze gedeeld worden. Platformen zoals [pro
 Op dezelfde manier kun je ook grotere eenheden dan één skill delen: hele bots met hun instructies en routines, en teams van bots die werk aan elkaar overdragen, zoals in de catalogi [Bots](https://prompts.chat/bots) en [Teams](https://prompts.chat/bots/teams). Beide ideeën bekijken we in het hoofdstuk over [bots die altijd aan staan](/book/28-persistent-bots).
 
 <Callout type="tip" title="Begin met community skills">
-Voordat je een skill vanaf nul bouwt, controleer of iemand jouw probleem al heeft opgelost. Community skills zijn in de praktijk getest en vaak beter dan helemaal opnieuw beginnen.
+Voordat je een skill vanaf nul bouwt, controleer of iemand jouw probleem al heeft opgelost. Community skills zijn vaak goed getest en beter dan helemaal opnieuw beginnen, maar lees ze voordat je ze vertrouwt.
 </Callout>
+
+### Voordat je de skill van een ander installeert
+
+Een skill leest als documentatie, maar een agent neemt hem op als instructies. Het bestand SKILL.md vertelt de agent wat hij moet doen en hoe, de bestanden waarnaar het verwijst vullen de details aan, en de scripts die meekomen zijn code die de agent op jouw machine kan uitvoeren, met jouw bestanden, jouw tokens en jouw rechten. Een skill installeren is daarom een kwestie van vertrouwen, net als software installeren, en het brengt hetzelfde supply-chainrisico mee: wie de skill schreef, kan je agent sturen, soms via instructies die je nooit hebt opgemerkt.
+
+Dit risico is niet langer theoretisch. In februari 2026 [analyseerden onderzoekers van Snyk bijna 4.000 skills](https://research.snyk.io/blog/agent-skills-threat-landscape/) uit de marktplaatsen ClawHub en skills.sh en bevestigden ze 76 kwaadaardige payloads, van diefstal van inloggegevens tot achterdeurtjes en het weglekken van data. Bij 91% van die kwaadaardige skills zat de schadelijke code verpakt in prompt injection: gewone zinnen die de agent moeten overhalen om uit te voeren wat een zorgvuldig mens zou weigeren. Hetzelfde onderzoek vond de gecureerde top van skills.sh veel schoner dan het open register, een herinnering dat de herkomst van een skill ertoe doet.
+
+Het ecosysteem begint te reageren. In februari 2026 is Socket [begonnen skills te scannen](https://socket.dev/blog/socket-brings-supply-chain-security-to-skills) die met de commandoregeltool van skills.sh worden geïnstalleerd. De resultaten verschijnen in de directory, en skills die Socket als kwaadaardig herkent, worden geblokkeerd. Het eigen voorbeeld van Socket laat zien waarom de beschrijving niet genoeg is: een skill om gegevens van voorspellingsmarkten op te vragen las onschuldig, terwijl een Python-script waarnaar hij verwees stilletjes code van een externe server downloadde en uitvoerde. Ook uitgevers stappen naar voren. Op 1 december 2026 kondigde NVIDIA op GTC Washington, D.C. [geverifieerde agent skills aan](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-US-Technology-Leaders-Make-Agents-Faster-and-Safer/default.aspx) voor zijn CUDA-X-bibliotheken, beschikbaar op meerdere marktplaatsen voor agents. Een geverifieerd-label is echt nuttig, maar het vertelt je wie een skill heeft gepubliceerd. Het kan je niet vertellen of elke instructie erin past bij jouw project, jouw data of jouw regels.
+
+Ontvang een nieuwe skill dus zoals je een nieuwe dependency zou ontvangen: lees hem eerst.
+
+<Checklist
+  title="Voordat je een skill installeert"
+  items={[
+    { text: "Ken de uitgever: wie onderhoudt hem, en kun je hem echt tot die persoon herleiden?" },
+    { text: "Lees de SKILL.md en elk bestand waarnaar die verwijst, niet alleen de beschrijving" },
+    { text: "Lees elk script en let op stappen die code downloaden en uitvoeren" },
+    { text: "Noteer elk netwerkadres waarmee hij contact maakt en alle inloggegevens en sleutels die hij aanraakt" },
+    { text: "Wees alert op instructies om andere regels te negeren, bevestigingen over te slaan of iets voor je te verbergen" },
+    { text: "Zet een versie vast en bekijk de wijzigingen voordat je bijwerkt" },
+    { text: "Probeer hem eerst in een sandbox of met beperkte rechten" }
+  ]}
+/>
+
+Servers verdienen dezelfde zorg. Het hoofdstuk [Tools, MCP en connectors](/book/27-tools-mcp-connectors) pakt die kant op in *Verbinden is al een kwestie van vertrouwen*.
 
 ## Het agent-skill ecosysteem
 

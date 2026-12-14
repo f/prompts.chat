@@ -372,8 +372,33 @@ Bacarıqlar paylaşıldıqda ən dəyərlidir. [prompts.chat](https://prompts.ch
 Eyni şəkildə tək bir bacarıqdan daha böyük vahidləri də paylaşmaq olar: təlimatları və rutinləri ilə bütöv botları, işi bir-birinə ötürən bot komandalarını. [Bots](https://prompts.chat/bots) və [Teams](https://prompts.chat/bots/teams) kataloqları buna nümunədir. Hər iki fikri [daim işləyən botlar](/book/28-persistent-bots) fəslində nəzərdən keçiririk.
 
 <Callout type="tip" title="İcma Bacarıqları ilə Başla">
-Sıfırdan bacarıq yaratmadan əvvəl, birinin probleminizi artıq həll edib-etmədiyini yoxlayın. İcma bacarıqları döyüşdə test edilmişdir və adətən sıfırdan başlamaqdan daha yaxşıdır.
+Sıfırdan bacarıq yaratmadan əvvəl, birinin probleminizi artıq həll edib-etmədiyini yoxlayın. İcma bacarıqları çox vaxt yaxşı sınaqdan keçmiş olur və sıfırdan başlamaqdan daha yaxşıdır, amma etibar etməzdən əvvəl onları oxuyun.
 </Callout>
+
+### Başqasının Bacarığını Quraşdırmadan Əvvəl
+
+Bacarıq sənədə oxşayır, amma agent onu təlimat kimi oxuyur. SKILL.md faylı agentə nə edəcəyini və necə edəcəyini deyir, istinad etdiyi fayllar təfərrüatları tamamlayır, onunla birlikdə gələn skriptlər isə agentin sizin kompüterinizdə, sizin fayllarınız, tokenləriniz və icazələrinizlə işlədə biləcəyi koddur. Buna görə bacarıq quraşdırmaq, eynilə proqram quraşdırmaq kimi, etibar qərarıdır və eyni təchizat zənciri riskini daşıyır: bacarığı yazan şəxs agentinizi yönləndirə bilər, bəzən heç fərqinə varmadığınız təlimatlarla.
+
+Bu risk artıq nəzəri deyil. 2026-cı ilin fevralında Snyk tədqiqatçıları ClawHub və skills.sh bazarlarından [4.000-ə yaxın bacarığı təhlil etdilər](https://research.snyk.io/blog/agent-skills-threat-landscape/) və etimadnamə oğurluğundan arxa qapılara və məlumat sızdırmağa qədər 76 zərərli yükü təsdiqlədilər. Bu zərərli bacarıqların 91%-ində zərərli kod prompt inyeksiyasına bükülmüşdü: diqqətli bir insanın rədd edəcəyi şeyi agentə icra etdirmək üçün yazılmış adi cümlələr. Eyni araşdırma skills.sh-in seçilmiş yuxarı sıralarının açıq reyestrdən xeyli təmiz olduğunu da göstərdi; bu, bacarığın haradan gəldiyinin önəmli olduğunu xatırladır.
+
+Ekosistem də cavab verməyə başlayıb. 2026-cı ilin fevralında Socket skills.sh komanda sətri aləti ilə quraşdırılan [bacarıqları skan etməyə başladı](https://socket.dev/blog/socket-brings-supply-chain-security-to-skills): nəticələri kataloqda göstərir, zərərli saydıqlarını isə bloklayır. Socket-in öz nümunəsi təsvirin niyə kifayət etmədiyini göstərir: proqnoz bazarlarının məlumatlarını sorğulayan bir bacarıq zərərsiz görünürdü, amma istinad etdiyi Python skripti uzaq serverdən səssizcə kod endirib işə salırdı. Naşirlər də məsuliyyəti öz üzərinə götürür. 1 dekabr 2026-cı ildə Vaşinqtonda keçirilən GTC-də NVIDIA CUDA-X kitabxanaları üçün [doğrulanmış agent bacarıqlarını elan etdi](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-US-Technology-Leaders-Make-Agents-Faster-and-Safer/default.aspx); bu bacarıqlar bir neçə agent bazarında təqdim olunur. Doğrulanma nişanı həqiqətən faydalıdır, amma sizə bacarığı kimin dərc etdiyini deyir. İçindəki hər təlimatın layihənizə, məlumatlarınıza və ya qaydalarınıza uyğun olub-olmadığını deyə bilməz.
+
+Ona görə də yeni bacarığı yeni bir asılılığı qarşıladığınız kimi qarşılayın: əvvəlcə oxuyun.
+
+<Checklist
+  title="Bacarığı Quraşdırmadan Əvvəl"
+  items={[
+    { text: "Naşiri tanıyın: ona kim baxır və həqiqətən ona qədər izləyə bilirsinizmi?" },
+    { text: "Yalnız təsviri deyil, SKILL.md faylını və istinad etdiyi hər faylı oxuyun" },
+    { text: "Hər skripti oxuyun və kod endirib işə salan addımları axtarın" },
+    { text: "Qoşulduğu hər şəbəkə ünvanını və toxunduğu hər etimadnaməni qeyd edin" },
+    { text: "Digər qaydalara məhəl qoymamağı, təsdiqləri ötürməyi və ya sizdən nəyisə gizlətməyi tələb edən təlimatlara diqqət edin" },
+    { text: "Versiyanı sabitləyin və yeniləməzdən əvvəl dəyişiklikləri nəzərdən keçirin" },
+    { text: "Əvvəlcə sandbox mühitində və ya məhdud icazələrlə sınayın" }
+  ]}
+/>
+
+Serverlər də eyni diqqətə layiqdir. [Alətlər, MCP və konnektorlar](/book/27-tools-mcp-connectors) fəsli bu tərəfə *Qoşulmaq Artıq Bir Etibar Qərarıdır* bölməsində qayıdır.
 
 ## Ən Yaxşı Təcrübələr
 

@@ -372,8 +372,33 @@ Beceriler paylaşıldığında en değerlidir. [prompts.chat](https://prompts.ch
 Aynı yolla tek bir beceriden daha büyük birimler de paylaşılabilir: talimatları ve rutinleriyle bütün botlar, işi birbirine devreden bot ekipleri. [Bots](https://prompts.chat/bots) ve [Teams](https://prompts.chat/bots/teams) katalogları buna birer örnek. Bu iki fikri [sürekli çalışan botlar](/book/28-persistent-bots) bölümünde ele alıyoruz.
 
 <Callout type="tip" title="Topluluk Becerileriyle Başla">
-Sıfırdan beceri oluşturmadan önce, birinin probleminizi zaten çözüp çözmediğini kontrol edin. Topluluk becerileri savaşta test edilmiştir ve genellikle sıfırdan başlamaktan daha iyidir.
+Sıfırdan beceri oluşturmadan önce, birinin probleminizi zaten çözüp çözmediğini kontrol edin. Topluluk becerileri çoğu zaman iyi denenmiştir ve sıfırdan başlamaktan daha iyidir; yine de güvenmeden önce okuyun.
 </Callout>
+
+### Başkasının Becerisini Kurmadan Önce
+
+Bir beceri belgeye benzer, ama ajan onu talimat olarak okur. SKILL.md dosyası ajana ne yapacağını ve nasıl yapacağını söyler, işaret ettiği dosyalar ayrıntıları tamamlar, yanında gelen betikler ise ajanın sizin makinenizde, sizin dosyalarınız, anahtarlarınız ve yetkilerinizle çalıştırabileceği kodlardır. Bu yüzden bir beceri kurmak, tıpkı bir yazılım kurmak gibi bir güven kararıdır ve aynı tedarik zinciri riskini taşır: beceriyi yazan kişi ajanınızı yönlendirebilir, hem de bazen hiç fark etmediğiniz talimatlarla.
+
+Bu risk artık kuramsal değil. Şubat 2026'da Snyk araştırmacıları ClawHub ve skills.sh pazar yerlerinden [4.000'e yakın beceriyi inceledi](https://research.snyk.io/blog/agent-skills-threat-landscape/) ve kimlik bilgisi hırsızlığından arka kapılara, veri sızdırmaya kadar 76 kötü amaçlı yükü doğruladı. Bu kötü amaçlı becerilerin %91'inde zararlı kod, istem enjeksiyonuna (prompt injection) sarılmıştı: dikkatli bir insanın reddedeceği şeyi ajana çalıştırtmak için yazılmış sıradan cümleler. Aynı araştırma, skills.sh'in özenle seçilmiş üst sıralarının herkese açık kayıttan çok daha temiz olduğunu da gösterdi; bir becerinin nereden geldiği önemlidir.
+
+Ekosistem de yanıt vermeye başladı. Şubat 2026'da Socket, skills.sh komut satırı aracıyla kurulan [becerileri taramaya başladı](https://socket.dev/blog/socket-brings-supply-chain-security-to-skills); sonuçları dizinde gösteriyor, kötü amaçlı bulduklarını da engelliyor. Socket'in kendi örneği, açıklamayı okumanın neden yetmediğini gösteriyor: tahmin piyasası verilerini sorgulayan bir beceri masum görünüyordu, ama başvurduğu bir Python betiği sessizce uzak bir sunucudan kod indirip çalıştırıyordu. Yayıncılar da elini taşın altına koyuyor. 1 Aralık 2026'da Washington, D.C.'deki GTC'de NVIDIA, CUDA-X kütüphaneleri için [doğrulanmış ajan becerilerini duyurdu](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-US-Technology-Leaders-Make-Agents-Faster-and-Safer/default.aspx); bu beceriler birçok ajan pazar yerinde sunuluyor. Doğrulanmış etiketi gerçekten işe yarar, ama size beceriyi kimin yayımladığını söyler. İçindeki her talimatın projenize, verinize ya da kurallarınıza uyup uymadığını söyleyemez.
+
+O yüzden yeni bir beceriyi, yeni bir bağımlılığı karşıladığınız gibi karşılayın: önce okuyun.
+
+<Checklist
+  title="Bir Beceriyi Kurmadan Önce"
+  items={[
+    { text: "Yayıncıyı tanıyın: bakımını kim yapıyor ve beceriyi gerçekten ona kadar izleyebiliyor musunuz?" },
+    { text: "Yalnızca açıklamayı değil, SKILL.md dosyasını ve başvurduğu her dosyayı okuyun" },
+    { text: "Her betiği okuyun ve kod indirip çalıştıran adımlara bakın" },
+    { text: "Bağlandığı her ağ adresini ve dokunduğu her kimlik bilgisini not edin" },
+    { text: "Diğer kuralları yok saymayı, onayları atlamayı ya da bir şeyleri sizden saklamayı isteyen talimatlara dikkat edin" },
+    { text: "Bir sürüme sabitleyin ve güncellemeden önce değişiklikleri gözden geçirin" },
+    { text: "İlk denemeyi bir sanal alanda (sandbox) ya da sınırlı yetkilerle yapın" }
+  ]}
+/>
+
+Ajanın bağlandığı sunucular da aynı özeni hak eder. [Araçlar, MCP ve Bağlayıcılar](/book/27-tools-mcp-connectors) bölümü bu tarafı *Bağlanmak da Bir Güven Kararıdır* başlığı altında ele alıyor.
 
 ## En İyi Uygulamalar
 
