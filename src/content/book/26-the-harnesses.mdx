@@ -380,6 +380,37 @@ More autonomy is useful only when the system can check its work and recover from
 
 When comparing setups, try the same real tasks and inspect both the outcomes and the execution traces. Keep the model fixed when you want to study a harness change. Change one prompt, skill, or tool setting at a time, and repeat tasks because individual runs vary.
 
+### When the Loop Has to Survive a Crash
+
+Some tasks do not finish in a few minutes. An agent might spend an afternoon migrating a codebase, making hundreds of tool calls along the way, or wait two days for someone to approve a payment. All that time, the loop lives inside an ordinary process, and processes die. A server restarts for an update, a new version is deployed, a laptop lid closes, a machine simply crashes. A plain loop keeps its memory in RAM: the conversation, the plan, the list of what is already done. When the process goes, all of that goes with it. The cheaper loss is time, because the run starts over. The more expensive loss happens in the world. An agent that does not remember sending the reminder email sends it again. One that does not remember charging the card charges it twice. One that has forgotten its pull request opens a second.
+
+A **durable harness** solves this the way ships have always kept track of a voyage: with a log. Nothing moves on until it is written down. Model replies, tool calls and their results, approvals, and the agent's own working state are saved to storage as they happen, the way a careful cook ticks off each step of a recipe before starting the next. When the process comes back, the harness reads the log, finds the last step that finished, and continues from there instead of from the beginning. Finished steps are not run again; their recorded results are simply read back. The model is not asked to remember what happened. The harness remembers for it.
+
+<Compare
+  before={{ label: "A loop that forgets", content: "Three hours into a migration, the server restarts. The conversation, the plan, and the list of finished steps lived only in memory, so they are gone. The run starts again from the first file, and the notification email it already sent goes out a second time." }}
+  after={{ label: "A durable loop", content: "Three hours into a migration, the server restarts. Every model reply and tool result was written down as it happened. The harness reads its log, sees that the email step finished, reuses the recorded result, and picks up at the first unfinished file." }}
+/>
+
+Several recent projects show the idea taking shape. As of December 2026, a few stand out. Restate introduced [Restate Harness](https://restate.dev/blog/restate-harness) on December 3, 2026. It runs on Restate's durable execution runtime, journals every model call, tool, and guardrail check, and is aimed at always-on agents that react to events such as webhooks, schedules, and messages. Earendil's [Pi Durable](https://github.com/earendil-works/pi/blob/main/packages/durable/README.md), still marked experimental, commits conversations, model turns, and tool calls to storage before anything is shown, so reopening the storage resumes the unfinished work. Workflow engines such as Temporal and Vercel Workflow offer the same kind of durability to agents built on top of them; the AI SDK's `WorkflowAgent` runs on Vercel Workflow, and its [durability guide](https://ai-sdk.dev/docs/agents/durability) explains how model and tool results are checkpointed so that a replacement worker can continue the run. These projects differ in how finely they record and what they run on, but they point the same way: the industry is moving toward saving progress step by step inside the agent loop itself, not only at the edges of a job.
+
+Durability has an honest limit, and it is worth knowing before you lean on it. Durable is not the same as "exactly once." Picture the moment just after a payment goes through but just before its result is written down. If the process dies right there, the log says the step never finished, and after the restart the harness may try it again. So any action with real effects needs protection of its own. One kind is an **idempotency key**: a stable id for the step, sent along with the request, that the receiving service uses to recognize a repeat and quietly ignore it. Another is to check before acting: look whether the email was sent or the pull request exists before doing it. Durability protects the agent's memory. It does not make the outside world forgiving.
+
+<Callout type="warning" title="Durable is not exactly once">
+A step can succeed in the world a moment before its result is saved. After a crash, the harness may run it again. Give steps that send, pay, or publish an idempotency key, or check first whether they already happened.
+</Callout>
+
+This shapes how you write instructions for a long-running agent. A durable harness brings the log back, but your prompt decides what the agent does with it. Ask the agent to check whether something was already done before doing it again. Ask it to keep a short, honest account of what is finished and what is still pending, so that after a restart both of you can see where things stand. And name the steps that touch the world, such as sending, paying, publishing, or deleting, as steps to verify rather than repeat whenever a run resumes. One caution keeps this honest: the prompt is not the safeguard for those steps. After a restart, a durable runtime may re-run an interrupted tool call on its own, before the model reads a single word, so the idempotency key has to live in the tool or in the service it calls. The prompt governs what the model chooses to do next.
+
+<TryIt compact prompt={`You are resuming a long task that was interrupted by a restart. Do not start over.
+
+Task: \${task:send this month's invoices to every customer on the list, then post a summary in the team channel}
+Record so far: \${record:the progress log and tool results from the previous run}
+
+1. Read the record and list which steps finished, which were in progress when the run stopped, and which have not started.
+2. For any step that sends, pays, or publishes something and was in progress, check whether it already happened before you try it again. If you cannot check, stop and ask me.
+3. Continue only with steps that are clearly unfinished, and reuse the same step ids so a repeated request can be recognized.
+4. When you finish, report what you completed in this run, what was already done, and anything still pending.`} />
+
 ### When a Harness Gets Smaller
 
 Harnesses tend to grow. Each new feature arrives with its own path, its own instructions, and its own idea of what "done" means, and each one made sense on the day it was added. As models get stronger, some teams are doing the opposite and taking pieces out. Apple researchers asked [How Much of a Harness Does a Strong Agent Need?](https://machinelearning.apple.com/research/harness-autonomous-ml-engineering) (October 2026) and found that on machine learning engineering tasks, with the same model and the same time budget, elaborate open-source harnesses did no better than a single coding-agent session with a minimal set of tools. Taking parts out is easy, though. Knowing that the smaller harness still does the job takes measurement.
