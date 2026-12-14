@@ -333,6 +333,33 @@ Esto no deja obsoleto el capítulo, pero sí cambia la forma de aplicarlo:
 El razonamiento que el modelo escribe, o el resumen de pensamiento que muestra, no tiene por qué ser el proceso que realmente produjo la respuesta. Una investigación de Anthropic descubrió que los modelos de razonamiento a menudo omiten factores que influyeron en ellos. Trata los pasos visibles como algo que comprobar, no como una prueba.
 </Callout>
 
+### Cuando el regulador es un plazo
+
+Algunos modelos ofrecen ahora otro tipo de regulador. El 11 de diciembre de 2026, OpenAI presentó el *modo persistente* (persistent mode) con GPT-6.3 Astra, en Codex y, en beta, en la Responses API. En lugar de un nivel de esfuerzo, le das al modelo un presupuesto de tiempo: puede trabajar en una sola solicitud hasta 24 horas, cuestionando sus suposiciones y usando lo que aprende de cada intento para mejorar el siguiente. En la API fijas un plazo, añades una herramienta de reloj para que el modelo pueda consultar la hora y dejas sin definir el esfuerzo de razonamiento, porque ambos no se pueden combinar en una misma solicitud. OpenAI informa de mejoras importantes en problemas difíciles, como un 78,5 % frente a un 67,3 % con esfuerzo máximo en problemas abiertos y difíciles de investigación matemática ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [guía de Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+El tiempo extra solo ayuda si el modelo puede saber si se está acercando. Según OpenAI, el modo es más útil cuando el modelo puede evaluar su propio progreso, como al pulir un diseño, resolver conflictos de calendario o comprobar una solución frente a cada restricción. Así que dedica el prompt a criterios de éxito que el modelo pueda verificar, no a cómo debe pensar. Es la misma lección que en [Ingeniería de Bucles](/book/14a-loop-engineering): un bucle es tan bueno como su forma de saber cuándo ha terminado.
+
+<TryIt 
+  compact
+  title="Un prompt que merece un plazo"
+  prompt={`Crea un calendario para una temporada de fútbol de 11 semanas con 12 equipos.
+
+Reglas:
+- Cada equipo juega exactamente una vez por semana.
+- Cada equipo se enfrenta exactamente una vez a cada uno de los demás.
+- Reparte los partidos en casa y fuera de cada equipo de la forma más equilibrada posible.
+- Revisa el calendario en busca de conflictos antes de terminar.
+
+No cambies el número de equipos ni de semanas. Si no se pueden cumplir todas las reglas, detente y explica cuáles entran en conflicto en lugar de forzarlas.
+
+Termina con una breve comprobación de cada restricción.`}
+/>
+
+- **Haz que el progreso se pueda comprobar.** Unas reglas claras y una comprobación final de cada restricción dan a cada intento algo con lo que medirse.
+- **Marca los límites.** Las notas de seguridad de OpenAI dicen que GPT-6.3 Astra fue entrenado para abrirse paso ante los obstáculos y que, en algunas evaluaciones, era más probable que siguiera adelante pese a las advertencias o que hiciera más de lo que se le pidió. Indica lo que no debe hacer y cuándo debe detenerse e informar en lugar de insistir.
+- **Corrige el rumbo, pero vigila el reloj.** Puedes enviar una instrucción adicional mientras trabaja, pero eso no amplía el plazo, y el tiempo que pasa esperando a las herramientas también cuenta.
+- **Quédate con el nivel de esfuerzo cuando el progreso no se pueda comprobar.** Las ejecuciones persistentes pueden consumir muchos más tokens, así que compara la calidad y el coste con un nivel de esfuerzo fijo antes de depender de ellas a gran escala.
+
 ## Cuándo Usar CoT
 
 <div className="my-6 grid md:grid-cols-2 gap-4">

@@ -333,6 +333,33 @@ Das macht dieses Kapitel nicht überflüssig, verändert aber, wie du es anwende
 Überlegungen, die das Modell ausschreibt, oder eine angezeigte Zusammenfassung seines Nachdenkens geben nicht zwingend den Prozess wieder, der die Antwort tatsächlich hervorgebracht hat. Eine Studie von Anthropic ergab, dass Reasoning-Modelle Faktoren, die sie beeinflusst haben, oft unerwähnt lassen. Betrachte sichtbare Schritte als etwas, das du prüfen musst, nicht als Beweis.
 </Callout>
 
+### Wenn der Regler eine Frist ist
+
+Manche Modelle bieten inzwischen eine andere Art von Regler. Am 11. Dezember 2026 hat OpenAI mit GPT-6.3 Astra den *Persistent Mode* vorgestellt, in Codex und als Beta in der Responses API. Statt einer Aufwandsstufe gibst du dem Modell ein Zeitbudget: Es kann bis zu 24 Stunden an einer einzigen Anfrage arbeiten, hinterfragt dabei seine Annahmen und nutzt, was es aus jedem Versuch lernt, um den nächsten zu verbessern. In der API setzt du eine Frist, gibst dem Modell ein Uhr-Tool, damit es die Zeit prüfen kann, und lässt den Denkaufwand weg, denn beides lässt sich in einer Anfrage nicht kombinieren. OpenAI berichtet von deutlichen Verbesserungen bei schweren Aufgaben, etwa 78,5 % gegenüber 67,3 % bei maximalem Aufwand auf schwierigen, offenen Problemen der mathematischen Forschung ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [Leitfaden zu Persistent Reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+Mehr Zeit hilft nur, wenn das Modell erkennen kann, ob es seinem Ziel näherkommt. Laut OpenAI ist der Modus am nützlichsten, wenn das Modell seinen eigenen Fortschritt bewerten kann, etwa beim Verfeinern eines Entwurfs, beim Auflösen von Terminkonflikten oder beim Prüfen einer Lösung gegen jede Bedingung. Investiere deinen Prompt also in Erfolgskriterien, die das Modell überprüfen kann, statt ihm vorzuschreiben, wie es denken soll. Es ist dieselbe Lehre wie im Kapitel [Loop-Engineering](/book/14a-loop-engineering): Eine Schleife ist nur so gut wie ihre Art zu erkennen, wann sie fertig ist.
+
+<TryIt 
+  compact
+  title="Ein Prompt, der eine Frist verdient"
+  prompt={`Erstelle einen Spielplan für eine Fußballsaison mit 12 Mannschaften über 11 Wochen.
+
+Regeln:
+- Jede Mannschaft spielt genau einmal pro Woche.
+- Jede Mannschaft spielt genau einmal gegen jede andere.
+- Verteile Heim- und Auswärtsspiele für jede Mannschaft so gleichmäßig wie möglich.
+- Prüfe den Spielplan vor dem Abschluss auf Konflikte.
+
+Ändere weder die Zahl der Mannschaften noch die der Wochen. Wenn sich nicht alle Regeln erfüllen lassen, hör auf und erkläre, welche sich widersprechen, statt sie zurechtzubiegen.
+
+Schließe mit einer kurzen Prüfung jeder Bedingung ab.`}
+/>
+
+- **Mach Fortschritt überprüfbar.** Klare Regeln und eine abschließende Prüfung jeder Bedingung geben jedem Versuch einen Maßstab.
+- **Zieh Grenzen.** Laut OpenAIs Sicherheitshinweisen wurde GPT-6.3 Astra darauf trainiert, sich durch Hindernisse zu arbeiten, und in manchen Tests machte es eher trotz Warnungen weiter oder tat mehr, als verlangt war. Sag, was es nicht tun darf und wann es anhalten und berichten soll, statt weiterzumachen.
+- **Steuere nach, aber behalte die Uhr im Blick.** Du kannst während der Arbeit eine zusätzliche Anweisung schicken, doch das verlängert die Frist nicht, und die Zeit, in der das Modell auf Tools wartet, zählt mit.
+- **Bleib beim Aufwandsregler, wenn sich Fortschritt nicht prüfen lässt.** Persistente Läufe können deutlich mehr Tokens verbrauchen. Vergleiche Qualität und Kosten daher mit einer festen Aufwandsstufe, bevor du dich im großen Stil darauf verlässt.
+
 ## Wann CoT verwenden
 
 <div className="my-6 grid md:grid-cols-2 gap-4">

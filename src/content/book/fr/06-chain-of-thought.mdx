@@ -333,6 +333,33 @@ Ce chapitre n'est pas obsolète pour autant, mais la façon de l'appliquer chang
 Le raisonnement que le modèle écrit, ou le résumé de réflexion qu'il affiche, n'est pas forcément le processus qui a réellement produit la réponse. Des recherches d'Anthropic ont montré que les modèles de raisonnement omettent souvent des facteurs qui les ont influencés. Considérez les étapes visibles comme une chose à vérifier, pas comme une preuve.
 </Callout>
 
+### Quand le réglage devient une échéance
+
+Certains modèles proposent désormais un autre type de réglage. Le 11 décembre 2026, OpenAI a présenté le *mode persistant* (persistent mode) avec GPT-6.3 Astra, dans Codex et, en bêta, dans la Responses API. Au lieu d'un niveau d'effort, vous donnez au modèle un budget de temps : il peut travailler sur une seule requête jusqu'à 24 heures, en remettant en question ses hypothèses et en se servant de ce qu'il apprend à chaque tentative pour améliorer la suivante. Dans l'API, vous fixez une échéance, ajoutez un outil d'horloge pour que le modèle puisse consulter l'heure, et laissez l'effort de raisonnement non défini, car les deux ne peuvent pas être combinés dans une même requête. OpenAI fait état de gains importants sur les problèmes difficiles, par exemple 78,5 % contre 67,3 % à l'effort maximal sur des problèmes ouverts et difficiles de recherche en mathématiques ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [guide Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+Du temps supplémentaire n'aide que si le modèle peut savoir s'il se rapproche du but. Selon OpenAI, ce mode est surtout utile lorsque le modèle peut évaluer ses propres progrès, par exemple pour affiner une conception, résoudre des conflits de planning ou tester une solution face à chaque contrainte. Consacrez donc votre prompt à des critères de réussite que le modèle peut vérifier, plutôt qu'à la façon dont il doit réfléchir. C'est la même leçon que dans [Ingénierie de Boucle](/book/14a-loop-engineering) : une boucle ne vaut que par sa manière de savoir quand elle a terminé.
+
+<TryIt 
+  compact
+  title="Un prompt qui mérite une échéance"
+  prompt={`Établis le calendrier d'une saison de football de 11 semaines avec 12 équipes.
+
+Règles :
+- Chaque équipe joue exactement une fois par semaine.
+- Chaque équipe affronte exactement une fois chacune des autres.
+- Répartis les matchs à domicile et à l'extérieur de chaque équipe de la façon la plus équilibrée possible.
+- Vérifie qu'il n'y a aucun conflit dans le calendrier avant de terminer.
+
+Ne change ni le nombre d'équipes ni le nombre de semaines. Si toutes les règles ne peuvent pas être respectées, arrête-toi et explique lesquelles se contredisent au lieu de les contourner.
+
+Termine par une brève vérification de chaque contrainte.`}
+/>
+
+- **Rendez les progrès vérifiables.** Des règles claires et une vérification finale de chaque contrainte donnent à chaque tentative un étalon auquel se mesurer.
+- **Fixez les limites.** Selon les notes de sécurité d'OpenAI, GPT-6.3 Astra a été entraîné à surmonter les obstacles, et lors de certaines évaluations il était plus enclin à poursuivre malgré des avertissements ou à aller au-delà de ce que l'utilisateur demandait. Dites ce qu'il ne doit pas faire, et quand s'arrêter pour faire un rapport plutôt que d'insister.
+- **Réorientez, mais surveillez l'horloge.** Vous pouvez envoyer une instruction supplémentaire pendant qu'il travaille, mais cela ne repousse pas l'échéance, et le temps passé à attendre les outils est décompté.
+- **Gardez le niveau d'effort quand les progrès ne sont pas vérifiables.** Les exécutions persistantes peuvent consommer beaucoup plus de tokens : comparez la qualité et le coût avec un niveau d'effort fixe avant de vous y fier à grande échelle.
+
 ## Quand utiliser CoT
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
