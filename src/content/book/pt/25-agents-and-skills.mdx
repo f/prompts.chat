@@ -498,6 +498,25 @@ O agente fornece o framework de execução—planejamento, uso de ferramentas e 
 - **Agentes são extensíveis** - Adicione novas capacidades adicionando skills
 - **Expertise é compartilhável** - Especialistas de domínio podem contribuir skills sem construir agentes completos
 
+## Quando seu contexto se muda para um novo agente
+
+Skills são portáteis, mas um agente que trabalha bem não depende só das suas skills. Ao longo das semanas, ele acumula um tipo de conhecimento mais discreto: seus hábitos e preferências, as fontes em que você confia, o jeito como sua equipe trabalha, como é um bom e-mail escrito por você. Tudo isso é o *contexto* do agente, e muitas vezes é ele que transforma um modelo capaz em um colega realmente útil. Por muito tempo, esse contexto ficou preso dentro da ferramenta que você estivesse usando. Trocar de agente significava começar do zero, como um colega novo no primeiro dia, que nunca viu suas anotações.
+
+Há sinais de que isso está começando a mudar. Em 7 de dezembro de 2026, OpenAI, Microsoft, NVIDIA e Notion publicaram uma carta conjunta chamada [Interoperable Context](https://interoperable-context.org/en/letter) e convidaram outras empresas para um grupo de trabalho. A carta é um compromisso e um convite, não um padrão pronto. Os signatários se comprometem a adotar e ampliar os padrões existentes e a desenvolver novos juntos, e apontam como base os que já existem: [MCP](/book/27-tools-mcp-connectors) para conectar agentes a ferramentas e dados, `AGENTS.md` para as instruções de um projeto (veja [Os harnesses](/book/26-the-harnesses)), as Agent Skills como as deste capítulo e os Agent Plugins que as reúnem. Segundo a carta, isso é só o começo. Os exemplos dela são fáceis de imaginar: uma equipe de engenharia que adota um novo agente de programação que já sabe trabalhar com o código dela, uma equipe de suporte que roda vários agentes a partir da mesma base de conhecimento e das mesmas skills, ou uma pessoa que experimenta um agente novo levando junto seus documentos, instruções e skills.
+
+A carta é igualmente clara ao dizer que nem tudo precisa se mudar. Históricos de conversa, memórias, personalização e outros estados internos podem, com razão, continuar privados dentro de um agente ou plataforma, e os fornecedores podem proteger o que é próprio dos seus modelos e sistemas. Daí sai uma distinção útil para ter em mente sempre que você confia em um agente:
+
+<Compare
+  before={{ label: "Contexto que fica para trás", content: "Seu histórico de conversas, as memórias que o agente aprendeu sozinho, a personalização e o funcionamento interno do fornecedor. Isso costuma viver dentro de um único agente ou plataforma, muitas vezes por bons motivos, como a privacidade." }}
+  after={{ label: "Contexto que vai com você", content: "Instruções em um arquivo AGENTS.md, uma pasta de skills, uma base de conhecimento compartilhada e os documentos e resultados que um agente cria para outro usar. São arquivos e fontes que você pode entregar a qualquer agente." }}
+/>
+
+A lição prática é simples. Guarde o contexto importante em arquivos simples e abertos que você controla: um `AGENTS.md` sobre como você trabalha, uma pasta de skills com seus métodos, uma base de conhecimento compartilhada com o que você sabe. O que vive só nas configurações ou na memória de um produto talvez não saia junto com você. Antes de adotar um agente novo, faça uma pergunta simples: de tudo o que eu ensino a ele, o que posso levar comigo? E, quando de fato se mudar, trate cada arquivo de instruções e cada skill como algo a ser conferido de novo, não como algo que simplesmente vai funcionar. O novo agente pode ter outras ferramentas e outro harness, e ler as mesmas palavras de outro jeito. Dê a ele algumas tarefas reais, compare os resultados com o que você esperava e ajuste.
+
+<Callout type="tip" title="Escreva onde você possa levar">
+Quando perceber que está corrigindo um agente pela terceira vez na mesma coisa, tire essa lição da conversa e coloque em um arquivo: uma linha no `AGENTS.md` ou um passo em uma skill. Uma correção na conversa ajuda uma sessão. Uma correção em um arquivo ajuda todo agente a quem você entregar esse arquivo.
+</Callout>
+
 ## Melhores Práticas
 
 ### Para Construir Skills

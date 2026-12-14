@@ -498,6 +498,25 @@ De agent biedt het uitvoeringsraamwerk—planning, toolgebruik en geheugen—ter
 - **Agents zijn uitbreidbaar** - Voeg nieuwe capaciteiten toe door skills toe te voegen
 - **Expertise is deelbaar** - Domeinexperts kunnen skills bijdragen zonder volledige agents te bouwen
 
+## Als je context naar een nieuwe agent verhuist
+
+Skills zijn draagbaar, maar een agent die goed werkt, draait niet alleen op zijn skills. In de loop van weken verzamelt hij een stillere soort kennis: je gewoontes en voorkeuren, de bronnen die je vertrouwt, de manier waarop je team werkt, hoe een goede e-mail van jou eruitziet. Dat alles samen is de *context* van de agent, en vaak is dat precies wat van een capabel model een echt behulpzame collega maakt. Lange tijd zat die context opgesloten in het gereedschap dat je toevallig gebruikte. Overstappen naar een nieuwe agent betekende opnieuw beginnen, als een nieuwe collega op zijn eerste dag die je aantekeningen nog nooit heeft gezien.
+
+Er zijn tekenen dat dit begint te veranderen. Op 7 december 2026 publiceerden OpenAI, Microsoft, NVIDIA en Notion een gezamenlijke brief met de titel [Interoperable Context](https://interoperable-context.org/en/letter) en nodigden ze andere bedrijven uit voor een werkgroep. De brief is een toezegging en een uitnodiging, geen afgeronde standaard. De ondertekenaars beloven bestaande standaarden over te nemen en uit te breiden en samen nieuwe te ontwikkelen, en ze noemen de standaarden die er al zijn als fundament: [MCP](/book/27-tools-mcp-connectors) om agents met tools en data te verbinden, `AGENTS.md` voor projectinstructies (zie [De harnesses](/book/26-the-harnesses)), Agent Skills zoals die in dit hoofdstuk en Agent Plugins die ze bundelen. Volgens de brief is dat nog maar het begin. De voorbeelden zijn makkelijk voor te stellen: een engineeringteam dat een nieuwe coding-agent in gebruik neemt die al weet hoe hij met hun codebase moet werken, een supportteam dat meerdere agents laat werken vanuit dezelfde kennisbank en dezelfde skills, of iemand die een nieuwe agent uitprobeert en zijn documenten, instructies en skills gewoon meeneemt.
+
+De brief zegt even duidelijk dat niet alles hoeft te verhuizen. Gespreksgeschiedenis, herinneringen, personalisatie en andere interne toestanden mogen redelijkerwijs privé blijven binnen een agent of platform, en aanbieders mogen beschermen wat eigen is aan hun modellen en systemen. Dat levert een nuttig onderscheid op om in je achterhoofd te houden wanneer je op een agent vertrouwt:
+
+<Compare
+  before={{ label: "Context die achterblijft", content: "Je gespreksgeschiedenis, de herinneringen die de agent zelf heeft opgebouwd, de personalisatie en de interne werking van de aanbieder. Die leven meestal binnen één agent of platform, vaak om goede redenen zoals privacy." }}
+  after={{ label: "Context die met je meereist", content: "Instructies in een AGENTS.md-bestand, een map met skills, een gedeelde kennisbank en de documenten en resultaten die de ene agent maakt zodat een andere ze kan gebruiken. Dat zijn bestanden en bronnen die je aan elke agent kunt geven." }}
+/>
+
+De praktische les is eenvoudig. Bewaar belangrijke context in eenvoudige, open bestanden waar je zelf over gaat: een `AGENTS.md` over hoe je werkt, een skills-map voor je werkwijzen, een gedeelde kennisbank voor wat je weet. Wat alleen in de instellingen of het geheugen van één product leeft, gaat misschien niet met je mee. Stel jezelf een simpele vraag voordat je een nieuwe agent in gebruik neemt: wat van alles wat ik hem leer, kan ik meenemen? En als je echt overstapt, behandel elk instructiebestand en elke skill dan als iets om opnieuw te controleren, niet als iets dat vanzelf werkt. De nieuwe agent heeft misschien andere tools en een andere harness, en leest dezelfde woorden misschien anders. Geef hem een paar echte taken, vergelijk de resultaten met wat je verwachtte en stel bij.
+
+<Callout type="tip" title="Schrijf het op waar je het kunt meenemen">
+Merk je dat je een agent voor de derde keer over hetzelfde corrigeert, haal die les dan uit de chat en zet hem in een bestand: een regel in `AGENTS.md` of een stap in een skill. Een correctie in een gesprek helpt één sessie. Een correctie in een bestand helpt elke agent aan wie je dat bestand geeft.
+</Callout>
+
 ## Best practices
 
 ### Voor het bouwen van skills
