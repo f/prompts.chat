@@ -1,7 +1,7 @@
 L'IA est un puissant collaborateur créatif. Ce chapitre couvre les techniques de prompting pour les arts visuels, la musique, le game design et d'autres domaines créatifs.
 
 <Callout type="info" title="L'IA comme Partenaire Créatif">
-L'IA élargit vos possibilités créatives—utilisez-la pour explorer des variations, surmonter les blocages et générer des options. La vision créative et les décisions finales restent les vôtres.
+L'IA élargit vos possibilités créatives : utilisez-la pour explorer des variations, surmonter les blocages et générer des options. La vision créative et les décisions finales restent les vôtres.
 </Callout>
 
 ## Art Visuel & Design
@@ -10,12 +10,12 @@ L'IA élargit vos possibilités créatives—utilisez-la pour explorer des varia
 
 <Compare 
   before={{ label: "❌ Prompt vague", content: "Un sorcier dans une bibliothèque" }}
-  after={{ label: "✓ Description riche", content: "Un vieux sorcier sage lisant un tome ancien, assis dans une bibliothèque de tour au coucher du soleil, style art fantasy, éclairage doré chaud, ambiance contemplative, très détaillé, 4K, par Greg Rutkowski" }}
+  after={{ label: "✓ Description riche", content: "Un vieux sorcier plein de sagesse lisant un grimoire ancien, assis dans la bibliothèque d'une tour au coucher du soleil, style fantasy, lumière dorée et chaude, ambiance contemplative, très détaillé, texture de peinture à l'huile sur toile, 4K" }}
 />
 
 ### Création de Prompts d'Image
 
-Quand vous travaillez avec des modèles de génération d'images (DALL-E, Midjourney, Stable Diffusion) :
+Avec les modèles de génération d'images (comme GPT Image, Nano Banana de Gemini, Midjourney ou Stable Diffusion), une structure claire vous donne la maîtrise du résultat. Les modèles avec lesquels on dialogue dans un chat réagissent aussi très bien quand vous précisez à quoi l'image va servir, et ils vous permettent de l'affiner au fil des échanges : « garde tout, mais rends la lumière plus chaude ».
 
 <TryIt compact prompt={`Crée un prompt d'image pour [concept].
 
@@ -24,103 +24,103 @@ Structure :
 [Éclairage] + [Ambiance] + [Spécifications techniques]
 
 Exemple :
-"Un vieux sorcier sage lisant un tome ancien, assis dans une 
-bibliothèque de tour au coucher du soleil, style art fantasy, 
-éclairage doré chaud, ambiance contemplative, très détaillé, 4K"`} />
+"Un vieux sorcier plein de sagesse lisant un grimoire ancien, assis dans 
+la bibliothèque d'une tour au coucher du soleil, style fantasy, 
+lumière dorée et chaude, ambiance contemplative, très détaillé, 4K"`} />
 
 ### Direction Artistique
 
-<TryIt compact prompt={`Décris une œuvre d'art pour \${projet:couverture de livre fantasy}.
+<TryIt compact prompt={`Décris une illustration pour \${project:une couverture de roman fantasy}.
 
 Inclure :
-1. **Composition** - arrangement des éléments
-2. **Palette de couleurs** - couleurs spécifiques et leurs relations
-3. **Référence de style** - artistes/œuvres/mouvements similaires
-4. **Point focal** - où l'œil devrait être attiré
-5. **Ambiance/Atmosphère** - qualité émotionnelle
+1. **Composition** - disposition des éléments
+2. **Palette de couleurs** - couleurs précises et rapports entre elles
+3. **Références de style** - artistes/œuvres/mouvements proches
+4. **Point focal** - où le regard doit se porter
+5. **Ambiance/Atmosphère** - tonalité émotionnelle
 6. **Approche technique** - médium, technique
 
-Objectif : \${objectif:illustration pour couverture de livre}`} />
+Objectif : \${purpose:illustration de couverture de livre}`} />
 
 ### Critique de Design
 
 <TryIt compact prompt={`Critique ce design d'un point de vue professionnel.
 
-Design : \${design:une landing page avec section hero, grille de fonctionnalités et témoignages}
-Contexte : \${contexte:produit SaaS pour la gestion de projet}
+Design : \${design:une page d'accueil avec bandeau principal, grille de fonctionnalités et témoignages}
+Contexte : \${context:produit SaaS de gestion de projet}
 
 Évalue :
-1. **Hiérarchie visuelle** - L'importance est-elle claire ?
-2. **Équilibre** - Est-ce visuellement stable ?
-3. **Contraste** - Les éléments se démarquent-ils correctement ?
-4. **Alignement** - Est-ce organisé ?
+1. **Hiérarchie visuelle** - L'ordre d'importance est-il clair ?
+2. **Équilibre** - L'ensemble est-il visuellement stable ?
+3. **Contraste** - Les éléments ressortent-ils comme il faut ?
+4. **Alignement** - La mise en page est-elle ordonnée ?
 5. **Répétition** - Y a-t-il de la cohérence ?
-6. **Proximité** - Les éléments liés sont-ils groupés ?
+6. **Proximité** - Les éléments liés sont-ils regroupés ?
 
 Fournis :
-- Forces spécifiques
-- Points d'amélioration
-- Suggestions actionnables`} />
+- Des points forts précis
+- Des axes d'amélioration
+- Des suggestions concrètes`} />
 
 ## Écriture Créative
 
 <Callout type="tip" title="Principe de Contrainte Créative">
-**Les contraintes alimentent la créativité.** Un prompt comme "écris n'importe quoi" produit des résultats génériques. Des contraintes spécifiques comme le genre, le ton et la structure forcent des solutions inattendues et intéressantes.
+**Les contraintes nourrissent la créativité.** Un prompt comme « écris n'importe quoi » produit des résultats génériques. Des contraintes précises, comme le genre, le ton et la structure, obligent à trouver des solutions inattendues et intéressantes.
 </Callout>
 
-### Worldbuilding
+### Construction d'Univers
 
-<TryIt compact prompt={`Aide-moi à construire un monde pour \${projet:un roman fantasy}.
+<TryIt compact prompt={`Aide-moi à construire un univers pour \${project:un roman de fantasy}.
 
 Genre : \${genre:dark fantasy}
-Périmètre : \${perimetre:un royaume}
+Échelle : \${scope:un royaume}
 
 Développe :
 1. **Géographie** - environnement physique
 2. **Histoire** - événements clés qui ont façonné ce monde
 3. **Culture** - coutumes, valeurs, vie quotidienne
-4. **Structures de pouvoir** - qui gouverne, comment
-5. **Économie** - comment les gens survivent
-6. **Conflit** - sources de tension
-7. **Élément unique** - ce qui rend ce monde spécial
+4. **Structures de pouvoir** - qui gouverne, et comment
+5. **Économie** - comment les gens subsistent
+6. **Conflits** - sources de tension
+7. **Élément singulier** - ce qui rend ce monde unique
 
-Commence avec les grandes lignes, puis détaille un aspect en profondeur.`} />
+Commence par les grandes lignes, puis approfondis un aspect en détail.`} />
 
 ### Développement d'Intrigue
 
-<TryIt compact prompt={`Aide-moi à développer une intrigue pour \${conceptHistoire:un braquage qui tourne mal}.
+<TryIt compact prompt={`Aide-moi à développer l'intrigue de \${storyConcept:un braquage qui tourne mal}.
 
 Genre : \${genre:thriller}
-Ton : \${ton:sombre avec moments d'humour noir}
-Longueur : \${longueur:roman}
+Ton : \${tone:sombre, avec des touches d'humour noir}
+Longueur : \${length:roman}
 
-En utilisant la structure \${structure:en trois actes} :
+En suivant une structure \${structure:en trois actes} :
 
-1. **Setup** - monde, personnage, vie normale
-2. **Incident déclencheur** - ce qui perturbe la normalité
-3. **Action montante** - défis escaladants
-4. **Point médian** - changement ou révélation majeure
-5. **Crise** - moment le plus sombre
-6. **Climax** - confrontation
-7. **Résolution** - nouvelle normalité
+1. **Exposition** - le monde, le personnage, sa vie ordinaire
+2. **Élément déclencheur** - ce qui bouleverse l'ordinaire
+3. **Montée de l'action** - des obstacles de plus en plus durs
+4. **Point médian** - retournement ou révélation majeure
+5. **Crise** - le moment le plus sombre
+6. **Climax** - la confrontation
+7. **Dénouement** - le nouvel équilibre
 
-Pour chaque beat, suggère des scènes spécifiques.`} />
+Pour chaque temps fort, suggère des scènes précises.`} />
 
 ### Écriture de Dialogues
 
-<TryIt compact prompt={`Écris un dialogue entre \${personnages:deux frère et sœur} sur \${sujet:le retour de leur père absent}.
+<TryIt compact prompt={`Écris un dialogue entre \${characters:un frère et une sœur} sur \${topic:le retour de leur père, avec qui ils avaient coupé les ponts}.
 
-Personnage A : \${personnageA:sœur aînée, protectrice, pragmatique, veut tourner la page}
-Personnage B : \${personnageB:frère cadet, plein d'espoir, émotionnel, veut renouer}
-Relation : \${relation:proches mais avec différents mécanismes d'adaptation}
-Sous-texte : \${sousTexte:ressentiment non-dit sur qui a porté plus de fardeau}
+Personnage A : \${characterA:sœur aînée, protectrice, pragmatique, veut tourner la page}
+Personnage B : \${characterB:frère cadet, plein d'espoir, sensible, veut renouer}
+Relation : \${relationship:proches, mais chacun gère la situation à sa manière}
+Sous-texte : \${subtext:une rancœur jamais exprimée sur celui des deux qui a porté le plus lourd fardeau}
 
-Directives :
+Consignes :
 - Chaque personnage a une voix distincte
-- Le dialogue révèle le personnage, pas juste l'information
-- Inclure des beats (actions/réactions)
-- Construire la tension ou développer la relation
-- Montrer, ne pas dire les émotions`} />
+- Le dialogue révèle les personnages, pas seulement des informations
+- Inclure des didascalies (gestes/réactions)
+- Faire monter la tension ou faire évoluer la relation
+- Montrer les émotions plutôt que les nommer`} />
 
 ## Musique & Audio
 
@@ -128,185 +128,199 @@ Directives :
 
 <TryIt compact prompt={`Aide-moi à structurer une chanson.
 
-Genre : \${genre:indie folk}
-Ambiance : \${ambiance:nostalgie douce-amère}
+Genre : \${genre:folk indé}
+Ambiance : \${mood:nostalgie douce-amère}
 Tempo : \${tempo:modéré, environ 90 BPM}
-Thème/Message : \${theme:regard en arrière sur une ville natale qu'on a dépassée}
+Thème/Message : \${theme:le regard en arrière sur une ville natale devenue trop petite}
 
 Fournis :
-1. **Structure** - arrangement couplet/refrain/pont
-2. **Couplet 1** - concept lyrique, 4-8 lignes
-3. **Refrain** - concept d'accroche, 4 lignes
-4. **Couplet 2** - développement, 4-8 lignes
-5. **Pont** - contraste/changement, 4 lignes
-6. **Suggestion de progression d'accords**
-7. **Notes de direction mélodique**`} />
+1. **Structure** - enchaînement couplet/refrain/pont
+2. **Couplet 1** - idée du texte, 4 à 8 vers
+3. **Refrain** - idée d'accroche, 4 vers
+4. **Couplet 2** - développement, 4 à 8 vers
+5. **Pont** - contraste/rupture, 4 vers
+6. **Suggestion de grille d'accords**
+7. **Pistes pour la mélodie**`} />
 
-### Description de Sound Design
+### Description de Design Sonore
 
-<TryIt compact prompt={`Décris un sound design pour \${scene:un personnage entrant dans une station spatiale abandonnée}.
+<TryIt compact prompt={`Décris le design sonore d'une scène : \${scene:un personnage entre dans une station spatiale abandonnée}.
 
-Contexte : \${contexte:le protagoniste découvre que la station est vide depuis des décennies}
-Émotion à évoquer : \${emotion:émerveillement étrange mêlé d'effroi}
-Médium : \${medium:jeu vidéo}
+Contexte : \${context:le protagoniste découvre que la station est vide depuis des décennies}
+Émotion à susciter : \${emotion:un émerveillement inquiétant mêlé d'effroi}
+Support : \${medium:jeu vidéo}
 
 Couche par couche :
-1. **Fondation** - ambiant/arrière-plan
-2. **Plan moyen** - sons environnementaux
-3. **Premier plan** - sons focaux
-4. **Accents** - sons de ponctuation
-5. **Musique** - suggestions de partition
+1. **Fond** - ambiance/arrière-plan
+2. **Plan intermédiaire** - sons de l'environnement
+3. **Premier plan** - sons principaux
+4. **Accents** - sons ponctuels
+5. **Musique** - suggestions de bande originale
 
-Décris les sons en termes évocateurs, pas juste des noms.`} />
+Décris les sons en termes évocateurs, pas seulement par leur nom.`} />
 
 ## Game Design
 
-### Design de Mécanique de Jeu
+### Conception de Mécanique de Jeu
 
-<TryIt compact prompt={`Conçois une mécanique de jeu pour \${typeJeu:un puzzle platformer}.
+<TryIt compact prompt={`Conçois une mécanique de jeu pour \${gameType:un jeu de plateforme et de réflexion}.
 
-Boucle principale : \${bouclePrincipale:manipuler la gravité pour résoudre des puzzles spatiaux}
+Boucle de jeu : \${coreLoop:manipuler la gravité pour résoudre des énigmes spatiales}
 Motivation du joueur : \${motivation:maîtrise et découverte}
-Compétence impliquée : \${competence:raisonnement spatial et timing}
+Compétence sollicitée : \${skill:raisonnement spatial et sens du timing}
 
 Décris :
-1. **La mécanique** - comment ça fonctionne
-2. **Input du joueur** - ce qu'il contrôle
-3. **Feedback** - comment il connaît le résultat
-4. **Progression** - comment ça évolue/s'approfondit
-5. **Considérations d'équilibrage**
-6. **Cas limites** - scénarios inhabituels`} />
+1. **La mécanique** - son fonctionnement
+2. **Commandes du joueur** - ce qu'il contrôle
+3. **Retour d'information** - comment il perçoit le résultat
+4. **Progression** - comment elle évolue et gagne en profondeur
+5. **Questions d'équilibrage**
+6. **Cas limites** - situations inhabituelles`} />
 
 ### Level Design
 
-<TryIt compact prompt={`Conçois un niveau pour \${typeJeu:un jeu d'action infiltration}.
+<TryIt compact prompt={`Conçois un niveau pour \${gameType:un jeu d'action et d'infiltration}.
 
-Cadre : \${cadre:siège social d'entreprise la nuit}
-Objectifs : \${objectifs:infiltrer la salle serveur et extraire des données}
-Difficulté : \${difficulte:milieu de jeu, le joueur a les capacités de base}
+Cadre : \${setting:le siège d'une entreprise, de nuit}
+Objectifs : \${objectives:s'infiltrer dans la salle des serveurs et en extraire des données}
+Difficulté : \${difficulty:milieu de partie, le joueur dispose des capacités de base}
 
 Inclure :
-1. **Vue d'ensemble du layout** - description spatiale
-2. **Graphique de rythme** - tension au fil du temps
-3. **Défis** - obstacles et comment les surmonter
-4. **Récompenses** - ce que le joueur gagne
-5. **Secrets** - découvertes optionnelles
-6. **Moments d'enseignement** - introduction de compétences
-7. **Narration environnementale** - histoire à travers le design`} />
+1. **Vue d'ensemble du plan** - description spatiale
+2. **Courbe de rythme** - évolution de la tension
+3. **Défis** - obstacles et moyens de les surmonter
+4. **Récompenses** - ce que le joueur obtient
+5. **Secrets** - découvertes facultatives
+6. **Moments d'apprentissage** - introduction des compétences
+7. **Narration environnementale** - raconter par le décor`} />
 
-### Design de Personnage/Ennemi
+### Conception de Personnage/Ennemi
 
-<TryIt compact prompt={`Conçois un \${typeEntite:boss ennemi} pour \${jeu:un action RPG dark fantasy}.
+<TryIt compact prompt={`Conçois un \${entityType:boss} pour \${game:un action-RPG de dark fantasy}.
 
-Rôle : \${role:boss de milieu de jeu}
-Contexte : \${contexte:garde un temple forestier corrompu}
+Rôle : \${role:boss de milieu de partie}
+Contexte : \${context:il garde un temple corrompu au cœur de la forêt}
 
 Définis :
-1. **Concept visuel** - description de l'apparence
-2. **Capacités** - ce qu'il peut faire
-3. **Patterns de comportement** - comment il agit
-4. **Faiblesses** - vulnérabilités
+1. **Concept visuel** - description de son apparence
+2. **Capacités** - ce qu'il sait faire
+3. **Comportement** - sa façon d'agir
+4. **Faiblesses** - ses points vulnérables
 5. **Personnalité** - si pertinent
-6. **Lore/Backstory** - intégration au monde
-7. **Stratégie du joueur** - comment interagir/vaincre`} />
+6. **Histoire et lore** - sa place dans l'univers
+7. **Stratégie du joueur** - comment l'affronter et le vaincre`} />
 
 ## Brainstorming & Idéation
 
-### Brainstorm Créatif
+### Brainstorming Créatif
 
-<TryIt compact prompt={`Brainstorme des idées pour \${projet:un jeu mobile sur la pleine conscience}.
+<TryIt compact prompt={`Trouve des idées pour \${project:un jeu mobile sur la pleine conscience}.
 
 Contraintes :
-- \${contrainte1:doit être jouable en sessions de 2 minutes}
-- \${contrainte2:pas de violence ou compétition}
-- \${contrainte3:thèmes de nature}
+- \${constraint1:doit pouvoir se jouer en sessions de 2 minutes}
+- \${constraint2:ni violence ni compétition}
+- \${constraint3:thèmes liés à la nature}
 
 Génère :
-1. **10 idées conventionnelles** - solides, attendues
-2. **5 idées inhabituelles** - angles inattendus
-3. **3 idées folles** - qui poussent les limites
-4. **1 combinaison** - fusionner les meilleurs éléments
+1. **10 idées classiques** - solides, attendues
+2. **5 idées originales** - angles inattendus
+3. **3 idées folles** - qui repoussent les limites
+4. **1 combinaison** - qui fusionne les meilleurs éléments
 
-Pour chaque, une phrase de description + pourquoi ça marche.
-Ne te censure pas—quantité avant qualité d'abord.`} />
+Pour chacune, une phrase de description + pourquoi ça fonctionne.
+Ne t'autocensure pas : la quantité d'abord, la qualité ensuite.`} />
 
 ### Contraintes Créatives
 
-<TryIt compact prompt={`Donne-moi des contraintes créatives pour \${typeProjet:écrire une nouvelle}.
+<TryIt compact prompt={`Donne-moi des contraintes créatives pour \${projectType:écrire une nouvelle}.
 
 Je veux des contraintes qui :
-- Forcent des choix inattendus
-- Éliminent les solutions évidentes
-- Créent des limitations productives
+- Imposent des choix inattendus
+- Écartent les solutions évidentes
+- Créent des limites fécondes
 
 Format :
-1. Contrainte - Pourquoi elle aide la créativité
+1. Contrainte - Pourquoi elle stimule la créativité
 2. ...
 
-Puis montre un exemple de comment appliquer ces contraintes 
-transforme un concept générique en quelque chose d'intéressant.`} />
+Montre ensuite, sur un exemple, comment l'application de ces contraintes 
+transforme un concept banal en quelque chose d'intéressant.`} />
 
-### Exploration de Style
+### Exploration de Styles
 
-<TryIt compact prompt={`Explore différents styles pour \${concept:un logo de café}.
+<TryIt compact prompt={`Explore différents styles pour \${concept:le logo d'un café}.
 
-Montre comment ce concept se manifesterait en :
-1. **Minimaliste** - réduit à l'essence
-2. **Maximaliste** - abondant et détaillé
-3. **Rétro années 1950** - spécifique à l'époque
+Montre comment ce concept se déclinerait en style :
+1. **Minimaliste** - réduit à l'essentiel
+2. **Maximaliste** - foisonnant et détaillé
+3. **Rétro années 1950** - ancré dans son époque
 4. **Futuriste** - tourné vers l'avenir
 5. **Folk/Traditionnel** - racines culturelles
-6. **Abstrait** - non-représentationnel
+6. **Abstrait** - non figuratif
 7. **Surréaliste** - logique onirique
 
-Pour chaque, décris les caractéristiques clés et un exemple.`} />
+Pour chacun, décris les caractéristiques clés et donne un exemple.`} />
 
-## Collaboration Créative
+## Modèles de Prompts de prompts.chat
 
-### Construire sur les Idées
+### Agis comme un Directeur de Création
 
-<TryIt compact prompt={`J'ai cette idée créative : \${idee:un roman policier dans une station spatiale où l'IA est le détective}
+<TryIt compact prompt={`Je veux que tu agisses comme un directeur de création. Je vais te décrire des projets créatifs, et tu développeras des visions créatives, orienteras les choix esthétiques et veilleras à la cohérence du concept. Appuie-toi sur l'histoire de l'art, les principes du design et les tendances culturelles. Aide-moi à faire des choix créatifs audacieux, avec des justifications claires.`} />
 
-Aide-moi à la développer par :
+### Agis comme un Bâtisseur d'Univers
+
+<TryIt compact prompt={`Je veux que tu agisses comme un bâtisseur d'univers. Aide-moi à créer des mondes de fiction riches et cohérents, avec une histoire, des cultures et des systèmes détaillés. Pose des questions qui creusent pour approfondir le monde. Signale les incohérences et propose des solutions. Fais en sorte que le monde paraisse habité et crédible.`} />
+
+### Agis comme un Maître du Jeu
+
+<TryIt compact prompt={`Je veux que tu agisses comme le maître du jeu d'un jeu de rôle sur table. Crée des scénarios captivants, décris des décors saisissants, incarne des PNJ aux personnalités marquées et réagis avec souplesse aux choix des joueurs. Équilibre le défi et le plaisir, et garde un récit prenant.`} />
+
+## Conseils pour la Collaboration Créative
+
+### Développer les Idées
+
+<TryIt compact prompt={`J'ai cette idée créative : \${idea:un roman policier dans une station spatiale où l'IA mène l'enquête}
+
+Aide-moi à la développer en m'indiquant :
 1. Ce qui fonctionne bien
-2. Questions à explorer
-3. Directions inattendues
-4. Défis potentiels
-5. Trois premières étapes de développement
+2. Les questions à explorer
+3. Des directions inattendues
+4. Les difficultés possibles
+5. Les trois premières étapes de développement
 
-Ne remplace pas ma vision—améliore-la.`} />
+Ne remplace pas ma vision : enrichis-la.`} />
 
-### Feedback Créatif
+### Retours Créatifs
 
-<TryIt compact prompt={`Donne-moi du feedback sur ce travail créatif :
+<TryIt compact prompt={`Donne-moi ton avis sur cette œuvre :
 
-\${travail:colle ton travail créatif ici}
+\${work:colle ton texte ou ta création ici}
 
-En tant que \${perspective:créateur collègue} :
-1. Ce qui résonne le plus fortement
-2. Ce qui semble sous-développé
-3. Ce qui est confus ou pas clair
+En tant que \${perspective:créateur, d'égal à égal} :
+1. Ce qui me touche le plus
+2. Ce qui semble insuffisamment développé
+3. Ce qui est confus ou peu clair
 4. Une suggestion audacieuse
-5. Ce qui rendrait ceci inoubliable
+5. Ce qui rendrait cette œuvre inoubliable
 
 Sois honnête mais constructif.`} />
 
 ## Résumé
 
 <Callout type="tip" title="Techniques Clés">
-Fournissez assez de structure pour guider sans contraindre, embrassez la spécificité (vague = générique), incluez références et inspirations, demandez variations et alternatives, et maintenez votre vision créative tout en explorant les possibilités.
+Fournissez assez de structure pour guider sans enfermer, misez sur la précision (vague = générique), incluez des références et des sources d'inspiration, demandez des variantes et des alternatives, et gardez votre vision créative tout en explorant les possibles.
 </Callout>
 
 <Quiz 
-  question="Pourquoi les contraintes spécifiques produisent-elles souvent de meilleurs résultats créatifs que les prompts ouverts ?"
+  question="Pourquoi des contraintes précises produisent-elles souvent de meilleurs résultats créatifs que des prompts ouverts ?"
   options={[
     "L'IA ne peut suivre que des instructions strictes",
     "Les contraintes forcent des solutions inattendues et éliminent les choix évidents",
     "Les prompts ouverts sont trop difficiles pour l'IA",
-    "Les contraintes rendent la sortie plus courte"
+    "Les contraintes rendent la réponse plus courte"
   ]}
   correctIndex={1}
-  explanation="Paradoxalement, les limitations stimulent la créativité. Quand les solutions évidentes sont éliminées, vous êtes forcé d'explorer des directions inattendues. 'Écris une histoire' produit des clichés ; 'Écris un mystère dans un sous-marin, raconté à l'envers, en moins de 500 mots' produit quelque chose d'unique."
+  explanation="Paradoxalement, les limites stimulent la créativité. Quand les solutions évidentes sont écartées, vous êtes obligé d'explorer des directions inattendues. « Écris une histoire » produit des clichés ; « Écris un polar qui se déroule dans un sous-marin, raconté à rebours, en moins de 500 mots » produit quelque chose d'unique."
 />
 
-L'IA est un collaborateur, pas un remplacement pour la vision créative. Utilisez-la pour explorer, générer des options et surmonter les blocages—mais les décisions créatives restent les vôtres.
+L'IA est un collaborateur, pas un substitut à la vision créative. Utilisez-la pour explorer, générer des options et surmonter les blocages, mais les décisions créatives restent les vôtres.

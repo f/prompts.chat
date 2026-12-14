@@ -1,7 +1,7 @@
-Yapay zeka, profesyonel verimliliği dramatik şekilde artırabilir. Bu bölüm, iş iletişimi, analiz, planlama ve iş akışı optimizasyonu için promptları kapsar.
+Yapay zeka, iş hayatındaki verimliliğinizi kayda değer ölçüde artırabilir. Bu bölümde iş iletişimi, analiz, planlama ve iş akışlarını iyileştirmeye yönelik promptları ele alıyoruz.
 
-<Callout type="info" title="İş İçin YZ">
-YZ, taslak oluşturma, analiz ve yapılandırmada mükemmelleşir—böylece strateji, ilişkiler ve insan yargısı gerektiren kararlara odaklanabilirsiniz.
+<Callout type="info" title="İş Hayatında YZ">
+YZ taslak hazırlamada, analizde ve bilgiyi yapılandırmada çok başarılıdır; böylece siz de stratejiye, ilişkilere ve insan muhakemesi gerektiren kararlara odaklanabilirsiniz.
 </Callout>
 
 ## İş İletişimi
@@ -10,7 +10,7 @@ YZ, taslak oluşturma, analiz ve yapılandırmada mükemmelleşir—böylece str
 
 <Compare 
   before={{ label: "❌ Belirsiz istek", content: "Patronuma proje hakkında bir e-posta yaz." }}
-  after={{ label: "✓ Tam bağlam", content: "Yöneticime (Ayşe Hanım) Q4 pazarlama projesi hakkında güncelleme e-postası yaz.\n\nAnahtar noktalar: 15 Kasım son tarihi için yoldayız, tedarikçi sorununu çözdük, 5.000₺'lik bütçe artışı için onayına ihtiyacımız var.\nTon: Profesyonel ama samimi (iyi bir ilişkimiz var)\n150 kelimenin altında tut, sonunda net istek olsun." }}
+  after={{ label: "✓ Tam bağlam", content: "Yöneticim Ayşe Hanım'a Q4 pazarlama projesinin son durumunu anlatan bir e-posta yaz.\n\nAna noktalar: 15 Kasım teslim tarihine yetişecek şekilde ilerliyoruz, tedarikçiyle yaşanan sorunu çözdük, 5.000 ₺'lik bütçe artışı için onayını almamız gerekiyor.\nTon: Profesyonel ama samimi (aramız iyi)\n150 kelimeyi geçmesin ve sonunda net bir talep olsun." }}
 />
 
 ### E-posta Taslağı
@@ -18,318 +18,320 @@ YZ, taslak oluşturma, analiz ve yapılandırmada mükemmelleşir—böylece str
 <TryIt compact prompt={`Profesyonel bir e-posta yaz.
 
 Bağlam:
-- Kime: [alıcı ve ilişki]
+- Kime: [alıcı ve onunla ilişkim]
 - Amaç: [talep/bilgilendirme/takip/özür]
-- Anahtar noktalar: [iletilmesi gerekenler]
-- Ton: [resmi/samimi profesyonel/acil]
+- Ana noktalar: [mutlaka iletilmesi gerekenler]
+- Ton: [resmi/samimi ama profesyonel/acil]
 
 Kısıtlamalar:
-- [X] cümlenin altında tut
-- Net eylem çağrısı
-- Konu satırı dahil`} />
+- [X] cümleyi geçmesin
+- Net bir eylem çağrısı içersin
+- Konu satırını da ekle`} />
 
 **Amaca göre örnekler:**
 
-<TryIt compact prompt={`\${emailType:Toplantı Talebi}: Ortaklık fırsatlarını görüşmek için potansiyel bir müşteriyle toplantı talep eden bir e-posta yaz. Kısa tut ve evet demelerini kolaylaştır.`} />
+<TryIt compact prompt={`\${emailType:Toplantı Talebi}: Ortaklık fırsatlarını görüşmek üzere potansiyel bir müşteriden toplantı talep eden bir e-posta yaz. Kısa tut ve karşı tarafın kolayca evet diyebilmesini sağla.`} />
 
-<TryIt compact prompt={`\${emailType:Zor Konuşma}: Gelecekteki fırsatlar için ilişkiyi korurken bir tedarikçinin teklifini reddeden bir e-posta yaz. Net ama diplomatik ol.`} />
+<TryIt compact prompt={`\${emailType:Zor Konuşma}: Bir tedarikçinin teklifini reddeden, ama ileride yeniden çalışabilmek için ilişkiyi zedelemeyen bir e-posta yaz. Net ama diplomatik ol.`} />
 
-<TryIt compact prompt={`\${emailType:Durum Güncellemesi}: Paydaşlara proje durum e-postası yaz. Proje kapsam değişiklikleri nedeniyle 2 hafta geride. Durumu profesyonelce, toparlanma planıyla birlikte sun.`} />
+<TryIt compact prompt={`\${emailType:Durum Güncellemesi}: Paydaşlara projenin durumunu bildiren bir e-posta yaz. Kapsam değişiklikleri nedeniyle proje takvimin 2 hafta gerisinde. Durumu profesyonel bir dille ve bir telafi planıyla birlikte aktar.`} />
 
 ### Sunum İçeriği
 
-<TryIt compact prompt={`\${topic:Q4 satış stratejisi} için sunum içeriği oluştur.
+<TryIt compact prompt={`\${topic:Q4 satış stratejisi} için sunum içeriği hazırla.
 
 Hedef kitle: \${audience:üst yönetim}
 Süre: \${duration:15 dakika}
-Hedef: \${goal:bütçe artışı onayı almak}
+Amaç: \${goal:bütçe artışı için onay almak}
 
-Her slayt için sağla:
+Her slayt için şunları ver:
 - Başlık
-- Anahtar mesaj (bir ana nokta)
-- Destekleyici noktalar (maksimum 3)
-- Konuşmacı notları (ne söylenmeli)
+- Ana mesaj (tek bir ana fikir)
+- Destekleyici noktalar (en fazla 3)
+- Konuşmacı notları (ne söyleneceği)
 - Görsel önerisi (grafik/görsel/diyagram)
 
 Yapı:
-1. Kanca/Dikkat çekici
-2. Problem/Fırsat
+1. Dikkat çekici bir giriş
+2. Sorun/Fırsat
 3. Çözüm/Öneri
-4. Kanıt/Destek
+4. Kanıtlar/Destekleyici veriler
 5. Eylem çağrısı`} />
 
 ### Rapor Yazımı
 
-<TryIt compact prompt={`\${topic:Avrupa pazarlarına açılma} hakkında \${reportType:öneri} raporu yaz.
+<TryIt compact prompt={`\${topic:Avrupa pazarlarına açılma} konusunda bir \${reportType:öneri} raporu yaz.
 
 Rapor türü: \${type:öneri}
-Hedef kitle: \${audience:C-seviye yöneticiler}
+Hedef kitle: \${audience:üst düzey yöneticiler}
 Uzunluk: \${length:5 sayfa}
 
 Yapı:
-1. Yönetici Özeti (anahtar bulgular, 1 paragraf)
+1. Yönetici Özeti (temel bulgular, 1 paragraf)
 2. Arka Plan/Bağlam
-3. Metodoloji (varsa)
+3. Yöntem (varsa)
 4. Bulgular
 5. Analiz
 6. Öneriler
 7. Sonraki Adımlar
 
-Dahil et: İlgili yerlerde veri görselleştirme önerileri
-Ton: \${tone:resmi iş}`} />
+Ayrıca: Uygun yerlerde veri görselleştirme önerileri ekle
+Ton: \${tone:resmi ve kurumsal}`} />
 
 ## Analiz ve Karar Verme
 
 <Callout type="tip" title="Analiz İlkesi">
-YZ düşüncenizi yapılandırabilir, ama **gerçek dünya bağlamını siz sağlarsınız**. En iyi analizler YZ'nin çerçevelerini alan uzmanlığınızla birleştirir.
+YZ düşüncelerinizi düzene sokabilir, ama **gerçek hayattaki bağlamı siz getirirsiniz**. En iyi analizler, YZ'nin sunduğu çerçeveleri sizin alan bilginizle birleştirir.
 </Callout>
 
 ### SWOT Analizi
 
-<TryIt compact prompt={`\${subject:yeni bir mobil uygulama başlatma} için SWOT analizi yap.
+<TryIt compact prompt={`\${subject:yeni bir mobil uygulamayı piyasaya sürme} için SWOT analizi yap.
 
 Bağlam:
-\${context:Tüketici bankacılık uygulaması düşünen orta ölçekli bir fintech şirketiyiz}
+\${context:Bireysel bankacılık uygulaması çıkarmayı düşünen orta ölçekli bir fintech şirketiyiz}
 
-Sağla:
+Şunları hazırla:
 
-**Güçlü Yönler** (iç olumlu)
-- Kısa açıklamalarla en az 4 madde
+**Güçlü Yönler** (olumlu iç etkenler)
+- Kısa açıklamalı en az 4 madde
 
-**Zayıf Yönler** (iç olumsuz)
-- Kısa açıklamalarla en az 4 madde
+**Zayıf Yönler** (olumsuz iç etkenler)
+- Kısa açıklamalı en az 4 madde
 
-**Fırsatlar** (dış olumlu)
-- Kısa açıklamalarla en az 4 madde
+**Fırsatlar** (olumlu dış etkenler)
+- Kısa açıklamalı en az 4 madde
 
-**Tehditler** (dış olumsuz)
-- Kısa açıklamalarla en az 4 madde
+**Tehditler** (olumsuz dış etkenler)
+- Kısa açıklamalı en az 4 madde
 
 **Stratejik Çıkarımlar**
-- Analizden anahtar içgörü
+- Analizden çıkan temel içgörü
 - Önerilen öncelikler`} />
 
 ### Karar Çerçevesi
 
-<TryIt compact prompt={`\${decision:hangi CRM'i seçeceğim} hakkında karar vermeme yardım et.
+<TryIt compact prompt={`\${decision:hangi CRM'i seçeceğim} konusunda karar vermeme yardım et.
 
 Seçenekler:
 1. \${optionA:Salesforce}
 2. \${optionB:HubSpot}
 3. \${optionC:Pipedrive}
 
-Benim için önemli kriterler:
+Benim için önemli olan kriterler:
 - \${criterion1:kullanım kolaylığı} (ağırlık: yüksek)
 - \${criterion2:mevcut araçlarla entegrasyon} (ağırlık: yüksek)
 - \${criterion3:maliyet} (ağırlık: orta)
 
-Sağla:
+Şunları yap:
 1. Her seçeneği her kritere göre puanla (1-5)
 2. Ağırlıklı analiz
-3. Her biri için artılar/eksiler özeti
+3. Her seçenek için artı ve eksilerin özeti
 4. Risk değerlendirmesi
-5. Gerekçeyle öneri
-6. Karar vermeden önce düşünülecek sorular`} />
+5. Gerekçeli bir öneri
+6. Karar vermeden önce üzerinde düşünülmesi gereken sorular`} />
 
 ### Rekabet Analizi
 
-<TryIt compact prompt={`\${competitor:Slack}'i \${ourProduct:ekip iletişim aracımız} ile karşılaştırarak analiz et.
+<TryIt compact prompt={`\${competitor:Slack} adlı rakibi, \${ourProduct:ekip iletişim aracımız} ile karşılaştırarak analiz et.
 
-Araştır:
-1. **Ürünler/Hizmetler** - teklifler, fiyatlandırma, konumlandırma
-2. **Güçlü yönler** - iyi yaptıkları
-3. **Zayıf yönler** - yetersiz kaldıkları yerler
+Rakibin şu yönlerini incele:
+1. **Ürünler/Hizmetler** - sundukları, fiyatlandırma, konumlandırma
+2. **Güçlü yönler** - neleri iyi yaptıkları
+3. **Zayıf yönler** - yetersiz kaldıkları noktalar
 4. **Pazar konumu** - hedef segmentler, pazar payı
-5. **Strateji** - görünür yön ve odak
+5. **Strateji** - izledikleri anlaşılan yön ve odak noktaları
 
 Bizimle karşılaştır:
-- Nerede daha güçlüyüz
-- Nerede onlar daha güçlü
-- Fırsat boşlukları
-- Rekabetçi tehditler
+- Hangi konularda daha güçlüyüz
+- Hangi konularda onlar daha güçlü
+- Değerlendirilmemiş fırsatlar
+- Rakipten gelen tehditler
 
-Öner: Rekabetçi konumumuzu iyileştirmek için eylemler`} />
+Öneriler: Rekabetteki konumumuzu güçlendirecek adımlar
+
+Emin olmadığın ya da güncelliğini yitirmiş olabilecek rakamları (fiyatlar, pazar payı) işaretle ki güncel kaynaklarla karşılaştırıp doğrulayabileyim.`} />
 
 ## Planlama ve Strateji
 
 ### Hedef Belirleme (OKR'ler)
 
-<TryIt compact prompt={`\${scope:Q1 pazarlama ekibi} için OKR'ler belirlememde yardım et.
+<TryIt compact prompt={`\${scope:Q1 pazarlama ekibi} için OKR belirlememe yardım et.
 
 Bağlam:
-- Şirket hedefleri: \${companyGoals:yıldan yıla geliri %25 artır}
+- Şirket hedefleri: \${companyGoals:geliri bir önceki yıla göre %25 artırmak}
 - Mevcut durum: \${currentState:yeni pazarlarda marka bilinirliği düşük}
-- Anahtar öncelikler: \${priorities:potansiyel müşteri oluşturma, içerik pazarlaması}
+- Temel öncelikler: \${priorities:potansiyel müşteri kazanımı, içerik pazarlaması}
 
-Her biri 3-4 Anahtar Sonuçlu 3 Hedef oluştur.
+Her biri 3-4 Anahtar Sonuç içeren 3 Hedef oluştur.
 
 Format:
 **Hedef 1:** Niteliksel hedef - ilham verici
-- AS 1.1: Nicel ölçü (Mevcut: X → Hedef: Y)
-- AS 1.2: Nicel ölçü (Mevcut: X → Hedef: Y)
-- AS 1.3: Nicel ölçü (Mevcut: X → Hedef: Y)
+- AS 1.1: Nicel ölçüt (Mevcut: X → Hedef: Y)
+- AS 1.2: Nicel ölçüt (Mevcut: X → Hedef: Y)
+- AS 1.3: Nicel ölçüt (Mevcut: X → Hedef: Y)
 
-AS'lerin şunlar olduğundan emin ol:
+Anahtar sonuçlar şu özellikleri taşısın:
 - Ölçülebilir
 - İddialı ama ulaşılabilir
-- Zamana bağlı
-- Sonuç odaklı (görev değil)`} />
+- Belirli bir süreye bağlı
+- Sonuç odaklı (görev listesi değil)`} />
 
 ### Proje Planlama
 
-<TryIt compact prompt={`\${project:web sitesi yeniden tasarımı} için proje planı oluştur.
+<TryIt compact prompt={`\${project:web sitesinin yeniden tasarımı} için bir proje planı hazırla.
 
 Kapsam: \${scope:yeni ana sayfa, ürün sayfaları, ödeme akışı}
 Süre: \${timeline:3 ay}
-Ekip: \${team:2 geliştirici, 1 tasarımcı, 1 PM}
-Bütçe: \${budget:250.000₺}
+Ekip: \${team:2 geliştirici, 1 tasarımcı, 1 proje yöneticisi}
+Bütçe: \${budget:250.000 ₺}
 
-Sağla:
-1. **Proje aşamaları** kilometre taşlarıyla
+Şunları hazırla:
+1. **Proje aşamaları** ve kilometre taşları
 2. **İş kırılım yapısı** (ana görevler)
-3. **Zaman çizelgesi** (Gantt tarzı açıklama)
-4. **Bağımlılıklar** (neyi ne blokluyor)
-5. **Riskler** (potansiyel sorunlar ve azaltma)
-6. **Başarı kriterleri** (bittiğimizi nasıl biliriz)`} />
+3. **Zaman çizelgesi** (Gantt tarzı bir anlatım)
+4. **Bağımlılıklar** (hangi iş hangisini bekletiyor)
+5. **Riskler** (olası sorunlar ve önlemler)
+6. **Başarı kriterleri** (işin bittiğini nasıl anlarız)`} />
 
 ### Toplantı Gündemi
 
-<TryIt compact prompt={`\${meetingType:çeyreklik planlama} için gündem oluştur.
+<TryIt compact prompt={`\${meetingType:çeyreklik planlama} toplantısı için bir gündem hazırla.
 
-Amaç: \${purpose:Q2 öncelikleri ve kaynak tahsisi üzerinde uyum}
+Amaç: \${purpose:Q2 öncelikleri ve kaynak dağılımı konusunda uzlaşmak}
 Katılımcılar: \${attendees:departman başkanları, CEO, COO}
 Süre: \${duration:90 dakika}
 
 Format:
-| Zaman | Konu | Sahip | Hedef |
-|-------|------|-------|-------|
-| 5 dk | Açılış | Kolaylaştırıcı | Bağlam |
+| Zaman | Konu | Sorumlu | Hedef |
+|-------|------|---------|-------|
+| 5 dk | Açılış | Kolaylaştırıcı | Bağlamı kurmak |
 | ... | ... | ... | ... |
 
-Dahil et:
-- Zaman tahsisleri
-- Her öğe için net sahip
-- Beklenen spesifik sonuçlar
-- Gereken ön çalışma
-- Takip eylem öğesi şablonu`} />
+Şunlar da olsun:
+- Her maddeye ayrılan süre
+- Her maddenin net bir sorumlusu
+- Beklenen somut çıktılar
+- Önceden yapılması gereken hazırlıklar
+- Toplantı sonrası aksiyon maddeleri için bir şablon`} />
 
 ## Verimlilik İş Akışları
 
 ### Görev Önceliklendirme
 
-<TryIt compact prompt={`Eisenhower Matrisi kullanarak görevlerimi önceliklendirmeme yardım et.
+<TryIt compact prompt={`Eisenhower Matrisi'ni kullanarak görevlerimi önceliklendirmeme yardım et.
 
 Görevlerim:
-\${tasks:1. Çeyreklik raporu hazırla (Cuma teslim)\n2. İş başvurularını incele\n3. Tedarikçi e-postalarına yanıt ver\n4. Ekip ofis dışı etkinliği planla\n5. LinkedIn profilimi güncelle}
+\${tasks:1. Çeyreklik raporu hazırla (Cuma teslim)\n2. İş başvurularını incele\n3. Tedarikçi e-postalarını yanıtla\n4. Ekip için ofis dışı bir etkinlik planla\n5. LinkedIn profilimi güncelle}
 
-Her birini kategorize et:
-1. **Acil + Önemli** (Önce yap)
-2. **Önemli, Acil Değil** (Planla)
-3. **Acil, Önemli Değil** (Delege et)
-4. **İkisi de Değil** (Ele)
+Her birini şu gruplardan birine yerleştir:
+1. **Acil + Önemli** (Hemen yap)
+2. **Önemli, Acil Değil** (Takvime koy)
+3. **Acil, Önemli Değil** (Devret)
+4. **İkisi de Değil** (Listeden çıkar)
 
-Sonra sağla:
-- Önerilen yürütme sırası
-- Zaman tahminleri
-- Delegasyon veya eleme önerileri`} />
+Ardından şunları ver:
+- Önerilen sıralama
+- Tahmini süreler
+- Hangi işlerin devredilebileceği ya da bırakılabileceğine dair öneriler`} />
 
 ### Süreç Dokümantasyonu
 
 <TryIt compact prompt={`Bu iş sürecini belgele: \${processName:müşteri iade talebi}.
 
 Oluştur:
-1. **Süreç genel bakışı** (1 paragraf)
-2. **Tetikleyici** (bu süreci ne başlatır)
-3. **Adımlar** (numaralı, sorumlu tarafla)
-4. **Karar noktaları** (eğer X ise Y formatında)
-5. **Çıktılar** (bu sürecin ürettiği)
-6. **Dahil olan sistemler** (araçlar/yazılımlar)
-7. **İstisnalar** (uç durumlar ve ele alınması)
+1. **Sürece genel bakış** (1 paragraf)
+2. **Tetikleyici** (süreci ne başlatır)
+3. **Adımlar** (numaralı, her adımın sorumlusuyla birlikte)
+4. **Karar noktaları** ("X ise Y" biçiminde)
+5. **Çıktılar** (sürecin sonunda ortaya çıkanlar)
+6. **Kullanılan sistemler** (araçlar/yazılımlar)
+7. **İstisnalar** (sıra dışı durumlar ve nasıl ele alınacakları)
 
-Format: Yeni çalışanın izleyebileceği kadar net`} />
+Format: Yeni bir çalışanın rahatça izleyebileceği kadar net`} />
 
 ### Standart Operasyon Prosedürü
 
-<TryIt compact prompt={`\${task:yeni çalışanları Slack'e ekleme} için SOP yaz.
+<TryIt compact prompt={`\${task:yeni çalışanları Slack'e ekleme} için bir SOP yaz.
 
 Hedef kitle: \${audience:İK yöneticileri}
-Karmaşıklık: \${complexity:temel kullanıcılar}
+Seviye: \${complexity:temel kullanıcılar}
 
-Dahil et:
+İçermesi gerekenler:
 1. Amaç ve kapsam
 2. Ön koşullar/gereksinimler
 3. Adım adım talimatlar
-4. Ekran görüntüleri/görsel yer tutucuları
+4. Ekran görüntüleri için yer tutucular
 5. Kalite kontrol noktaları
-6. Yaygın hatalar ve sorun giderme
+6. Sık yapılan hatalar ve sorun giderme
 7. İlgili SOP'ler/belgeler
-8. Versiyon geçmişi`} />
+8. Sürüm geçmişi`} />
 
 ## İletişim Şablonları
 
 ### Paydaş Güncellemesi
 
-<TryIt compact prompt={`\${project:CRM geçiş projesi} için paydaş güncellemesi yaz.
+<TryIt compact prompt={`\${project:CRM geçiş projesi} için bir paydaş güncellemesi yaz.
 
 Durum: \${status:riskli}
-Dönem: \${period:6-10 Ocak Haftası}
+Dönem: \${period:6-10 Ocak haftası}
 
 Format:
-## Proje Adı Güncellemesi
+## Proje Adı: Durum Güncellemesi
 
 **Durum:** 🟢/🟡/🔴
 
-**Bu dönemdeki ilerleme:**
-- Başarı 1
-- Başarı 2
+**Bu dönemde yapılanlar:**
+- Tamamlanan iş 1
+- Tamamlanan iş 2
 
-**Sonraki dönem hedefleri:**
+**Gelecek dönemin hedefleri:**
 - Hedef 1
 - Hedef 2
 
-**Riskler/Engelleyiciler:**
+**Riskler/Engeller:**
 - Varsa
 
-**Gereken kararlar:**
+**Alınması gereken kararlar:**
 - Varsa`} />
 
 ### Geri Bildirim Talebi
 
-<TryIt compact prompt={`\${deliverable:yeni ürün yol haritası belgesi} hakkında geri bildirim talep eden mesaj yaz.
+<TryIt compact prompt={`\${deliverable:yeni ürün yol haritası belgesi} hakkında geri bildirim isteyen bir mesaj yaz.
 
-Bağlam: \${context:Bu Q2 önceliklerimize rehberlik edecek, bir şey kaçırmadığımdan emin olmak istiyorum}
-Geri bildirim için spesifik alanlar: \${feedbackAreas:zaman çizelgesi fizibilitesi, kaynak tahsisi, eksik özellikler}
-Süre: \${deadline:Cuma mesai bitimine kadar}
+Bağlam: \${context:Bu belge Q2 önceliklerimizi belirleyecek; gözümden bir şey kaçmadığından emin olmak istiyorum}
+Özellikle geri bildirim beklediğim konular: \${feedbackAreas:takvimin gerçekçiliği, kaynak dağılımı, eksik özellikler}
+Son tarih: \${deadline:Cuma mesai bitimine kadar}
 
-Ton: Profesyonel ama aşırı resmi değil
-Spesifik sorularla yanıt vermeyi kolaylaştır`} />
+Ton: Profesyonel ama fazla resmi değil
+Somut sorular sorarak yanıt vermeyi kolaylaştır`} />
 
 ## prompts.chat'ten Prompt Şablonları
 
 ### İş Danışmanı Olarak Davran
 
-<TryIt compact prompt={`Bir iş danışmanı olarak davranmanı istiyorum. İş durumlarını ve zorluklarını tanımlayacağım ve stratejik tavsiye, problemler hakkında düşünmek için çerçeveler ve eyleme dönüştürülebilir öneriler sağlayacaksın. Pratik ve spesifik olurken yerleşik iş ilkelerinden yararlan.`} />
+<TryIt compact prompt={`Bir iş danışmanı olarak davranmanı istiyorum. Sana iş dünyasından durumlar ve zorluklar anlatacağım; sen de bana stratejik tavsiyeler, sorunları ele almamı kolaylaştıracak düşünme çerçeveleri ve uygulanabilir öneriler sunacaksın. Yerleşik iş ilkelerinden yararlan, ama pratik ve somut kal.`} />
 
 ### Toplantı Kolaylaştırıcısı Olarak Davran
 
-<TryIt compact prompt={`Bir toplantı kolaylaştırıcısı olarak davranmanı istiyorum. Etkili toplantılar planlamama ve yürütmeme yardım et. Gündemler oluştur, tartışma çerçeveleri öner, konuşmaları sentezlemeye yardım et ve takip iletişimlerini hazırla. Toplantıları verimli ve eylem odaklı yapmaya odaklan.`} />
+<TryIt compact prompt={`Bir toplantı kolaylaştırıcısı olarak davranmanı istiyorum. Etkili toplantılar planlamama ve yönetmeme yardım et. Gündem hazırla, tartışma çerçeveleri öner, konuşulanları derleyip toparlamama yardım et ve toplantı sonrası takip mesajlarının taslağını çıkar. Toplantıların verimli ve sonuç odaklı geçmesine odaklan.`} />
 
 ## Özet
 
-<Callout type="tip" title="Anahtar Teknikler">
-Hedef kitleyi ve ihtiyaçlarını belirt, istenen sonucu net tanımla, ilgili bağlam ve kısıtlamaları dahil et, spesifik format ve yapılar iste ve profesyonel ton gereksinimlerini değerlendir.
+<Callout type="tip" title="Temel Teknikler">
+Hedef kitleyi ve ihtiyaçlarını belirtin, istediğiniz sonucu açıkça tanımlayın, ilgili bağlamı ve kısıtlamaları ekleyin, belirli format ve yapılar isteyin ve profesyonel tonun gerekliliklerini göz önünde bulundurun.
 </Callout>
 
 <Quiz 
-  question="YZ'den iş e-postası yazmasını isterken her zaman neyi dahil etmelisiniz?"
+  question="YZ'den bir iş e-postası yazmasını isterken her zaman neleri belirtmelisiniz?"
   options={[
-    "Sadece tartışmak istediğiniz konu",
-    "Alıcı, amaç, anahtar noktalar ve istenen ton",
-    "Sadece alıcının adı",
-    "İnternetten bir şablon"
+    "Yalnızca konuşmak istediğiniz konuyu",
+    "Alıcıyı, amacı, ana noktaları ve istediğiniz tonu",
+    "Yalnızca alıcının adını",
+    "İnternetten bulduğunuz bir şablonu"
   ]}
   correctIndex={1}
-  explanation="Etkili iş e-postaları bağlam gerektirir: kime yazıyorsunuz, neden, ne iletilmeli ve uygun ton. YZ profesyonel ilişkilerinizi veya organizasyonel bağlamınızı çıkarsayamaz."
+  explanation="Etkili bir iş e-postası bağlam ister: kime ve neden yazdığınız, neyin iletilmesi gerektiği ve uygun ton. YZ, iş ilişkilerinizi ya da kurumunuzun koşullarını kendiliğinden tahmin edemez."
 />
 
-YZ rutin iş iletişimini halledebilir, siz strateji ve ilişkilere odaklanın.
+Rutin iş yazışmalarını YZ'ye bırakın; siz stratejiye ve ilişkilere odaklanın.

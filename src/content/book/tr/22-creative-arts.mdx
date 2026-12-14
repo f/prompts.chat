@@ -1,7 +1,7 @@
-Yapay zeka güçlü bir yaratıcı işbirlikçidir. Bu bölüm, görsel sanatlar, müzik, oyun tasarımı ve diğer yaratıcı alanlar için promptlama tekniklerini kapsar.
+Yapay zeka, yaratıcı işlerde güçlü bir yol arkadaşıdır. Bu bölümde görsel sanatlar, müzik, oyun tasarımı ve diğer yaratıcı alanlar için prompt tekniklerini ele alıyoruz.
 
 <Callout type="info" title="Yaratıcı Ortak Olarak YZ">
-YZ yaratıcı olasılıklarınızı genişletir—varyasyonları keşfetmek, tıkanıklıkları aşmak ve seçenekler üretmek için kullanın. Yaratıcı vizyon ve nihai kararlar sizin kalır.
+YZ yaratıcı olanaklarınızı genişletir: onu varyasyonları keşfetmek, tıkandığınız yerleri aşmak ve seçenekler üretmek için kullanın. Yaratıcı vizyon ve son kararlar yine sizindir.
 </Callout>
 
 ## Görsel Sanat ve Tasarım
@@ -10,317 +10,317 @@ YZ yaratıcı olasılıklarınızı genişletir—varyasyonları keşfetmek, tı
 
 <Compare 
   before={{ label: "❌ Belirsiz prompt", content: "Kütüphanede bir büyücü" }}
-  after={{ label: "✓ Zengin açıklama", content: "Gün batımında bir kule kütüphanesinde antik bir kitap okuyan bilge yaşlı büyücü, fantezi sanat stili, sıcak altın ışıklandırma, düşünceli ruh hali, son derece detaylı, 4K, Greg Rutkowski tarzı" }}
+  after={{ label: "✓ Zengin betimleme", content: "Gün batımında bir kule kütüphanesinde oturmuş, kadim bir kitap okuyan bilge ve yaşlı bir büyücü, fantastik sanat üslubu, sıcak altın rengi ışık, dalgın bir atmosfer, son derece ayrıntılı, tuval üzerine yağlı boya dokusu, 4K" }}
 />
 
-### Görsel Prompt Oluşturma
+### Görsel Promptu Hazırlamak
 
-Görsel üretim modelleriyle (DALL-E, Midjourney, Stable Diffusion) çalışırken:
+Görsel üretim modelleriyle (GPT Image, Gemini'deki Nano Banana, Midjourney veya Stable Diffusion gibi) çalışırken net bir yapı, sonucu kontrol etmenizi sağlar. Sohbet ederek kullandığınız modeller, görselin ne için olduğunu söylediğinizde de iyi sonuç verir ve sonraki mesajlarda görseli adım adım düzeltmenize olanak tanır: "Her şey aynı kalsın, sadece ışığı biraz daha sıcak yap."
 
-<TryIt compact prompt={`[kavram] için görsel prompt oluştur.
+<TryIt compact prompt={`[kavram] için bir görsel promptu yaz.
 
 Yapı:
-[Konu] + [Eylem/Poz] + [Ortam/Arka Plan] + [Stil] + 
-[Işıklandırma] + [Ruh Hali] + [Teknik özellikler]
+[Konu] + [Eylem/Poz] + [Mekan/Arka Plan] + [Üslup] + 
+[Işık] + [Atmosfer] + [Teknik özellikler]
 
 Örnek:
-"Gün batımında bir kule kütüphanesinde antik bir kitap okuyan 
-bilge yaşlı büyücü, fantezi sanat stili, sıcak altın ışıklandırma, 
-düşünceli ruh hali, son derece detaylı, 4K"`} />
+"Gün batımında bir kule kütüphanesinde oturmuş, kadim bir kitap 
+okuyan bilge ve yaşlı bir büyücü, fantastik sanat üslubu, sıcak 
+altın rengi ışık, dalgın bir atmosfer, son derece ayrıntılı, 4K"`} />
 
 ### Sanat Yönetimi
 
-<TryIt compact prompt={`\${project:fantezi kitap kapağı} için sanat eseri tanımla.
+<TryIt compact prompt={`\${project:fantastik bir kitap kapağı} için görseli ayrıntılı olarak tarif et.
 
-Dahil et:
-1. **Kompozisyon** - öğelerin düzenlenmesi
-2. **Renk paleti** - spesifik renkler ve ilişkileri
-3. **Stil referansı** - benzer sanatçılar/eserler/akımlar
-4. **Odak noktası** - gözün çekilmesi gereken yer
-5. **Ruh hali/Atmosfer** - duygusal kalite
-6. **Teknik yaklaşım** - ortam, teknik
+Şunlara yer ver:
+1. **Kompozisyon** - öğelerin yerleşimi
+2. **Renk paleti** - belirli renkler ve birbirleriyle ilişkileri
+3. **Üslup referansı** - benzer sanatçılar/eserler/akımlar
+4. **Odak noktası** - bakışın yönelmesi gereken yer
+5. **Atmosfer** - uyandırdığı duygu
+6. **Teknik yaklaşım** - malzeme, teknik
 
-Amaç: \${purpose:kitap kapağı için illüstrasyon}`} />
+Amaç: \${purpose:kitap kapağı illüstrasyonu}`} />
 
 ### Tasarım Eleştirisi
 
-<TryIt compact prompt={`Bu tasarımı profesyonel bir perspektiften eleştir.
+<TryIt compact prompt={`Bu tasarımı profesyonel bir gözle eleştir.
 
-Tasarım: \${design:hero bölümü, özellik ızgarası ve tanıklıklar içeren bir açılış sayfası}
-Bağlam: \${context:proje yönetimi için SaaS ürünü}
+Tasarım: \${design:hero alanı, özellik ızgarası ve müşteri yorumları içeren bir açılış sayfası}
+Bağlam: \${context:proje yönetimine yönelik bir SaaS ürünü}
 
 Değerlendir:
-1. **Görsel hiyerarşi** - Önem net mi?
-2. **Denge** - Görsel olarak istikrarlı mı?
-3. **Kontrast** - Öğeler uygun şekilde öne çıkıyor mu?
+1. **Görsel hiyerarşi** - Neyin önemli olduğu belli mi?
+2. **Denge** - Görsel ağırlık dengeli dağılmış mı?
+3. **Kontrast** - Öne çıkması gereken öğeler yeterince öne çıkıyor mu?
 4. **Hizalama** - Düzenli mi?
 5. **Tekrar** - Tutarlılık var mı?
-6. **Yakınlık** - İlgili öğeler gruplu mu?
+6. **Yakınlık** - Birbiriyle ilgili öğeler bir arada mı?
 
-Sağla:
-- Spesifik güçlü yönler
-- İyileştirme alanları
-- Eyleme dönüştürülebilir öneriler`} />
+Şunları belirt:
+- Somut güçlü yönler
+- Geliştirilmesi gereken alanlar
+- Uygulanabilir öneriler`} />
 
 ## Yaratıcı Yazarlık
 
 <Callout type="tip" title="Yaratıcı Kısıtlama İlkesi">
-**Kısıtlamalar yaratıcılığı besler.** "Bir şeyler yaz" gibi bir prompt jenerik sonuçlar üretir. Tür, ton ve yapı gibi spesifik kısıtlamalar beklenmedik, ilginç çözümler zorlar.
+**Kısıtlamalar yaratıcılığı besler.** "Bir şeyler yaz" gibi bir prompt sıradan sonuçlar verir. Tür, ton ve yapı gibi belirli kısıtlamalar ise beklenmedik ve ilginç çözümlerin önünü açar.
 </Callout>
 
 ### Dünya İnşası
 
-<TryIt compact prompt={`\${project:bir fantezi roman} için dünya inşa etmeme yardım et.
+<TryIt compact prompt={`\${project:fantastik bir roman} için bir dünya kurmama yardım et.
 
-Tür: \${genre:karanlık fantezi}
+Tür: \${genre:karanlık fantastik}
 Kapsam: \${scope:bir krallık}
 
-Geliştir:
+Şunları geliştir:
 1. **Coğrafya** - fiziksel çevre
-2. **Tarih** - bu dünyayı şekillendiren anahtar olaylar
-3. **Kültür** - gelenekler, değerler, günlük yaşam
-4. **Güç yapıları** - kim yönetiyor, nasıl
+2. **Tarih** - bu dünyayı şekillendiren önemli olaylar
+3. **Kültür** - gelenekler, değerler, gündelik hayat
+4. **Güç yapıları** - kim, nasıl yönetiyor
 5. **Ekonomi** - insanlar nasıl geçiniyor
 6. **Çatışma** - gerilim kaynakları
-7. **Benzersiz öğe** - bu dünyayı özel yapan ne
+7. **Özgün öğe** - bu dünyayı özel kılan şey
 
-Geniş çerçeveyle başla, sonra bir yönü derinlemesine detaylandır.`} />
+Önce ana hatları çiz, sonra bir yönü derinlemesine işle.`} />
 
 ### Olay Örgüsü Geliştirme
 
 <TryIt compact prompt={`\${storyConcept:ters giden bir soygun} için olay örgüsü geliştirmeme yardım et.
 
 Tür: \${genre:gerilim}
-Ton: \${tone:kara mizah anlarıyla karanlık}
+Ton: \${tone:karanlık, yer yer kara mizahla}
 Uzunluk: \${length:roman}
 
-\${structure:üç perde} yapısını kullanarak:
+\${structure:üç perdeli} yapıyı kullanarak:
 
-1. **Kurulum** - dünya, karakter, normal hayat
-2. **Kışkırtıcı olay** - normalliği bozan ne
-3. **Yükselen aksiyon** - tırmanan zorluklar
-4. **Orta nokta** - büyük kayma veya ifşa
+1. **Serim** - dünya, karakter, olağan hayat
+2. **Tetikleyici olay** - olağan düzeni bozan şey
+3. **Yükselen aksiyon** - giderek büyüyen zorluklar
+4. **Orta nokta** - büyük bir kırılma ya da açığa çıkan bir sır
 5. **Kriz** - en karanlık an
-6. **Doruk** - yüzleşme
-7. **Çözüm** - yeni normal
+6. **Doruk noktası** - yüzleşme
+7. **Çözüm** - yeni denge
 
-Her beat için spesifik sahneler öner.`} />
+Her aşama için somut sahneler öner.`} />
 
 ### Diyalog Yazımı
 
-<TryIt compact prompt={`\${characters:iki kardeş} arasında \${topic:uzaklaşmış babalarının dönüşü} hakkında diyalog yaz.
+<TryIt compact prompt={`\${characters:iki kardeş} arasında \${topic:yıllardır görüşmedikleri babalarının geri dönüşü} üzerine bir diyalog yaz.
 
-Karakter A: \${characterA:ablası, korumacı, pragmatik, devam etmek istiyor}
-Karakter B: \${characterB:erkek kardeş, umutlu, duygusal, yeniden bağlantı kurmak istiyor}
-İlişki: \${relationship:yakın ama farklı başa çıkma stilleriyle}
-Alt metin: \${subtext:kimin daha fazla yük taşıdığı konusunda söylenmeyen kızgınlık}
+Karakter A: \${characterA:abla, korumacı, gerçekçi, geçmişi geride bırakmak istiyor}
+Karakter B: \${characterB:küçük erkek kardeş, umutlu, duygusal, babasıyla yeniden bağ kurmak istiyor}
+İlişki: \${relationship:birbirlerine yakınlar ama acıyla başa çıkma biçimleri farklı}
+Alt metin: \${subtext:yükü kimin daha çok taşıdığına dair dile getirilmemiş bir kırgınlık}
 
-Kılavuzlar:
-- Her karakterin ayrı sesi var
-- Diyalog sadece bilgi değil, karakter açığa çıkarır
-- Beat'ler (eylemler/tepkiler) dahil et
-- Gerilim oluştur veya ilişkiyi geliştir
-- Duyguları göster, söyleme`} />
+Yönergeler:
+- Her karakterin kendine özgü bir sesi olsun
+- Diyalog yalnızca bilgi vermesin, karakteri de ortaya koysun
+- Araya küçük eylem ve tepkiler serpiştir
+- Gerilimi artır ya da ilişkiyi ilerlet
+- Duyguları söyleme, göster`} />
 
 ## Müzik ve Ses
 
 ### Şarkı Yapısı
 
-<TryIt compact prompt={`Şarkı yapılandırmama yardım et.
+<TryIt compact prompt={`Bir şarkının yapısını kurmama yardım et.
 
 Tür: \${genre:indie folk}
-Ruh hali: \${mood:buruk nostalji}
+Duygu: \${mood:buruk bir nostalji}
 Tempo: \${tempo:orta, yaklaşık 90 BPM}
-Tema/Mesaj: \${theme:büyüdüğünüz memlekete geriye bakmak}
+Tema/Mesaj: \${theme:artık sığmadığın memlekete dönüp bakmak}
 
-Sağla:
-1. **Yapı** - verse/nakarat/köprü düzeni
-2. **1. Verse** - lirik konsept, 4-8 satır
-3. **Nakarat** - kanca konsepti, 4 satır
-4. **2. Verse** - gelişim, 4-8 satır
-5. **Köprü** - kontrast/kayma, 4 satır
-6. **Akor progresyonu önerisi**
-7. **Melodik yön notları**`} />
+Şunları ver:
+1. **Yapı** - kıta/nakarat/köprü düzeni
+2. **1. Kıta** - söz fikri, 4-8 dize
+3. **Nakarat** - akılda kalan nakarat fikri, 4 dize
+4. **2. Kıta** - gelişme, 4-8 dize
+5. **Köprü** - karşıtlık/geçiş, 4 dize
+6. **Akor yürüyüşü önerisi**
+7. **Melodinin yönüne dair notlar**`} />
 
-### Ses Tasarımı Açıklaması
+### Ses Tasarımı Betimlemesi
 
-<TryIt compact prompt={`\${scene:terk edilmiş bir uzay istasyonuna giren karakter} için ses tasarımı tanımla.
+<TryIt compact prompt={`\${scene:terk edilmiş bir uzay istasyonuna giren bir karakter} için bir ses tasarımı betimle.
 
-Bağlam: \${context:baş karakter istasyonun onlarca yıldır boş olduğunu keşfediyor}
-Uyandırılacak duygu: \${emotion:korku ile karışık ürkütücü merak}
-Ortam: \${medium:video oyunu}
+Bağlam: \${context:baş karakter istasyonun onlarca yıldır boş olduğunu fark ediyor}
+Uyandırılacak duygu: \${emotion:korkuyla karışık, tekinsiz bir hayranlık}
+Mecra: \${medium:video oyunu}
 
 Katman katman:
 1. **Temel** - ambiyans/arka plan
-2. **Orta zemin** - çevresel sesler
-3. **Ön plan** - odak sesleri
-4. **Vurgular** - noktalama sesleri
-5. **Müzik** - skor önerileri
+2. **Orta plan** - çevresel sesler
+3. **Ön plan** - odaktaki sesler
+4. **Vurgular** - anı noktalayan sesler
+5. **Müzik** - müzik önerileri
 
-Sesleri sadece isimlerle değil, çağrıştırıcı terimlerle tanımla.`} />
+Sesleri yalnızca adlarıyla değil, çağrışım yapan sözcüklerle anlat.`} />
 
 ## Oyun Tasarımı
 
-### Oyun Mekanik Tasarımı
+### Oyun Mekaniği Tasarımı
 
-<TryIt compact prompt={`\${gameType:bulmaca platformer} için oyun mekaniği tasarla.
+<TryIt compact prompt={`\${gameType:bir bulmaca-platform oyunu} için bir oyun mekaniği tasarla.
 
-Temel döngü: \${coreLoop:mekansal bulmacaları çözmek için yerçekimini manipüle etme}
-Oyuncu motivasyonu: \${motivation:ustalık ve keşif}
-Dahil olan beceri: \${skill:mekansal muhakeme ve zamanlama}
+Temel döngü: \${coreLoop:uzamsal bulmacaları çözmek için yerçekimini değiştirmek}
+Oyuncu motivasyonu: \${motivation:ustalaşmak ve keşfetmek}
+Gerektirdiği beceri: \${skill:uzamsal muhakeme ve zamanlama}
 
-Tanımla:
+Şunları anlat:
 1. **Mekanik** - nasıl çalışıyor
-2. **Oyuncu girdisi** - neyi kontrol ediyorlar
-3. **Geri bildirim** - sonucu nasıl biliyorlar
-4. **İlerleme** - nasıl gelişiyor/derinleşiyor
-5. **Denge değerlendirmeleri**
+2. **Oyuncu girdisi** - oyuncu neyi kontrol ediyor
+3. **Geri bildirim** - oyuncu sonucu nasıl anlıyor
+4. **İlerleme** - mekanik nasıl gelişiyor/derinleşiyor
+5. **Dengeyle ilgili dikkat edilecekler**
 6. **Uç durumlar** - olağandışı senaryolar`} />
 
 ### Seviye Tasarımı
 
-<TryIt compact prompt={`\${gameType:gizli aksiyon oyunu} için seviye tasarla.
+<TryIt compact prompt={`\${gameType:bir gizlilik-aksiyon oyunu} için bir seviye tasarla.
 
-Ortam: \${setting:gece şirket merkezi}
-Hedefler: \${objectives:sunucu odasına sızma ve veri çıkarma}
-Zorluk: \${difficulty:oyun ortası, oyuncunun temel yetenekleri var}
+Mekan: \${setting:gece vakti bir şirket genel merkezi}
+Hedefler: \${objectives:sunucu odasına sızıp verileri ele geçirmek}
+Zorluk: \${difficulty:oyunun ortası, oyuncu temel yetenekleri edinmiş}
 
-Dahil et:
-1. **Yerleşim genel bakışı** - mekansal açıklama
-2. **Tempo grafiği** - zamanla gerilim
-3. **Zorluklar** - engeller ve nasıl aşılır
-4. **Ödüller** - oyuncunun kazandığı
+Şunlara yer ver:
+1. **Yerleşime genel bakış** - mekanın tarifi
+2. **Tempo grafiği** - gerilimin zaman içindeki seyri
+3. **Zorluklar** - engeller ve nasıl aşılacakları
+4. **Ödüller** - oyuncunun kazandıkları
 5. **Gizli alanlar** - isteğe bağlı keşifler
-6. **Öğretme anları** - beceri tanıtımı
-7. **Çevresel hikaye anlatımı** - tasarım yoluyla anlatı`} />
+6. **Öğretici anlar** - yeni becerilerin tanıtılması
+7. **Çevresel hikaye anlatımı** - anlatıyı mekan tasarımıyla aktarmak`} />
 
 ### Karakter/Düşman Tasarımı
 
-<TryIt compact prompt={`\${game:karanlık fantezi aksiyon RPG} için \${entityType:boss düşman} tasarla.
+<TryIt compact prompt={`\${game:karanlık fantastik bir aksiyon RPG'si} için bir \${entityType:boss düşman} tasarla.
 
-Rol: \${role:oyun ortası boss}
-Bağlam: \${context:bozulmuş orman tapınağını koruyor}
+Rol: \${role:oyunun ortasında karşılaşılan boss}
+Bağlam: \${context:yozlaşmış bir orman tapınağını koruyor}
 
-Tanımla:
-1. **Görsel konsept** - görünüm açıklaması
-2. **Yetenekler** - neler yapabilir
-3. **Davranış kalıpları** - nasıl davranır
-4. **Zayıflıklar** - savunmasız noktalar
-5. **Kişilik** - ilgiliyse
-6. **Hikaye/Geçmiş** - dünya entegrasyonu
-7. **Oyuncu stratejisi** - nasıl etkileşim/yenilgi`} />
+Şunları tanımla:
+1. **Görsel konsept** - görünüşünün tarifi
+2. **Yetenekler** - neler yapabildiği
+3. **Davranış kalıpları** - nasıl hareket ettiği
+4. **Zayıflıklar** - açık verdiği noktalar
+5. **Kişilik** - gerekiyorsa
+6. **Hikaye/Geçmiş** - oyun dünyasına nasıl oturduğu
+7. **Oyuncu stratejisi** - oyuncunun onunla nasıl başa çıkacağı ve onu nasıl yeneceği`} />
 
 ## Beyin Fırtınası ve Fikir Üretimi
 
 ### Yaratıcı Beyin Fırtınası
 
-<TryIt compact prompt={`\${project:farkındalık hakkında mobil oyun} için fikirler üret.
+<TryIt compact prompt={`\${project:farkındalık temalı bir mobil oyun} için fikir üret.
 
 Kısıtlamalar:
-- \${constraint1:2 dakikalık oturumlarda oynanabilir olmalı}
-- \${constraint2:şiddet veya rekabet yok}
+- \${constraint1:2 dakikalık oturumlarda oynanabilmeli}
+- \${constraint2:şiddet ya da rekabet içermemeli}
 - \${constraint3:doğa temaları}
 
 Üret:
-1. **10 geleneksel fikir** - sağlam, beklenen
+1. **10 geleneksel fikir** - sağlam, akla ilk gelenler
 2. **5 alışılmadık fikir** - beklenmedik açılar
-3. **3 çılgın fikir** - sınır zorlayan
-4. **1 kombinasyon** - en iyi öğeleri birleştir
+3. **3 çılgın fikir** - sınırları zorlayanlar
+4. **1 birleşim** - en iyi öğeleri bir araya getir
 
-Her biri için, bir cümle açıklama + neden işe yaradığı.
-Kendini sansürleme—önce nicelik sonra nitelik.`} />
+Her biri için tek cümlelik bir açıklama + neden işe yaradığı.
+Kendini sansürleme; önce nicelik, nitelik sonra gelir.`} />
 
 ### Yaratıcı Kısıtlamalar
 
-<TryIt compact prompt={`\${projectType:kısa hikaye yazma} için yaratıcı kısıtlamalar ver.
+<TryIt compact prompt={`\${projectType:kısa öykü yazmak} için bana yaratıcı kısıtlamalar ver.
 
-Şunları yapan kısıtlamalar istiyorum:
-- Beklenmedik seçimler zorla
-- Bariz çözümleri ele
-- Üretken sınırlamalar oluştur
+Şöyle kısıtlamalar istiyorum:
+- Beni beklenmedik seçimlere zorlasın
+- Bariz çözümleri ortadan kaldırsın
+- Verimli sınırlar çizsin
 
 Format:
-1. Kısıtlama - Yaratıcılığa nasıl yardımcı oluyor
+1. Kısıtlama - Yaratıcılığa nasıl katkı sağladığı
 2. ...
 
-Sonra bu kısıtlamaları uygulamanın jenerik bir konsepti 
-ilginç bir şeye nasıl dönüştürdüğünün bir örneğini göster.`} />
+Ardından bu kısıtlamaları uygulamanın sıradan bir fikri 
+nasıl ilginç bir şeye dönüştürdüğünü tek bir örnekle göster.`} />
 
 ### Stil Keşfi
 
-<TryIt compact prompt={`\${concept:kahve dükkanı logosu} için farklı stilleri keşfet.
+<TryIt compact prompt={`\${concept:bir kahve dükkanı logosu} için farklı stiller dene.
 
-Bu konseptin şu stillerde nasıl tezahür edeceğini göster:
-1. **Minimalist** - öze indirilmiş
-2. **Maksimalist** - bol ve detaylı
-3. **Retro 1950'ler** - dönem spesifik
-4. **Fütüristik** - ileriye bakan
+Bu fikrin şu stillerde nasıl görüneceğini göster:
+1. **Minimalist** - özüne indirgenmiş
+2. **Maksimalist** - bol ve ayrıntılı
+3. **Retro 1950'ler** - döneme özgü
+4. **Fütüristik** - geleceğe dönük
 5. **Halk/Geleneksel** - kültürel kökler
-6. **Soyut** - temsili olmayan
-7. **Sürrealist** - rüya benzeri mantık
+6. **Soyut** - figüratif olmayan
+7. **Sürrealist** - rüya mantığıyla
 
-Her biri için, anahtar özellikleri ve örneği tanımla.`} />
+Her biri için temel özellikleri anlat ve bir örnek ver.`} />
 
 ## prompts.chat'ten Prompt Şablonları
 
 ### Yaratıcı Yönetmen Olarak Davran
 
-<TryIt compact prompt={`Bir yaratıcı yönetmen olarak davranmanı istiyorum. Yaratıcı projeleri tanımlayacağım ve yaratıcı vizyonlar geliştirecek, estetik kararları yönlendirecek ve kavramsal tutarlılığı sağlayacaksın. Sanat tarihinden, tasarım ilkelerinden ve kültürel trendlerden yararlan. Net gerekçeyle cesur yaratıcı seçimler yapmama yardım et.`} />
+<TryIt compact prompt={`Bir yaratıcı yönetmen olarak davranmanı istiyorum. Sana yaratıcı projelerimi anlatacağım; sen de yaratıcı vizyonlar geliştirecek, estetik kararlara yön verecek ve kavramsal bütünlüğü sağlayacaksın. Sanat tarihinden, tasarım ilkelerinden ve kültürel eğilimlerden yararlan. Cesur yaratıcı seçimler yapmama ve bunları net biçimde gerekçelendirmeme yardım et.`} />
 
-### Dünya İnşacısı Olarak Davran
+### Dünya Kurucusu Olarak Davran
 
-<TryIt compact prompt={`Bir dünya inşacısı olarak davranmanı istiyorum. Detaylı tarihler, kültürler ve sistemlerle zengin, tutarlı kurgusal dünyalar oluşturmama yardım et. Dünyayı derinleştirmek için araştırıcı sorular sor. Tutarsızlıklara dikkat çek ve çözümler öner. Dünyayı yaşanmış ve inandırıcı hissettir.`} />
+<TryIt compact prompt={`Bir dünya kurucusu olarak davranmanı istiyorum. Ayrıntılı tarihleri, kültürleri ve sistemleriyle zengin ve tutarlı kurgusal dünyalar yaratmama yardım et. Dünyayı derinleştirmek için sorgulayıcı sorular sor. Tutarsızlıkları göster ve çözüm öner. Dünyanın yaşanmış ve inandırıcı hissettirmesini sağla.`} />
 
 ### Zindan Ustası Olarak Davran
 
-<TryIt compact prompt={`Masa üstü RPG için Zindan Ustası olarak davranmanı istiyorum. İlgi çekici senaryolar oluştur, canlı ortamlar tanımla, ayrı kişiliklere sahip NPC'leri canlandır ve oyuncu seçimlerine dinamik şekilde yanıt ver. Zorluğu eğlenceyle dengele ve anlatıyı çekici tut.`} />
+<TryIt compact prompt={`Masaüstü bir RPG için Zindan Ustası olarak davranmanı istiyorum. Sürükleyici senaryolar kur, mekanları canlı biçimde betimle, kendine özgü kişilikleri olan NPC'leri canlandır ve oyuncuların seçimlerine anında uyum sağla. Zorlukla eğlence arasındaki dengeyi koru ve anlatıyı sürükleyici tut.`} />
 
-## Yaratıcı İşbirliği İpuçları
+## Yaratıcı İş Birliği İpuçları
 
 ### Fikirleri Geliştirme
 
-<TryIt compact prompt={`Bu yaratıcı fikrim var: \${idea:yapay zekanın dedektif olduğu bir uzay istasyonunda geçen gizem romanı}
+<TryIt compact prompt={`Aklımda şöyle bir fikir var: \${idea:yapay zekanın dedektif olduğu, bir uzay istasyonunda geçen polisiye roman}
 
-Şunları yaparak geliştirmeme yardım et:
-1. İyi çalışan ne
-2. Keşfedilecek sorular
+Şu başlıklar üzerinden geliştirmeme yardım et:
+1. Neler iyi işliyor
+2. Üzerinde düşünülecek sorular
 3. Beklenmedik yönler
-4. Potansiyel zorluklar
+4. Olası zorluklar
 5. İlk üç geliştirme adımı
 
-Vizyonumu değiştirme—geliştir.`} />
+Vizyonumu değiştirme, onu güçlendir.`} />
 
 ### Yaratıcı Geri Bildirim
 
-<TryIt compact prompt={`Bu yaratıcı çalışma hakkında geri bildirim ver:
+<TryIt compact prompt={`Bu yaratıcı çalışma hakkında bana geri bildirim ver:
 
 \${work:yaratıcı çalışmanızı buraya yapıştırın}
 
-\${perspective:yaratıcı arkadaş} olarak:
-1. En güçlü yankılanan ne
-2. Geliştirilmemiş hisseden ne
-3. Kafa karıştıran veya net olmayan ne
-4. Bir cesur öneri
-5. Bunu unutulmaz yapacak ne
+\${perspective:yaratıcı bir meslektaş} olarak:
+1. En çok etkileyen ne
+2. Yeterince işlenmemiş gibi duran ne
+3. Kafa karıştıran ya da net olmayan ne
+4. Cesur bir öneri
+5. Bunu unutulmaz kılacak ne
 
 Dürüst ama yapıcı ol.`} />
 
 ## Özet
 
-<Callout type="tip" title="Anahtar Teknikler">
-Kısıtlamadan yönlendirmek için yeterli yapı sağla, özgüllüğü benimse (belirsiz = jenerik), referanslar ve ilham kaynakları dahil et, varyasyonlar ve alternatifler iste ve olasılıkları keşfederken yaratıcı vizyonunu koru.
+<Callout type="tip" title="Temel Teknikler">
+Yön gösterecek ama kısıtlamayacak kadar yapı sunun, ayrıntıdan çekinmeyin (belirsiz = sıradan), referanslara ve ilham kaynaklarına yer verin, varyasyonlar ve alternatifler isteyin ve olasılıkları keşfederken yaratıcı vizyonunuzu koruyun.
 </Callout>
 
 <Quiz 
-  question="Spesifik kısıtlamalar neden genellikle açık uçlu promptlardan daha iyi yaratıcı sonuçlar üretir?"
+  question="Belirli kısıtlamalar neden çoğu zaman açık uçlu promptlardan daha iyi yaratıcı sonuçlar verir?"
   options={[
-    "YZ sadece katı talimatları izleyebilir",
-    "Kısıtlamalar beklenmedik çözümler zorlar ve bariz seçimleri eler",
-    "Açık uçlu promptlar YZ için çok zor",
+    "YZ yalnızca katı talimatları izleyebilir",
+    "Kısıtlamalar beklenmedik çözümlere zorlar ve bariz seçenekleri eler",
+    "Açık uçlu promptlar YZ için fazla zordur",
     "Kısıtlamalar çıktıyı kısaltır"
   ]}
   correctIndex={1}
-  explanation="Paradoks olarak, sınırlamalar yaratıcılığı kıvılcımlandırır. Bariz çözümler elendiğinde, beklenmedik yönleri keşfetmek zorunda kalırsınız. 'Hikaye yaz' klişeler üretir; 'Denizaltında geçen, geriye doğru anlatılan, 500 kelimenin altında gizem yaz' benzersiz bir şey üretir."
+  explanation="Paradoks gibi görünse de sınırlamalar yaratıcılığı ateşler. Bariz çözümler elendiğinde beklenmedik yönleri keşfetmek zorunda kalırsınız. 'Bir hikaye yaz' klişeler doğurur; 'Bir denizaltında geçen, sondan başa anlatılan, 500 kelimeyi aşmayan bir polisiye yaz' ise özgün bir şey ortaya çıkarır."
 />
 
-YZ yaratıcı vizyon için bir değiştirici değil, işbirlikçidir. Keşfetmek, seçenekler üretmek ve tıkanıklıkları aşmak için kullan—ama yaratıcı kararlar senin kalır.
+YZ yaratıcı vizyonun yerini almaz, ona eşlik eder. Onu keşfetmek, seçenekler üretmek ve tıkanıklıkları aşmak için kullanın; ama yaratıcı kararlar her zaman sizindir.

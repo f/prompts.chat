@@ -1,4 +1,4 @@
-KI ist ein mächtiger kreativer Kollaborateur. Dieses Kapitel behandelt Prompting-Techniken für visuelle Kunst, Musik, Game-Design und andere kreative Bereiche.
+KI ist eine starke kreative Partnerin. Dieses Kapitel behandelt Prompting-Techniken für visuelle Kunst, Musik, Game-Design und andere kreative Bereiche.
 
 <Callout type="info" title="KI als kreativer Partner">
 KI erweitert deine kreativen Möglichkeiten – nutze sie, um Variationen zu erkunden, Blockaden zu überwinden und Optionen zu generieren. Die kreative Vision und finalen Entscheidungen bleiben bei dir.
@@ -10,12 +10,12 @@ KI erweitert deine kreativen Möglichkeiten – nutze sie, um Variationen zu erk
 
 <Compare 
   before={{ label: "❌ Vager Prompt", content: "Ein Zauberer in einer Bibliothek" }}
-  after={{ label: "✓ Reichhaltige Beschreibung", content: "Ein weiser älterer Zauberer, der ein uraltes Buch liest, sitzend in einer Turmbibliothek bei Sonnenuntergang, Fantasy-Art-Stil, warmes goldenes Licht, nachdenkliche Stimmung, hochdetailliert, 4K, von Greg Rutkowski" }}
+  after={{ label: "✓ Reichhaltige Beschreibung", content: "Ein weiser alter Zauberer, der in einer Turmbibliothek bei Sonnenuntergang in einem uralten Folianten liest, Fantasy-Art-Stil, warmes goldenes Licht, nachdenkliche Stimmung, hochdetailliert, malerische Textur wie Öl auf Leinwand, 4K" }}
 />
 
 ### Bild-Prompt-Gestaltung
 
-Beim Arbeiten mit Bildgenerierungsmodellen (DALL-E, Midjourney, Stable Diffusion):
+Wenn du mit Bildgenerierungsmodellen arbeitest (etwa GPT Image, Nano Banana von Gemini, Midjourney oder Stable Diffusion), gibt dir eine klare Struktur die Kontrolle über das Ergebnis. Modelle, mit denen du im Chat sprichst, reagieren außerdem gut, wenn du sagst, wofür das Bild gedacht ist, und du kannst es in weiteren Nachrichten verfeinern: „Lass alles so, aber mach das Licht wärmer.“
 
 <TryIt compact prompt={`Erstelle einen Bild-Prompt für [Konzept].
 
@@ -24,15 +24,15 @@ Struktur:
 [Beleuchtung] + [Stimmung] + [Technische Spezifikationen]
 
 Beispiel:
-"Ein weiser älterer Zauberer, der ein uraltes Buch liest, sitzend 
-in einer Turmbibliothek bei Sonnenuntergang, Fantasy-Art-Stil, 
+"Ein weiser alter Zauberer, der in einer Turmbibliothek bei 
+Sonnenuntergang in einem uralten Folianten liest, Fantasy-Art-Stil, 
 warmes goldenes Licht, nachdenkliche Stimmung, hochdetailliert, 4K"`} />
 
 ### Art Direction
 
-<TryIt compact prompt={`Beschreibe Artwork für \${project:Fantasy-Buchcover}.
+<TryIt compact prompt={`Beschreibe ein Artwork für \${project:ein Fantasy-Buchcover}.
 
-Enthalten:
+Berücksichtige:
 1. **Komposition** - Anordnung der Elemente
 2. **Farbpalette** - spezifische Farben und ihre Beziehungen
 3. **Stilreferenz** - ähnliche Künstler/Werke/Bewegungen
@@ -50,10 +50,10 @@ Design: \${design:eine Landing Page mit Hero-Sektion, Feature-Grid und Testimoni
 Kontext: \${context:SaaS-Produkt für Projektmanagement}
 
 Bewerte:
-1. **Visuelle Hierarchie** - Ist Wichtigkeit klar?
+1. **Visuelle Hierarchie** - Ist klar, was wichtig ist?
 2. **Balance** - Ist es visuell stabil?
 3. **Kontrast** - Heben sich Elemente angemessen ab?
-4. **Ausrichtung** - Ist es organisiert?
+4. **Ausrichtung** - Wirkt es geordnet?
 5. **Wiederholung** - Gibt es Konsistenz?
 6. **Nähe** - Sind verwandte Elemente gruppiert?
 
@@ -64,8 +64,8 @@ Liefere:
 
 ## Kreatives Schreiben
 
-<Callout type="tip" title="Kreative Einschränkungs-Prinzip">
-**Einschränkungen befeuern Kreativität.** Ein Prompt wie „schreib irgendetwas" produziert generische Ergebnisse. Spezifische Einschränkungen wie Genre, Ton und Struktur erzwingen unerwartete, interessante Lösungen.
+<Callout type="tip" title="Prinzip der kreativen Einschränkung">
+**Einschränkungen befeuern Kreativität.** Ein Prompt wie „schreib irgendetwas“ liefert generische Ergebnisse. Spezifische Einschränkungen wie Genre, Ton und Struktur erzwingen unerwartete, interessante Lösungen.
 </Callout>
 
 ### Worldbuilding
@@ -73,7 +73,7 @@ Liefere:
 <TryIt compact prompt={`Hilf mir, eine Welt für \${project:einen Fantasy-Roman} zu bauen.
 
 Genre: \${genre:Dark Fantasy}
-Scope: \${scope:ein Königreich}
+Umfang: \${scope:ein Königreich}
 
 Entwickle:
 1. **Geografie** - physische Umgebung
@@ -84,7 +84,7 @@ Entwickle:
 6. **Konflikt** - Quellen von Spannung
 7. **Einzigartiges Element** - was diese Welt besonders macht
 
-Beginne mit groben Zügen, dann detailliere einen Aspekt gründlich.`} />
+Beginne mit groben Zügen und arbeite dann einen Aspekt im Detail aus.`} />
 
 ### Plot-Entwicklung
 
@@ -104,23 +104,23 @@ Mit \${structure:Drei-Akt}-Struktur:
 6. **Klimax** - Konfrontation
 7. **Auflösung** - neuer Normalzustand
 
-Für jeden Beat, schlage spezifische Szenen vor.`} />
+Schlage für jeden Beat konkrete Szenen vor.`} />
 
 ### Dialog schreiben
 
 <TryIt compact prompt={`Schreib einen Dialog zwischen \${characters:zwei Geschwistern} über \${topic:die Rückkehr ihres entfremdeten Vaters}.
 
-Charakter A: \${characterA:ältere Schwester, beschützend, pragmatisch, will weitermachen}
-Charakter B: \${characterB:jüngerer Bruder, hoffnungsvoll, emotional, will wieder Kontakt}
-Beziehung: \${relationship:eng aber mit unterschiedlichen Bewältigungsstilen}
+Charakter A: \${characterA:ältere Schwester, beschützend, pragmatisch, will mit der Vergangenheit abschließen}
+Charakter B: \${characterB:jüngerer Bruder, hoffnungsvoll, emotional, will wieder Kontakt aufnehmen}
+Beziehung: \${relationship:eng, aber mit unterschiedlichen Bewältigungsstilen}
 Subtext: \${subtext:unausgesprochener Groll darüber, wer mehr Last trug}
 
 Richtlinien:
-- Jeder Charakter hat eigene Stimme
+- Jeder Charakter hat eine eigene Stimme
 - Dialog enthüllt Charakter, nicht nur Information
 - Füge Beats ein (Aktionen/Reaktionen)
-- Baue Spannung auf oder entwickle Beziehung
-- Zeigen, nicht erzählen bei Emotionen`} />
+- Baue Spannung auf oder entwickle die Beziehung weiter
+- Emotionen zeigen, nicht benennen`} />
 
 ## Musik & Audio
 
@@ -139,25 +139,25 @@ Liefere:
 3. **Refrain** - Hook-Konzept, 4 Zeilen
 4. **Strophe 2** - Entwicklung, 4-8 Zeilen
 5. **Bridge** - Kontrast/Wandel, 4 Zeilen
-6. **Akkordfolgen-Vorschlag**
-7. **Melodische Richtungsnotizen**`} />
+6. **Vorschlag für eine Akkordfolge**
+7. **Hinweise zur Melodieführung**`} />
 
 ### Sound-Design-Beschreibung
 
 <TryIt compact prompt={`Beschreibe ein Sound-Design für \${scene:einen Charakter, der eine verlassene Raumstation betritt}.
 
 Kontext: \${context:Protagonist entdeckt, dass die Station seit Jahrzehnten leer ist}
-Zu evozierende Emotion: \${emotion:unheimliches Staunen gemischt mit Furcht}
+Gewünschte Emotion: \${emotion:unheimliches Staunen gemischt mit Furcht}
 Medium: \${medium:Videospiel}
 
 Schicht für Schicht:
 1. **Fundament** - Ambient/Hintergrund
 2. **Mittelgrund** - Umgebungsgeräusche
 3. **Vordergrund** - Fokusgeräusche
-4. **Akzente** - Interpunktionsgeräusche
+4. **Akzente** - punktuelle Geräusche
 5. **Musik** - Score-Vorschläge
 
-Beschreibe Sounds in evokativ Begriffen, nicht nur Namen.`} />
+Beschreibe die Geräusche mit anschaulichen, stimmungsvollen Worten, nicht nur mit ihren Namen.`} />
 
 ## Game Design
 
@@ -167,12 +167,12 @@ Beschreibe Sounds in evokativ Begriffen, nicht nur Namen.`} />
 
 Core Loop: \${coreLoop:Gravitation manipulieren, um räumliche Puzzles zu lösen}
 Spielermotivation: \${motivation:Meisterschaft und Entdeckung}
-Involvierte Fähigkeit: \${skill:räumliches Denken und Timing}
+Geforderte Fähigkeit: \${skill:räumliches Denken und Timing}
 
 Beschreibe:
 1. **Die Mechanik** - wie sie funktioniert
-2. **Spieler-Input** - was sie kontrollieren
-3. **Feedback** - wie sie das Ergebnis erfahren
+2. **Spieler-Input** - was der Spieler steuert
+3. **Feedback** - woran der Spieler das Ergebnis erkennt
 4. **Progression** - wie sie sich entwickelt/vertieft
 5. **Balance-Überlegungen**
 6. **Edge Cases** - ungewöhnliche Szenarien`} />
@@ -185,30 +185,30 @@ Setting: \${setting:Firmenzentrale bei Nacht}
 Ziele: \${objectives:in den Serverraum eindringen und Daten extrahieren}
 Schwierigkeit: \${difficulty:Mitte des Spiels, Spieler hat Grundfähigkeiten}
 
-Enthalten:
+Berücksichtige:
 1. **Layout-Übersicht** - räumliche Beschreibung
 2. **Pacing-Graph** - Spannung über Zeit
 3. **Herausforderungen** - Hindernisse und wie man sie überwindet
 4. **Belohnungen** - was der Spieler gewinnt
 5. **Geheimnisse** - optionale Entdeckungen
-6. **Lehrmomente** - Fähigkeitseinführung
-7. **Environmental Storytelling** - Narrative durch Design`} />
+6. **Lehrmomente** - Einführung neuer Fähigkeiten
+7. **Environmental Storytelling** - Erzählen durch die Gestaltung der Umgebung`} />
 
 ### Charakter-/Gegner-Design
 
 <TryIt compact prompt={`Designe einen \${entityType:Boss-Gegner} für \${game:ein Dark-Fantasy-Action-RPG}.
 
 Rolle: \${role:Mid-Game-Boss}
-Kontext: \${context:bewacht einen korrumpierten Waldtempel}
+Kontext: \${context:bewacht einen verderbten Waldtempel}
 
 Definiere:
-1. **Visuelles Konzept** - Erscheinungsbeschreibung
+1. **Visuelles Konzept** - Beschreibung des Aussehens
 2. **Fähigkeiten** - was sie können
 3. **Verhaltensmuster** - wie sie agieren
 4. **Schwächen** - Verwundbarkeiten
 5. **Persönlichkeit** - falls relevant
 6. **Lore/Hintergrundgeschichte** - Weltintegration
-7. **Spielerstrategie** - wie man interagiert/besiegt`} />
+7. **Spielerstrategie** - wie man ihm begegnet und ihn besiegt`} />
 
 ## Brainstorming & Ideenfindung
 
@@ -218,7 +218,7 @@ Definiere:
 
 Einschränkungen:
 - \${constraint1:muss in 2-Minuten-Sessions spielbar sein}
-- \${constraint2:keine Gewalt oder Wettbewerb}
+- \${constraint2:keine Gewalt, kein Wettbewerb}
 - \${constraint3:Naturthemen}
 
 Generiere:
@@ -227,8 +227,8 @@ Generiere:
 3. **3 wilde Ideen** - grenzüberschreitend
 4. **1 Kombination** - beste Elemente verschmelzen
 
-Für jede, ein Satz Beschreibung + warum es funktioniert.
-Keine Selbstzensur – zuerst Quantität vor Qualität.`} />
+Zu jeder Idee: ein Satz Beschreibung + warum sie funktioniert.
+Keine Selbstzensur – erst Quantität, dann Qualität.`} />
 
 ### Kreative Einschränkungen
 
@@ -240,7 +240,7 @@ Ich will Einschränkungen, die:
 - Produktive Limitierungen schaffen
 
 Format:
-1. Einschränkung - Warum sie Kreativität hilft
+1. Einschränkung - Warum sie die Kreativität fördert
 2. ...
 
 Dann zeige ein Beispiel, wie das Anwenden dieser Einschränkungen 
@@ -250,7 +250,7 @@ ein generisches Konzept in etwas Interessantes verwandelt.`} />
 
 <TryIt compact prompt={`Erkunde verschiedene Stile für \${concept:ein Café-Logo}.
 
-Zeige, wie dieses Konzept sich manifestieren würde in:
+Zeige, wie dieses Konzept in folgenden Stilen aussehen würde:
 1. **Minimalistisch** - auf das Wesentliche reduziert
 2. **Maximalistisch** - reichhaltig und detailliert
 3. **Retro 1950er** - epochenspezifisch
@@ -259,7 +259,7 @@ Zeige, wie dieses Konzept sich manifestieren würde in:
 6. **Abstrakt** - nicht-gegenständlich
 7. **Surrealistisch** - traumartige Logik
 
-Für jeden, beschreibe Schlüsselmerkmale und Beispiel.`} />
+Beschreibe für jeden Stil die wichtigsten Merkmale und gib ein Beispiel.`} />
 
 ## Prompt-Vorlagen von prompts.chat
 
@@ -273,15 +273,15 @@ Für jeden, beschreibe Schlüsselmerkmale und Beispiel.`} />
 
 ### Agiere als Dungeon Master
 
-<TryIt compact prompt={`Ich möchte, dass du als Dungeon Master für ein Tabletop-RPG agierst. Erschaffe fesselnde Szenarien, beschreibe lebendige Settings, spiele NPCs mit eigenen Persönlichkeiten und reagiere dynamisch auf Spielerentscheidungen. Balance Herausforderung mit Spaß und halte die Narrative spannend.`} />
+<TryIt compact prompt={`Ich möchte, dass du als Dungeon Master für ein Tabletop-RPG agierst. Erschaffe fesselnde Szenarien, beschreibe lebendige Settings, spiele NPCs mit eigenen Persönlichkeiten und reagiere dynamisch auf Spielerentscheidungen. Halte Herausforderung und Spaß im Gleichgewicht und die Geschichte spannend.`} />
 
 ## Tipps für kreative Zusammenarbeit
 
 ### Auf Ideen aufbauen
 
-<TryIt compact prompt={`Ich habe diese kreative Idee: \${idea:ein Krimi auf einer Raumstation, wo die KI der Detektiv ist}
+<TryIt compact prompt={`Ich habe diese kreative Idee: \${idea:ein Krimi auf einer Raumstation, auf der die KI der Detektiv ist}
 
-Hilf mir, sie zu entwickeln durch:
+Hilf mir, sie weiterzuentwickeln:
 1. Was gut funktioniert
 2. Fragen zum Erkunden
 3. Unerwartete Richtungen
@@ -296,31 +296,31 @@ Ersetze meine Vision nicht – erweitere sie.`} />
 
 \${work:füge deine kreative Arbeit hier ein}
 
-Als \${perspective:Mitkreativer}:
-1. Was am stärksten resoniert
+Als \${perspective:kreativer Mitstreiter}:
+1. Was am stärksten nachwirkt
 2. Was unterentwickelt wirkt
 3. Was verwirrend oder unklar ist
 4. Ein mutiger Vorschlag
 5. Was dies unvergesslich machen würde
 
-Sei ehrlich aber konstruktiv.`} />
+Sei ehrlich, aber konstruktiv.`} />
 
 ## Zusammenfassung
 
 <Callout type="tip" title="Schlüsseltechniken">
-Liefere genug Struktur zum Leiten ohne einzuschränken, umarme Spezifität (vage = generisch), füge Referenzen und Inspirationen ein, fordere Variationen und Alternativen an und bewahre deine kreative Vision während du Möglichkeiten erkundest.
+Gib genug Struktur vor, um zu lenken, ohne einzuengen, sei konkret (vage = generisch), nenne Referenzen und Inspirationsquellen, fordere Variationen und Alternativen an und bewahre deine kreative Vision, während du Möglichkeiten erkundest.
 </Callout>
 
 <Quiz 
   question="Warum produzieren spezifische Einschränkungen oft bessere kreative Ergebnisse als offene Prompts?"
   options={[
     "KI kann nur strikte Anweisungen befolgen",
-    "Einschränkungen erzwingen unerwartete Lösungen und eliminieren offensichtliche Wahlen",
+    "Einschränkungen erzwingen unerwartete Lösungen und schließen naheliegende Optionen aus",
     "Offene Prompts sind zu schwierig für KI",
     "Einschränkungen machen die Ausgabe kürzer"
   ]}
   correctIndex={1}
-  explanation="Paradoxerweise entfachen Limitierungen Kreativität. Wenn offensichtliche Lösungen eliminiert werden, bist du gezwungen, unerwartete Richtungen zu erkunden. 'Schreib eine Geschichte' produziert Klischees; 'Schreib einen Krimi in einem U-Boot, rückwärts erzählt, unter 500 Wörtern' produziert etwas Einzigartiges."
+  explanation="Paradoxerweise beflügeln Grenzen die Kreativität. Wenn offensichtliche Lösungen eliminiert werden, bist du gezwungen, unerwartete Richtungen zu erkunden. 'Schreib eine Geschichte' produziert Klischees; 'Schreib einen Krimi in einem U-Boot, rückwärts erzählt, unter 500 Wörtern' produziert etwas Einzigartiges."
 />
 
-KI ist ein Kollaborateur, kein Ersatz für kreative Vision. Nutze sie zum Erkunden, Generieren von Optionen und Überwinden von Blockaden – aber die kreativen Entscheidungen bleiben bei dir.
+KI ist eine Partnerin, kein Ersatz für kreative Vision. Nutze sie zum Erkunden, Generieren von Optionen und Überwinden von Blockaden – aber die kreativen Entscheidungen bleiben bei dir.

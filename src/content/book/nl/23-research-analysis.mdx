@@ -22,19 +22,19 @@ AI kan helpen bij synthese, analyse en schrijven—maar kan kritisch denken, eth
 Lever:
 1. **Hoofdthese** - Centraal argument (1-2 zinnen)
 2. **Methodologie** - Hoe ze het hebben aangepakt
-3. **Belangrijkste bevindingen** - Meest belangrijke resultaten (opsommingen)
+3. **Belangrijkste bevindingen** - De belangrijkste resultaten (opsommingstekens)
 4. **Bijdragen** - Wat is nieuw/significant
 5. **Beperkingen** - Erkende of zichtbare zwaktes
-6. **Relevantie voor [mijn onderzoeksonderwerp]** - Hoe het verbindt
+6. **Relevantie voor [mijn onderzoeksonderwerp]** - Hoe het daarmee samenhangt
 
-Leesniveau: \${readingLevel:graduate}`} />
+Leesniveau: \${readingLevel:masterniveau}`} />
 
 ### Literatuursynthese
 
 <TryIt compact prompt={`Synthetiseer deze artikelen over \${topic:de effectiviteit van thuiswerken}:
 
 Artikel 1: \${paper1:Smith 2021 - vond dat productiviteit met 15% steeg}
-Artikel 2: \${paper2:Jones 2022 - noteerde uitdagingen bij samenwerking}
+Artikel 2: \${paper2:Jones 2022 - signaleerde problemen bij samenwerking}
 Artikel 3: \${paper3:Chen 2023 - hybride model toonde beste resultaten}
 
 Analyseer:
@@ -44,14 +44,14 @@ Analyseer:
 4. **Evolutie** - Hoe is het denken geëvolueerd?
 5. **Synthese** - Geïntegreerd begrip
 
-Formatteer als: Literatuuronderzoek-paragraaf geschikt voor \${outputType:thesis}`} />
+Formatteer als: een alinea voor het literatuuroverzicht van een \${outputType:scriptie}`} />
 
 ### Ontwikkeling van Onderzoeksvragen
 
 <TryIt compact prompt={`Help me onderzoeksvragen te ontwikkelen voor \${topic:AI-adoptie in de gezondheidszorg}.
 
 Context:
-- Vakgebied: \${field:health informatics}
+- Vakgebied: \${field:medische informatica}
 - Huidige kennis: \${currentKnowledge:AI-tools bestaan maar adoptie verloopt traag}
 - Geïdentificeerde lacune: \${gap:beperkt begrip van weerstandsfactoren bij artsen}
 - Mijn interesse: \${interest:organisatorisch verandermanagement}
@@ -68,8 +68,8 @@ Criteria: Vragen moeten:
 
 ## Data-analyse
 
-<Callout type="warning" title="AI Kan Je Werkelijke Data Niet Analyseren">
-AI kan methodologie begeleiden en helpen bij het interpreteren van resultaten, maar kan je werkelijke datasets niet benaderen of verwerken. Plak nooit gevoelige onderzoeksdata in prompts. Gebruik AI voor **begeleiding**, niet voor berekeningen.
+<Callout type="warning" title="Ga Zorgvuldig om met Echte Data">
+Een model ziet alleen de data die je het geeft. Veel assistenten, waaronder ChatGPT, Claude en Gemini, kunnen inmiddels code uitvoeren op bestanden die je uploadt, en zo statistieken berekenen en grafieken maken van je echte dataset. Behandel dat werk als de eerste versie van een collega: **lees de code, controleer de aannames en reken alles wat ertoe doet opnieuw na**. En upload nooit gevoelige of herleidbare onderzoeksdata, tenzij de regels van je instelling en het databeleid van de tool dat toestaan.
 </Callout>
 
 ### Begeleiding bij Statistische Analyse
@@ -98,12 +98,12 @@ Opmerking: Begeleid mijn analyse, verzin geen resultaten.`} />
 Antwoorden:
 \${responses:plak hier interviewfragmenten of enquêteantwoorden}
 
-Gebruikmakend van \${method:thematische analyse}:
+Met behulp van \${method:thematische analyse}:
 
 1. **Initiële codes** - Identificeer terugkerende concepten
 2. **Categorieën** - Groepeer gerelateerde codes
 3. **Thema's** - Overkoepelende patronen
-4. **Relaties** - Hoe thema's verbinden
+4. **Relaties** - Hoe thema's met elkaar samenhangen
 5. **Representatieve citaten** - Bewijs voor elk thema
 
 Behoud: Stem en context van deelnemers`} />
@@ -132,7 +132,7 @@ Lever:
 
 ### PESTLE-analyse
 
-<TryIt compact prompt={`Voer een PESTLE-analyse uit voor \${subject:de elektrische voertuigindustrie in Europa}.
+<TryIt compact prompt={`Voer een PESTLE-analyse uit voor \${subject:de markt voor elektrische auto's in Europa}.
 
 **Politieke** factoren:
 - Overheidsbeleid, regelgeving, politieke stabiliteit
@@ -152,17 +152,17 @@ Lever:
 **Ecologische** factoren:
 - Klimaat, duurzaamheid, milieuregulering
 
-Voor elk: Huidige situatie + trends + implicaties`} />
+Per factor: Huidige situatie + trends + implicaties`} />
 
 ### Oorzaakanalyse
 
-<TryIt compact prompt={`Voer een oorzaakanalyse uit voor \${problem:klantenverloop steeg 20% afgelopen kwartaal}.
+<TryIt compact prompt={`Voer een oorzaakanalyse uit voor \${problem:het klantverloop dat afgelopen kwartaal met 20% steeg}.
 
 Probleemstelling:
 \${problemStatement:Maandelijks verlooppercentage steeg van 3% naar 3,6% tussen Q3 en Q4}
 
-Met de 5 Waarom's:
-1. Waarom? Eerste niveau oorzaak
+Met de 5 waaromvragen:
+1. Waarom? Oorzaak op het eerste niveau
    2. Waarom? Diepere oorzaak
       3. Waarom? Nog dieper
          4. Waarom? Nadert de kern
@@ -180,7 +180,7 @@ Lever: Kernoorzaak/oorzaken + aanbevolen acties`} />
 
 ### Gap-analyse
 
-<TryIt compact prompt={`Voer een gap-analyse uit voor \${subject:onze klantenservice-operaties}.
+<TryIt compact prompt={`Voer een gap-analyse uit voor \${subject:onze klantenservice}.
 
 **Huidige Situatie:**
 - \${currentState:Gemiddelde responstijd 24 uur, CSAT 3,2/5}
@@ -194,11 +194,11 @@ Lever: Kernoorzaak/oorzaken + aanbevolen acties`} />
 | ... | ... | ... | ... | H/M/L |
 
 **Actieplan:**
-Voor elke hoge-prioriteit gap:
+Voor elke gap met hoge prioriteit:
 - Specifieke acties
 - Benodigde middelen
 - Tijdlijn
-- Succesmetrieken`} />
+- Succesindicatoren`} />
 
 ## Ondersteuning bij Academisch Schrijven
 
@@ -227,12 +227,12 @@ Controleer op:
 Studietype: \${studyType:enquête}
 Deelnemers: \${participants:200 bachelorstudenten, convenience sampling}
 Materialen: \${materials:online vragenlijst met Likert-schalen}
-Procedure: \${procedure:deelnemers vulden 20-minuten enquête online in}
+Procedure: \${procedure:deelnemers vulden online een enquête van 20 minuten in}
 Analyse: \${analysis:beschrijvende statistieken en regressieanalyse}
 
-Standaarden: Volg \${standards:APA 7e editie} richtlijnen
+Standaarden: Volg de richtlijnen van \${standards:APA, 7e editie}
 Inclusief: Voldoende detail voor replicatie
-Toon: Lijdende vorm, verleden tijd`} />
+Toon: Verleden tijd; gebruik bij voorkeur de bedrijvende vorm, zoals APA 7 aanbeveelt`} />
 
 ### Discussiesectie
 
@@ -258,7 +258,7 @@ Vermijd: Bevindingen overdrijven of nieuwe resultaten introduceren`} />
 
 <TryIt compact prompt={`Evalueer deze bron voor academisch gebruik:
 
-Bron: \${source:plak hier citatie of link}
+Bron: \${source:plak hier de bronvermelding of link}
 Inhoudsoverzicht: \${summary:korte beschrijving van wat de bron beweert}
 
 Beoordeel met CRAAP-criteria:
@@ -288,7 +288,7 @@ Identificeer:
 
 Lever: Eerlijke, evenwichtige beoordeling`} />
 
-## Prompt Sjablonen van prompts.chat
+## Promptsjablonen van prompts.chat
 
 ### Fungeer als Onderzoeksassistent
 
@@ -314,10 +314,10 @@ Vermeld duidelijk de onderzoekscontext en doelen, specificeer het te gebruiken a
     "AI kan de behoefte aan primaire bronnen vervangen",
     "AI-analyse is altijd accuraat en actueel",
     "Verifieer AI-beweringen altijd onafhankelijk en citeer originele bronnen",
-    "AI kan je werkelijke datasets benaderen en analyseren"
+    "Statistieken die AI berekent, hoeven nooit gecontroleerd te worden"
   ]}
   correctIndex={2}
-  explanation="AI kan helpen bij synthese en structuur, maar kan citaties hallucineren, verouderde informatie hebben en kan je werkelijke data niet benaderen. Verifieer beweringen altijd aan de hand van primaire bronnen en behoud academische integriteit."
+  explanation="AI kan helpen bij synthese en structuur, maar kan bronvermeldingen hallucineren, zich baseren op verouderde informatie en fouten maken, zelfs wanneer het berekeningen op je data uitvoert. Verifieer beweringen altijd aan de hand van primaire bronnen en behoud academische integriteit."
 />
 
 Onthoud: AI kan onderzoek ondersteunen maar kan kritisch denken, ethisch oordeel of domeinexpertise niet vervangen. Verifieer beweringen altijd onafhankelijk.

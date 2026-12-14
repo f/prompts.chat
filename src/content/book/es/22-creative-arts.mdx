@@ -10,12 +10,12 @@ La IA expande tus posibilidades creativas—úsala para explorar variaciones, su
 
 <Compare 
   before={{ label: "❌ Prompt vago", content: "Un mago en una biblioteca" }}
-  after={{ label: "✓ Descripción rica", content: "Un sabio mago anciano leyendo un tomo antiguo, sentado en una biblioteca de torre al atardecer, estilo de arte fantástico, iluminación dorada cálida, estado de ánimo contemplativo, altamente detallado, 4K, por Greg Rutkowski" }}
+  after={{ label: "✓ Descripción rica", content: "Un sabio mago anciano leyendo un tomo antiguo, sentado en una biblioteca de torre al atardecer, estilo de arte fantástico, iluminación dorada cálida, estado de ánimo contemplativo, muy detallado, textura pictórica de óleo sobre lienzo, 4K" }}
 />
 
 ### Elaboración de Prompts de Imagen
 
-Al trabajar con modelos de generación de imágenes (DALL-E, Midjourney, Stable Diffusion):
+Al trabajar con modelos de generación de imágenes (como GPT Image, Nano Banana de Gemini, Midjourney o Stable Diffusion), una estructura clara te da control sobre el resultado. Los modelos con los que conversas en un chat también responden bien cuando les dices para qué es la imagen, y te permiten refinarla en los turnos siguientes: "mantén todo igual, pero haz la luz más cálida".
 
 <TryIt compact prompt={`Crea un prompt de imagen para [concepto].
 
@@ -27,14 +27,14 @@ Ejemplo:
 "Un sabio mago anciano leyendo un tomo antiguo, sentado en una 
 biblioteca de torre al atardecer, estilo de arte fantástico, 
 iluminación dorada cálida, estado de ánimo contemplativo, 
-altamente detallado, 4K"`} />
+muy detallado, 4K"`} />
 
 ### Dirección de Arte
 
-<TryIt compact prompt={`Describe obra de arte para \${project:portada de libro de fantasía}.
+<TryIt compact prompt={`Describe una obra de arte para \${project:portada de libro de fantasía}.
 
 Incluir:
-1. **Composición** - arreglo de elementos
+1. **Composición** - disposición de los elementos
 2. **Paleta de colores** - colores específicos y sus relaciones
 3. **Referencia de estilo** - artistas/obras/movimientos similares
 4. **Punto focal** - hacia dónde debe dirigirse la mirada
@@ -47,12 +47,12 @@ Propósito: \${purpose:ilustración para portada de libro}`} />
 
 <TryIt compact prompt={`Critica este diseño desde una perspectiva profesional.
 
-Diseño: \${design:una landing page con sección hero, grid de características y testimonios}
+Diseño: \${design:una landing page con sección hero, cuadrícula de funcionalidades y testimonios}
 Contexto: \${context:producto SaaS para gestión de proyectos}
 
 Evalúa:
 1. **Jerarquía visual** - ¿Es clara la importancia?
-2. **Balance** - ¿Es visualmente estable?
+2. **Equilibrio** - ¿Es visualmente estable?
 3. **Contraste** - ¿Los elementos destacan apropiadamente?
 4. **Alineación** - ¿Está organizado?
 5. **Repetición** - ¿Hay consistencia?
@@ -61,7 +61,7 @@ Evalúa:
 Proporciona:
 - Fortalezas específicas
 - Áreas de mejora
-- Sugerencias accionables`} />
+- Sugerencias concretas`} />
 
 ## Escritura Creativa
 
@@ -85,7 +85,7 @@ Desarrolla:
 6. **Conflicto** - fuentes de tensión
 7. **Elemento único** - qué hace especial a este mundo
 
-Comienza con trazos amplios, luego detalla un aspecto profundamente.`} />
+Empieza a grandes rasgos y luego desarrolla un aspecto en profundidad.`} />
 
 ### Desarrollo de Trama
 
@@ -95,12 +95,12 @@ Género: \${genre:thriller}
 Tono: \${tone:oscuro con momentos de humor negro}
 Longitud: \${length:novela}
 
-Usando estructura de \${structure:tres actos}:
+Usando una estructura de \${structure:tres actos}:
 
-1. **Configuración** - mundo, personaje, vida normal
+1. **Planteamiento** - mundo, personaje, vida normal
 2. **Incidente incitador** - qué interrumpe la normalidad
-3. **Acción ascendente** - desafíos escalando
-4. **Punto medio** - cambio o revelación mayor
+3. **Acción ascendente** - desafíos cada vez mayores
+4. **Punto medio** - gran giro o revelación
 5. **Crisis** - momento más oscuro
 6. **Clímax** - confrontación
 7. **Resolución** - nueva normalidad
@@ -109,7 +109,7 @@ Para cada punto, sugiere escenas específicas.`} />
 
 ### Escritura de Diálogo
 
-<TryIt compact prompt={`Escribe diálogo entre \${characters:dos hermanos} sobre \${topic:el regreso de su padre distanciado}.
+<TryIt compact prompt={`Escribe un diálogo entre \${characters:dos hermanos} sobre \${topic:el regreso de su padre distanciado}.
 
 Personaje A: \${characterA:hermana mayor, protectora, pragmática, quiere seguir adelante}
 Personaje B: \${characterB:hermano menor, esperanzado, emocional, quiere reconectarse}
@@ -117,11 +117,11 @@ Relación: \${relationship:cercana pero con diferentes estilos de afrontamiento}
 Subtexto: \${subtext:resentimiento no expresado sobre quién cargó más peso}
 
 Directrices:
-- Cada personaje tiene voz distintiva
+- Cada personaje tiene una voz propia
 - El diálogo revela carácter, no solo información
-- Incluye beats (acciones/reacciones)
+- Incluye acotaciones (acciones/reacciones)
 - Construye tensión o desarrolla la relación
-- Muestra, no cuentes emociones`} />
+- Muestra las emociones, no las cuentes`} />
 
 ## Música y Audio
 
@@ -132,7 +132,7 @@ Directrices:
 Género: \${genre:folk indie}
 Estado de ánimo: \${mood:nostalgia agridulce}
 Tempo: \${tempo:moderado, alrededor de 90 BPM}
-Tema/Mensaje: \${theme:mirando atrás a un pueblo natal que has superado}
+Tema/Mensaje: \${theme:volver la vista al pueblo natal que se te quedó pequeño}
 
 Proporciona:
 1. **Estructura** - arreglo verso/coro/puente
@@ -152,13 +152,13 @@ Emoción a evocar: \${emotion:asombro inquietante mezclado con temor}
 Medio: \${medium:videojuego}
 
 Capa por capa:
-1. **Fundación** - ambiente/fondo
+1. **Base** - ambiente/fondo
 2. **Plano medio** - sonidos ambientales
 3. **Primer plano** - sonidos focales
 4. **Acentos** - sonidos de puntuación
 5. **Música** - sugerencias de banda sonora
 
-Describe sonidos en términos evocativos, no solo nombres.`} />
+Describe los sonidos con términos evocadores, no solo por su nombre.`} />
 
 ## Diseño de Juegos
 
@@ -168,14 +168,14 @@ Describe sonidos en términos evocativos, no solo nombres.`} />
 
 Bucle central: \${coreLoop:manipular la gravedad para resolver puzzles espaciales}
 Motivación del jugador: \${motivation:maestría y descubrimiento}
-Habilidad involucrada: \${skill:razonamiento espacial y timing}
+Habilidad involucrada: \${skill:razonamiento espacial y sentido del ritmo}
 
 Describe:
 1. **La mecánica** - cómo funciona
-2. **Input del jugador** - qué controlan
-3. **Retroalimentación** - cómo saben el resultado
+2. **Entrada del jugador** - qué controla
+3. **Retroalimentación** - cómo conoce el resultado
 4. **Progresión** - cómo evoluciona/profundiza
-5. **Consideraciones de balance**
+5. **Consideraciones de equilibrio**
 6. **Casos límite** - escenarios inusuales`} />
 
 ### Diseño de Niveles
@@ -183,8 +183,8 @@ Describe:
 <TryIt compact prompt={`Diseña un nivel para \${gameType:un juego de acción y sigilo}.
 
 Escenario: \${setting:sede corporativa de noche}
-Objetivos: \${objectives:infiltrar la sala de servidores y extraer datos}
-Dificultad: \${difficulty:mitad del juego, jugador tiene habilidades básicas}
+Objetivos: \${objectives:infiltrarse en la sala de servidores y extraer datos}
+Dificultad: \${difficulty:mitad del juego, el jugador tiene habilidades básicas}
 
 Incluir:
 1. **Vista general del diseño** - descripción espacial
@@ -200,7 +200,7 @@ Incluir:
 <TryIt compact prompt={`Diseña un \${entityType:jefe enemigo} para \${game:un RPG de acción de fantasía oscura}.
 
 Rol: \${role:jefe de mitad de juego}
-Contexto: \${context:custodia un templo del bosque corrompido}
+Contexto: \${context:custodia un templo corrompido en el bosque}
 
 Define:
 1. **Concepto visual** - descripción de apariencia
@@ -225,11 +225,11 @@ Restricciones:
 Genera:
 1. **10 ideas convencionales** - sólidas, esperadas
 2. **5 ideas inusuales** - ángulos inesperados
-3. **3 ideas salvajes** - que empujan límites
-4. **1 combinación** - fusiona mejores elementos
+3. **3 ideas descabelladas** - que rompen esquemas
+4. **1 combinación** - fusiona los mejores elementos
 
 Para cada una, descripción de una oración + por qué funciona.
-No te autocensures—cantidad sobre calidad primero.`} />
+No te autocensures: primero la cantidad, luego la calidad.`} />
 
 ### Restricciones Creativas
 
@@ -254,7 +254,7 @@ transforma un concepto genérico en algo interesante.`} />
 Muestra cómo se manifestaría este concepto en:
 1. **Minimalista** - reducido a la esencia
 2. **Maximalista** - abundante y detallado
-3. **Retro 1950s** - específico de la época
+3. **Retro años 50** - propio de la época
 4. **Futurista** - con visión de futuro
 5. **Folk/Tradicional** - raíces culturales
 6. **Abstracto** - no representacional
@@ -266,7 +266,7 @@ Para cada uno, describe características clave y ejemplo.`} />
 
 ### Actúa como Director Creativo
 
-<TryIt compact prompt={`Quiero que actúes como un director creativo. Describiré proyectos creativos y desarrollarás visiones creativas, guiarás decisiones estéticas, y asegurarás coherencia conceptual. Basate en historia del arte, principios de diseño, y tendencias culturales. Ayúdame a tomar decisiones creativas audaces con justificación clara.`} />
+<TryIt compact prompt={`Quiero que actúes como un director creativo. Describiré proyectos creativos y desarrollarás visiones creativas, guiarás decisiones estéticas y asegurarás la coherencia conceptual. Básate en la historia del arte, los principios de diseño y las tendencias culturales. Ayúdame a tomar decisiones creativas audaces con justificación clara.`} />
 
 ### Actúa como Constructor de Mundos
 
@@ -274,11 +274,11 @@ Para cada uno, describe características clave y ejemplo.`} />
 
 ### Actúa como Dungeon Master
 
-<TryIt compact prompt={`Quiero que actúes como un Dungeon Master para un RPG de mesa. Crea escenarios atractivos, describe escenarios vívidos, interpreta NPCs con personalidades distintivas, y responde dinámicamente a las elecciones de los jugadores. Balancea desafío con diversión, y mantén la narrativa cautivadora.`} />
+<TryIt compact prompt={`Quiero que actúes como un Dungeon Master para un RPG de mesa. Crea situaciones atractivas, describe escenarios vívidos, interpreta NPCs con personalidades propias y responde con agilidad a las elecciones de los jugadores. Equilibra el desafío con la diversión y mantén una narrativa cautivadora.`} />
 
 ## Consejos de Colaboración Creativa
 
-### Construyendo sobre Ideas
+### Desarrollar una Idea
 
 <TryIt compact prompt={`Tengo esta idea creativa: \${idea:una novela de misterio ambientada en una estación espacial donde la IA es el detective}
 
@@ -298,8 +298,8 @@ No reemplaces mi visión—mejórala.`} />
 \${work:pega tu trabajo creativo aquí}
 
 Como un \${perspective:colega creador}:
-1. Qué resuena más fuertemente
-2. Qué se siente subdesarrollado
+1. Qué conecta con más fuerza
+2. Qué parece poco desarrollado
 3. Qué es confuso o poco claro
 4. Una sugerencia audaz
 5. Qué haría esto inolvidable
@@ -309,7 +309,7 @@ Sé honesto pero constructivo.`} />
 ## Resumen
 
 <Callout type="tip" title="Técnicas Clave">
-Proporciona suficiente estructura para guiar sin restringir, abraza la especificidad (vago = genérico), incluye referencias e inspiraciones, solicita variaciones y alternativas, y mantén tu visión creativa mientras exploras posibilidades.
+Proporciona suficiente estructura para guiar sin restringir, apuesta por la especificidad (vago = genérico), incluye referencias e inspiraciones, solicita variaciones y alternativas, y mantén tu visión creativa mientras exploras posibilidades.
 </Callout>
 
 <Quiz 
@@ -317,7 +317,7 @@ Proporciona suficiente estructura para guiar sin restringir, abraza la especific
   options={[
     "La IA solo puede seguir instrucciones estrictas",
     "Las restricciones fuerzan soluciones inesperadas y eliminan opciones obvias",
-    "Los prompts abiertos son muy difíciles para la IA",
+    "Los prompts abiertos son demasiado difíciles para la IA",
     "Las restricciones hacen la salida más corta"
   ]}
   correctIndex={1}

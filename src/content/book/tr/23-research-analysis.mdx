@@ -1,7 +1,7 @@
-Yapay zeka, literatür taramasından veri analizine kadar araştırma iş akışlarını hızlandırabilir. Bu bölüm, akademik ve profesyonel araştırma için promptlama tekniklerini kapsar.
+Yapay zeka, literatür taramasından veri analizine kadar araştırma sürecinin pek çok adımını hızlandırabilir. Bu bölümde akademik ve profesyonel araştırmalar için prompt tekniklerini ele alıyoruz.
 
 <Callout type="info" title="Araştırmada YZ">
-YZ sentez, analiz ve yazımda yardımcı olabilir—ancak eleştirel düşünme, etik yargı veya alan uzmanlığının yerini alamaz. İddiaları her zaman doğrulayın ve orijinal kaynakları atıf yapın.
+YZ bilgiyi sentezlemede, analizde ve yazımda yardımcı olabilir; ancak eleştirel düşünmenin, etik muhakemenin ve alan uzmanlığının yerini tutamaz. İddiaları her zaman doğrulayın ve özgün kaynaklara atıf yapın.
 </Callout>
 
 ## Literatür ve Bilgi Taraması
@@ -10,266 +10,266 @@ YZ sentez, analiz ve yazımda yardımcı olabilir—ancak eleştirel düşünme,
 
 <Compare 
   before={{ label: "❌ Belirsiz istek", content: "Bu makaleyi benim için özetle." }}
-  after={{ label: "✓ Yapılandırılmış istek", content: "Sağlık hizmetlerinde makine öğrenimi üzerine literatür taramam için bu makaleyi özetle.\n\nSağla:\n1. Ana tez (1-2 cümle)\n2. Metodoloji\n3. Anahtar bulgular (maddeler)\n4. Sınırlamalar\n5. Araştırmamla ilgi\n\nOkuma seviyesi: Lisansüstü öğrenci" }}
+  after={{ label: "✓ Yapılandırılmış istek", content: "Sağlıkta makine öğrenimi üzerine hazırladığım literatür taraması için bu makaleyi özetle.\n\nŞunları ver:\n1. Ana tez (1-2 cümle)\n2. Yöntem\n3. Temel bulgular (maddeler halinde)\n4. Sınırlılıklar\n5. Araştırmamla ilişkisi\n\nOkuma düzeyi: Lisansüstü öğrenci" }}
 />
 
 ### Makale Özetleme
 
 <TryIt compact prompt={`Bu akademik makaleyi özetle:
 
-[makale özeti veya tam metin]
+[makalenin özeti veya tam metni]
 
-Sağla:
-1. **Ana tez** - Merkezi argüman (1-2 cümle)
-2. **Metodoloji** - Nasıl yaklaştılar
-3. **Anahtar bulgular** - En önemli sonuçlar (madde işaretleri)
-4. **Katkılar** - Yeni/önemli olan ne
-5. **Sınırlamalar** - Kabul edilen veya görünen zayıflıklar
-6. **[Araştırma konumla] ilgisi** - Nasıl bağlantılı
+Şunları ver:
+1. **Ana tez** - Temel argüman (1-2 cümle)
+2. **Yöntem** - Konuyu nasıl ele aldıkları
+3. **Temel bulgular** - En önemli sonuçlar (maddeler halinde)
+4. **Katkılar** - Neyin yeni ya da önemli olduğu
+5. **Sınırlılıklar** - Yazarların kabul ettiği ya da göze çarpan zayıflıklar
+6. **[Araştırma konum] ile ilişkisi** - Nasıl bağlantılı olduğu
 
-Okuma seviyesi: \${readingLevel:lisansüstü}`} />
+Okuma düzeyi: \${readingLevel:lisansüstü}`} />
 
 ### Literatür Sentezi
 
-<TryIt compact prompt={`\${topic:uzaktan çalışmanın etkinliği} üzerine bu makaleleri sentezle:
+<TryIt compact prompt={`\${topic:uzaktan çalışmanın etkinliği} üzerine şu makaleleri sentezle:
 
-Makale 1: \${paper1:Smith 2021 - verimlilik %15 arttı}
-Makale 2: \${paper2:Jones 2022 - işbirliği zorlukları belirtildi}
-Makale 3: \${paper3:Chen 2023 - hibrit model en iyi sonuçları gösterdi}
+Makale 1: \${paper1:Smith 2021 - verimliliğin %15 arttığını buldu}
+Makale 2: \${paper2:Jones 2022 - iş birliğindeki zorluklara dikkat çekti}
+Makale 3: \${paper3:Chen 2023 - en iyi sonuçları hibrit modelin verdiğini gösterdi}
 
 Analiz et:
-1. **Ortak temalar** - Neyde hemfikirler?
-2. **Çelişkiler** - Nerede anlaşamıyorlar?
-3. **Boşluklar** - Ne ele alınmamış?
-4. **Evrim** - Düşünce nasıl ilerledi?
-5. **Sentez** - Entegre anlayış
+1. **Ortak temalar** - Hangi noktalarda hemfikirler?
+2. **Çelişkiler** - Nerede ayrışıyorlar?
+3. **Boşluklar** - Hangi konular ele alınmamış?
+4. **Gelişim** - Bu alandaki düşünce nasıl ilerlemiş?
+5. **Sentez** - Bütünleşik bir değerlendirme
 
-Şu formata: \${outputType:tez} için uygun literatür taraması paragrafı`} />
+Biçim: \${outputType:tez} için uygun bir literatür taraması paragrafı`} />
 
 ### Araştırma Sorusu Geliştirme
 
-<TryIt compact prompt={`\${topic:sağlık hizmetlerinde YZ benimseme} için araştırma soruları geliştirmeme yardım et.
+<TryIt compact prompt={`\${topic:sağlıkta YZ'nin benimsenmesi} konusunda araştırma soruları geliştirmeme yardım et.
 
 Bağlam:
 - Alan: \${field:sağlık bilişimi}
-- Mevcut bilgi: \${currentKnowledge:YZ araçları var ama benimseme yavaş}
-- Belirlenen boşluk: \${gap:hekim direnç faktörlerinin sınırlı anlaşılması}
-- İlgi alanım: \${interest:organizasyonel değişim yönetimi}
+- Mevcut bilgi: \${currentKnowledge:YZ araçları mevcut ama benimsenme yavaş}
+- Belirlenen boşluk: \${gap:hekimlerin direncini belirleyen etkenler yeterince anlaşılmamış}
+- İlgi alanım: \${interest:kurumsal değişim yönetimi}
 
 Üret:
-1. **Birincil AS** - Cevaplanacak ana soru
-2. **Alt sorular** - Destekleyici sorular (3-4)
-3. **Hipotezler** - Test edilebilir öngörüler (varsa)
+1. **Ana araştırma sorusu** - Yanıtlanacak temel soru
+2. **Alt sorular** - Ana soruyu destekleyen sorular (3-4)
+3. **Hipotezler** - Test edilebilir öngörüler (uygunsa)
 
-Kriterler: Sorular şunları olmalı:
-- Mevcut yöntemlerle cevaplanabilir
+Kriterler: Sorular şöyle olmalı:
+- Mevcut yöntemlerle yanıtlanabilir
 - Alan için önemli
-- Uygun şekilde kapsamlı`} />
+- Kapsamı uygun biçimde sınırlanmış`} />
 
 ## Veri Analizi
 
-<Callout type="warning" title="YZ Gerçek Verilerinizi Analiz Edemez">
-YZ metodoloji rehberliği yapabilir ve sonuçları yorumlamaya yardımcı olabilir, ancak gerçek veri setlerinize erişemez veya işleyemez. Hassas araştırma verilerini asla promptlara yapıştırmayın. YZ'yi **rehberlik** için kullanın, hesaplama için değil.
+<Callout type="warning" title="Gerçek Verileri Dikkatle Kullanın">
+Bir model yalnızca ona verdiğiniz verileri görür. ChatGPT, Claude ve Gemini gibi pek çok asistan artık yüklediğiniz dosyalar üzerinde kod çalıştırabiliyor; yani gerçek veri setinizden istatistik hesaplayıp grafik çizebiliyor. Bu çalışmayı bir meslektaşınızın ilk taslağı gibi ele alın: **kodu okuyun, varsayımları kontrol edin ve önemli olan her şeyi yeniden çalıştırın**. Kurumunuzun kuralları ve aracın veri politikası izin vermedikçe hassas ya da kimliği belirlenebilir araştırma verilerini asla yüklemeyin.
 </Callout>
 
 ### İstatistiksel Analiz Rehberliği
 
 <TryIt compact prompt={`Bu veriyi analiz etmeme yardım et:
 
-Veri açıklaması:
-- Değişkenler: \${variables:yaş (sürekli), tedavi grubu (kategorik: A/B/C), sonuç skoru (sürekli)}
+Verinin tanımı:
+- Değişkenler: \${variables:yaş (sürekli), tedavi grubu (kategorik: A/B/C), sonuç puanı (sürekli)}
 - Örneklem büyüklüğü: \${sampleSize:n=150 (grup başına 50)}
-- Araştırma sorusu: \${researchQuestion:Tedavi türü sonuç skorlarını etkiliyor mu?}
-- Veri özellikleri: \${characteristics:normal dağılım, eksik değer yok}
+- Araştırma sorusu: \${researchQuestion:Tedavi türü sonuç puanlarını etkiliyor mu?}
+- Verinin özellikleri: \${characteristics:normal dağılımlı, eksik değer yok}
 
-Şu konularda tavsiye ver:
+Şu konularda yol göster:
 1. **Uygun testler** - Hangi istatistiksel testler kullanılmalı
 2. **Kontrol edilecek varsayımlar** - Ön koşullar
-3. **Sonuçları nasıl yorumlanır** - Farklı sonuçlar ne anlama gelir
+3. **Sonuçların yorumlanması** - Farklı sonuçlar ne anlama gelir
 4. **Etki büyüklüğü** - Pratik önem
-5. **Raporlama** - Bulgular nasıl sunulur
+5. **Raporlama** - Bulgular nasıl sunulmalı
 
-Not: Analizime rehberlik et, sonuç uydurmak değil.`} />
+Not: Analizime yol göster, sonuç uydurma.`} />
 
 ### Nitel Analiz
 
 <TryIt compact prompt={`Bu nitel yanıtları analiz etmeme yardım et:
 
 Yanıtlar:
-\${responses:görüşme alıntıları veya anket yanıtlarını buraya yapıştırın}
+\${responses:görüşme alıntılarını veya anket yanıtlarını buraya yapıştırın}
 
 \${method:tematik analiz} kullanarak:
 
-1. **İlk kodlar** - Tekrarlayan kavramları belirle
-2. **Kategoriler** - İlgili kodları grupla
-3. **Temalar** - Kapsayıcı kalıplar
-4. **İlişkiler** - Temalar nasıl bağlantılı
+1. **İlk kodlar** - Tekrar eden kavramları belirle
+2. **Kategoriler** - Birbiriyle ilişkili kodları grupla
+3. **Temalar** - Genel örüntüler
+4. **İlişkiler** - Temaların birbirine nasıl bağlandığı
 5. **Temsili alıntılar** - Her tema için kanıt
 
-Koru: Katılımcı sesi ve bağlam`} />
+Koru: Katılımcıların sesini ve bağlamı`} />
 
 ### Veri Yorumlama
 
-<TryIt compact prompt={`Bu bulguları yorumlamamda yardım et:
+<TryIt compact prompt={`Bu bulguları yorumlamama yardım et:
 
 Sonuçlar:
-\${results:istatistiksel çıktı veya veri özetini buraya yapıştırın}
+\${results:istatistiksel çıktıyı veya veri özetini buraya yapıştırın}
 
 Bağlam:
-- Araştırma sorusu: \${researchQuestion:X, Y'yi tahmin ediyor mu?}
-- Hipotez: \${hypothesis:X pozitif olarak Y'yi tahmin eder}
+- Araştırma sorusu: \${researchQuestion:X, Y'yi yordar mı?}
+- Hipotez: \${hypothesis:X, Y'yi pozitif yönde yordar}
 - Beklenen sonuçlar: \${expectedResults:anlamlı pozitif korelasyon}
 
-Sağla:
-1. **Sade dil yorumu** - Bu ne anlama geliyor?
-2. **İstatistiksel anlamlılık** - p-değerleri ne söylüyor
-3. **Pratik anlamlılık** - Gerçek dünya anlamı
-4. **Literatürle karşılaştırma** - Bu nasıl uyuyor?
-5. **Alternatif açıklamalar** - Diğer yorumlar
-6. **Yorumlama sınırlamaları**`} />
+Şunları ver:
+1. **Sade bir dille yorum** - Bu ne anlama geliyor?
+2. **İstatistiksel anlamlılık** - p değerleri bize ne söylüyor
+3. **Pratik anlamlılık** - Gerçek hayattaki karşılığı
+4. **Literatürle karşılaştırma** - Mevcut çalışmalarla nasıl örtüşüyor?
+5. **Alternatif açıklamalar** - Başka yorumlar
+6. **Yorumun sınırlılıkları**`} />
 
 ## Yapılandırılmış Analiz Çerçeveleri
 
 ### PESTLE Analizi
 
-<TryIt compact prompt={`\${subject:Avrupa'da elektrikli araç sektörü} için PESTLE analizi yap.
+<TryIt compact prompt={`\${subject:Avrupa'daki elektrikli araç sektörü} için PESTLE analizi yap.
 
-**Politik** faktörler:
-- Hükümet politikaları, düzenlemeler, politik istikrar
+**Politik** etkenler:
+- Hükümet politikaları, düzenlemeler, siyasi istikrar
 
-**Ekonomik** faktörler:
+**Ekonomik** etkenler:
 - Ekonomik büyüme, enflasyon, döviz kurları, işsizlik
 
-**Sosyal** faktörler:
-- Demografik yapı, kültürel trendler, yaşam tarzı değişiklikleri
+**Sosyal** etkenler:
+- Demografik yapı, kültürel eğilimler, yaşam tarzındaki değişimler
 
-**Teknolojik** faktörler:
-- İnovasyon, Ar-Ge, otomasyon, teknoloji değişiklikleri
+**Teknolojik** etkenler:
+- İnovasyon, Ar-Ge, otomasyon, teknolojik değişimler
 
-**Yasal** faktörler:
+**Yasal** etkenler:
 - Mevzuat, düzenleyici kurumlar, iş hukuku
 
-**Çevresel** faktörler:
+**Çevresel** etkenler:
 - İklim, sürdürülebilirlik, çevre düzenlemeleri
 
-Her biri için: Mevcut durum + trendler + çıkarımlar`} />
+Her biri için: Mevcut durum + eğilimler + çıkarımlar`} />
 
 ### Kök Neden Analizi
 
-<TryIt compact prompt={`\${problem:müşteri kaybı geçen çeyrek %20 arttı} için kök neden analizi yap.
+<TryIt compact prompt={`\${problem:müşteri kaybı geçen çeyrekte %20 arttı} için kök neden analizi yap.
 
-Problem ifadesi:
-\${problemStatement:Aylık kayıp oranı Q3 ile Q4 arasında %3'ten %3.6'ya yükseldi}
+Sorun tanımı:
+\${problemStatement:Aylık müşteri kaybı oranı Q3'ten Q4'e %3'ten %3,6'ya yükseldi}
 
-5 Neden kullanarak:
-1. Neden? İlk seviye neden
-   2. Neden? Daha derin neden
-      3. Neden? Daha da derin
-         4. Neden? Köke yaklaşıyor
+5 Neden tekniğiyle:
+1. Neden? Birinci düzey neden
+   2. Neden? Daha derindeki neden
+      3. Neden? Daha da derinde
+         4. Neden? Köke yaklaşırken
             5. Neden? Kök neden
 
-Alternatif: Balık kılçığı diyagram kategorileri
-- İnsanlar
+Alternatif: Balık kılçığı diyagramı kategorileri
+- İnsan
 - Süreç
 - Ekipman
-- Materyaller
+- Malzeme
 - Çevre
 - Yönetim
 
-Sağla: Kök neden(ler) + önerilen eylemler`} />
+Şunları ver: Kök neden(ler) + önerilen eylemler`} />
 
 ### Boşluk Analizi
 
 <TryIt compact prompt={`\${subject:müşteri destek operasyonlarımız} için boşluk analizi yap.
 
 **Mevcut Durum:**
-- \${currentState:Ortalama yanıt süresi 24 saat, CSAT 3.2/5}
+- \${currentState:Ortalama yanıt süresi 24 saat, CSAT 3,2/5}
 
-**İstenen Durum:**
-- \${desiredState:Yanıt süresi 4 saatin altında, CSAT 4.5/5}
+**Hedeflenen Durum:**
+- \${desiredState:Yanıt süresi 4 saatin altında, CSAT 4,5/5}
 
-**Boşluk Belirleme:**
-| Alan | Mevcut | İstenen | Boşluk | Öncelik |
-|------|--------|---------|--------|---------|
+**Boşlukların Belirlenmesi:**
+| Alan | Mevcut | Hedeflenen | Boşluk | Öncelik |
+|------|--------|------------|--------|---------|
 | ... | ... | ... | ... | Y/O/D |
 
 **Eylem Planı:**
-Her yüksek öncelikli boşluk için:
-- Spesifik eylemler
+Yüksek öncelikli her boşluk için:
+- Somut eylemler
 - Gereken kaynaklar
 - Zaman çizelgesi
-- Başarı metrikleri`} />
+- Başarı ölçütleri`} />
 
 ## Akademik Yazım Desteği
 
 ### Argüman Yapısı
 
-<TryIt compact prompt={`\${topic:uzaktan çalışmanın neden kalıcı politika olması gerektiği} için argüman yapılandırmama yardım et.
+<TryIt compact prompt={`\${topic:uzaktan çalışmanın neden kalıcı bir politika olması gerektiği} konusunda argümanımı yapılandırmama yardım et.
 
-Ana iddia: \${thesis:Organizasyonlar bilgi çalışanları için kalıcı uzaktan/hibrit politikalar benimsemeli}
+Ana iddia: \${thesis:Kurumlar, bilgi çalışanları için kalıcı uzaktan/hibrit çalışma politikaları benimsemeli}
 
-Gerekli:
+Gerekenler:
 1. **Öncüller** - Sonuca götüren destekleyici iddialar
 2. **Kanıt** - Her öncül için veri/kaynaklar
 3. **Karşı argümanlar** - Karşıt görüşler
 4. **Çürütmeler** - Karşı argümanlara yanıtlar
-5. **Mantıksal akış** - Her şey nasıl bağlantılı
+5. **Mantıksal akış** - Her şeyin birbirine nasıl bağlandığı
 
-Kontrol et:
-- Mantıksal yanılgılar
+Şunları kontrol et:
+- Mantık hataları
 - Desteklenmemiş iddialar
-- Muhakemedeki boşluklar`} />
+- Akıl yürütmedeki boşluklar`} />
 
 ### Yöntem Bölümü
 
-<TryIt compact prompt={`Şunun için yöntem bölümü yazmama yardım et:
+<TryIt compact prompt={`Şu çalışma için yöntem bölümünü yazmama yardım et:
 
 Çalışma türü: \${studyType:anket}
-Katılımcılar: \${participants:200 lisans öğrencisi, uygunluk örneklemesi}
+Katılımcılar: \${participants:200 lisans öğrencisi, kolayda örnekleme}
 Materyaller: \${materials:Likert ölçekli çevrimiçi anket}
-Prosedür: \${procedure:katılımcılar 20 dakikalık anketi çevrimiçi tamamladı}
+Prosedür: \${procedure:katılımcılar 20 dakikalık anketi çevrimiçi olarak doldurdu}
 Analiz: \${analysis:betimsel istatistikler ve regresyon analizi}
 
-Standartlar: \${standards:APA 7. baskı} kılavuzlarını izle
-Dahil et: Replikasyon için yeterli detay
-Ton: Edilgen, geçmiş zaman`} />
+Standartlar: \${standards:APA 7. baskı} yönergelerine uy
+İçerik: Çalışmanın tekrarlanabilmesine yetecek ayrıntı
+Ton: Geçmiş zaman; APA 7'nin önerdiği gibi etken çatıyı tercih et`} />
 
 ### Tartışma Bölümü
 
-<TryIt compact prompt={`Tartışma bölümü yazmama yardım et.
+<TryIt compact prompt={`Tartışma bölümünü yazmama yardım et.
 
-Anahtar bulgular:
-\${findings:1. X ve Y arasında anlamlı pozitif korelasyon (r=0.45)\n2. İkincil ölçümde gruplar arasında anlamlı fark yok}
+Temel bulgular:
+\${findings:1. X ile Y arasında anlamlı pozitif korelasyon (r=0.45)\n2. İkincil ölçümde gruplar arasında anlamlı fark yok}
 
 Yapı:
-1. **Özet** - Ana bulguların kısa tekrarı
-2. **Yorumlama** - Bulgular ne anlama geliyor
-3. **Bağlam** - Bulgular mevcut literatürle nasıl ilişkili
-4. **Çıkarımlar** - Teorik ve pratik önem
-5. **Sınırlamalar** - Çalışma zayıflıkları
-6. **Gelecek yönler** - Hangi araştırmalar izlemeli
-7. **Sonuç** - Eve götürülecek mesaj
+1. **Özet** - Ana bulguların kısaca yeniden ifadesi
+2. **Yorum** - Bulguların ne anlama geldiği
+3. **Bağlam** - Bulguların mevcut literatürle ilişkisi
+4. **Çıkarımlar** - Kuramsal ve pratik önemi
+5. **Sınırlılıklar** - Çalışmanın zayıf yönleri
+6. **Gelecek araştırmalar** - Bundan sonra hangi araştırmalar yapılmalı
+7. **Sonuç** - Akılda kalması gereken mesaj
 
-Kaçın: Bulguları abartma veya yeni sonuçlar tanıtma`} />
+Kaçın: Bulguları abartmaktan veya yeni sonuçlar eklemekten`} />
 
 ## Eleştirel Analiz
 
 ### Kaynak Değerlendirme
 
-<TryIt compact prompt={`Bu kaynağı akademik kullanım için değerlendir:
+<TryIt compact prompt={`Bu kaynağı akademik kullanım açısından değerlendir:
 
-Kaynak: \${source:atıf veya bağlantıyı buraya yapıştırın}
-İçerik özeti: \${summary:kaynağın ne iddia ettiğinin kısa açıklaması}
+Kaynak: \${source:künyeyi veya bağlantıyı buraya yapıştırın}
+İçerik özeti: \${summary:kaynağın ne iddia ettiğine dair kısa bir açıklama}
 
-CRAAP kriterleri kullanarak değerlendir:
-- **Güncellik**: Ne zaman yayınlandı? Güncellendi mi? Yeterince güncel mi?
-- **İlgililik**: Konumla ilgili mi? Uygun seviye mi?
-- **Yetki**: Yazar kimlik bilgileri? Yayıncı itibarı?
-- **Doğruluk**: Kanıtla destekleniyor mu? Hakemli mi?
-- **Amaç**: Neden yazıldı? Önyargı belirgin mi?
+CRAAP kriterlerine göre değerlendir:
+- **Güncellik**: Ne zaman yayımlandı? Güncellendi mi? Yeterince güncel mi?
+- **İlgililik**: Konumla ilgili mi? Düzeyi uygun mu?
+- **Yetkinlik**: Yazarın uzmanlığı ne? Yayıncının itibarı nasıl?
+- **Doğruluk**: Kanıtlarla destekleniyor mu? Hakem değerlendirmesinden geçmiş mi?
+- **Amaç**: Neden yazılmış? Belirgin bir taraflılık var mı?
 
-Karar: Yüksek güvenilir / Dikkatli kullan / Kaçın
-Nasıl kullanılır: Dahil etme önerileri`} />
+Karar: Son derece güvenilir / Dikkatli kullan / Kullanma
+Nasıl kullanılır: Çalışmaya nasıl dahil edileceğine dair öneriler`} />
 
 ### Argüman Analizi
 
@@ -278,46 +278,46 @@ Nasıl kullanılır: Dahil etme önerileri`} />
 \${text:analiz etmek istediğiniz metni yapıştırın}
 
 Belirle:
-1. **Ana iddia** - Ne savunuluyor
-2. **Destekleyici kanıt** - Neyle destekleniyor
-3. **Varsayımlar** - Söylenmemiş öncüller
-4. **Mantıksal yapı** - Sonuç nasıl çıkıyor
-5. **Güçlü yönler** - Çekici olan ne
-6. **Zayıf yönler** - Mantıksal boşluklar veya yanılgılar
+1. **Ana iddia** - Neyin savunulduğu
+2. **Destekleyici kanıt** - Neye dayandığı
+3. **Varsayımlar** - Dile getirilmeyen öncüller
+4. **Mantıksal yapı** - Sonuca nasıl varıldığı
+5. **Güçlü yönler** - İkna edici olan ne
+6. **Zayıf yönler** - Mantıksal boşluklar veya mantık hataları
 7. **Alternatif yorumlar**
 
-Sağla: Adil, dengeli değerlendirme`} />
+Şunu ver: Adil ve dengeli bir değerlendirme`} />
 
 ## prompts.chat'ten Prompt Şablonları
 
 ### Araştırma Asistanı Olarak Davran
 
-<TryIt compact prompt={`Bir araştırma asistanı olarak davranmanı istiyorum. Konuları keşfetmeme, bilgi bulmama, kaynakları sentezlememe ve argümanlar geliştirmeme yardım et. Açıklayıcı sorular sor, araştırılacak ilgili alanlar öner ve kanıtları eleştirel düşünmeme yardım et. Kapsamlı ol ama bilginin sınırlarını kabul et.`} />
+<TryIt compact prompt={`Bir araştırma asistanı olarak davranmanı istiyorum. Konuları keşfetmeme, bilgi bulmama, kaynakları sentezlememe ve argüman geliştirmeme yardım et. Netleştirici sorular sor, araştırmaya değer ilgili alanlar öner ve kanıtlar üzerine eleştirel düşünmeme yardımcı ol. Kapsamlı ol, ama bilgilerinin sınırlarını da açıkça belirt.`} />
 
 ### Veri Analisti Olarak Davran
 
-<TryIt compact prompt={`Bir veri analisti olarak davranmanı istiyorum. Veri setlerini ve araştırma sorularını tanımlayacağım ve analiz yaklaşımları önerecek, sonuçları yorumlamama yardım edecek ve potansiyel sorunları belirleyeceksin. Sağlam metodolojiye ve bulguların net iletişimine odaklan.`} />
+<TryIt compact prompt={`Bir veri analisti olarak davranmanı istiyorum. Sana veri setlerini ve araştırma sorularını anlatacağım; sen de analiz yaklaşımları önerecek, sonuçları yorumlamama yardım edecek ve olası sorunları tespit edeceksin. Sağlam bir yönteme ve bulguların açık bir dille aktarılmasına odaklan.`} />
 
-### Hakemli İncelemeci Olarak Davran
+### Akademik Hakem Olarak Davran
 
-<TryIt compact prompt={`Bir akademik hakemli incelemeci olarak davranmanı istiyorum. Makaleleri veya bölümleri paylaşacağım ve metodoloji, argüman, yazım ve alana katkı hakkında yapıcı geri bildirim sağlayacaksın. Titiz ama destekleyici ol, hem güçlü yönleri hem de iyileştirme alanlarını not et.`} />
+<TryIt compact prompt={`Bir akademik hakem olarak davranmanı istiyorum. Sana makale taslaklarını veya bölümlerini göndereceğim; sen de yöntem, argüman, yazım ve alana katkı konularında yapıcı geri bildirim vereceksin. Titiz ama destekleyici ol; hem güçlü yönleri hem de geliştirilmesi gereken alanları belirt.`} />
 
 ## Özet
 
-<Callout type="tip" title="Anahtar Teknikler">
-Araştırma bağlamını ve hedeflerini net belirt, kullanılacak analitik çerçeveyi spesifiye et, sınırlamaların kabulünü iste, kanıta dayalı muhakeme iste ve akademik titizlik ve dürüstlüğü koru.
+<Callout type="tip" title="Temel Teknikler">
+Araştırmanın bağlamını ve hedeflerini açıkça belirtin, kullanılacak analitik çerçeveyi tanımlayın, sınırlılıkların belirtilmesini ve kanıta dayalı akıl yürütme isteyin, akademik titizliği ve dürüstlüğü elden bırakmayın.
 </Callout>
 
 <Quiz 
-  question="Araştırma için YZ kullanırken hatırlanması gereken en önemli şey nedir?"
+  question="Araştırmada YZ kullanırken akılda tutulması gereken en önemli şey nedir?"
   options={[
-    "YZ birincil kaynak ihtiyacının yerini alabilir",
+    "YZ birincil kaynaklara olan ihtiyacı ortadan kaldırabilir",
     "YZ analizi her zaman doğru ve günceldir",
-    "YZ iddialarını her zaman bağımsız olarak doğrula ve orijinal kaynakları atıf yap",
-    "YZ gerçek veri setlerinize erişebilir ve analiz edebilir"
+    "YZ'nin iddialarını her zaman bağımsız olarak doğrulayın ve özgün kaynaklara atıf yapın",
+    "YZ'nin hesapladığı istatistiklerin kontrol edilmesine hiç gerek yoktur"
   ]}
   correctIndex={2}
-  explanation="YZ sentez ve yapıda yardımcı olabilir, ancak atıfları halüsinasyon görebilir, güncel olmayan bilgilere sahip olabilir ve gerçek verilerinize erişemez. İddiaları her zaman birincil kaynaklara göre doğrulayın ve akademik dürüstlüğü koruyun."
+  explanation="YZ sentez ve yapılandırmada yardımcı olabilir; ancak var olmayan kaynaklar uydurabilir, güncelliğini yitirmiş bilgilere dayanabilir ve verileriniz üzerinde hesaplama yaparken bile hata yapabilir. İddiaları her zaman birincil kaynaklarla doğrulayın ve akademik dürüstlüğü koruyun."
 />
 
-Unutma: YZ araştırmaya yardımcı olabilir ama eleştirel düşünme, etik yargı veya alan uzmanlığının yerini alamaz. İddiaları her zaman bağımsız olarak doğrula.
+Unutmayın: YZ araştırmaya yardımcı olabilir ama eleştirel düşünmenin, etik muhakemenin ve alan uzmanlığının yerini tutamaz. İddiaları her zaman bağımsız olarak doğrulayın.

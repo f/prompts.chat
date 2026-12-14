@@ -1,7 +1,7 @@
-La IA puede acelerar flujos de trabajo de investigación desde revisión de literatura hasta análisis de datos. Este capítulo cubre técnicas de prompting para investigación académica y profesional.
+La IA puede acelerar los flujos de trabajo de investigación, desde la revisión bibliográfica hasta el análisis de datos. Este capítulo cubre técnicas de prompting para investigación académica y profesional.
 
 <Callout type="info" title="IA en Investigación">
-La IA puede asistir con síntesis, análisis y escritura—pero no puede reemplazar el pensamiento crítico, juicio ético o experiencia de dominio. Siempre verifica las afirmaciones y cita fuentes originales.
+La IA puede ayudar con la síntesis, el análisis y la escritura, pero no puede reemplazar el pensamiento crítico, el juicio ético ni la experiencia en el campo. Verifica siempre las afirmaciones y cita las fuentes originales.
 </Callout>
 
 ## Revisión de Literatura e Información
@@ -25,7 +25,7 @@ Proporciona:
 3. **Hallazgos clave** - Resultados más importantes (viñetas)
 4. **Contribuciones** - Qué es nuevo/significativo
 5. **Limitaciones** - Debilidades reconocidas o aparentes
-6. **Relevancia para [mi tema de investigación]** - Cómo conecta
+6. **Relevancia para [mi tema de investigación]** - Cómo se relaciona
 
 Nivel de lectura: \${readingLevel:posgrado}`} />
 
@@ -34,8 +34,8 @@ Nivel de lectura: \${readingLevel:posgrado}`} />
 <TryIt compact prompt={`Sintetiza estos artículos sobre \${topic:la efectividad del trabajo remoto}:
 
 Artículo 1: \${paper1:Smith 2021 - encontró que la productividad aumentó 15%}
-Artículo 2: \${paper2:Jones 2022 - notó desafíos de colaboración}
-Artículo 3: \${paper3:Chen 2023 - modelo híbrido mostró mejores resultados}
+Artículo 2: \${paper2:Jones 2022 - señaló dificultades de colaboración}
+Artículo 3: \${paper3:Chen 2023 - el modelo híbrido mostró los mejores resultados}
 
 Analiza:
 1. **Temas comunes** - ¿En qué coinciden?
@@ -44,7 +44,7 @@ Analiza:
 4. **Evolución** - ¿Cómo ha progresado el pensamiento?
 5. **Síntesis** - Comprensión integrada
 
-Formato como: Párrafo de revisión de literatura adecuado para \${outputType:tesis}`} />
+Formato: Párrafo de revisión de literatura adecuado para \${outputType:tesis}`} />
 
 ### Desarrollo de Preguntas de Investigación
 
@@ -53,23 +53,23 @@ Formato como: Párrafo de revisión de literatura adecuado para \${outputType:te
 Contexto:
 - Campo: \${field:informática de salud}
 - Conocimiento actual: \${currentKnowledge:existen herramientas de IA pero la adopción es lenta}
-- Brecha identificada: \${gap:comprensión limitada de factores de resistencia de médicos}
+- Brecha identificada: \${gap:comprensión limitada de los factores de resistencia de los médicos}
 - Mi interés: \${interest:gestión del cambio organizacional}
 
 Genera:
 1. **Pregunta de investigación primaria** - Pregunta principal a responder
-2. **Sub-preguntas** - Indagaciones de apoyo (3-4)
+2. **Subpreguntas** - Preguntas de apoyo (3-4)
 3. **Hipótesis** - Predicciones comprobables (si aplica)
 
 Criterios: Las preguntas deben ser:
-- Respondibles con métodos disponibles
+- Que puedan responderse con los métodos disponibles
 - Significativas para el campo
 - Con alcance apropiado`} />
 
 ## Análisis de Datos
 
-<Callout type="warning" title="La IA No Puede Analizar Tus Datos Reales">
-La IA puede guiar la metodología y ayudar a interpretar resultados, pero no puede acceder o procesar tus conjuntos de datos reales. Nunca pegues datos de investigación sensibles en prompts. Usa la IA para **orientación**, no para cómputo.
+<Callout type="warning" title="Maneja los Datos Reales con Cuidado">
+Un modelo solo ve los datos que tú le das. Muchos asistentes, como ChatGPT, Claude y Gemini, ya pueden ejecutar código sobre los archivos que subes, así que pueden calcular estadísticas y dibujar gráficos a partir de tu conjunto de datos real. Trata ese trabajo como el primer borrador de un colega: **lee el código, comprueba los supuestos y vuelve a ejecutar todo lo que importe**. Y nunca subas datos de investigación sensibles o que permitan identificar a personas, salvo que las normas de tu institución y la política de datos de la herramienta lo permitan.
 </Callout>
 
 ### Orientación de Análisis Estadístico
@@ -124,7 +124,7 @@ Proporciona:
 1. **Interpretación en lenguaje simple** - ¿Qué significa esto?
 2. **Significancia estadística** - Qué nos dicen los valores p
 3. **Significancia práctica** - Significado en el mundo real
-4. **Comparación con literatura** - ¿Cómo encaja esto?
+4. **Comparación con la literatura** - ¿Cómo encaja esto?
 5. **Explicaciones alternativas** - Otras interpretaciones
 6. **Limitaciones de la interpretación**`} />
 
@@ -156,7 +156,7 @@ Para cada uno: Estado actual + tendencias + implicaciones`} />
 
 ### Análisis de Causa Raíz
 
-<TryIt compact prompt={`Realiza análisis de causa raíz para \${problem:la rotación de clientes aumentó 20% el último trimestre}.
+<TryIt compact prompt={`Realiza un análisis de causa raíz para \${problem:la rotación de clientes aumentó 20% el último trimestre}.
 
 Declaración del problema:
 \${problemStatement:La tasa de rotación mensual subió de 3% a 3.6% entre Q3 y Q4}
@@ -186,7 +186,7 @@ Proporciona: Causa(s) raíz + acciones recomendadas`} />
 - \${currentState:Tiempo de respuesta promedio 24 horas, CSAT 3.2/5}
 
 **Estado Deseado:**
-- \${desiredState:Tiempo de respuesta bajo 4 horas, CSAT 4.5/5}
+- \${desiredState:Tiempo de respuesta inferior a 4 horas, CSAT 4.5/5}
 
 **Identificación de Brechas:**
 | Área | Actual | Deseado | Brecha | Prioridad |
@@ -197,10 +197,10 @@ Proporciona: Causa(s) raíz + acciones recomendadas`} />
 Para cada brecha de alta prioridad:
 - Acciones específicas
 - Recursos necesarios
-- Línea de tiempo
+- Cronograma
 - Métricas de éxito`} />
 
-## Apoyo a Escritura Académica
+## Apoyo a la Escritura Académica
 
 ### Estructura de Argumento
 
@@ -227,12 +227,12 @@ Verificar:
 Tipo de estudio: \${studyType:encuesta}
 Participantes: \${participants:200 estudiantes universitarios, muestreo por conveniencia}
 Materiales: \${materials:cuestionario en línea con escalas Likert}
-Procedimiento: \${procedure:participantes completaron encuesta de 20 minutos en línea}
+Procedimiento: \${procedure:los participantes completaron una encuesta en línea de 20 minutos}
 Análisis: \${analysis:estadística descriptiva y análisis de regresión}
 
-Estándares: Seguir directrices \${standards:APA 7ma edición}
-Incluir: Suficiente detalle para replicación
-Tono: Voz pasiva, tiempo pasado`} />
+Estándares: Seguir las directrices \${standards:APA 7.ª edición}
+Incluir: Suficiente detalle para replicar el estudio
+Tono: Tiempo pasado; prioriza la voz activa, como recomienda APA 7`} />
 
 ### Sección de Discusión
 
@@ -242,9 +242,9 @@ Hallazgos clave:
 \${findings:1. Correlación positiva significativa (r=0.45) entre X e Y\n2. Sin diferencia significativa entre grupos en medida secundaria}
 
 Estructura:
-1. **Resumen** - Breve replanteamiento de hallazgos principales
+1. **Resumen** - Breve recapitulación de los hallazgos principales
 2. **Interpretación** - Qué significan los hallazgos
-3. **Contexto** - Cómo los hallazgos se relacionan con literatura existente
+3. **Contexto** - Cómo los hallazgos se relacionan con la literatura existente
 4. **Implicaciones** - Significancia teórica y práctica
 5. **Limitaciones** - Debilidades del estudio
 6. **Direcciones futuras** - Qué investigación debería seguir
@@ -281,7 +281,7 @@ Identifica:
 1. **Afirmación principal** - Qué se está argumentando
 2. **Evidencia de apoyo** - Qué lo respalda
 3. **Supuestos** - Premisas no declaradas
-4. **Estructura lógica** - Cómo sigue la conclusión
+4. **Estructura lógica** - Cómo se deriva la conclusión
 5. **Fortalezas** - Qué es convincente
 6. **Debilidades** - Brechas lógicas o falacias
 7. **Interpretaciones alternativas**
@@ -292,20 +292,20 @@ Proporciona: Evaluación justa y equilibrada`} />
 
 ### Actúa como Asistente de Investigación
 
-<TryIt compact prompt={`Quiero que actúes como un asistente de investigación. Ayúdame a explorar temas, encontrar información, sintetizar fuentes, y desarrollar argumentos. Haz preguntas clarificadoras, sugiere áreas relevantes para investigar, y ayúdame a pensar críticamente sobre la evidencia. Sé exhaustivo pero reconoce los límites de tu conocimiento.`} />
+<TryIt compact prompt={`Quiero que actúes como un asistente de investigación. Ayúdame a explorar temas, encontrar información, sintetizar fuentes y desarrollar argumentos. Haz preguntas aclaratorias, sugiere áreas relevantes para investigar y ayúdame a pensar críticamente sobre la evidencia. Sé exhaustivo pero reconoce los límites de tu conocimiento.`} />
 
 ### Actúa como Analista de Datos
 
-<TryIt compact prompt={`Quiero que actúes como un analista de datos. Describiré conjuntos de datos y preguntas de investigación, y sugerirás enfoques de análisis, ayudarás a interpretar resultados, e identificarás problemas potenciales. Enfócate en metodología sólida y comunicación clara de hallazgos.`} />
+<TryIt compact prompt={`Quiero que actúes como un analista de datos. Describiré conjuntos de datos y preguntas de investigación, y sugerirás enfoques de análisis, ayudarás a interpretar resultados e identificarás problemas potenciales. Enfócate en una metodología sólida y una comunicación clara de los hallazgos.`} />
 
 ### Actúa como Revisor de Pares
 
-<TryIt compact prompt={`Quiero que actúes como un revisor de pares académico. Compartiré manuscritos o secciones, y proporcionarás retroalimentación constructiva sobre metodología, argumento, escritura, y contribución al campo. Sé riguroso pero de apoyo, notando tanto fortalezas como áreas de mejora.`} />
+<TryIt compact prompt={`Quiero que actúes como un revisor de pares académico. Compartiré manuscritos o secciones, y proporcionarás retroalimentación constructiva sobre metodología, argumentación, redacción y contribución al campo. Sé riguroso pero alentador, y señala tanto las fortalezas como las áreas de mejora.`} />
 
 ## Resumen
 
 <Callout type="tip" title="Técnicas Clave">
-Declara claramente el contexto y metas de investigación, especifica el marco analítico a usar, solicita reconocimiento de limitaciones, pide razonamiento basado en evidencia, y mantén rigor y honestidad académica.
+Expón claramente el contexto y los objetivos de la investigación, especifica el marco analítico que se debe usar, pide que se reconozcan las limitaciones, solicita un razonamiento basado en evidencia y mantén el rigor y la honestidad académicos.
 </Callout>
 
 <Quiz 
@@ -313,11 +313,11 @@ Declara claramente el contexto y metas de investigación, especifica el marco an
   options={[
     "La IA puede reemplazar la necesidad de fuentes primarias",
     "El análisis de IA siempre es preciso y actualizado",
-    "Siempre verifica afirmaciones de IA independientemente y cita fuentes originales",
-    "La IA puede acceder y analizar tus conjuntos de datos reales"
+    "Verifica siempre por tu cuenta las afirmaciones de la IA y cita las fuentes originales",
+    "Las estadísticas calculadas por la IA nunca necesitan revisión"
   ]}
   correctIndex={2}
-  explanation="La IA puede asistir con síntesis y estructura, pero puede alucinar citas, tener información desactualizada, y no puede acceder a tus datos reales. Siempre verifica afirmaciones contra fuentes primarias y mantén integridad académica."
+  explanation="La IA puede ayudar con la síntesis y la estructura, pero puede alucinar citas, basarse en información desactualizada y cometer errores incluso cuando ejecuta cálculos sobre tus datos. Contrasta siempre las afirmaciones con fuentes primarias y mantén la integridad académica."
 />
 
-Recuerda: La IA puede asistir la investigación pero no puede reemplazar el pensamiento crítico, juicio ético o experiencia de dominio. Siempre verifica afirmaciones independientemente.
+Recuerda: la IA puede apoyar la investigación, pero no puede reemplazar el pensamiento crítico, el juicio ético ni la experiencia en el campo. Verifica siempre las afirmaciones por tu cuenta.

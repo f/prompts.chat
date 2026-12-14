@@ -1,7 +1,7 @@
-L'IA peut accélérer les workflows de recherche, de la revue de littérature à l'analyse de données. Ce chapitre couvre les techniques de prompting pour la recherche académique et professionnelle.
+L'IA peut accélérer chaque étape de la recherche, de la revue de littérature à l'analyse de données. Ce chapitre couvre les techniques de prompting pour la recherche universitaire et professionnelle.
 
 <Callout type="info" title="L'IA dans la Recherche">
-L'IA peut aider avec la synthèse, l'analyse et la rédaction—mais ne peut pas remplacer la pensée critique, le jugement éthique ou l'expertise du domaine. Vérifiez toujours les affirmations et citez les sources originales.
+L'IA peut aider à la synthèse, à l'analyse et à la rédaction, mais elle ne peut pas remplacer l'esprit critique, le jugement éthique ni l'expertise du domaine. Vérifiez toujours les affirmations et citez les sources originales.
 </Callout>
 
 ## Revue de Littérature & d'Information
@@ -10,165 +10,165 @@ L'IA peut aider avec la synthèse, l'analyse et la rédaction—mais ne peut pas
 
 <Compare 
   before={{ label: "❌ Demande vague", content: "Résume-moi cet article." }}
-  after={{ label: "✓ Demande structurée", content: "Résume cet article pour ma revue de littérature sur l'apprentissage automatique en santé.\n\nFournis :\n1. Thèse principale (1-2 phrases)\n2. Méthodologie\n3. Résultats clés (puces)\n4. Limitations\n5. Pertinence pour ma recherche\n\nNiveau de lecture : Étudiant en master" }}
+  after={{ label: "✓ Demande structurée", content: "Résume cet article pour ma revue de littérature sur l'apprentissage automatique en santé.\n\nFournis :\n1. Thèse principale (1-2 phrases)\n2. Méthodologie\n3. Résultats clés (sous forme de liste)\n4. Limites\n5. Pertinence pour ma recherche\n\nNiveau de lecture : étudiant en master" }}
 />
 
 ### Résumé d'Article
 
-<TryIt compact prompt={`Résume cet article académique :
+<TryIt compact prompt={`Résume cet article scientifique :
 
 [résumé ou texte complet de l'article]
 
 Fournis :
 1. **Thèse principale** - Argument central (1-2 phrases)
-2. **Méthodologie** - Comment ils ont abordé le sujet
-3. **Résultats clés** - Résultats les plus importants (points)
-4. **Contributions** - Ce qui est nouveau/significatif
-5. **Limitations** - Faiblesses reconnues ou apparentes
-6. **Pertinence pour [mon sujet de recherche]** - Comment ça se connecte
+2. **Méthodologie** - Comment les auteurs ont procédé
+3. **Résultats clés** - Les résultats les plus importants (sous forme de liste)
+4. **Contributions** - Ce qui est nouveau ou important
+5. **Limites** - Faiblesses reconnues ou apparentes
+6. **Pertinence pour [mon sujet de recherche]** - Les liens avec mon travail
 
-Niveau de lecture : \${niveauLecture:master}`} />
+Niveau de lecture : \${readingLevel:master}`} />
 
 ### Synthèse de Littérature
 
-<TryIt compact prompt={`Synthétise ces articles sur \${sujet:l'efficacité du télétravail} :
+<TryIt compact prompt={`Fais la synthèse de ces articles sur \${topic:l'efficacité du télétravail} :
 
-Article 1 : \${article1:Smith 2021 - a trouvé que la productivité a augmenté de 15%}
-Article 2 : \${article2:Jones 2022 - a noté des défis de collaboration}
-Article 3 : \${article3:Chen 2023 - le modèle hybride a montré les meilleurs résultats}
+Article 1 : \${paper1:Smith 2021 - constate une hausse de 15 % de la productivité}
+Article 2 : \${paper2:Jones 2022 - relève des difficultés de collaboration}
+Article 3 : \${paper3:Chen 2023 - le modèle hybride donne les meilleurs résultats}
 
 Analyse :
-1. **Thèmes communs** - Sur quoi sont-ils d'accord ?
-2. **Contradictions** - Où sont-ils en désaccord ?
-3. **Lacunes** - Qu'est-ce qui n'est pas abordé ?
-4. **Évolution** - Comment la pensée a-t-elle progressé ?
-5. **Synthèse** - Compréhension intégrée
+1. **Thèmes communs** - Sur quoi s'accordent-ils ?
+2. **Contradictions** - Sur quoi divergent-ils ?
+3. **Lacunes** - Qu'est-ce qui n'est pas traité ?
+4. **Évolution** - Comment la réflexion a-t-elle progressé ?
+5. **Synthèse** - Une vision d'ensemble intégrée
 
-Formate comme : Paragraphe de revue de littérature adapté pour \${typeSortie:thèse}`} />
+Format : un paragraphe de revue de littérature adapté à \${outputType:une thèse}`} />
 
-### Développement de Questions de Recherche
+### Élaboration de Questions de Recherche
 
-<TryIt compact prompt={`Aide-moi à développer des questions de recherche pour \${sujet:l'adoption de l'IA en santé}.
+<TryIt compact prompt={`Aide-moi à formuler des questions de recherche sur \${topic:l'adoption de l'IA dans la santé}.
 
 Contexte :
-- Domaine : \${domaine:informatique de santé}
-- Connaissances actuelles : \${connaissancesActuelles:les outils IA existent mais l'adoption est lente}
-- Lacune identifiée : \${lacune:compréhension limitée des facteurs de résistance des médecins}
-- Mon intérêt : \${interet:gestion du changement organisationnel}
+- Domaine : \${field:informatique médicale}
+- État des connaissances : \${currentKnowledge:les outils d'IA existent mais leur adoption est lente}
+- Lacune identifiée : \${gap:on comprend mal les facteurs de résistance des médecins}
+- Mon centre d'intérêt : \${interest:la conduite du changement dans les organisations}
 
 Génère :
-1. **QR Principale** - Question principale à répondre
-2. **Sous-questions** - Interrogations de support (3-4)
-3. **Hypothèses** - Prédictions testables (si applicable)
+1. **Question de recherche principale** - La question centrale à laquelle répondre
+2. **Sous-questions** - Questions complémentaires (3-4)
+3. **Hypothèses** - Prédictions testables (le cas échéant)
 
-Critères : Les questions doivent être :
-- Répondables avec les méthodes disponibles
-- Significatives pour le domaine
+Critères : les questions doivent être :
+- Traitables avec les méthodes disponibles
+- Importantes pour le domaine
 - Correctement délimitées`} />
 
 ## Analyse de Données
 
-<Callout type="warning" title="L'IA Ne Peut Pas Analyser Vos Données Réelles">
-L'IA peut guider la méthodologie et aider à interpréter les résultats, mais elle ne peut pas accéder ou traiter vos jeux de données réels. Ne collez jamais de données de recherche sensibles dans les prompts. Utilisez l'IA pour le **guidage**, pas le calcul.
+<Callout type="warning" title="Manipulez les Données Réelles avec Précaution">
+Un modèle ne voit que les données que vous lui fournissez. De nombreux assistants, dont ChatGPT, Claude et Gemini, peuvent désormais exécuter du code sur les fichiers que vous leur transmettez : ils peuvent donc calculer des statistiques et tracer des graphiques à partir de votre véritable jeu de données. Traitez ce travail comme le premier jet d'un collègue : **relisez le code, vérifiez les hypothèses et refaites tourner tout ce qui compte**. Et ne transmettez jamais de données de recherche sensibles ou permettant d'identifier des personnes, sauf si les règles de votre établissement et la politique de l'outil en matière de données l'autorisent.
 </Callout>
 
-### Guidage d'Analyse Statistique
+### Conseils pour l'Analyse Statistique
 
 <TryIt compact prompt={`Aide-moi à analyser ces données :
 
 Description des données :
-- Variables : \${variables:âge (continue), groupe de traitement (catégorielle : A/B/C), score de résultat (continue)}
-- Taille d'échantillon : \${tailleEchantillon:n=150 (50 par groupe)}
-- Question de recherche : \${questionRecherche:Le type de traitement affecte-t-il les scores de résultat ?}
-- Caractéristiques des données : \${caracteristiques:distribution normale, pas de valeurs manquantes}
+- Variables : \${variables:âge (continue), groupe de traitement (catégorielle : A/B/C), score final (continue)}
+- Taille de l'échantillon : \${sampleSize:n=150 (50 par groupe)}
+- Question de recherche : \${researchQuestion:Le type de traitement influence-t-il le score final ?}
+- Caractéristiques des données : \${characteristics:distribution normale, aucune valeur manquante}
 
-Conseille sur :
-1. **Tests appropriés** - Quels tests statistiques utiliser
-2. **Hypothèses à vérifier** - Prérequis
-3. **Comment interpréter les résultats** - Ce que signifient différents résultats
-4. **Taille d'effet** - Significativité pratique
-5. **Reporting** - Comment présenter les découvertes
+Conseille-moi sur :
+1. **Les tests appropriés** - Quels tests statistiques utiliser
+2. **Les conditions à vérifier** - Prérequis des tests
+3. **L'interprétation des résultats** - Ce que signifient les différents cas de figure
+4. **La taille d'effet** - La portée pratique
+5. **La présentation** - Comment rendre compte des résultats
 
-Note : Guide mon analyse, n'invente pas de résultats.`} />
+Remarque : guide mon analyse, n'invente pas de résultats.`} />
 
 ### Analyse Qualitative
 
 <TryIt compact prompt={`Aide-moi à analyser ces réponses qualitatives :
 
 Réponses :
-\${reponses:colle les extraits d'entretiens ou réponses de sondage ici}
+\${responses:colle ici des extraits d'entretiens ou des réponses à un questionnaire}
 
-En utilisant \${methode:l'analyse thématique} :
+En utilisant \${method:l'analyse thématique} :
 
-1. **Codes initiaux** - Identifier les concepts récurrents
-2. **Catégories** - Grouper les codes liés
-3. **Thèmes** - Patterns englobants
-4. **Relations** - Comment les thèmes se connectent
-5. **Citations représentatives** - Preuves pour chaque thème
+1. **Codes initiaux** - Repérer les notions récurrentes
+2. **Catégories** - Regrouper les codes apparentés
+3. **Thèmes** - Les grandes tendances qui se dégagent
+4. **Relations** - Les liens entre les thèmes
+5. **Citations représentatives** - Des éléments probants pour chaque thème
 
-Maintenir : La voix des participants et le contexte`} />
+Préserver : la voix des participants et le contexte`} />
 
 ### Interprétation des Données
 
 <TryIt compact prompt={`Aide-moi à interpréter ces résultats :
 
 Résultats :
-\${resultats:colle la sortie statistique ou le résumé des données ici}
+\${results:colle ici la sortie statistique ou le résumé des données}
 
 Contexte :
-- Question de recherche : \${questionRecherche:X prédit-il Y ?}
-- Hypothèse : \${hypothese:X prédit positivement Y}
-- Résultats attendus : \${resultatsAttendus:corrélation positive significative}
+- Question de recherche : \${researchQuestion:X prédit-il Y ?}
+- Hypothèse : \${hypothesis:X prédit positivement Y}
+- Résultats attendus : \${expectedResults:corrélation positive significative}
 
 Fournis :
-1. **Interprétation en langage simple** - Qu'est-ce que cela signifie ?
-2. **Significativité statistique** - Ce que les p-values nous disent
-3. **Significativité pratique** - Sens dans le monde réel
-4. **Comparaison à la littérature** - Comment cela s'intègre ?
-5. **Explications alternatives** - Autres interprétations
-6. **Limitations de l'interprétation**`} />
+1. **Interprétation en langage clair** - Qu'est-ce que cela signifie ?
+2. **Significativité statistique** - Ce que disent les valeurs p
+3. **Portée pratique** - Le sens concret
+4. **Comparaison avec la littérature** - Comment cela s'inscrit-il ?
+5. **Autres explications possibles** - D'autres interprétations
+6. **Limites de l'interprétation**`} />
 
-## Frameworks d'Analyse Structurée
+## Grilles d'Analyse Structurée
 
 ### Analyse PESTEL
 
-<TryIt compact prompt={`Réalise une analyse PESTEL pour \${sujet:l'industrie des véhicules électriques en Europe}.
+<TryIt compact prompt={`Réalise une analyse PESTEL pour \${subject:le secteur des véhicules électriques en Europe}.
 
 Facteurs **Politiques** :
-- Politiques gouvernementales, réglementations, stabilité politique
+- Politiques publiques, réglementations, stabilité politique
 
 Facteurs **Économiques** :
 - Croissance économique, inflation, taux de change, chômage
 
 Facteurs **Sociaux** :
-- Démographie, tendances culturelles, changements de mode de vie
+- Démographie, tendances culturelles, évolution des modes de vie
 
 Facteurs **Technologiques** :
-- Innovation, R&D, automatisation, changements technologiques
+- Innovation, R&D, automatisation, évolutions technologiques
 
 Facteurs **Légaux** :
-- Législation, organismes de régulation, droit du travail
+- Législation, autorités de régulation, droit du travail
 
 Facteurs **Environnementaux** :
 - Climat, durabilité, réglementations environnementales
 
-Pour chaque : État actuel + tendances + implications`} />
+Pour chacun : situation actuelle + tendances + implications`} />
 
-### Analyse des Causes Racines
+### Analyse des Causes Profondes
 
-<TryIt compact prompt={`Effectue une analyse des causes racines pour \${probleme:le taux de désabonnement client a augmenté de 20% le trimestre dernier}.
+<TryIt compact prompt={`Effectue une analyse des causes profondes pour \${problem:le taux d'attrition des clients a augmenté de 20 % le trimestre dernier}.
 
 Énoncé du problème :
-\${enonceProbleme:Le taux de désabonnement mensuel est passé de 3% à 3,6% entre Q3 et Q4}
+\${problemStatement:Le taux d'attrition mensuel est passé de 3 % à 3,6 % entre le T3 et le T4}
 
-En utilisant les 5 Pourquoi :
+Avec la méthode des 5 Pourquoi :
 1. Pourquoi ? Cause de premier niveau
    2. Pourquoi ? Cause plus profonde
-      3. Pourquoi ? Encore plus profonde
-         4. Pourquoi ? Approche de la racine
-            5. Pourquoi ? Cause racine
+      3. Pourquoi ? Plus profonde encore
+         4. Pourquoi ? On approche de la racine
+            5. Pourquoi ? Cause profonde
 
-Alternative : Catégories du diagramme d'Ishikawa
+Variante : catégories du diagramme d'Ishikawa
 - Personnes
 - Processus
 - Équipement
@@ -176,17 +176,17 @@ Alternative : Catégories du diagramme d'Ishikawa
 - Environnement
 - Management
 
-Fournis : Cause(s) racine(s) + actions recommandées`} />
+Fournis : la ou les causes profondes + les actions recommandées`} />
 
-### Analyse d'Écart
+### Analyse des Écarts
 
-<TryIt compact prompt={`Réalise une analyse d'écart pour \${sujet:nos opérations de support client}.
+<TryIt compact prompt={`Réalise une analyse des écarts pour \${subject:notre service client}.
 
-**État Actuel :**
-- \${etatActuel:Temps de réponse moyen 24 heures, CSAT 3.2/5}
+**Situation Actuelle :**
+- \${currentState:Temps de réponse moyen de 24 heures, CSAT de 3,2/5}
 
-**État Souhaité :**
-- \${etatSouhaite:Temps de réponse sous 4 heures, CSAT 4.5/5}
+**Situation Souhaitée :**
+- \${desiredState:Temps de réponse inférieur à 4 heures, CSAT de 4,5/5}
 
 **Identification des Écarts :**
 | Domaine | Actuel | Souhaité | Écart | Priorité |
@@ -194,116 +194,130 @@ Fournis : Cause(s) racine(s) + actions recommandées`} />
 | ... | ... | ... | ... | H/M/B |
 
 **Plan d'Action :**
-Pour chaque écart haute priorité :
-- Actions spécifiques
+Pour chaque écart prioritaire :
+- Actions précises
 - Ressources nécessaires
-- Timeline
-- Métriques de succès`} />
+- Calendrier
+- Indicateurs de réussite`} />
 
-## Support à la Rédaction Académique
+## Aide à la Rédaction Scientifique
 
-### Structure d'Argument
+### Structure d'Argumentation
 
-<TryIt compact prompt={`Aide-moi à structurer un argument pour \${sujet:pourquoi le télétravail devrait devenir une politique permanente}.
+<TryIt compact prompt={`Aide-moi à structurer une argumentation sur \${topic:pourquoi le télétravail devrait devenir une politique permanente}.
 
-Affirmation principale : \${these:Les organisations devraient adopter des politiques de télétravail/hybride permanentes pour les travailleurs du savoir}
+Thèse principale : \${thesis:Les organisations devraient adopter durablement le télétravail ou le travail hybride pour les métiers intellectuels}
 
-Requis :
-1. **Prémisses** - Affirmations de support qui mènent à la conclusion
+Éléments requis :
+1. **Prémisses** - Les affirmations qui mènent à la conclusion
 2. **Preuves** - Données/sources pour chaque prémisse
-3. **Contre-arguments** - Points de vue opposés
-4. **Réfutations** - Réponses aux contre-arguments
-5. **Flux logique** - Comment tout se connecte
+3. **Contre-arguments** - Les points de vue opposés
+4. **Réfutations** - Les réponses aux contre-arguments
+5. **Enchaînement logique** - Comment l'ensemble s'articule
 
 Vérifier :
-- Sophismes logiques
-- Affirmations non supportées
-- Lacunes dans le raisonnement`} />
+- Les sophismes
+- Les affirmations non étayées
+- Les failles du raisonnement`} />
 
 ### Section Méthodes
 
-<TryIt compact prompt={`Aide-moi à écrire une section méthodes pour :
+<TryIt compact prompt={`Aide-moi à rédiger la section méthodes de cette étude :
 
-Type d'étude : \${typeEtude:enquête}
-Participants : \${participants:200 étudiants de premier cycle, échantillonnage de convenance}
-Matériaux : \${materiaux:questionnaire en ligne avec échelles de Likert}
-Procédure : \${procedure:les participants ont complété une enquête de 20 minutes en ligne}
-Analyse : \${analyse:statistiques descriptives et analyse de régression}
+Type d'étude : \${studyType:enquête par questionnaire}
+Participants : \${participants:200 étudiants de licence, échantillonnage de convenance}
+Matériel : \${materials:questionnaire en ligne avec échelles de Likert}
+Procédure : \${procedure:les participants ont rempli en ligne un questionnaire de 20 minutes}
+Analyse : \${analysis:statistiques descriptives et analyse de régression}
 
-Standards : Suivre les directives \${standards:APA 7ème édition}
-Inclure : Assez de détails pour la réplication
-Ton : Voix passive, passé`} />
+Normes : suivre les recommandations \${standards:APA 7e édition}
+Inclure : assez de détails pour permettre la réplication
+Ton : au passé ; privilégier la voix active, comme le recommande l'APA 7`} />
 
 ### Section Discussion
 
-<TryIt compact prompt={`Aide-moi à écrire une section discussion.
+<TryIt compact prompt={`Aide-moi à rédiger une section discussion.
 
 Résultats clés :
-\${resultats:1. Corrélation positive significative (r=0.45) entre X et Y\n2. Pas de différence significative entre les groupes sur la mesure secondaire}
+\${findings:1. Corrélation positive significative (r=0,45) entre X et Y\n2. Aucune différence significative entre les groupes sur la mesure secondaire}
 
 Structure :
-1. **Résumé** - Brève reformulation des résultats principaux
-2. **Interprétation** - Ce que les résultats signifient
-3. **Contexte** - Comment les résultats se rapportent à la littérature existante
-4. **Implications** - Significativité théorique et pratique
-5. **Limitations** - Faiblesses de l'étude
-6. **Directions futures** - Quelle recherche devrait suivre
-7. **Conclusion** - Message à retenir
+1. **Résumé** - Bref rappel des principaux résultats
+2. **Interprétation** - Ce que signifient les résultats
+3. **Contexte** - Lien avec la littérature existante
+4. **Implications** - Portée théorique et pratique
+5. **Limites** - Faiblesses de l'étude
+6. **Perspectives** - Les recherches qui devraient suivre
+7. **Conclusion** - Le message à retenir
 
-Éviter : Surestimer les résultats ou introduire de nouveaux résultats`} />
+Éviter : d'exagérer la portée des résultats ou d'introduire de nouveaux résultats`} />
 
 ## Analyse Critique
 
-### Évaluation de Source
+### Évaluation des Sources
 
-<TryIt compact prompt={`Évalue cette source pour un usage académique :
+<TryIt compact prompt={`Évalue cette source pour un usage universitaire :
 
-Source : \${source:colle la citation ou le lien ici}
-Résumé du contenu : \${resume:brève description de ce que la source affirme}
+Source : \${source:colle ici la référence ou le lien}
+Résumé du contenu : \${summary:brève description de ce qu'affirme la source}
 
-Évalue avec les critères CRAAP :
-- **Actualité** : Quand publiée ? Mise à jour ? Assez actuelle ?
-- **Pertinence** : En rapport avec mon sujet ? Niveau approprié ?
+Évalue-la selon les critères CRAAP :
+- **Actualité** : Date de publication ? Mise à jour ? Assez récente ?
+- **Pertinence** : En rapport avec mon sujet ? Niveau adapté ?
 - **Autorité** : Qualifications de l'auteur ? Réputation de l'éditeur ?
-- **Exactitude** : Supportée par des preuves ? Revue par les pairs ?
-- **Objectif** : Pourquoi a-t-elle été écrite ? Biais évident ?
+- **Exactitude** : Étayée par des preuves ? Évaluée par les pairs ?
+- **Objectif** : Pourquoi a-t-elle été écrite ? Biais manifeste ?
 
 Verdict : Très crédible / À utiliser avec prudence / À éviter
-Comment utiliser : Recommandations pour l'incorporation`} />
+Utilisation : recommandations pour l'intégrer à mon travail`} />
 
-### Analyse d'Argument
+### Analyse d'Argumentation
 
-<TryIt compact prompt={`Analyse l'argument dans ce texte :
+<TryIt compact prompt={`Analyse l'argumentation de ce texte :
 
-\${texte:colle le texte que tu veux analyser}
+\${text:colle le texte que tu veux analyser}
 
 Identifie :
-1. **Affirmation principale** - Ce qui est argumenté
-2. **Preuves de support** - Ce qui le soutient
-3. **Hypothèses** - Prémisses non énoncées
-4. **Structure logique** - Comment la conclusion découle
-5. **Forces** - Ce qui est convaincant
-6. **Faiblesses** - Lacunes logiques ou sophismes
-7. **Interprétations alternatives**
+1. **Thèse principale** - Ce qui est défendu
+2. **Éléments à l'appui** - Ce qui l'étaye
+3. **Présupposés** - Les prémisses implicites
+4. **Structure logique** - Comment la conclusion découle des prémisses
+5. **Points forts** - Ce qui est convaincant
+6. **Points faibles** - Failles logiques ou sophismes
+7. **Autres interprétations possibles**
 
-Fournis : Évaluation juste et équilibrée`} />
+Fournis : une évaluation juste et équilibrée`} />
+
+## Modèles de Prompts de prompts.chat
+
+### Agis comme un Assistant de Recherche
+
+<TryIt compact prompt={`Je veux que tu agisses comme un assistant de recherche. Aide-moi à explorer des sujets, à trouver des informations, à faire la synthèse de sources et à construire des argumentations. Pose des questions pour clarifier, suggère des pistes pertinentes à creuser et aide-moi à examiner les preuves d'un œil critique. Sois rigoureux, mais reconnais les limites de tes connaissances.`} />
+
+### Agis comme un Analyste de Données
+
+<TryIt compact prompt={`Je veux que tu agisses comme un analyste de données. Je vais te décrire des jeux de données et des questions de recherche, et tu proposeras des approches d'analyse, m'aideras à interpréter les résultats et repéreras les problèmes potentiels. Mets l'accent sur une méthodologie solide et une présentation claire des résultats.`} />
+
+### Agis comme un Relecteur Scientifique
+
+<TryIt compact prompt={`Je veux que tu agisses comme un relecteur pour une revue scientifique à comité de lecture. Je vais te soumettre des manuscrits ou des extraits, et tu me feras des retours constructifs sur la méthodologie, l'argumentation, la rédaction et l'apport au domaine. Sois exigeant mais bienveillant, en relevant à la fois les points forts et les axes d'amélioration.`} />
 
 ## Résumé
 
 <Callout type="tip" title="Techniques Clés">
-Énoncez clairement le contexte et les objectifs de recherche, spécifiez le framework analytique à utiliser, demandez la reconnaissance des limitations, demandez un raisonnement basé sur les preuves, et maintenez la rigueur et l'honnêteté académiques.
+Énoncez clairement le contexte et les objectifs de la recherche, précisez la grille d'analyse à utiliser, demandez que les limites soient reconnues, exigez un raisonnement fondé sur des preuves, et préservez la rigueur et l'honnêteté scientifiques.
 </Callout>
 
 <Quiz 
-  question="Quelle est la chose la plus importante à retenir lors de l'utilisation de l'IA pour la recherche ?"
+  question="Quelle est la chose la plus importante à retenir quand on utilise l'IA pour la recherche ?"
   options={[
-    "L'IA peut remplacer le besoin de sources primaires",
-    "L'analyse IA est toujours précise et à jour",
-    "Toujours vérifier les affirmations de l'IA indépendamment et citer les sources originales",
-    "L'IA peut accéder et analyser vos jeux de données réels"
+    "L'IA dispense de recourir aux sources primaires",
+    "Les analyses de l'IA sont toujours exactes et à jour",
+    "Toujours vérifier les affirmations de l'IA de façon indépendante et citer les sources originales",
+    "Les statistiques calculées par l'IA n'ont jamais besoin d'être vérifiées"
   ]}
   correctIndex={2}
-  explanation="L'IA peut aider avec la synthèse et la structure, mais elle peut halluciner des citations, avoir des informations obsolètes, et ne peut pas accéder à vos données réelles. Vérifiez toujours les affirmations contre les sources primaires et maintenez l'intégrité académique."
+  explanation="L'IA peut aider à la synthèse et à la structure, mais elle peut inventer des citations, s'appuyer sur des informations dépassées et se tromper même quand elle exécute des calculs sur vos données. Vérifiez toujours les affirmations auprès des sources primaires et respectez l'intégrité scientifique."
 />
 
-Rappelez-vous : L'IA peut assister la recherche mais ne peut pas remplacer la pensée critique, le jugement éthique ou l'expertise du domaine. Vérifiez toujours les affirmations indépendamment.
+Retenez ceci : l'IA peut assister la recherche, mais elle ne remplace ni l'esprit critique, ni le jugement éthique, ni l'expertise du domaine. Vérifiez toujours les affirmations de façon indépendante.
