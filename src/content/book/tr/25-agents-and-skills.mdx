@@ -334,6 +334,90 @@ Her zaman *neden* bir sorun olduğunu açıkla, sadece *ne* olduğunu değil.
   </div>
 </div>
 
+## Etkili Beceriler Oluşturmak
+
+### 1. Uzmanlık Alanını Açıkça Tanımlayın
+
+İşe, becerinin neyi mümkün kıldığını net biçimde anlatan bir açıklamayla başlayın:
+
+```markdown
+---
+name: api-tasarimi
+description: Sürümleme, hata yönetimi ve dokümantasyon standartları dahil
+  olmak üzere sektörün en iyi uygulamalarına uygun RESTful API'ler tasarlar
+---
+```
+
+### 2. Bilgiyi Katmanlar Halinde Düzenleyin
+
+Bilgiyi genelden özele doğru sıralayın:
+
+```markdown
+# API Tasarımı Becerisi
+
+## Temel İlkeler
+- Kaynak adları fiil değil, isim olmalı
+- HTTP metotlarını anlamlarına uygun kullanın
+- API'lerinizi ilk günden sürümleyin
+
+## Ayrıntılı Kurallar
+[Daha özel kurallar...]
+
+## Başvuru Kaynakları
+- Adlandırma kuralları için `rest-kurallari.md` dosyasına bakın
+- Standart hata yanıtları için `hata-kodlari.md` dosyasına bakın
+```
+
+### 3. Somut Örnekler Ekleyin
+
+Soyut kurallar, örneklerle birlikte netleşir:
+
+```markdown
+## Uç Nokta Adlandırma
+
+✅ İyi:
+- GET /users/{id}
+- POST /orders
+- DELETE /products/{id}/reviews/{reviewId}
+
+❌ Kaçının:
+- GET /getUser
+- POST /createNewOrder
+- DELETE /removeProductReview
+```
+
+### 4. Karar Vermeyi Kolaylaştıran Çerçeveler Sunun
+
+Belirsiz durumlarda ajanın doğru seçimi yapmasına yardım edin:
+
+```markdown
+## Sayfalama Ne Zaman Kullanılmalı
+
+Şu durumlarda sayfalama kullanın:
+- Koleksiyon 100 öğeyi aşabilecekse
+- Yanıtın boyutu performansı etkiliyorsa
+- İstemcinin tüm öğelere ihtiyacı olmayabilecekse
+
+Şu durumlarda yanıtın tamamını döndürün:
+- Koleksiyon her zaman küçükse (20 öğeden az)
+- İstemci genellikle her şeye ihtiyaç duyuyorsa
+- Anlık tutarlılık kritikse
+```
+
+### 5. Sorunlara Karşı Çözüm Yolları Ekleyin
+
+Nelerin ters gidebileceğini önceden düşünün:
+
+```markdown
+## Sık Karşılaşılan Sorunlar
+
+**Sorun**: İstemci, standart yanıtta bulunmayan alanlara ihtiyaç duyuyor
+**Çözüm**: Alan seçimi ekleyin: GET /users?fields=id,name,email
+
+**Sorun**: Geriye dönük uyumluluğu bozan değişiklikler gerekiyor
+**Çözüm**: Yeni bir sürüm oluşturun, eskisini bir takvimle kullanımdan kaldırın
+```
+
 ## Becerileri Birleştirme
 
 Birden fazla beceri birlikte çalıştığında ajanlar güçlü hale gelir:

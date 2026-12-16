@@ -334,6 +334,90 @@ Həmişə *niyə* bir problem olduğunu izah et, yalnız *nə* olduğunu deyil.
   </div>
 </div>
 
+## Effektiv Bacarıqlar Qurmaq
+
+### 1. Ekspertizanı Aydın Müəyyən Edin
+
+İşə bacarığın nəyi mümkün etdiyini aydın izah edən təsvirlə başlayın:
+
+```markdown
+---
+name: api-dizayni
+description: Versiyalama, xətaların idarə edilməsi və sənədləşmə standartları
+  daxil olmaqla sənayenin ən yaxşı təcrübələrinə uyğun RESTful API-lər dizayn edir
+---
+```
+
+### 2. Biliyi Pillələrlə Təşkil Edin
+
+Məlumatı ümumidən xüsusiyə doğru düzün:
+
+```markdown
+# API Dizaynı Bacarığı
+
+## Əsas Prinsiplər
+- Resurs adları fel deyil, isim olmalıdır
+- HTTP metodlarını mənalarına uyğun istifadə edin
+- API-lərinizi ilk gündən versiyalayın
+
+## Ətraflı Qaydalar
+[Daha konkret qaydalar...]
+
+## İstinad Materialları
+- Adlandırma qaydaları üçün `rest-qaydalari.md` faylına baxın
+- Standart xəta cavabları üçün `xeta-kodlari.md` faylına baxın
+```
+
+### 3. Konkret Nümunələr Əlavə Edin
+
+Mücərrəd qaydalar nümunələrlə aydınlaşır:
+
+```markdown
+## Son Nöqtələrin Adlandırılması
+
+✅ Yaxşı:
+- GET /users/{id}
+- POST /orders
+- DELETE /products/{id}/reviews/{reviewId}
+
+❌ Çəkinin:
+- GET /getUser
+- POST /createNewOrder
+- DELETE /removeProductReview
+```
+
+### 4. Qərar Çərçivələri Təqdim Edin
+
+Qeyri-müəyyən vəziyyətlərdə agentə seçim etməyə kömək edin:
+
+```markdown
+## Səhifələmədən Nə Vaxt İstifadə Etməli
+
+Səhifələmədən bu hallarda istifadə edin:
+- Kolleksiya 100 elementi keçə bilərsə
+- Cavabın ölçüsü performansa təsir edirsə
+- Müştəriyə bütün elementlər lazım olmaya bilərsə
+
+Tam cavabı bu hallarda qaytarın:
+- Kolleksiya həmişə kiçikdirsə (20 elementdən az)
+- Müştəriyə adətən hər şey lazımdırsa
+- Real vaxt uyğunluğu kritikdirsə
+```
+
+### 5. Bərpa Nümunələri Əlavə Edin
+
+Nəyin səhv gedə biləcəyini əvvəlcədən düşünün:
+
+```markdown
+## Tez-tez Rast Gəlinən Problemlər
+
+**Problem**: Müştəriyə standart cavabda olmayan sahələr lazımdır
+**Həll**: Sahə seçimini tətbiq edin: GET /users?fields=id,name,email
+
+**Problem**: Geriyə uyğunluğu pozan dəyişikliklər lazımdır
+**Həll**: Yeni versiya yaradın, köhnəsini müəyyən qrafiklə istifadədən çıxarın
+```
+
 ## Bacarıqları Birləşdirmə
 
 Birdən çox bacarıq birlikdə işlədikdə agentlər güclü olur:
