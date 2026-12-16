@@ -374,6 +374,24 @@ Aynı yolla tek bir beceriden daha büyük birimler de paylaşılabilir: talimat
 <Callout type="tip" title="Topluluk Becerileriyle Başla">
 Sıfırdan beceri oluşturmadan önce, birinin probleminizi zaten çözüp çözmediğini kontrol edin. Topluluk becerileri savaşta test edilmiştir ve genellikle sıfırdan başlamaktan daha iyidir.
 </Callout>
+## Beceri Ayak Bağı Olduğunda
+
+Beceriler bedava değildir. Güçlü bir modele bir işi adım adım *nasıl* yapacağını söyleyen bir beceri, onu yavaşlatabilir, maliyetini artırabilir, hatta daha az isabetli hale getirebilir.
+
+OpenAI'da uygulamalı yapay zeka mühendisi olarak çalışan ve değerlendirmeler (eval) üzerine yazan Randal Olson, 12 Aralık 2026'da [bunu test etti](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/). Longtail-SWE'nin zor bölümünden 30, SWE-bench-Live'dan 12 olmak üzere 42 gerçek kodlama sorununu Codex'te üç modelle (Sol, Terra ve Luna) çözdürdü, her modeli Superpowers ile ve Superpowers olmadan denedi. Superpowers, ajana önce bir şartname ve plan yazdıran, test öncelikli geliştirme ve inceleme yaptıran çok popüler bir beceri eklentisidir. Eklentiyle en güçlü model Sol, sorunların %65.5'i yerine %54.8'ini çözdü ve sorun başına medyan maliyeti $0.75'ten $2.19'a çıktı. Terra %56.0'dan %53.6'ya geriledi. Yalnızca en zayıf model Luna gelişti: %27.4'ten %34.5'e. Medyan çalışma süresi ve maliyet üç modelde de arttı.
+
+Olson her adımı ayrı ayrı test etmedi, bu yüzden açıklaması bir tahmin: beceriler, güçlü modellere zaten kendi başlarına karar verebildikleri işleri nasıl yapacaklarını anlatıyordu. Ona göre *neyin* yapılması gerektiğini ve "iyi"nin neye benzediğini anlatan talimatlar, işin *nasıl* yapılacağını anlatanlardan daha uzun ömürlü olur. Olson ayrıca Anthropic'in yeni modeller için Claude Code sistem promptunun %80'inden fazlasını kaldırdığını ve kodlama değerlendirmelerinde ölçülebilir bir kayıp görmediğini bildirdiğini aktarıyor.
+
+İkinci bir ders daha var: beceriye yazılmış bir kural bir ricadır, kilit değil. Ajay Chavda, 26 Ekim ile 13 Aralık 2026 arasında [kurulumunun engellediği her araç çağrısını kaydetti](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models). Bu sürede Opus ya da Sonnet, beceri metninde zaten yazılı olan bir kuralı 3.787 kez çiğnedi. Örneğin salt okunur bir inceleyici kodu düzenlemeye çalıştı ya da bir orkestratör, bir kapı çalıştırıcısına (gate runner) devretmesi söylenen bir dalı kendisi push etti. İşe yarayan, çıkış koduna göre karar veren betikli bir yayın kapısıydı: testler yeşil, inceleme dosyası mevcut, açık P0/P1 bulgusu sıfır, ekran görüntüleri tasarım taslağıyla (mockup) uyumlu. Bu kapı 869 çalıştırmayı onayladı.
+
+Adil olmak gerekirse, Olson'ın testi her seferinde tek bir sorunu düzeltmeyi kapsıyor ve daha küçük modellerde eklenti işe yaradı. Birkaç alışkanlık yardımcı olur:
+
+- **Model değiştirdiğinizde yeniden test edin.** Aynı görevleri becerileriniz ve `AGENTS.md` dosyanız varken ve yokken çalıştırın, sonra sonuçları, süreyi ve maliyeti karşılaştırın.
+- **Her adımı değil, hedefi anlatın.** Hedefi, kısıtları ve işin ne zaman bitmiş sayılacağını yazın.
+- **Önemli kuralları kontrole dönüştürün.** Bir kural sürekli çiğneniyorsa onu bir hook, bir izin, bir test ya da bir kapıyla zorunlu kılın. Sonra beceriden çıkarabilir ya da kısaltabilirsiniz.
+- **Daha zayıf ya da daha ucuz modellere yardım eden becerileri koruyun.**
+
+Bu, [Sürekli Çalışan Botlar](/book/28-persistent-bots) bölümündeki "Gerçek kurallar hafızada değil, kontrollerde yaşar" fikrinin ta kendisi. [Harness'ların](/book/26-the-harnesses) onayları kendilerinin zorunlu kılmasının nedeni de bu.
 
 ## En İyi Uygulamalar
 
@@ -383,6 +401,7 @@ Sıfırdan beceri oluşturmadan önce, birinin probleminizi zaten çözüp çöz
 2. **Başarısızlık durumlarını dahil et** - Becerinin ne yapamayacağını ve nasıl ele alınacağını belgele
 3. **Becerilerinizi versiyonla** - Ajanların kararlı versiyonlara bağlı kalabilmesi için değişiklikleri takip et
 4. **Gerçek görevlerle test et** - Becerileri teoriye değil, gerçek işe karşı doğrula
+5. **Beceriyle ve becerisiz test et** - Sonuçları karşılaştır, özellikle model değiştikten sonra
 
 ### Ajanlarla Beceri Kullanmak İçin
 
