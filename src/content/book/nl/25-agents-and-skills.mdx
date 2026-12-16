@@ -207,6 +207,8 @@ Schrijf eenmaal een skill voor code review. Nu kan elke coding-agent—of het nu
 
 ### Anatomie van een skill
 
+Veel assistenten en programmeertools lezen tegenwoordig skills in het open [Agent Skills-formaat](https://agentskills.io/specification). In dat formaat is een skill gewoon een map met daarin een bestand `SKILL.md`. Het bestand begint met een korte kop met een `name`, die gelijk moet zijn aan de naam van de map, en een `description` die de agent vertelt wanneer de skill van pas komt. Al het andere in de map is optioneel.
+
 Een goed ontworpen skill bevat doorgaans:
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
@@ -223,8 +225,8 @@ Een goed ontworpen skill bevat doorgaans:
     <p className="text-sm text-muted-foreground m-0!">Hulpscripts, sjablonen of tool-configuraties die de functionaliteit van de skill ondersteunen.</p>
   </div>
   <div className="border rounded-lg p-4 bg-muted/30">
-    <p className="font-semibold text-sm m-0! mb-2">⚙️ Configuratie</p>
-    <p className="text-sm text-muted-foreground m-0!">Instellingen, parameters en aanpassingsopties voor het aanpassen van de skill aan verschillende contexten.</p>
+    <p className="font-semibold text-sm m-0! mb-2">🗂️ Assets</p>
+    <p className="text-sm text-muted-foreground m-0!">Sjablonen, afbeeldingen, datatabellen en andere statische bestanden waar de skill tijdens het werk op kan terugvallen.</p>
   </div>
 </div>
 
@@ -235,7 +237,7 @@ Hier is hoe een code review skill eruit zou kunnen zien:
 <div className="my-6 border rounded-lg overflow-hidden bg-muted/20">
   <div className="px-3 py-2 bg-muted/50 border-b flex items-center gap-2">
     <span className="text-sm">📁</span>
-    <span className="text-sm font-medium">code-review-skill/</span>
+    <span className="text-sm font-medium">code-review/</span>
   </div>
   <div className="p-3 space-y-1 text-sm font-mono">
     <div className="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted/50">
