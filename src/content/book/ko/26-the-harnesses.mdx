@@ -316,14 +316,14 @@ description: 기존 프로젝트에서 재현 가능한 버그를 수정할 때 
 
 예전에는 훅이 클라이언트마다 달랐습니다. 하네스마다 네이티브 도구의 이름과 형태가 달랐기 때문입니다. 어떤 클라이언트는 텍스트를 바꿔서 파일을 편집하고, 다른 클라이언트는 패치를 적용합니다. 한 클라이언트의 형식에 맞춰 작성한 훅은 다른 클라이언트에서 그대로 쓸 수 없었습니다.
 
-2026년 12월 16일, [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents)은 개방형 [Agent Plugins 사양](https://github.com/agentplugins/agent-plugins-spec/pull/89)을 확장해 하나의 플러그인에 `skills/`, `mcp.json`, 루트의 `hooks.json`을 함께 담을 수 있게 했습니다. 훅은 다섯 가지 라이프사이클 이벤트에서 실행할 수 있습니다: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`. 버전 1.1은 선택적으로 쓸 수 있는 여섯 가지 **이식 가능한 도구 프로필**도 추가합니다: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch`, `web.search`. 예를 들어 `file.modify`를 사용하면 핸들러가 클라이언트마다 다른 네이티브 편집 형식을 파싱하지 않고도 어떤 파일이 바뀌었는지 알 수 있습니다. 출시 시점의 지원은 다섯 클라이언트에서 제공되었습니다: ChatGPT와 Codex, GitHub Copilot(Copilot CLI 1.0.128 포함), Google Antigravity, Grok Build, Kiro입니다. Google DeepMind도 기술 운영 위원회에 합류했습니다.
+2026년 12월 16일, [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents)은 개방형 [Agent Plugins 사양](https://github.com/agentplugins/agent-plugins-spec/pull/89)을 확장해 하나의 플러그인에 `skills/`, `mcp.json`, 루트의 `hooks.json`을 함께 담을 수 있게 했습니다. 훅은 다섯 가지 라이프사이클 이벤트에서 실행할 수 있습니다: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`. 버전 1.1은 선택적으로 쓸 수 있는 여섯 가지 **이식 가능한 도구 프로필**도 추가합니다: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch`, `web.search`. 예를 들어 `file.modify`를 사용하면 핸들러가 클라이언트마다 다른 네이티브 편집 형식을 파싱하지 않고도 호출이 어떤 파일을 수정하려는지 알 수 있습니다. 출시 시점의 지원은 다섯 클라이언트에서 제공되었습니다: ChatGPT와 Codex, GitHub Copilot(Copilot CLI 1.0.128 포함), Google Antigravity, Grok Build, Kiro입니다. Google DeepMind도 기술 운영 위원회에 합류했습니다.
 
 훅에도 여전히 한계가 있습니다.
 
 - `PreToolUse` 훅은 클라이언트가 가로챈 호출을 거부할 수 있습니다. 반면 `PostToolUse` 훅은 결과를 에이전트의 컨텍스트로 돌려줄 뿐이므로, 에이전트가 그 결과에 따라 행동하는지에 여전히 의존합니다.
 - 지원 범위는 클라이언트마다 다릅니다. 일부 호환 클라이언트는 스킬과 MCP만 지원합니다. 샌드박스, 신뢰 정책, 그리고 실패한 훅이 작업을 막는지(fail-closed) 계속 진행하게 두는지(fail-open)는 여전히 각 클라이언트가 정합니다.
 
-실용적인 습관: 판단과 방법은 스킬에 두세요. 린트, 시크릿 스캔, 위험한 명령 차단, 에이전트가 멈추기 전 테스트 확인처럼 절대 건너뛰면 안 되는 엄격한 점검은 훅으로 옮기세요. 훅은 여러분의 컴퓨터에서 자동으로 실행되므로 다른 코드 의존성과 똑같이 검토하세요.
+실용적인 습관: 판단과 방법은 스킬에 두세요. 린트, 시크릿 스캔, 위험한 명령 차단, 에이전트가 멈추기 전 테스트 확인처럼 절대 건너뛰면 안 되는 엄격한 점검은 훅으로 옮기세요. 다만 일부 클라이언트에서는 `Stop` 훅이 fail-open으로 동작할 수 있으므로, 반드시 통과해야 하는 테스트에는 CI 같은 독립적인 관문도 두세요. 훅은 여러분의 컴퓨터에서 자동으로 실행되므로 다른 코드 의존성과 똑같이 검토하세요.
 
 ## 하네스는 어디에 있을까요?
 

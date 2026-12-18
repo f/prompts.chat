@@ -316,14 +316,14 @@ harness 仍然需要技能所预期的工具和环境。描述浏览器测试的
 
 过去，钩子是各个客户端专用的。每个 harness 对原生工具的命名和结构都不同：一个客户端通过替换文本来编辑文件，另一个则通过应用补丁。为某个客户端格式编写的钩子，换到另一个客户端就无法直接使用。
 
-2026 年 12 月 16 日，[Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) 扩展了开放的 [Agent Plugins 规范](https://github.com/agentplugins/agent-plugins-spec/pull/89)，让一个插件可以同时打包 `skills/`、`mcp.json` 和根目录下的 `hooks.json`。钩子可以在五个生命周期事件上运行：`SessionStart`、`UserPromptSubmit`、`PreToolUse`、`PostToolUse` 和 `Stop`。1.1 版本还新增了六个可选的**可移植工具配置**：`mcp`、`shell`、`file.read`、`file.modify`、`web.fetch` 和 `web.search`。例如借助 `file.modify`，处理程序无需解析每个客户端的原生编辑格式，就能看到哪些文件发生了变化。发布时有五个客户端提供支持：ChatGPT 和 Codex、GitHub Copilot（包括 Copilot CLI 1.0.128）、Google Antigravity、Grok Build 以及 Kiro。Google DeepMind 也加入了技术指导委员会。
+2026 年 12 月 16 日，[Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) 扩展了开放的 [Agent Plugins 规范](https://github.com/agentplugins/agent-plugins-spec/pull/89)，让一个插件可以同时打包 `skills/`、`mcp.json` 和根目录下的 `hooks.json`。钩子可以在五个生命周期事件上运行：`SessionStart`、`UserPromptSubmit`、`PreToolUse`、`PostToolUse` 和 `Stop`。1.1 版本还新增了六个可选的**可移植工具配置**：`mcp`、`shell`、`file.read`、`file.modify`、`web.fetch` 和 `web.search`。例如借助 `file.modify`，处理程序无需解析每个客户端的原生编辑格式，就能看到一次调用请求修改哪些文件。发布时有五个客户端提供支持：ChatGPT 和 Codex、GitHub Copilot（包括 Copilot CLI 1.0.128）、Google Antigravity、Grok Build 以及 Kiro。Google DeepMind 也加入了技术指导委员会。
 
 钩子仍有局限：
 
 - `PreToolUse` 钩子可以拒绝客户端拦截到的调用。`PostToolUse` 钩子则把结果返回到智能体的上下文中，因此仍然依赖智能体根据这些结果采取行动。
 - 各客户端的支持程度不同。一些兼容的客户端只支持技能和 MCP。沙箱、信任策略，以及失败的钩子是阻止操作（fail-closed）还是让它继续（fail-open），仍由各个客户端自行决定。
 
-一个实用的习惯：把判断和方法放在技能里。把那些绝不希望被跳过的硬性检查放进钩子，例如代码检查、密钥扫描、阻止危险命令，或在智能体停止前验证测试。像审查其他代码依赖一样审查钩子，因为它们会在你的机器上自动运行。
+一个实用的习惯：把判断和方法放在技能里。把那些绝不希望被跳过的硬性检查放进钩子，例如代码检查、密钥扫描、阻止危险命令，或在智能体停止前验证测试。不过在某些客户端中，`Stop` 钩子可能以 fail-open 方式运行，所以对必须通过的测试，还应保留 CI 这样的独立检查。像审查其他代码依赖一样审查钩子，因为它们会在你的机器上自动运行。
 
 ## Harness 运行在哪里？
 

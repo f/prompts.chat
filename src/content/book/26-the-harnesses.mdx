@@ -316,14 +316,14 @@ Skills, MCP, and hooks divide the work:
 
 Hooks used to be client-specific. Each harness named and shaped its native tools differently: one client edits a file by replacing text, another by applying a patch. A hook written for one client's format did not carry over to another.
 
-On December 16, 2026, [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) extended the open [Agent Plugins specification](https://github.com/agentplugins/agent-plugins-spec/pull/89) so a single plugin can bundle `skills/`, `mcp.json`, and a root `hooks.json`. Hooks can run on five lifecycle events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, and `Stop`. Version 1.1 also adds six optional **portable tool profiles**: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch`, and `web.search`. With `file.modify`, for example, a handler can see which files changed without parsing each client's native editing format. Launch support arrived in five clients: ChatGPT and Codex, GitHub Copilot (including Copilot CLI 1.0.128), Google Antigravity, Grok Build, and Kiro. Google DeepMind also joined the Technical Steering Committee.
+On December 16, 2026, [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) extended the open [Agent Plugins specification](https://github.com/agentplugins/agent-plugins-spec/pull/89) so a single plugin can bundle `skills/`, `mcp.json`, and a root `hooks.json`. Hooks can run on five lifecycle events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, and `Stop`. Version 1.1 also adds six optional **portable tool profiles**: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch`, and `web.search`. With `file.modify`, for example, a handler can see which files a call requests to modify without parsing each client's native editing format. Launch support arrived in five clients: ChatGPT and Codex, GitHub Copilot (including Copilot CLI 1.0.128), Google Antigravity, Grok Build, and Kiro. Google DeepMind also joined the Technical Steering Committee.
 
 Hooks still have limits:
 
 - A `PreToolUse` hook can deny a call that the client intercepts. A `PostToolUse` hook returns findings to the agent's context, so it still relies on the agent acting on them.
 - Client support varies. Some compatible clients support only skills and MCP. Sandboxing, trust policy, and whether a failing hook blocks the action (fail-closed) or lets it continue (fail-open) are still defined by each client.
 
-A practical habit: keep judgment and methods in a skill. Move hard checks you never want skipped, such as linting, secret scanning, blocking dangerous commands, or verifying tests before the agent stops, into a hook. Review hooks like any other code dependency, because they run automatically on your machine.
+A practical habit: keep judgment and methods in a skill. Move hard checks you never want skipped, such as linting, secret scanning, blocking dangerous commands, or verifying tests before the agent stops, into a hook. A `Stop` hook can still fail open in some clients, so keep an independent gate such as CI for tests that must pass. Review hooks like any other code dependency, because they run automatically on your machine.
 
 ## Where Does the Harness Live?
 
