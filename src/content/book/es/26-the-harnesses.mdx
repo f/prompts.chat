@@ -304,6 +304,27 @@ La misma distinción importa para la información que devuelven las herramientas
   explanation="Los prompts orientan el comportamiento. La herramienta o el entorno deben aplicar el límite de acceso aunque el modelo solicite una acción no permitida."
 />
 
+### Hooks: comprobaciones automáticas dentro del bucle
+
+Las instrucciones le dicen a un agente lo que quieres. Los permisos bloquean el acceso que no autorizaste. Los **hooks** cumplen una tercera función: son pequeños programas ejecutables que el harness lanza automáticamente en puntos definidos del bucle, por ejemplo cuando empieza una sesión, cuando llega un prompt, antes de una llamada a una herramienta, después de una llamada o de editar un archivo, o cuando el agente dice que ha terminado. Como el harness los activa directamente, una comprobación no depende de que el modelo se acuerde de ejecutarla.
+
+Las habilidades, MCP y los hooks se reparten el trabajo:
+
+- Las **habilidades** enseñan al agente cómo abordar una tarea con orientación reutilizable.
+- **MCP** conecta al agente con herramientas y recursos externos.
+- Los **hooks** ejecutan código determinista en puntos del ciclo de vida. Un hook puede cargar contexto al iniciar la sesión, ejecutar un linter después de editar un archivo y devolver los resultados al agente mediante `additional_context`, bloquear una llamada peligrosa pendiente antes de que se ejecute, o comprobar si se ejecutaron las pruebas necesarias antes de que el agente se detenga.
+
+Antes, los hooks eran específicos de cada cliente. Cada harness nombraba y estructuraba sus herramientas nativas de forma distinta: un cliente edita un archivo reemplazando texto y otro aplicando un parche. Un hook escrito para el formato de un cliente no servía en otro.
+
+El 16 de diciembre de 2026, [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) amplió la [especificación abierta de Agent Plugins](https://github.com/agentplugins/agent-plugins-spec/pull/89) para que un solo plugin pueda incluir `skills/`, `mcp.json` y un `hooks.json` en la raíz. Los hooks pueden ejecutarse en cinco eventos del ciclo de vida: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` y `Stop`. La versión 1.1 también añade seis **perfiles de herramientas portables** opcionales: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch` y `web.search`. Con `file.modify`, por ejemplo, un handler puede ver qué archivos pide modificar una llamada sin analizar el formato de edición nativo de cada cliente. El soporte de lanzamiento llegó a cinco clientes: ChatGPT y Codex, GitHub Copilot (incluido Copilot CLI 1.0.128), Google Antigravity, Grok Build y Kiro. Google DeepMind también se unió al Comité Directivo Técnico.
+
+Los hooks siguen teniendo límites:
+
+- Un hook `PreToolUse` puede denegar una llamada que el cliente intercepta. Un hook `PostToolUse` devuelve resultados al contexto del agente, así que sigue dependiendo de que el agente actúe en consecuencia.
+- El soporte varía según el cliente. Algunos clientes compatibles solo admiten habilidades y MCP. El aislamiento, la política de confianza y si un hook que falla bloquea la acción (fail-closed) o la deja continuar (fail-open) siguen dependiendo de cada cliente.
+
+Un hábito práctico: deja el criterio y los métodos en una habilidad. Pasa a un hook las comprobaciones estrictas que nunca quieres saltarte, como el linting, el escaneo de secretos, el bloqueo de comandos peligrosos o la verificación de pruebas antes de que el agente se detenga. En algunos clientes un hook `Stop` puede fallar en modo fail-open, así que para las pruebas que deben pasar mantén también una barrera independiente, como la CI. Revisa los hooks como cualquier otra dependencia de código, porque se ejecutan automáticamente en tu máquina.
+
 ## ¿Dónde vive el harness?
 
 Todo agente funciona dentro de un harness, pero alguien tiene que construirlo, alojarlo y mantenerlo en marcha. Quién se encargue de eso decide cuánto controlas tú y cuánto te toca mantener. Hoy un harness suele llegarte por uno de estos cuatro caminos:

@@ -304,6 +304,27 @@ Dieselbe Unterscheidung ist bei Informationen wichtig, die von Werkzeugen zurüc
   explanation="Prompts lenken das Verhalten. Das Werkzeug oder die Umgebung muss die Zugriffsgrenze durchsetzen, selbst wenn das Modell eine unerlaubte Aktion anfordert."
 />
 
+### Hooks: Automatische Prüfungen direkt im Loop
+
+Anweisungen sagen einem Agenten, was Sie wollen. Berechtigungen blockieren Zugriffe, die Sie nicht erlaubt haben. **Hooks** haben eine dritte Aufgabe: Es sind kleine ausführbare Programme, die der Harness an festgelegten Punkten im Loop automatisch startet, etwa beim Start einer Sitzung, beim Eingang eines Prompts, vor einem Tool-Aufruf, nach einem Tool-Aufruf oder einer Dateiänderung oder wenn der Agent meldet, dass er fertig ist. Weil der Harness sie direkt auslöst, hängt eine Prüfung nicht davon ab, dass das Modell daran denkt.
+
+Skills, MCP und Hooks teilen sich die Arbeit:
+
+- **Skills** zeigen dem Agenten mit wiederverwendbaren Anleitungen, wie er eine Aufgabe angeht.
+- **MCP** verbindet den Agenten mit externen Tools und Ressourcen.
+- **Hooks** führen an Punkten im Lebenszyklus deterministischen Code aus. Ein Hook kann beim Sitzungsstart Kontext laden, nach einer Dateiänderung einen Linter ausführen und die Ergebnisse über `additional_context` an den Agenten zurückgeben, einen gefährlichen anstehenden Tool-Aufruf blockieren, bevor er läuft, oder prüfen, ob die nötigen Tests liefen, bevor der Agent aufhört.
+
+Früher waren Hooks clientspezifisch. Jeder Harness benannte und formte seine nativen Tools anders: Ein Client bearbeitet eine Datei, indem er Text ersetzt, ein anderer wendet einen Patch an. Ein Hook für das Format eines Clients ließ sich nicht auf einen anderen übertragen.
+
+Am 16. Dezember 2026 erweiterte [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) die offene [Agent-Plugins-Spezifikation](https://github.com/agentplugins/agent-plugins-spec/pull/89), sodass ein einzelnes Plugin `skills/`, `mcp.json` und eine `hooks.json` im Stammverzeichnis bündeln kann. Hooks können bei fünf Lebenszyklus-Ereignissen laufen: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` und `Stop`. Version 1.1 fügt außerdem sechs optionale **portable Tool-Profile** hinzu: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch` und `web.search`. Mit `file.modify` kann ein Handler zum Beispiel sehen, welche Dateien ein Aufruf ändern will, ohne das native Bearbeitungsformat jedes Clients zu parsen. Zum Start gab es Unterstützung in fünf Clients: ChatGPT und Codex, GitHub Copilot (einschließlich Copilot CLI 1.0.128), Google Antigravity, Grok Build und Kiro. Google DeepMind trat außerdem dem Technical Steering Committee bei.
+
+Hooks haben weiterhin Grenzen:
+
+- Ein `PreToolUse`-Hook kann einen Aufruf ablehnen, den der Client abfängt. Ein `PostToolUse`-Hook gibt Ergebnisse in den Kontext des Agenten zurück und ist deshalb weiter darauf angewiesen, dass der Agent danach handelt.
+- Die Unterstützung unterscheidet sich je nach Client. Manche kompatiblen Clients unterstützen nur Skills und MCP. Sandboxing, Vertrauensrichtlinien und die Frage, ob ein fehlschlagender Hook die Aktion blockiert (fail-closed) oder sie weiterlaufen lässt (fail-open), legt weiterhin jeder Client selbst fest.
+
+Eine praktische Gewohnheit: Halten Sie Urteilsvermögen und Methoden in einem Skill fest. Verschieben Sie harte Prüfungen, die nie übersprungen werden sollen, in einen Hook, etwa Linting, das Scannen nach Secrets, das Blockieren gefährlicher Befehle oder das Prüfen der Tests, bevor der Agent aufhört. Ein `Stop`-Hook kann in manchen Clients fail-open laufen, deshalb sollten Tests, die bestehen müssen, zusätzlich durch eine unabhängige Prüfung wie CI abgesichert sein. Prüfen Sie Hooks wie jede andere Code-Abhängigkeit, denn sie laufen automatisch auf Ihrem Rechner.
+
 ## Wo lebt der Harness?
 
 Jeder Agent läuft in einem Harness. Aber irgendjemand muss diesen Harness bauen, betreiben und am Laufen halten. Wer das übernimmt, entscheidet darüber, wie viel du selbst in der Hand hast und wie viel du pflegen musst. Heute kommt ein Harness meist auf einem von vier Wegen zu dir:
