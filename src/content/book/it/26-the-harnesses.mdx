@@ -304,6 +304,27 @@ La stessa distinzione conta per le informazioni restituite dagli strumenti. Una 
   explanation="I prompt guidano il comportamento. Lo strumento o l'ambiente devono far rispettare il limite di accesso anche se il modello richiede un'azione non consentita."
 />
 
+### Hook: controlli automatici integrati nel loop
+
+Le istruzioni dicono a un agente che cosa vuoi. I permessi bloccano gli accessi che non hai autorizzato. Gli **hook** hanno un terzo compito: sono piccoli programmi eseguibili che l'harness avvia automaticamente in punti definiti del loop, per esempio all'avvio di una sessione, all'arrivo di un prompt, prima di una chiamata a uno strumento, dopo una chiamata o la modifica di un file, oppure quando l'agente dichiara di aver finito. Poiché è l'harness ad attivarli direttamente, un controllo non dipende dal fatto che il modello si ricordi di eseguirlo.
+
+Skill, MCP e hook si dividono il lavoro:
+
+- Le **skill** insegnano all'agente come affrontare un compito, con indicazioni riutilizzabili.
+- **MCP** collega l'agente a strumenti e risorse esterni.
+- Gli **hook** eseguono codice deterministico in punti del ciclo di vita. Un hook può caricare contesto all'avvio della sessione, eseguire un linter dopo la modifica di un file e restituire i risultati all'agente tramite `additional_context`, bloccare una chiamata pericolosa in attesa prima che venga eseguita, oppure verificare che i test richiesti siano stati eseguiti prima che l'agente si fermi.
+
+In passato gli hook erano specifici di ciascun client. Ogni harness dava nomi e forme diverse ai propri strumenti nativi: un client modifica un file sostituendo il testo, un altro applicando una patch. Un hook scritto per il formato di un client non funzionava in un altro.
+
+Il 16 dicembre 2026 [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) ha esteso la [specifica aperta Agent Plugins](https://github.com/agentplugins/agent-plugins-spec/pull/89), così un singolo plugin può includere `skills/`, `mcp.json` e un file `hooks.json` nella radice. Gli hook possono essere eseguiti in cinque eventi del ciclo di vita: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` e `Stop`. La versione 1.1 aggiunge anche sei **profili di strumenti portabili** facoltativi: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch` e `web.search`. Con `file.modify`, per esempio, un handler può vedere quali file sono cambiati senza analizzare il formato di modifica nativo di ogni client. Il supporto al lancio è arrivato in cinque client: ChatGPT e Codex, GitHub Copilot (incluso Copilot CLI 1.0.128), Google Antigravity, Grok Build e Kiro. Anche Google DeepMind è entrata nel Technical Steering Committee.
+
+Gli hook hanno ancora dei limiti:
+
+- Un hook `PreToolUse` può negare una chiamata che il client intercetta. Un hook `PostToolUse` restituisce i risultati al contesto dell'agente, quindi dipende ancora dal fatto che l'agente agisca di conseguenza.
+- Il supporto varia da client a client. Alcuni client compatibili supportano solo skill e MCP. Il sandboxing, la politica di fiducia e la scelta se un hook che fallisce blocchi l'azione (fail-closed) o la lasci proseguire (fail-open) restano definiti da ciascun client.
+
+Un'abitudine pratica: tieni il giudizio e i metodi in una skill. Sposta in un hook i controlli rigidi che non vuoi mai saltare, come il linting, la scansione dei segreti, il blocco dei comandi pericolosi o la verifica dei test prima che l'agente si fermi. Esamina gli hook come qualsiasi altra dipendenza di codice, perché vengono eseguiti automaticamente sul tuo computer.
+
 ## Dove vive l'harness?
 
 Ogni agente lavora dentro un harness, ma qualcuno deve costruirlo, ospitarlo e tenerlo in funzione. Chi se ne occupa decide quanto controlli tu e quanto devi mantenere. Oggi un harness arriva di solito per una di queste quattro strade:

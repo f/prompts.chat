@@ -304,6 +304,27 @@ The same distinction matters for information coming back from tools. A web page 
   explanation="Prompts guide behavior. The tool or environment must enforce the access boundary even if the model requests a disallowed action."
 />
 
+### Hooks: Automated Checks Built Into the Loop
+
+Instructions tell an agent what you want. Permissions block access you did not allow. **Hooks** have a third job: they are small executable programs that the harness runs automatically at defined points in the loop, such as when a session starts, when a prompt arrives, before a tool call, after a tool call or file edit, or when the agent says it is finished. Because the harness triggers them directly, a check does not depend on the model remembering to run it.
+
+Skills, MCP, and hooks divide the work:
+
+- **Skills** teach the agent how to approach a task with reusable guidance.
+- **MCP** connects the agent to external tools and resources.
+- **Hooks** run deterministic code at lifecycle points. A hook can load context at session start, run a linter after a file edit and feed the findings back to the agent through `additional_context`, block a dangerous pending tool call before it runs, or check whether the required tests ran before the agent stops.
+
+Hooks used to be client-specific. Each harness named and shaped its native tools differently: one client edits a file by replacing text, another by applying a patch. A hook written for one client's format did not carry over to another.
+
+On December 16, 2026, [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) extended the open [Agent Plugins specification](https://github.com/agentplugins/agent-plugins-spec/pull/89) so a single plugin can bundle `skills/`, `mcp.json`, and a root `hooks.json`. Hooks can run on five lifecycle events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, and `Stop`. Version 1.1 also adds six optional **portable tool profiles**: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch`, and `web.search`. With `file.modify`, for example, a handler can see which files changed without parsing each client's native editing format. Launch support arrived in five clients: ChatGPT and Codex, GitHub Copilot (including Copilot CLI 1.0.128), Google Antigravity, Grok Build, and Kiro. Google DeepMind also joined the Technical Steering Committee.
+
+Hooks still have limits:
+
+- A `PreToolUse` hook can deny a call that the client intercepts. A `PostToolUse` hook returns findings to the agent's context, so it still relies on the agent acting on them.
+- Client support varies. Some compatible clients support only skills and MCP. Sandboxing, trust policy, and whether a failing hook blocks the action (fail-closed) or lets it continue (fail-open) are still defined by each client.
+
+A practical habit: keep judgment and methods in a skill. Move hard checks you never want skipped, such as linting, secret scanning, blocking dangerous commands, or verifying tests before the agent stops, into a hook. Review hooks like any other code dependency, because they run automatically on your machine.
+
 ## Where Does the Harness Live?
 
 Every agent runs inside a harness, but someone has to build that harness, host it, and keep it working. Who does that decides how much you control and how much you have to maintain. Today a harness usually reaches you in one of four ways:

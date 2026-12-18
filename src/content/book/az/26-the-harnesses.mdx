@@ -304,6 +304,27 @@ Eyni fərq alətlərdən qayıdan məlumat üçün də vacibdir. Veb səhifə v�
   explanation="Promptlar davranışı istiqamətləndirir. Model icazəsiz əməliyyat istəsə belə, alət və ya mühit giriş sərhədini tətbiq etməlidir."
 />
 
+### Hook-lar: Dövrə Daxil Edilmiş Avtomatik Yoxlamalar
+
+Təlimatlar agentə nə istədiyinizi deyir. İcazələr icazə vermədiyiniz girişi bloklayır. **Hook-ların** isə üçüncü vəzifəsi var: onlar harness-in dövrün müəyyən nöqtələrində avtomatik işə saldığı kiçik icra edilə bilən proqramlardır. Bu nöqtələr sessiya başlayanda, prompt gələndə, alət çağırışından əvvəl, alət çağırışından və ya fayl redaktəsindən sonra, yaxud agent işin bitdiyini deyəndə ola bilər. Onları birbaşa harness işə saldığı üçün yoxlamanın icrası modelin onu xatırlamasından asılı olmur.
+
+Bacarıqlar, MCP və hook-lar işi belə bölüşür:
+
+- **Bacarıqlar** agentə tapşırığa necə yanaşmağı təkrar istifadə oluna bilən göstərişlərlə öyrədir.
+- **MCP** agenti xarici alətlərə və resurslara qoşur.
+- **Hook-lar** həyat dövrünün müəyyən nöqtələrində deterministik kod işlədir. Hook sessiyanın əvvəlində kontekst yükləyə, fayl redaktəsindən sonra linter işlədib nəticələri `additional_context` vasitəsilə agentə qaytara, gözləyən təhlükəli alət çağırışını icra olunmazdan əvvəl bloklaya və ya agent dayanmazdan əvvəl tələb olunan testlərin işlədilib-işlədilmədiyini yoxlaya bilər.
+
+Əvvəllər hook-lar müştəriyə xas idi. Hər harness öz yerli alətlərini fərqli adlandırır və fərqli formada qururdu: bir müştəri faylı mətni əvəz etməklə redaktə edir, digəri isə patch tətbiq edir. Bir müştərinin formatı üçün yazılmış hook başqasında işləmirdi.
+
+16 dekabr 2026-cı ildə [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) açıq [Agent Plugins spesifikasiyasını](https://github.com/agentplugins/agent-plugins-spec/pull/89) genişləndirdi. İndi bir plugin `skills/`, `mcp.json` və kök qovluqda `hooks.json` faylını birlikdə paketləyə bilər. Hook-lar beş həyat dövrü hadisəsində işləyə bilər: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` və `Stop`. 1.1 versiyası həmçinin altı ixtiyari **daşına bilən alət profili** əlavə edir: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch` və `web.search`. Məsələn, `file.modify` sayəsində işləyici hər müştərinin yerli redaktə formatını təhlil etmədən hansı faylların dəyişdiyini görə bilər. Buraxılış dəstəyi beş müştəridə gəldi: ChatGPT və Codex, GitHub Copilot (Copilot CLI 1.0.128 daxil olmaqla), Google Antigravity, Grok Build və Kiro. Google DeepMind da Texniki Rəhbər Komitəyə qoşuldu.
+
+Hook-ların hələ də məhdudiyyətləri var:
+
+- `PreToolUse` hook-u müştərinin araya girdiyi çağırışı rədd edə bilər. `PostToolUse` hook-u isə nəticələri agentin kontekstinə qaytarır, ona görə də agentin bu nəticələrə əsasən hərəkət etməsindən asılı qalır.
+- Müştəri dəstəyi fərqlidir. Bəzi uyğun müştərilər yalnız bacarıqları və MCP-ni dəstəkləyir. Sandbox, etibar siyasəti və uğursuz hook-un əməliyyatı bloklaması (fail-closed) və ya davam etməsinə imkan verməsi (fail-open) hələ də hər müştəri tərəfindən müəyyən edilir.
+
+Praktik vərdiş: mühakiməni və metodları bacarıqda saxlayın. Linting, gizli məlumatların skan edilməsi, təhlükəli əmrlərin bloklanması və ya agent dayanmazdan əvvəl testlərin yoxlanması kimi heç vaxt buraxılmasını istəmədiyiniz sərt yoxlamaları hook-a köçürün. Hook-lar maşınınızda avtomatik işlədiyi üçün onları digər kod asılılıqları kimi nəzərdən keçirin.
+
 ## Harness Harada Yaşayır?
 
 Hər agent bir harness-in içində işləyir, amma həmin harness-i kimsə qurmalı, yerləşdirməli və işlək saxlamalıdır. Bu işi kimin gördüyü nəyin sizin nəzarətinizdə olacağını və nəyin baxımını özünüzün aparacağınızı müəyyən edir. Bu gün harness adətən sizə bu dörd yoldan biri ilə gəlir:

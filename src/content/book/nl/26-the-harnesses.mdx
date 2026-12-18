@@ -304,6 +304,27 @@ Hetzelfde onderscheid geldt voor informatie die tools teruggeven. Een webpagina 
   explanation="Prompts sturen het gedrag. De tool of omgeving moet de toegangsgrens afdwingen, ook als het model een niet-toegestane actie aanvraagt."
 />
 
+### Hooks: automatische controles in de lus
+
+Instructies vertellen een agent wat je wilt. Machtigingen blokkeren toegang die je niet hebt toegestaan. **Hooks** hebben een derde taak: het zijn kleine uitvoerbare programma's die de harness automatisch start op vaste punten in de lus, bijvoorbeeld wanneer een sessie begint, wanneer een prompt binnenkomt, vóór een toolaanroep, na een toolaanroep of bestandswijziging, of wanneer de agent zegt dat hij klaar is. Omdat de harness ze direct activeert, hangt een controle er niet van af of het model eraan denkt.
+
+Skills, MCP en hooks verdelen het werk:
+
+- **Skills** leren de agent met herbruikbare richtlijnen hoe hij een taak aanpakt.
+- **MCP** verbindt de agent met externe tools en bronnen.
+- **Hooks** voeren deterministische code uit op punten in de levenscyclus. Een hook kan bij de start van een sessie context laden, na een bestandswijziging een linter draaien en de bevindingen via `additional_context` aan de agent teruggeven, een gevaarlijke wachtende toolaanroep blokkeren voordat die draait, of controleren of de vereiste tests zijn uitgevoerd voordat de agent stopt.
+
+Vroeger waren hooks clientspecifiek. Elke harness gaf zijn eigen tools een andere naam en vorm: de ene client bewerkt een bestand door tekst te vervangen, een andere door een patch toe te passen. Een hook voor het formaat van de ene client werkte niet in een andere.
+
+Op 16 december 2026 breidde [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents) de open [Agent Plugins-specificatie](https://github.com/agentplugins/agent-plugins-spec/pull/89) uit, zodat één plugin `skills/`, `mcp.json` en een `hooks.json` in de hoofdmap kan bundelen. Hooks kunnen draaien op vijf levenscyclusgebeurtenissen: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` en `Stop`. Versie 1.1 voegt ook zes optionele **draagbare toolprofielen** toe: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch` en `web.search`. Met `file.modify` kan een handler bijvoorbeeld zien welke bestanden zijn gewijzigd, zonder het eigen bewerkingsformaat van elke client te parsen. Bij de lancering kwam ondersteuning in vijf clients: ChatGPT en Codex, GitHub Copilot (inclusief Copilot CLI 1.0.128), Google Antigravity, Grok Build en Kiro. Google DeepMind trad ook toe tot het Technical Steering Committee.
+
+Hooks hebben nog steeds grenzen:
+
+- Een `PreToolUse`-hook kan een aanroep weigeren die de client onderschept. Een `PostToolUse`-hook geeft bevindingen terug aan de context van de agent en blijft er dus van afhankelijk dat de agent er iets mee doet.
+- De ondersteuning verschilt per client. Sommige compatibele clients ondersteunen alleen skills en MCP. Sandboxing, vertrouwensbeleid en de vraag of een falende hook de actie blokkeert (fail-closed) of laat doorgaan (fail-open) bepaalt elke client nog steeds zelf.
+
+Een praktische gewoonte: houd oordeel en werkwijzen in een skill. Verplaats harde controles die je nooit wilt overslaan naar een hook, zoals linting, scannen op geheimen, gevaarlijke commando's blokkeren of tests controleren voordat de agent stopt. Beoordeel hooks zoals elke andere codeafhankelijkheid, want ze draaien automatisch op je machine.
+
 ## Waar woont de harness?
 
 Elke agent draait in een harness, maar iemand moet die harness bouwen, hosten en draaiende houden. Wie dat doet, bepaalt hoeveel jij in handen hebt en hoeveel je zelf moet onderhouden. Tegenwoordig komt een harness meestal langs een van deze vier wegen bij je terecht:
