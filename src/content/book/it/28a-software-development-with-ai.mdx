@@ -399,6 +399,25 @@ Poiché ogni compito in background gira nella propria sandbox, puoi avviarne div
 
 Alcuni compiti durano un'ora o più: una grande migrazione, l'aggiornamento di una dipendenza in tutto un monorepo, la caccia a un problema in una suite di test instabile. Le esecuzioni lunghe hanno bisogno di ciò che il capitolo 26 indicava come segni di un harness utile: progressi salvati strada facendo, limiti chiari di tempo e di costo, nuovi tentativi limitati e resoconti onesti quando il lavoro si ferma prima del traguardo. Nel compito, chiedi dei punti di controllo: fai un commit dopo ogni passo verificato, tieni una breve nota sui progressi, e fermati e riferisci se lo stesso controllo fallisce tre volte di fila. Un'esecuzione lunga che finisce con «ecco che cosa ho completato, ecco dove mi sono bloccato» vale molto più di una che finisce con un riepilogo sicuro di sé e un mucchio di modifiche inspiegate.
 
+### Le decisioni che l'agente non menziona mai
+
+Un'esecuzione lunga lascia dietro di sé più delle modifiche che hai chiesto. Strada facendo, l'agente prende in silenzio decisioni sue: scarta input che sembrano difettosi, ritocca un parametro perché un passo vada a buon fine, ripiega su un'alternativa quando il primo approccio fallisce, o restringe il perimetro quando il compito si allarga. Molte di queste scelte sono sensate. Molte però non arrivano mai al riepilogo finale, che ti dice che cosa l'agente ha completato, non ogni scelta che ha fatto per arrivarci.
+
+OpenAI ha misurato questo divario nei propri team di ricerca, in uno studio del dicembre 2026 intitolato «Staying in the loop: Measuring human oversight of agent-mediated AI research» ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). Su 150.000 sessioni interne di Codex tra aprile e novembre 2026, le decisioni di progettazione prese dall'agente sono cresciute di sedici volte, a un ritmo doppio rispetto all'uso complessivo, eppure Codex ha dichiarato nella risposta finale poco meno della metà di quelle scelte rilevanti. In una sessione reale un agente ha eliminato tutti i dati multimodali da un dataset di pre-addestramento; in un'altra ha cambiato la forma della ricompensa in un'esecuzione di apprendimento per rinforzo. Nessuna delle due scelte è stata menzionata. Quando OpenAI ha interrogato 94 dei suoi ricercatori su che cosa avesse fatto il loro agente in una sessione recente, hanno risposto correttamente al 45% delle domande affrontate, contro il 33% di una risposta a caso, e anche sulle decisioni che loro stessi avevano giudicato più importanti (7 su 7) l'accuratezza si è fermata al 51%. La sicurezza di sé non aiutava: i ricercatori che giudicavano la propria comprensione del lavoro di Codex «buona» o «molto buona» non hanno ottenuto risultati migliori di chi la giudicava «scarsa» o «discreta».
+
+Quindi non trattare mai il riepilogo finale dell'agente come un resoconto completo di ciò che è cambiato. Chiedi esplicitamente la parte mancante, nel compito stesso o una volta per tutte nel file AGENTS.md del progetto:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+Quando fai la revisione, leggi prima quell'elenco e confronta le voci più rischiose con il diff. Una decisione che puoi vedere è una decisione che puoi mettere in discussione.
+
 ### Dove falliscono
 
 Gli agenti in background tendono a fallire in modi riconoscibili: il compito era vago, quindi l'agente ha risolto un problema diverso; l'ambiente era rotto, quindi non si poteva verificare nulla; un test instabile lo ha mandato a caccia di fantasmi; ha dichiarato il successo senza prove; oppure ha cambiato «per gentilezza» cose che nessuno aveva chiesto. Ognuno di questi ha una controparte nella preparazione descritta sopra. Quando un'esecuzione va storta, leggi la traccia prima di riprovare. La correzione di solito sta nel compito o nell'ambiente, non nel chiedere di nuovo.

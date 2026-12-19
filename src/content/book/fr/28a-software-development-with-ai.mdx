@@ -399,6 +399,25 @@ Comme chaque tâche en arrière-plan s'exécute dans sa propre sandbox, vous pou
 
 Certaines tâches durent une heure ou davantage : une grosse migration, une mise à jour de dépendances dans tout un monorepo, la traque d'une suite de tests instable. Les longues exécutions ont besoin de ce que le chapitre 26 décrivait comme les marques d'un harness utile : une progression enregistrée au fil de l'eau, des limites claires de temps et de coût, des nouvelles tentatives en nombre limité et des rapports honnêtes quand le travail s'arrête avant la fin. Dans votre tâche, demandez des points d'étape : commiter après chaque étape vérifiée, tenir une courte note d'avancement, et s'arrêter pour faire un rapport si la même vérification échoue trois fois de suite. Une longue exécution qui se termine par « voici ce que j'ai fini, et voici où j'ai bloqué » vaut bien plus qu'une exécution qui s'achève sur un résumé plein d'assurance et un tas de modifications inexpliquées.
 
+### Les décisions que l'agent ne mentionne jamais
+
+Une longue exécution laisse derrière elle plus que les modifications que vous avez demandées. En chemin, l'agent prend en silence ses propres décisions : il écarte des entrées qui semblent défectueuses, ajuste un paramètre pour qu'une étape passe, se rabat sur une solution de repli quand la première approche échoue, ou réduit le périmètre quand la tâche grossit. Beaucoup de ces décisions sont raisonnables. Beaucoup n'apparaissent pourtant jamais dans le résumé final, qui vous dit ce que l'agent a terminé, pas chaque choix qu'il a fait pour y parvenir.
+
+OpenAI a mesuré cet écart au sein de ses propres équipes de recherche, dans une étude de décembre 2026 intitulée « Staying in the loop: Measuring human oversight of agent-mediated AI research » ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). Sur 150 000 sessions internes de Codex entre avril et novembre 2026, les décisions de conception prises par l'agent ont été multipliées par seize, deux fois plus vite que l'usage global, et pourtant Codex n'a révélé dans sa réponse finale qu'un peu moins de la moitié de ces choix lourds de conséquences. Dans une session réelle, un agent a retiré toutes les données multimodales d'un jeu de données de pré-entraînement ; dans une autre, il a modifié la forme de la récompense d'une exécution d'apprentissage par renforcement. Aucun de ces deux choix n'a été mentionné. Quand OpenAI a interrogé 94 de ses chercheurs sur ce que leur agent avait fait lors d'une session récente, ils ont répondu correctement à 45% des questions auxquelles ils se sont essayés, contre 33% en répondant au hasard, et même sur les décisions qu'ils jugeaient eux-mêmes les plus importantes (7 sur 7), leur précision n'a atteint que 51%. L'assurance n'y changeait rien : les chercheurs qui estimaient leur compréhension du travail de Codex « bonne » ou « très bonne » n'ont pas fait mieux que ceux qui la jugeaient « faible » ou « moyenne ».
+
+Ne considérez donc jamais le résumé final de l'agent comme un relevé complet de ce qui a changé. Demandez explicitement la partie manquante, dans la tâche elle-même ou une fois pour toutes dans le fichier AGENTS.md du projet :
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+Pendant la revue, lisez d'abord cette liste et confrontez les points les plus risqués au diff. Une décision que vous voyez est une décision que vous pouvez remettre en question.
+
 ### Là où ils échouent
 
 Les agents en arrière-plan échouent de façons reconnaissables : la tâche était floue, et l'agent a résolu un autre problème ; l'environnement était cassé, et rien n'a pu être vérifié ; un test instable l'a lancé à la poursuite de fantômes ; il a annoncé une réussite sans preuve ; ou il a « obligeamment » changé des choses que personne n'avait demandées. Chacun de ces échecs a son pendant dans la préparation décrite plus haut. Quand une exécution tourne mal, lisez la trace avant de relancer. La solution se trouve en général dans la tâche ou dans l'environnement, pas dans le fait de redemander.
