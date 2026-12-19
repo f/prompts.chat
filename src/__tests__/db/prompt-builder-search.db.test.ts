@@ -19,6 +19,8 @@ beforeAll(async () => {
       { ...common, title: "Recipe", type: "TEXT", structuredFormat: "JSON", embedding: [0.8, 0.6] },
       { ...common, title: "Legacy", type: "STRUCTURED", structuredFormat: "YAML" },
       { ...common, title: "Plain", type: "TEXT", embedding: [1, 0] },
+      { ...common, title: "Routing bot", type: "BOT" },
+      { ...common, title: "Routing classifier", type: "CLASSIFIER" },
     ],
   });
   return async () => {
@@ -34,7 +36,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-async function search(query: string, structuredFormat: "JSON" | "YAML") {
+async function search(query: string, structuredFormat?: "JSON" | "YAML") {
   const state: PromptBuilderState = {
     title: "",
     description: "",
@@ -44,7 +46,7 @@ async function search(query: string, structuredFormat: "JSON" | "YAML") {
     isPrivate: false,
     requiresMediaUpload: false,
   };
-  const args = { query, promptType: "STRUCTURED", structuredFormat, limit: 1 };
+  const args = structuredFormat ? { query, promptType: "STRUCTURED", structuredFormat, limit: 1 } : { query };
   const { result } = await executeToolCall("search_prompts", args, state, [], []);
   expect(result.success).toBe(true);
   return result.data;
@@ -58,6 +60,14 @@ it("matches structured prompts saved by both the web form and older clients", as
 it("keeps the requested format when falling back to examples", async () => {
   expect(await search("no match", "JSON")).toMatchObject({ prompts: [{ title: "Recipe", source: "random" }] });
   expect(await search("no match", "YAML")).toMatchObject({ prompts: [{ title: "Legacy", source: "random" }] });
+});
+
+it("excludes bots and classifiers from both keyword matches and fallback examples", async () => {
+  // Only the bot and classifier match the keyword, so the builder should fall back.
+  expect(await search("Routing")).toMatchObject({
+    searchType: "random_examples",
+    prompts: expect.not.arrayContaining([expect.objectContaining({ type: expect.stringMatching(/^(BOT|CLASSIFIER)$/) })]),
+  });
 });
 
 it("filters before a higher-scoring plain prompt can take the only semantic result", async () => {

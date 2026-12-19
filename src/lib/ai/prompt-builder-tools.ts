@@ -258,7 +258,9 @@ export async function executeToolCall(
       const promptType = args.promptType as PromptType | undefined;
       const structuredFormat = args.structuredFormat as StructuredFormat | undefined;
       const filters = {
-        ...(promptType && promptSearchTypeWhere(promptType)),
+        ...NON_BOT_PROMPTS,
+        // Keep the structured type alternatives separate from the keyword OR below.
+        ...(promptType && { AND: promptSearchTypeWhere(promptType) }),
         ...(structuredFormat && { structuredFormat }),
       };
       const publicExamples = { isPrivate: false, deletedAt: null, ...filters };
@@ -270,8 +272,7 @@ export async function executeToolCall(
         // Full-text search
         const textSearchPromise = db.prompt.findMany({
           where: {
-            // The structured type filter has its own OR, independent of the keyword match.
-            AND: publicExamples,
+            ...publicExamples,
             OR: [
               { title: { contains: query, mode: "insensitive" } },
               { description: { contains: query, mode: "insensitive" } },
@@ -299,7 +300,7 @@ export async function executeToolCall(
 
         // Semantic search (if enabled)
         const semanticSearchPromise = useSemanticSearch 
-          ? semanticSearch(query, limit, { where: { ...NON_BOT_PROMPTS, AND: filters } })
+          ? semanticSearch(query, limit, { where: filters })
           : Promise.resolve([]);
 
         const [textResults, semanticResults] = await Promise.all([
