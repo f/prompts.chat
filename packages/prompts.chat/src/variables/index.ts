@@ -374,7 +374,7 @@ export function compile(
     /\$\{([a-zA-Z_][a-zA-Z0-9_\s]*?)(?::([^}]*))?\}/g,
     (match, name, defaultValue) => {
       const trimmedName = name.trim();
-      if (trimmedName in values) {
+      if (Object.prototype.hasOwnProperty.call(values, trimmedName)) {
         return values[trimmedName];
       }
       if (useDefaults && defaultValue !== undefined) {

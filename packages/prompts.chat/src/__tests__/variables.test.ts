@@ -176,6 +176,12 @@ describe('variables module', () => {
       const result = compile(text, {});
       expect(result).toBe('Hello ${name}');
     });
+
+    it('should not read inherited Object properties as values', () => {
+      const text = 'Call ${constructor} and ${toString:fallback}';
+      const result = compile(text, {});
+      expect(result).toBe('Call ${constructor} and fallback');
+    });
   });
 
   describe('getPatternDescription', () => {
