@@ -399,6 +399,25 @@ Como cada tarea en segundo plano se ejecuta en su propio sandbox, puedes lanzar 
 
 Algunas tareas duran una hora o más: una migración grande, la actualización de una dependencia en todo un monorrepositorio, una cacería en una batería de pruebas inestable. Las ejecuciones largas necesitan lo que el capítulo 26 describió como las señas de un harness útil: progreso que se guarda sobre la marcha, límites claros de tiempo y de coste, reintentos acotados e informes honestos cuando el trabajo se queda corto. En tu tarea, pide puntos de control: hacer commit después de cada paso verificado, llevar una breve nota de progreso, y detenerse e informar si la misma comprobación falla tres veces seguidas. Una ejecución larga que termina con «esto es lo que he terminado y aquí es donde me he atascado» vale mucho más que una que termina con un resumen seguro de sí mismo y un montón de cambios sin explicar.
 
+### Decisiones que el agente nunca menciona
+
+Una ejecución larga deja tras de sí algo más que los cambios que pediste. Por el camino, el agente toma en silencio sus propias decisiones de criterio: descarta entradas que parecen defectuosas, retoca un parámetro para que un paso salga bien, recurre a una alternativa cuando falla el primer enfoque o reduce el alcance cuando la tarea crece. Muchas de esas decisiones son sensatas. Muchas tampoco llegan nunca al resumen final, que te cuenta lo que el agente terminó, no cada elección que hizo para llegar ahí.
+
+OpenAI midió esta brecha dentro de sus propios equipos de investigación en un estudio de diciembre de 2026, «Staying in the loop: Measuring human oversight of agent-mediated AI research» ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). En 150.000 sesiones internas de Codex entre abril y noviembre de 2026, las decisiones de diseño tomadas por el agente se multiplicaron por dieciséis, el doble de rápido que el uso total, y aun así Codex reveló en su respuesta final algo menos de la mitad de esas elecciones relevantes. En una sesión real, un agente eliminó todos los datos multimodales de un conjunto de datos de preentrenamiento; en otra, cambió la forma de la recompensa en una ejecución de aprendizaje por refuerzo. Ninguna de las dos elecciones se mencionó. Cuando OpenAI preguntó a 94 de sus investigadores qué había hecho su agente en una sesión reciente, acertaron en conjunto el 45% de las preguntas que intentaron responder, frente al 33% que daría el azar, e incluso en las decisiones que ellos mismos valoraron como más importantes (7 de 7) la precisión solo llegó al 51%. Sentirse seguro no ayudó: los investigadores que calificaron su comprensión del trabajo de Codex como «buena» o «muy buena» no obtuvieron mejores resultados que quienes la calificaron como «mala» o «moderada».
+
+Así que nunca trates el resumen final del agente como un registro completo de lo que cambió. Pide expresamente la parte que falta, en la propia tarea o de una vez para todas las tareas en el AGENTS.md del proyecto:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+Al revisar, lee primero esa lista y contrasta los puntos más arriesgados con el diff. Una decisión que puedes ver es una decisión que puedes cuestionar.
+
 ### Dónde fallan
 
 Los agentes en segundo plano suelen fallar de maneras reconocibles: la tarea era vaga, así que el agente resolvió otro problema; el entorno estaba roto, así que no se pudo verificar nada; una prueba inestable lo mandó a perseguir fantasmas; informó de un éxito sin evidencia; o cambió, «para ayudar», cosas que nadie había pedido. Cada una de ellas tiene su contrapartida en la preparación que vimos arriba. Cuando una ejecución sale mal, lee la traza antes de reintentar. El arreglo suele estar en la tarea o en el entorno, no en volver a pedirlo.

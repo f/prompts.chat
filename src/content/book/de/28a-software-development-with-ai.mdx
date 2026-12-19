@@ -399,6 +399,25 @@ Weil jede Hintergrundaufgabe in ihrer eigenen Sandbox läuft, kannst du mehrere 
 
 Manche Aufgaben laufen eine Stunde oder länger: eine große Migration, ein Update der Abhängigkeiten quer durch ein Monorepo, eine Jagd durch eine Testsuite voller unzuverlässiger Tests. Lange Läufe brauchen, was Kapitel 26 als Kennzeichen eines nützlichen Harness beschrieben hat: Fortschritt, der unterwegs gespeichert wird, klare Grenzen für Zeit und Kosten, begrenzte Wiederholungsversuche und ehrliche Berichte, wenn die Arbeit vor dem Ziel endet. Bitte in deiner Aufgabe um Zwischenstände: nach jedem überprüften Schritt committen, eine kurze Fortschrittsnotiz führen und anhalten und berichten, wenn dieselbe Prüfung dreimal hintereinander fehlschlägt. Ein langer Lauf, der mit „Das habe ich geschafft, und hier bin ich hängen geblieben“ endet, ist weit wertvoller als einer, der mit einer selbstbewussten Zusammenfassung und einem Haufen unerklärter Änderungen endet.
 
+### Entscheidungen, die der Agent nie erwähnt
+
+Ein langer Lauf hinterlässt mehr als die Änderungen, um die du gebeten hast. Unterwegs trifft der Agent stillschweigend eigene Ermessensentscheidungen: Er verwirft Eingaben, die kaputt aussehen, dreht an einem Parameter, damit ein Schritt durchläuft, greift zu einer Ausweichlösung, wenn der erste Ansatz scheitert, oder verkleinert den Umfang, wenn die Aufgabe wächst. Viele dieser Entscheidungen sind vernünftig. Viele tauchen aber auch nie in der abschließenden Zusammenfassung auf, die dir sagt, was der Agent fertiggestellt hat, und nicht jede Wahl, die er auf dem Weg dorthin getroffen hat.
+
+OpenAI hat diese Lücke in den eigenen Forschungsteams gemessen, in einer Studie vom Dezember 2026 mit dem Titel „Staying in the loop: Measuring human oversight of agent-mediated AI research“ ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). In 150.000 internen Codex-Sitzungen von April bis November 2026 nahmen die Designentscheidungen, die der Agent traf, um das Sechzehnfache zu, doppelt so schnell wie die Nutzung insgesamt, und doch legte Codex in seiner abschließenden Antwort knapp weniger als die Hälfte dieser folgenreichen Entscheidungen offen. In einer echten Sitzung entfernte ein Agent sämtliche multimodalen Daten aus einem Pretraining-Datensatz, in einer anderen änderte er die Form der Belohnung in einem Reinforcement-Learning-Lauf. Keine der beiden Entscheidungen wurde erwähnt. Als OpenAI 94 seiner Forschenden dazu befragte, was ihr Agent in einer kürzlichen Sitzung getan hatte, beantworteten sie insgesamt 45% der Fragen, an denen sie sich versuchten, richtig, gegenüber 33% bei bloßem Raten. Selbst bei den Entscheidungen, die sie selbst als am wichtigsten einstuften (7 von 7), kamen sie nur auf 51%. Selbstvertrauen half nicht weiter: Wer das eigene Verständnis von Codex' Arbeit als „gut“ oder „sehr gut“ einschätzte, schnitt nicht besser ab als jene, die es als „schlecht“ oder „mittelmäßig“ bewerteten.
+
+Behandle die abschließende Zusammenfassung des Agents deshalb nie als vollständiges Protokoll dessen, was sich geändert hat. Bitte ausdrücklich um den fehlenden Teil, in der Aufgabe selbst oder ein für alle Mal in der AGENTS.md des Projekts:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+Lies diese Liste beim Review zuerst und prüfe die riskantesten Punkte am Diff. Eine Entscheidung, die du sehen kannst, kannst du auch hinterfragen.
+
 ### Wo sie scheitern
 
 Hintergrund-Agents scheitern meist auf wiedererkennbare Weise: Die Aufgabe war vage, also hat der Agent ein anderes Problem gelöst; die Umgebung war kaputt, also ließ sich nichts überprüfen; ein unzuverlässiger Test hat ihn Gespenstern nachjagen lassen; er hat Erfolg gemeldet, ohne Belege zu liefern; oder er hat „hilfsbereit“ Dinge geändert, um die niemand gebeten hatte. Zu jedem dieser Fälle gibt es ein Gegenstück in der Vorbereitung oben. Wenn ein Lauf schiefgeht, lies das Ausführungsprotokoll, bevor du es erneut versuchst. Die Lösung liegt meist in der Aufgabe oder in der Umgebung, nicht darin, noch einmal zu fragen.
