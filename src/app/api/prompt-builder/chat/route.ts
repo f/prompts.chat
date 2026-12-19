@@ -211,8 +211,8 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
           messages: openaiMessages,
           tools: PROMPT_BUILDER_TOOLS,
           tool_choice: "auto",
-          temperature: 0.7,
-          max_tokens: 2000,
+          temperature: promptBuilderAgentPrompt.modelParameters?.temperature ?? 0.7,
+          max_tokens: promptBuilderAgentPrompt.modelParameters?.maxTokens ?? 16000,
           stream: true,
         });
 
