@@ -374,7 +374,8 @@ export function interpolate(
   const interpolateString = (str: string): string => {
     return str.replace(/\{\{(\w+)\}\}/g, (match, key) => {
       if (Object.prototype.hasOwnProperty.call(values, key)) return values[key];
-      if (prompt.variables?.[key]?.default) return prompt.variables[key].default!;
+      const defaultValue = prompt.variables?.[key]?.default;
+      if (defaultValue !== undefined && defaultValue !== null) return defaultValue;
       return match;
     });
   };
