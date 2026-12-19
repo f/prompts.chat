@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { semanticSearch, isAISearchEnabled } from "@/lib/ai/embeddings";
 
@@ -255,6 +256,14 @@ export async function executeToolCall(
       const limit = Math.min(Math.max((args.limit as number) || 5, 1), 10);
       const promptType = args.promptType as string | undefined;
       const structuredFormat = args.structuredFormat as string | undefined;
+      // The web form stores structured prompts as TEXT with a structuredFormat
+      const filters: Prisma.PromptWhereInput = {
+        ...(promptType === "STRUCTURED"
+          ? { OR: [{ type: "STRUCTURED" }, { type: "TEXT", structuredFormat: { not: null } }] }
+          : promptType && { type: promptType as "TEXT" | "IMAGE" | "VIDEO" | "AUDIO" }),
+        ...(structuredFormat && { structuredFormat: structuredFormat as "JSON" | "YAML" }),
+      };
+      const hasFilters = Object.keys(filters).length > 0;
       
       try {
         // Run both full-text and semantic search in parallel
@@ -265,8 +274,7 @@ export async function executeToolCall(
           where: {
             isPrivate: false,
             deletedAt: null,
-            ...(promptType && { type: promptType as "TEXT" | "IMAGE" | "VIDEO" | "AUDIO" | "STRUCTURED" }),
-            ...(structuredFormat && { structuredFormat: structuredFormat as "JSON" | "YAML" }),
+            AND: [filters],
             OR: [
               { title: { contains: query, mode: "insensitive" } },
               { description: { contains: query, mode: "insensitive" } },
@@ -294,7 +302,7 @@ export async function executeToolCall(
 
         // Semantic search (if enabled)
         const semanticSearchPromise = useSemanticSearch 
-          ? semanticSearch(query, limit)
+          ? semanticSearch(query, limit, hasFilters ? { where: filters } : {})
           : Promise.resolve([]);
 
         const [textResults, semanticResults] = await Promise.all([
@@ -319,8 +327,6 @@ export async function executeToolCall(
         // Add semantic results first (higher relevance)
         for (const p of semanticResults) {
           if (seenIds.has(p.id)) continue;
-          if (promptType && p.type !== promptType) continue;
-          if (structuredFormat && p.structuredFormat !== structuredFormat) continue;
           
           seenIds.add(p.id);
           combinedResults.push({
@@ -362,6 +368,7 @@ export async function executeToolCall(
             where: {
               isPrivate: false,
               deletedAt: null,
+              ...filters,
             },
             select: {
               id: true,
