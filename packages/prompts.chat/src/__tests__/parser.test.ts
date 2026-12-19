@@ -176,5 +176,13 @@ You are a helpful assistant.`;
       const result = interpolate(prompt, { greeting: 'Hello', name: 'World' });
       expect(result.messages[0].content).toBe('Hello World!');
     });
+
+    it('should not read inherited Object properties as values', () => {
+      const prompt = {
+        messages: [{ role: 'system' as const, content: 'Call {{constructor}} and {{toString}}' }],
+      };
+      const result = interpolate(prompt, {});
+      expect(result.messages[0].content).toBe('Call {{constructor}} and {{toString}}');
+    });
   });
 });

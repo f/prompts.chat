@@ -373,7 +373,7 @@ export function interpolate(
 ): ParsedPrompt {
   const interpolateString = (str: string): string => {
     return str.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-      if (key in values) return values[key];
+      if (Object.prototype.hasOwnProperty.call(values, key)) return values[key];
       if (prompt.variables?.[key]?.default) return prompt.variables[key].default!;
       return match;
     });
