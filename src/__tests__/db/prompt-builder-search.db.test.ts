@@ -1,0 +1,66 @@
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
+import { executeToolCall, type PromptBuilderState } from "@/lib/ai/prompt-builder-tools";
+import { db } from "@/lib/db";
+
+vi.mock("@/lib/config", () => ({ getConfig: async () => ({ features: { aiSearch: true } }) }));
+vi.mock("openai", () => ({
+  default: class {
+    embeddings = { create: async () => ({ data: [{ embedding: [1, 0] }] }) };
+  },
+}));
+
+beforeAll(async () => {
+  const author = await db.user.create({
+    data: { username: "builder-search", email: "builder-search@example.test" },
+  });
+  const common = { authorId: author.id, content: "{}" };
+  await db.prompt.createMany({
+    data: [
+      { ...common, title: "Recipe", type: "TEXT", structuredFormat: "JSON", embedding: [0.8, 0.6] },
+      { ...common, title: "Legacy", type: "STRUCTURED", structuredFormat: "YAML" },
+      { ...common, title: "Plain", type: "TEXT", embedding: [1, 0] },
+    ],
+  });
+  return async () => {
+    await db.user.delete({ where: { id: author.id } });
+  };
+});
+
+beforeEach(() => {
+  vi.stubEnv("OPENAI_API_KEY", "");
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+async function search(query: string, structuredFormat: "JSON" | "YAML") {
+  const state: PromptBuilderState = {
+    title: "",
+    description: "",
+    content: "",
+    type: "TEXT",
+    tagIds: [],
+    isPrivate: false,
+    requiresMediaUpload: false,
+  };
+  const args = { query, promptType: "STRUCTURED", structuredFormat, limit: 1 };
+  const { result } = await executeToolCall("search_prompts", args, state, [], []);
+  expect(result.success).toBe(true);
+  return result.data;
+}
+
+it("matches structured prompts saved by both the web form and older clients", async () => {
+  expect(await search("Recipe", "JSON")).toMatchObject({ prompts: [{ title: "Recipe", source: "text" }] });
+  expect(await search("Legacy", "YAML")).toMatchObject({ prompts: [{ title: "Legacy", source: "text" }] });
+});
+
+it("keeps the requested format when falling back to examples", async () => {
+  expect(await search("no match", "JSON")).toMatchObject({ prompts: [{ title: "Recipe", source: "random" }] });
+  expect(await search("no match", "YAML")).toMatchObject({ prompts: [{ title: "Legacy", source: "random" }] });
+});
+
+it("filters before a higher-scoring plain prompt can take the only semantic result", async () => {
+  vi.stubEnv("OPENAI_API_KEY", "mock");
+  expect(await search("ingredients", "JSON")).toMatchObject({ prompts: [{ title: "Recipe", source: "semantic" }] });
+});
