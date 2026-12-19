@@ -259,6 +259,7 @@ export async function executeToolCall(
       const structuredFormat = args.structuredFormat as StructuredFormat | undefined;
       const filters = {
         ...NON_BOT_PROMPTS,
+        isUnlisted: false,
         // Keep the structured type alternatives separate from the keyword OR below.
         ...(promptType && { AND: promptSearchTypeWhere(promptType) }),
         ...(structuredFormat && { structuredFormat }),

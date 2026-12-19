@@ -13,7 +13,7 @@ beforeAll(async () => {
   const author = await db.user.create({
     data: { username: "builder-search", email: "builder-search@example.test" },
   });
-  const common = { authorId: author.id, content: "{}" };
+  const common = { authorId: author.id, content: "{}", createdAt: new Date("2025-01-01") };
   await db.prompt.createMany({
     data: [
       { ...common, title: "Recipe", type: "TEXT", structuredFormat: "JSON", embedding: [0.8, 0.6] },
@@ -21,6 +21,10 @@ beforeAll(async () => {
       { ...common, title: "Plain", type: "TEXT", embedding: [1, 0] },
       { ...common, title: "Routing bot", type: "BOT" },
       { ...common, title: "Routing classifier", type: "CLASSIFIER" },
+      {
+        ...common, title: "Archived", type: "TEXT", structuredFormat: "JSON", isUnlisted: true,
+        createdAt: new Date("2025-01-02"), embedding: [0.9, 0.1],
+      },
     ],
   });
   return async () => {
@@ -60,6 +64,10 @@ it("matches structured prompts saved by both the web form and older clients", as
 it("keeps the requested format when falling back to examples", async () => {
   expect(await search("no match", "JSON")).toMatchObject({ prompts: [{ title: "Recipe", source: "random" }] });
   expect(await search("no match", "YAML")).toMatchObject({ prompts: [{ title: "Legacy", source: "random" }] });
+});
+
+it("skips an unlisted match even when it is the newest example in the requested format", async () => {
+  expect(await search("Archived", "JSON")).toMatchObject({ prompts: [{ title: "Recipe", source: "random" }] });
 });
 
 it("excludes bots and classifiers from both keyword matches and fallback examples", async () => {
