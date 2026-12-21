@@ -195,6 +195,12 @@ Tools cover prompts and skills, plus bots (`search_bots`, `get_bot`, `save_bot`,
 
 ---
 
+### Gold VM Manager
+
+Run prompts.chat's Claude Code plugin inside isolated VMs: [Gold VM Manager](https://goldvmmanager.com/) keeps Claude Code and other coding agents in their own virtual machines (own proxy, own environment, host untouched), with one-sentence task dispatch and up to 5 concurrent runs per VM. Free base v1.7.20 for macOS & Windows. [#opensource](https://github.com/wbw20000/gold-vm-manager)
+
+---
+
 ## 💖 Sponsors
 
 <p align="center">
