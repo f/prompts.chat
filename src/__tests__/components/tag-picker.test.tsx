@@ -59,6 +59,16 @@ describe("TagPicker", () => {
     expect(onChange).toHaveBeenCalledWith(["2"]);
   });
 
+  it("stays open when the list itself is pressed, as when dragging its scrollbar", async () => {
+    const user = userEvent.setup();
+    const input = screen.getByPlaceholderText("searchTags");
+    await user.click(input);
+    await user.pointer({ keys: "[MouseLeft]", target: suggestion("Coding")!.parentElement! });
+
+    expect(input).toHaveFocus();
+    expect(suggestion("Coding")).toBeInTheDocument();
+  });
+
   it("closes the suggestions when focus leaves the input", async () => {
     const user = userEvent.setup();
     await user.click(screen.getByPlaceholderText("searchTags"));
@@ -76,6 +86,17 @@ describe("TagPicker", () => {
     expect(suggestion("Coding")).not.toBeInTheDocument();
 
     await user.type(input, "cod");
+    expect(suggestion("Coding")).toBeInTheDocument();
+  });
+
+  it("reopens the suggestions when the input is clicked after Escape", async () => {
+    const user = userEvent.setup();
+    const input = screen.getByPlaceholderText("searchTags");
+    await user.click(input);
+    await user.keyboard("{Escape}");
+    expect(suggestion("Coding")).not.toBeInTheDocument();
+
+    await user.click(input);
     expect(suggestion("Coding")).toBeInTheDocument();
   });
 
