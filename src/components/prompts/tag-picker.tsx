@@ -69,8 +69,12 @@ export function TagPicker({ tags, value, onChange }: TagPickerProps) {
               setOpen(true);
             }}
             onFocus={() => setOpen(true)}
-            onBlur={() => setTimeout(() => setOpen(false), 150)}
+            onBlur={() => setOpen(false)}
             onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setOpen(false);
+                return;
+              }
               // Enter picks the first suggestion instead of submitting the surrounding form
               if (e.key !== "Enter") return;
               e.preventDefault();
@@ -95,6 +99,9 @@ export function TagPicker({ tags, value, onChange }: TagPickerProps) {
               <button
                 key={tag.id}
                 type="button"
+                // Prevent the input from blurring (and the dropdown from
+                // unmounting) before the click registers
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   toggle(tag.id);
                   setSearch("");
