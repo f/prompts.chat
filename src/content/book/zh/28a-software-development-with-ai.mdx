@@ -12,7 +12,7 @@
 
 ### 替你补完这一行
 
-2021年6月，GitHub 开放了 Copilot 的技术预览，并把它介绍为“你的 AI 结对程序员”。它建立在 OpenAI Codex 之上，这是一个用大量公开源代码训练出来的模型。它的工作既朴素又神奇：你一边敲，它一边建议“整行代码乃至整个函数”（[GitHub](https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/)）。这个模型背后的研究也在同一个夏天发表，论文题为 *Evaluating Large Language Models Trained on Code*（[Chen 等，2021](https://arxiv.org/abs/2107.03374)）。
+2021年6月，GitHub 开放了 Copilot 的技术预览，并把它介绍为“你的 AI 结对程序员”。它建立在 OpenAI Codex 之上，这是一个用大量公开源代码训练出来的模型。它的工作既朴素又神奇：你一边敲，它一边建议“整行代码乃至整个函数”（[GitHub](https://blog.github.com/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/)）。这个模型背后的研究也在同一个夏天发表，论文题为 *Evaluating Large Language Models Trained on Code*（[Chen 等，2021](https://arxiv.org/abs/2107.03374)）。
 
 这个动作还是老式的自动补全，只是被拉伸到了远远超出一个单词的范围。你写下函数名和一行注释，模型就去猜函数体。每一行代码的作者依然是你。AI 是一个又快、有时又准得出奇的猜测者，而你的角色几乎没变：你写代码，瞥一眼建议，然后接受或者忽略。每一个决定都还握在你手里，一次按键接着一次按键。
 
@@ -20,7 +20,7 @@
 
 2022年底聊天助手出现后，开发者们养成了一套新的仪式。他们把代码从编辑器里复制出来，粘进聊天窗口，提一个问题，再把回答复制回去。这样做很笨拙，却揭示了一件重要的事：人们想要的不只是下一行代码，他们还想*问*：这里为什么会失败？这个正则表达式是做什么的？你会怎么测试它？
 
-很快，对话就搬进了编辑器本身。2023年3月，GitHub 发布了 Copilot Chat，这个聊天功能能“识别开发者已经输入了哪些代码、屏幕上显示了哪些错误信息”（[GitHub](https://github.blog/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/)），其他编辑器和扩展也纷纷推出了自己的版本。现在，助手能看到你看到的东西了。你的角色也挪动了一点：你不再只是敲代码，还要*解释*你想要什么，并评判那些可能长达几十行的回答。
+很快，对话就搬进了编辑器本身。2023年3月，GitHub 发布了 Copilot Chat，这个聊天功能能“识别开发者已经输入了哪些代码、屏幕上显示了哪些错误信息”（[GitHub](https://blog.github.com/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/)），其他编辑器和扩展也纷纷推出了自己的版本。现在，助手能看到你看到的东西了。你的角色也挪动了一点：你不再只是敲代码，还要*解释*你想要什么，并评判那些可能长达几十行的回答。
 
 ### 在代码所在的地方修改它
 
@@ -38,7 +38,7 @@
 
 ### 把整项任务交出去
 
-最后一步，让智能体离开了你的电脑。2025年5月的短短一周之内，OpenAI 推出了云端智能体 Codex，它可以“并行处理许多任务”，每个任务都在“它自己的云端沙箱环境里，并预先装好你的代码仓库”（[OpenAI](https://openai.com/index/introducing-codex/)）。GitHub 让人们可以把一个 issue 指派给 Copilot 编程智能体，“就像指派给另一位开发者一样”，然后收到一个等待审查的拉取请求（[GitHub](https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/)）。Google 开放了 Jules 的公开测试版，这是一个异步智能体，在云端虚拟机里工作，完成后会呈上“它的计划、推理过程，以及所做改动的 diff”（[Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/)）。现在，你可以把一项任务交出去，然后完全不去盯着它。你的工作变成了：把任务写好，准备好它运行的地方，再审查交回来的东西。
+最后一步，让智能体离开了你的电脑。2025年5月的短短一周之内，OpenAI 推出了云端智能体 Codex，它可以“并行处理许多任务”，每个任务都在“它自己的云端沙箱环境里，并预先装好你的代码仓库”（[OpenAI](https://openai.com/index/introducing-codex/)）。GitHub 让人们可以把一个 issue 指派给 Copilot 编程智能体，“就像指派给另一位开发者一样”，然后收到一个等待审查的拉取请求（[GitHub](https://blog.github.com/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/)）。Google 开放了 Jules 的公开测试版，这是一个异步智能体，在云端虚拟机里工作，完成后会呈上“它的计划、推理过程，以及所做改动的 diff”（[Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/)）。现在，你可以把一项任务交出去，然后完全不去盯着它。你的工作变成了：把任务写好，准备好它运行的地方，再审查交回来的东西。
 
 <div className="my-8 p-6 bg-muted/30 rounded-xl border">
   <p className="text-sm font-semibold text-center text-muted-foreground m-0! mb-4!">五级台阶：AI 做什么，你做什么</p>
@@ -321,7 +321,7 @@
     <tr>
       <td>OpenAI</td>
       <td><code>reasoning.effort</code></td>
-      <td>可用的取值取决于模型，可能包括 <code>none</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code> 和 <code>max</code>。较低的推理强度偏重速度，用的 token 更少；较高的推理强度则会想得更周全（<a href="https://platform.openai.com/docs/guides/reasoning">OpenAI</a>）。</td>
+      <td>可用的取值取决于模型，可能包括 <code>none</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code> 和 <code>max</code>。较低的推理强度偏重速度，用的 token 更少；较高的推理强度则会想得更周全（<a href="https://developers.openai.com/api/docs/guides/reasoning">OpenAI</a>）。</td>
     </tr>
     <tr>
       <td>Anthropic</td>
@@ -331,7 +331,7 @@
     <tr>
       <td>Google</td>
       <td><code>thinking_level</code></td>
-      <td>模型默认会动态思考，根据请求的难度自行调整；支持的级别（如 <code>minimal</code>、<code>low</code>、<code>medium</code> 和 <code>high</code>）因模型而异（<a href="https://ai.google.dev/gemini-api/docs/thinking">Google</a>）。</td>
+      <td>模型默认会动态思考，根据请求的难度自行调整；支持的级别（如 <code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code> 和 <code>xhigh</code>）因模型而异（<a href="https://ai.google.dev/gemini-api/docs/thinking">Google</a>）。</td>
     </tr>
   </tbody>
 </table>
