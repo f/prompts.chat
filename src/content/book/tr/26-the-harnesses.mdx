@@ -304,6 +304,27 @@ Aynı ayrım, araçlardan dönen bilgiler için de önemlidir. Bir web sayfası 
   explanation="Promptlar davranışa yön verir. Model izin verilmeyen bir işlem istese bile araç veya ortam erişim sınırını uygulamalıdır."
 />
 
+### Hook'lar: Döngüye Yerleşik Otomatik Kontroller
+
+Talimatlar ajana ne istediğinizi söyler. İzinler, izin vermediğiniz erişimi engeller. **Hook'ların** ise üçüncü bir görevi vardır: harness'in döngüdeki belirli noktalarda otomatik olarak çalıştırdığı küçük, çalıştırılabilir programlardır. Bu noktalar oturum başladığında, bir prompt geldiğinde, bir araç çağrısından önce, bir araç çağrısından veya dosya düzenlemesinden sonra ya da ajan işin bittiğini söylediğinde olabilir. Onları doğrudan harness tetiklediği için bir kontrolün çalışması, modelin onu hatırlamasına bağlı kalmaz.
+
+Beceriler, MCP ve hook'lar işi şöyle bölüşür:
+
+- **Beceriler**, ajana bir göreve nasıl yaklaşacağını yeniden kullanılabilir yönergelerle öğretir.
+- **MCP**, ajanı harici araçlara ve kaynaklara bağlar.
+- **Hook'lar**, yaşam döngüsünün belirli noktalarında deterministik kod çalıştırır. Bir hook oturum başında bağlam yükleyebilir, bir dosya düzenlemesinden sonra linter çalıştırıp bulguları `additional_context` aracılığıyla ajana geri iletebilir, bekleyen tehlikeli bir araç çağrısını çalışmadan önce engelleyebilir veya ajan durmadan önce gerekli testlerin çalışıp çalışmadığını kontrol edebilir.
+
+Hook'lar eskiden istemciye özeldi. Her harness kendi yerel araçlarını farklı adlandırıyor ve farklı biçimlendiriyordu: bir istemci dosyayı metin değiştirerek düzenlerken bir diğeri yama uygular. Bir istemcinin biçimine göre yazılmış hook başka bir istemcide çalışmıyordu.
+
+16 Aralık 2026'da [Agent Plugins 1.1](https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents), açık [Agent Plugins spesifikasyonunu](https://github.com/agentplugins/agent-plugins-spec/pull/89) genişletti. Artık tek bir eklenti `skills/`, `mcp.json` ve kök dizinde bir `hooks.json` dosyasını birlikte paketleyebilir. Hook'lar beş yaşam döngüsü olayında çalışabilir: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` ve `Stop`. 1.1 sürümü ayrıca altı isteğe bağlı **taşınabilir araç profili** ekler: `mcp`, `shell`, `file.read`, `file.modify`, `web.fetch` ve `web.search`. Örneğin `file.modify` sayesinde bir işleyici, her istemcinin yerel düzenleme biçimini ayrıştırmadan bir çağrının hangi dosyaları değiştirmek istediğini görebilir. Lansman desteği beş istemcide geldi: ChatGPT ve Codex, GitHub Copilot (Copilot CLI 1.0.128 dahil), Google Antigravity, Grok Build ve Kiro. Google DeepMind da Teknik Yönlendirme Komitesi'ne katıldı.
+
+Hook'ların hâlâ sınırları vardır:
+
+- Bir `PreToolUse` hook'u, istemcinin araya girdiği bir çağrıyı reddedebilir. Bir `PostToolUse` hook'u ise bulguları ajanın bağlamına döndürür; bu yüzden ajanın bu bulgulara göre davranmasına hâlâ bağlıdır.
+- İstemci desteği farklılık gösterir. Bazı uyumlu istemciler yalnızca becerileri ve MCP'yi destekler. Yalıtılmış çalışma ortamı, güven politikası ve başarısız bir hook'un işlemi engelleyip engellemeyeceği (fail-closed) ya da devam etmesine izin verip vermeyeceği (fail-open) hâlâ her istemci tarafından belirlenir.
+
+Pratik bir alışkanlık: muhakemeyi ve yöntemleri bir beceride tutun. Linting, gizli bilgi taraması, tehlikeli komutları engelleme veya ajan durmadan önce testleri doğrulama gibi asla atlanmasını istemediğiniz kesin kontrolleri bir hook'a taşıyın. Bazı istemcilerde bir `Stop` hook'u fail-open çalışabilir; bu yüzden mutlaka geçmesi gereken testler için CI gibi bağımsız bir kontrol de tutun. Hook'lar makinenizde otomatik olarak çalıştığı için onları diğer kod bağımlılıkları gibi inceleyin.
+
 ## Harness Nerede Yaşar?
 
 Her ajan bir harness'in içinde çalışır; ama o harness'i birinin kurması, barındırması ve ayakta tutması gerekir. Bu işi kimin üstlendiği, neyin sizin kontrolünüzde olacağını ve neyin bakımını sizin yapacağınızı belirler. Bugün bir harness karşınıza genellikle şu dört yoldan biriyle çıkar:
