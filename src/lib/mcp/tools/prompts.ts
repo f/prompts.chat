@@ -2,7 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { NON_BOT_PROMPTS } from "@/lib/prompt-list";
+import { promptSearchTypeWhere } from "@/lib/prompt-list";
 import { createPrompt } from "@/lib/prompt-write";
 import type { McpContext } from "../context";
 import {
@@ -31,16 +31,6 @@ import { defineTool, toolResult, ToolError, unwrapWriteResult } from "../tool";
 import { extractVariables, fillVariables, missingVariables } from "../variables";
 
 const PROMPT_TYPES = ["TEXT", "STRUCTURED", "IMAGE", "VIDEO", "AUDIO"] as const;
-
-/**
- * The web form stores structured prompts as TEXT with a structuredFormat; older MCP clients
- * stored them with the STRUCTURED type, so the filter matches both
- */
-function promptTypeWhere(type: (typeof PROMPT_TYPES)[number] | undefined): Prisma.PromptWhereInput {
-  if (!type) return NON_BOT_PROMPTS;
-  if (type === "STRUCTURED") return { OR: [{ type: "STRUCTURED" }, { type: "TEXT", structuredFormat: { not: null } }] };
-  return { type };
-}
 
 export function registerPromptTools(server: McpServer, ctx: McpContext) {
   defineTool(
@@ -73,7 +63,7 @@ export function registerPromptTools(server: McpServer, ctx: McpContext) {
       const where: Prisma.PromptWhereInput = {
         AND: [
           listingVisibility(ctx.user),
-          promptTypeWhere(type),
+          promptSearchTypeWhere(type),
           {
             OR: [
               { title: { contains: query, mode: "insensitive" } },

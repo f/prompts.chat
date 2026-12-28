@@ -28,3 +28,11 @@ export function trendingPromptListWhere(now?: number) {
     ...trendingWhere(now),
   } satisfies Prisma.PromptWhereInput;
 }
+
+/** The web form saves structured prompts as TEXT with a format. Older MCP clients used STRUCTURED. */
+export function promptSearchTypeWhere(type?: PromptType): Prisma.PromptWhereInput {
+  if (type === "STRUCTURED") {
+    return { OR: [{ type: "STRUCTURED" }, { type: "TEXT", structuredFormat: { not: null } }] };
+  }
+  return promptListTypeWhere(type);
+}

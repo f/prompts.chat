@@ -1,5 +1,7 @@
+import type { PromptType, StructuredFormat } from "@prisma/client";
 import { db } from "@/lib/db";
 import { semanticSearch, isAISearchEnabled } from "@/lib/ai/embeddings";
+import { NON_BOT_PROMPTS, promptSearchTypeWhere } from "@/lib/prompt-list";
 
 export interface PromptBuilderState {
   title: string;
@@ -253,8 +255,16 @@ export async function executeToolCall(
     case "search_prompts": {
       const query = args.query as string;
       const limit = Math.min(Math.max((args.limit as number) || 5, 1), 10);
-      const promptType = args.promptType as string | undefined;
-      const structuredFormat = args.structuredFormat as string | undefined;
+      const promptType = args.promptType as PromptType | undefined;
+      const structuredFormat = args.structuredFormat as StructuredFormat | undefined;
+      const filters = {
+        ...NON_BOT_PROMPTS,
+        isUnlisted: false,
+        // Keep the structured type alternatives separate from the keyword OR below.
+        ...(promptType && { AND: promptSearchTypeWhere(promptType) }),
+        ...(structuredFormat && { structuredFormat }),
+      };
+      const publicExamples = { isPrivate: false, deletedAt: null, ...filters };
       
       try {
         // Run both full-text and semantic search in parallel
@@ -263,10 +273,7 @@ export async function executeToolCall(
         // Full-text search
         const textSearchPromise = db.prompt.findMany({
           where: {
-            isPrivate: false,
-            deletedAt: null,
-            ...(promptType && { type: promptType as "TEXT" | "IMAGE" | "VIDEO" | "AUDIO" | "STRUCTURED" }),
-            ...(structuredFormat && { structuredFormat: structuredFormat as "JSON" | "YAML" }),
+            ...publicExamples,
             OR: [
               { title: { contains: query, mode: "insensitive" } },
               { description: { contains: query, mode: "insensitive" } },
@@ -294,7 +301,7 @@ export async function executeToolCall(
 
         // Semantic search (if enabled)
         const semanticSearchPromise = useSemanticSearch 
-          ? semanticSearch(query, limit)
+          ? semanticSearch(query, limit, { where: filters })
           : Promise.resolve([]);
 
         const [textResults, semanticResults] = await Promise.all([
@@ -319,8 +326,6 @@ export async function executeToolCall(
         // Add semantic results first (higher relevance)
         for (const p of semanticResults) {
           if (seenIds.has(p.id)) continue;
-          if (promptType && p.type !== promptType) continue;
-          if (structuredFormat && p.structuredFormat !== structuredFormat) continue;
           
           seenIds.add(p.id);
           combinedResults.push({
@@ -359,10 +364,7 @@ export async function executeToolCall(
         // If no results found, get random prompts to learn the style
         if (finalResults.length === 0) {
           const randomPrompts = await db.prompt.findMany({
-            where: {
-              isPrivate: false,
-              deletedAt: null,
-            },
+            where: publicExamples,
             select: {
               id: true,
               title: true,
