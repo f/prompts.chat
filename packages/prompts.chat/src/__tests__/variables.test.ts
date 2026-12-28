@@ -248,9 +248,9 @@ describe('Markdown link preservation', () => {
     expect(convertAllVariables(text)).toBe(text);
   });
 
-  it("should recognize a reference destination on the next line", () => {
-    const text = "Read [Docs].\n\n[Docs]:\n  /docs";
-    expect(convertAllVariables(text)).toBe(text);
+  it.each(["\n", "\r\n", "\r"])("should recognize a reference destination after %j", (eol) => {
+    const text = ["Read [Docs].", "", "[Docs]:", "  /docs", "", "Hi [NAME]."].join(eol);
+    expect(convertAllVariables(text)).toBe(text.replace("[NAME]", "${name}"));
   });
 
   it('should not treat an escaped exclamation mark as an image opener', () => {

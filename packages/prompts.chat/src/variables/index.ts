@@ -181,7 +181,8 @@ function stripFencedCodeBlocks(text: string): string {
 function getMarkdownReferenceLabels(text: string): Set<string> {
   const labels = new Set<string>();
   const definitionPattern = /^ {0,3}\[((?:[^[\]\\\n]|\\[^\n]|\n(?![ \t]*\n))+)\]:[ \t]*\n?[ \t]*\S/gm;
-  const searchable = stripFencedCodeBlocks(text);
+  // Normalize only the Markdown scan so variable offsets still refer to the original text.
+  const searchable = stripFencedCodeBlocks(text.replace(/\r\n?/g, "\n"));
   let match: RegExpExecArray | null;
   while ((match = definitionPattern.exec(searchable)) !== null) {
     labels.add(normalizeReferenceLabel(match[1]));
