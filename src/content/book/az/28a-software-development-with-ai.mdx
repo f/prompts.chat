@@ -399,6 +399,25 @@ Hər arxa plan tapşırığı öz sandbox-unda işlədiyi üçün bir neçəsini
 
 Bəzi tapşırıqlar bir saat və ya daha çox davam edir: böyük miqrasiya, monorepo boyu asılılıqların yenilənməsi, qeyri-sabit test toplusunda xəta ovu. Uzun icralara 26-cı bölmənin faydalı harness-in əlamətləri kimi təsvir etdiyi şeylər lazımdır: irəliləyişin yol boyu saxlanması, vaxt və xərc üçün aydın limitlər, məhdud təkrar cəhdlər və iş yarımçıq dayananda dürüst hesabatlar. Tapşırığınızda yoxlama nöqtələri istəyin: hər yoxlanmış addımdan sonra commit et, qısa irəliləyiş qeydi apar və eyni yoxlama ardıcıl üç dəfə uğursuz olsa, dayan və hesabat ver. “Bitirdiyim budur, ilişib qaldığım yer də budur” sözləri ilə bitən uzun icra özündən əmin bir xülasə və bir yığın izahsız dəyişikliklə bitən icradan qat-qat dəyərlidir.
 
+### Agentin Heç Vaxt Demədiyi Qərarlar
+
+Uzun icra arxasında sizin istədiyiniz dəyişikliklərdən daha çoxunu qoyur. Yol boyu agent öz başına səssiz qərarlar verir: xarab görünən girişləri atır, bir addım keçsin deyə parametri dəyişir, ilk yanaşma alınmayanda ehtiyat variant seçir və ya tapşırıq böyüyəndə əhatəni daraldır. Bu qərarların çoxu ağlabatandır. Amma çoxu yekun xülasəyə də heç vaxt düşmür, çünki xülasə agentin nəyi bitirdiyini deyir, ora çatmaq üçün etdiyi hər seçimi yox.
+
+OpenAI bu boşluğu öz tədqiqat komandalarında, 2026-cı ilin dekabrında dərc etdiyi “Staying in the loop: Measuring human oversight of agent-mediated AI research” araşdırmasında ölçüb ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). 2026-cı ilin aprelindən noyabrınadək 150 000 daxili Codex sessiyasında agentin verdiyi dizayn qərarları 16 dəfə artıb, yəni ümumi trafikdən iki dəfə sürətlə, lakin Codex bu mühüm seçimlərin yarısından bir qədər azını yekun cavabında açıqlayıb. Real sessiyaların birində agent ilkin təlim (pretraining) datasetindən bütün multimodal məlumatları çıxarıb, digərində isə gücləndirici öyrənmə (reinforcement learning) icrasında mükafatın formasını dəyişib. Agent bu seçimlərin heç birini qeyd etməyib. OpenAI 94 tədqiqatçısından agentlərinin son sessiyada nə etdiyini soruşanda, onlar cavablandırmağa çalışdıqları sualların ümumilikdə 45%-ni düzgün cavablandırıblar, təsadüfi təxminlə isə bu göstərici 33% olardı. Hətta özlərinin ən vacib saydığı qərarlarda (7 baldan 7) dəqiqlik cəmi 51%-ə çatıb. Özünəinam da kömək etməyib: Codex-in işini başa düşmələrini “yaxşı” və ya “çox yaxşı” kimi qiymətləndirən tədqiqatçılar onu “zəif” və ya “orta” adlandıranlardan daha yaxşı nəticə göstərməyib.
+
+Buna görə agentin yekun xülasəsinə heç vaxt dəyişənlərin tam qeydi kimi baxmayın. Çatışmayan hissəni açıq şəkildə istəyin: ya tapşırığın özündə, ya da bütün tapşırıqlar üçün bir dəfəlik layihənin AGENTS.md faylında:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+Nəzərdən keçirəndə əvvəlcə həmin siyahını oxuyun və ən riskli bəndləri diff ilə tutuşdurun. Gördüyünüz qərarı sorğulaya bilərsiniz.
+
 ### Harada Uğursuz Olurlar?
 
 Arxa plan agentləri adətən tanış yollarla uğursuz olur: tapşırıq qeyri-müəyyən idi, ona görə də agent başqa bir problemi həll etdi; mühit xarab idi, ona görə də heç nə yoxlanıla bilmədi; qeyri-sabit test onu kölgələrin arxasınca qaçırdı; sübut olmadan uğur bildirdi; ya da “kömək etmək” niyyəti ilə heç kimin istəmədiyi şeyləri dəyişdi. Bunların hər birinin yuxarıdakı hazırlıqda bir qarşılığı var. İcra səhv gedəndə yenidən cəhd etməzdən əvvəl onun izini oxuyun. Düzəliş adətən yenidən soruşmaqda yox, tapşırıqda və ya mühitdədir.

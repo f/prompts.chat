@@ -399,6 +399,25 @@ Como cada tarefa em segundo plano roda no seu próprio sandbox, você pode inici
 
 Algumas tarefas rodam por uma hora ou mais: uma grande migração, a atualização de uma dependência num monorepo inteiro, uma caçada por uma suíte de testes instável. Execuções longas precisam do que o capítulo 26 descreveu como as marcas de um harness útil: progresso salvo pelo caminho, limites claros de tempo e de custo, novas tentativas limitadas e relatórios honestos quando o trabalho fica pela metade. Na sua tarefa, peça pontos de controle: um commit depois de cada passo verificado, uma nota curta de progresso e a instrução de parar e relatar se a mesma verificação falhar três vezes seguidas. Uma execução longa que termina com “aqui está o que eu terminei, aqui é onde eu travei” vale muito mais do que uma que termina com um resumo confiante e uma pilha de mudanças sem explicação.
 
+### Decisões que o agente nunca menciona
+
+Uma execução longa deixa para trás mais do que as mudanças que você pediu. Pelo caminho, o agente toma em silêncio decisões próprias: descarta entradas que parecem quebradas, ajusta um parâmetro para que um passo funcione, recorre a uma alternativa quando a primeira abordagem falha ou reduz o escopo quando a tarefa cresce. Muitas dessas decisões são sensatas. Muitas também nunca chegam ao resumo final, que conta o que o agente terminou, não cada escolha que ele fez para chegar lá.
+
+A OpenAI mediu essa lacuna dentro das próprias equipes de pesquisa, num estudo de dezembro de 2026 intitulado “Staying in the loop: Measuring human oversight of agent-mediated AI research” ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). Em 150.000 sessões internas do Codex entre abril e novembro de 2026, as decisões de design tomadas pelo agente se multiplicaram por dezesseis, duas vezes mais rápido que o uso total, e mesmo assim o Codex revelou na resposta final pouco menos da metade dessas escolhas relevantes. Numa sessão real, um agente removeu todos os dados multimodais de um conjunto de dados de pré-treinamento; em outra, mudou o formato da recompensa numa execução de aprendizado por reforço. Nenhuma das duas escolhas foi mencionada. Quando a OpenAI perguntou a 94 de seus pesquisadores o que o agente deles tinha feito numa sessão recente, eles acertaram no total 45% das perguntas que tentaram responder, contra 33% num chute aleatório, e mesmo nas decisões que eles próprios avaliaram como mais importantes (7 de 7) a precisão chegou a apenas 51%. Sentir-se confiante não ajudou: os pesquisadores que avaliaram sua compreensão do trabalho do Codex como “boa” ou “muito boa” não se saíram melhor do que os que a avaliaram como “fraca” ou “moderada”.
+
+Então nunca trate o resumo final do agente como um registro completo do que mudou. Peça explicitamente a parte que falta, na própria tarefa ou de uma vez por todas no AGENTS.md do projeto:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+Na revisão, leia essa lista primeiro e confira os itens mais arriscados no diff. Uma decisão que você consegue ver é uma decisão que você consegue questionar.
+
 ### Onde eles falham
 
 Os agentes em segundo plano costumam falhar de jeitos reconhecíveis: a tarefa era vaga, então o agente resolveu outro problema; o ambiente estava quebrado, então nada pôde ser verificado; um teste instável o mandou caçar fantasmas; ele relatou sucesso sem evidências; ou, “para ajudar”, mudou coisas que ninguém pediu. Cada uma dessas falhas tem um par na preparação descrita acima. Quando uma execução dá errado, leia o registro antes de tentar de novo. A correção costuma estar na tarefa ou no ambiente, não em pedir outra vez.

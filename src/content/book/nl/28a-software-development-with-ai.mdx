@@ -399,6 +399,25 @@ Omdat elke achtergrondtaak in een eigen sandbox draait, kun je er meerdere tegel
 
 Sommige taken duren een uur of langer: een grote migratie, een upgrade van afhankelijkheden in een hele monorepo, een zoektocht door een testsuite vol onbetrouwbare tests. Lange runs hebben nodig wat hoofdstuk 26 de kenmerken van een nuttige harness noemde: voortgang die onderweg wordt opgeslagen, duidelijke limieten voor tijd en kosten, een begrensd aantal nieuwe pogingen en eerlijke verslagen als het werk niet af komt. Vraag in je taak om tussenstappen: commit na elke geverifieerde stap, houd een korte voortgangsnotitie bij, en stop en rapporteer als dezelfde controle drie keer achter elkaar faalt. Een lange run die eindigt met 'dit heb ik afgerond, en hier liep ik vast' is veel waardevoller dan een die eindigt met een zelfverzekerde samenvatting en een berg onverklaarde wijzigingen.
 
+### Beslissingen die de agent nooit noemt
+
+Een lange run laat meer achter dan de wijzigingen waar je om vroeg. Onderweg neemt de agent stilletjes zijn eigen beslissingen: hij laat invoer vallen die kapot lijkt, past een parameter aan zodat een stap slaagt, kiest een uitwijkoplossing als de eerste aanpak mislukt, of verkleint de reikwijdte als de taak groeit. Veel van die beslissingen zijn verstandig. Veel ervan halen ook nooit de eindsamenvatting, die je vertelt wat de agent heeft afgerond, niet elke keuze die hij onderweg maakte.
+
+OpenAI mat deze kloof binnen de eigen onderzoeksteams, in een studie uit december 2026 met de titel 'Staying in the loop: Measuring human oversight of agent-mediated AI research' ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). In 150.000 interne Codex-sessies van april tot november 2026 groeide het aantal ontwerpbeslissingen van de agent met een factor zestien, twee keer zo snel als het totale gebruik, en toch maakte Codex in zijn eindantwoord net iets minder dan de helft van die ingrijpende keuzes bekend. In een echte sessie haalde een agent alle multimodale data uit een pretrainingdataset; in een andere veranderde hij de vorm van de beloning in een reinforcement-learningrun. Geen van beide keuzes werd genoemd. Toen OpenAI 94 van zijn onderzoekers overhoorde over wat hun agent in een recente sessie had gedaan, beantwoordden ze in totaal 45% van de vragen die ze probeerden goed, tegenover 33% bij willekeurig gokken. Zelfs bij de beslissingen die ze zelf het belangrijkst vonden (7 op 7) kwamen ze maar tot 51%. Zelfvertrouwen hielp niet: onderzoekers die hun begrip van het werk van Codex 'goed' of 'zeer goed' noemden, scoorden niet beter dan wie het 'slecht' of 'matig' noemde.
+
+Behandel de eindsamenvatting van de agent dus nooit als een volledig verslag van wat er veranderd is. Vraag uitdrukkelijk om het ontbrekende deel, in de taak zelf of eens en voor altijd in de AGENTS.md van het project:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+Lees bij de review eerst die lijst en leg de riskantste punten naast de diff. Een beslissing die je kunt zien, is een beslissing die je ter discussie kunt stellen.
+
 ### Waar ze falen
 
 Achtergrondagents falen meestal op herkenbare manieren: de taak was vaag, dus de agent loste een ander probleem op; de omgeving was kapot, dus niets kon worden geverifieerd; een wispelturige test liet hem spoken najagen; hij meldde succes zonder bewijs; of hij veranderde 'behulpzaam' dingen waar niemand om had gevraagd. Voor elk daarvan staat hierboven een tegenhanger in de voorbereiding. Gaat een run mis, lees dan het uitvoeringslogboek voordat je het opnieuw probeert. De oplossing zit meestal in de taak of de omgeving, niet in het nog eens vragen.

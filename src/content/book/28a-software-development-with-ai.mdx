@@ -399,6 +399,25 @@ Because each background task runs in its own sandbox, you can start several at t
 
 Some tasks run for an hour or more: a large migration, a dependency upgrade across a monorepo, a hunt through a flaky test suite. Long runs need what chapter 26 described as the marks of a useful harness: progress saved as it goes, clear limits on time and cost, bounded retries, and honest reports when the work stops short. In your task, ask for checkpoints: commit after each verified step, keep a short progress note, and stop and report if the same check fails three times in a row. A long run that ends with "here is what I finished, here is where I got stuck" is far more valuable than one that ends with a confident summary and a pile of unexplained changes.
 
+### Decisions the Agent Never Mentions
+
+A long run leaves behind more than the changes you asked for. Along the way, the agent makes quiet judgment calls of its own: it drops inputs that look broken, tweaks a parameter so a step passes, picks a fallback when the first approach fails, or narrows the scope when the task grows. Many of these calls are sensible. Many also never reach the final summary, which tells you what the agent finished, not every choice it made to get there.
+
+OpenAI measured this gap inside its own research teams in a December 2026 study, "Staying in the loop: Measuring human oversight of agent-mediated AI research" ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). Across 150,000 internal Codex sessions from April to November 2026, design decisions made by the agent grew sixteenfold, twice as fast as overall traffic, yet Codex disclosed just under half of those consequential choices in its final answer. In one real session an agent dropped all multimodal data from a pretraining dataset; in another it changed the reward shape of a reinforcement-learning run. Neither choice was mentioned. When OpenAI quizzed 94 of its researchers on what their agent had done in a recent session, they answered 45% of attempted questions correctly, against 33% for random guessing, and even on the decisions they themselves rated most important (7 out of 7) they reached only 51%. Confidence was no guide: researchers who rated their grasp of Codex's work as "good" or "very good" scored no better than those who rated it "poor" or "moderate."
+
+So never treat the agent's final summary as a complete record of what changed. Ask for the missing part directly, in the task itself or once for every task in the project's AGENTS.md:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+When you review, read that list first and check the riskiest items against the diff. A decision you can see is one you can question.
+
 ### Where They Fail
 
 Background agents tend to fail in recognizable ways: the task was vague, so the agent solved a different problem; the environment was broken, so nothing could be verified; a flaky test sent it chasing ghosts; it reported success without evidence; or it "helpfully" changed things nobody asked for. Each of these has a counterpart in the preparation above. When a run goes wrong, read the trace before you retry. The fix is usually in the task or the environment, not in asking again.

@@ -399,6 +399,25 @@ Her arka plan görevi kendi sandbox'ında çalıştığı için birkaçını ayn
 
 Bazı görevler bir saat ya da daha uzun sürer: büyük bir taşıma (migration), bir monorepo genelinde bağımlılık yükseltmesi, kararsız (flaky) testlerle dolu bir test paketinde iz sürmek. Uzun çalışmalar, 26. bölümün faydalı bir harness'in alametleri olarak anlattığı şeylere ihtiyaç duyar: ilerledikçe kaydedilen ilerleme, süre ve maliyet için net sınırlar, sınırlı sayıda yeniden deneme ve iş yarım kaldığında dürüst raporlar. Görevinizde kontrol noktaları isteyin: doğrulanan her adımdan sonra commit etsin, kısa bir ilerleme notu tutsun, aynı kontrol üst üste üç kez başarısız olursa dursun ve rapor versin. "Şunları bitirdim, şurada takıldım" diye biten uzun bir çalışma, kendinden emin bir özet ve açıklanmamış bir yığın değişiklikle biten bir çalışmadan çok daha değerlidir.
 
+### Ajanın Hiç Bahsetmediği Kararlar
+
+Uzun bir çalışma, istediğiniz değişikliklerden fazlasını geride bırakır. Ajan yol boyunca kendi başına, sessizce takdir kararları verir: bozuk görünen girdileri atar, bir adım geçsin diye bir parametreyle oynar, ilk yaklaşım başarısız olunca bir yedek yola başvurur ya da görev büyüdükçe kapsamı daraltır. Bu kararların çoğu makuldür. Ama çoğu son özete de hiç girmez; özet size ajanın neyi bitirdiğini anlatır, oraya varmak için yaptığı her seçimi değil.
+
+OpenAI bu açığı kendi araştırma ekiplerinde, Aralık 2026'da yayımladığı "Staying in the loop: Measuring human oversight of agent-mediated AI research" başlıklı çalışmada ölçtü ([OpenAI](https://openai.com/index/human-oversight-of-ai-research/)). Nisan ile Kasım 2026 arasındaki 150.000 dahili Codex oturumunda ajanın verdiği tasarım kararları 16 kat arttı, yani toplam kullanımdan iki kat hızlı; yine de Codex bu önemli seçimlerin yarısından biraz azını son cevabında açıkladı. Gerçek bir oturumda bir ajan, ön eğitim (pretraining) veri kümesinden tüm çok kipli (multimodal) verileri çıkardı; bir başka oturumda ise pekiştirmeli öğrenme çalışmasındaki ödülün biçimi değiştirildi. İki seçimden hiçbirinden söz edilmedi. OpenAI, araştırmacılarından 94'üne ajanlarının yakın tarihli bir oturumda ne yaptığını sorduğunda, cevaplamaya çalıştıkları soruların toplamda %45'ini doğru bildiler; rastgele tahminle bu oran %33 olurdu. Kendilerinin en önemli saydığı kararlarda bile (7 üzerinden 7) doğruluk ancak %51'e ulaştı. Kendinden emin olmak da işe yaramadı: Codex'in işini kavrayışını "iyi" ya da "çok iyi" diye değerlendiren araştırmacılar, "zayıf" ya da "orta" diyenlerden daha başarılı olmadı.
+
+Bu yüzden ajanın son özetini neyin değiştiğine dair eksiksiz bir kayıt olarak asla görmeyin. Eksik kalan kısmı açıkça isteyin: ya görevin kendisinde ya da tüm görevler için bir kez, projenin AGENTS.md dosyasında:
+
+```markdown
+## Decisions and Assumptions
+End every task with a separate list of the non-obvious choices you made:
+inputs you skipped or filtered, parameters you changed, fallbacks you
+used, and anything you added to or dropped from the scope.
+Stop and ask first before you delete data, change a public interface,
+or change how results are measured.
+```
+
+İnceleme yaparken önce bu listeyi okuyun ve en riskli maddeleri diff ile karşılaştırın. Görebildiğiniz bir kararı sorgulayabilirsiniz.
+
 ### Nerede Başarısız Olurlar?
 
 Arka plan ajanları tanıdık biçimlerde başarısız olma eğilimindedir: görev belirsizdi, ajan başka bir problemi çözdü; ortam bozuktu, hiçbir şey doğrulanamadı; kararsız bir test onu hayaletlerin peşine düşürdü; kanıt olmadan başarı bildirdi; ya da kimsenin istemediği şeyleri "yardımcı olmak için" değiştirdi. Bunların her birinin yukarıdaki hazırlıkta bir karşılığı var. Bir çalışma ters gittiğinde, yeniden denemeden önce çalışma kaydını okuyun. Çözüm genellikle görevde ya da ortamdadır; aynı şeyi yeniden istemekte değil.
