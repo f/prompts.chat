@@ -136,13 +136,8 @@ The setup wizard configures branding, theme, authentication (GitHub/Google/Azure
 
 <div>
   <p>Sponsored by</p>
-  <a href="https://get.neon.com/VqfnMo4">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon.svg">
-      <img width="250px" alt="Neon Logo fallback" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon-dark.svg">
-    </picture>
-  </a>
+  <a href="https://get.neon.com/VqfnMo4#gh-light-mode-only"><img width="250px" alt="Neon" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon.svg"></a>
+  <a href="https://get.neon.com/VqfnMo4#gh-dark-mode-only"><img width="250px" alt="Neon" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon-dark.svg"></a>
 </div>
 
 📖 **[Full Self-Hosting Guide](SELF-HOSTING.md)** • 🐳 **[Docker Guide](DOCKER.md)**
@@ -198,74 +193,35 @@ Tools cover prompts and skills, plus bots (`search_bots`, `get_bot`, `save_bot`,
 ## 💖 Sponsors
 
 <p align="center">
+  <!-- The link fragments follow the GitHub theme even when it differs from the OS theme. -->
   <!-- Neon (py-1) -->
-  <a href="https://get.neon.com/VqfnMo4">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon.svg">
-      <img height="30" alt="Neon" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon.svg">
-    </picture>
-  </a>&nbsp;&nbsp;
+  <a href="https://get.neon.com/VqfnMo4#gh-light-mode-only"><img height="30" alt="Neon" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon.svg"></a>
+  <a href="https://get.neon.com/VqfnMo4#gh-dark-mode-only"><img height="30" alt="Neon" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/neon-dark.svg"></a>&nbsp;&nbsp;
   <!-- Clemta -->
-  <a href="https://clemta.com/?utm_source=prompts.chat">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/clemta-dark.webp">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/clemta.webp">
-      <img height="35" alt="Clemta" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/clemta.webp">
-    </picture>
-  </a>&nbsp;&nbsp;
+  <a href="https://clemta.com/?utm_source=prompts.chat#gh-light-mode-only"><img height="35" alt="Clemta" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/clemta.webp"></a>
+  <a href="https://clemta.com/?utm_source=prompts.chat#gh-dark-mode-only"><img height="35" alt="Clemta" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/clemta-dark.webp"></a>&nbsp;&nbsp;
   <!-- Wiro (py-1) -->
   <a href="https://wiro.ai/?utm_source=prompts.chat">
     <img height="30" alt="Wiro" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/wiro.png">
   </a>&nbsp;&nbsp;
   <!-- Cognition -->
-  <a href="https://wind.surf/prompts-chat">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition.svg">
-      <img height="35" alt="Cognition" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition.svg">
-    </picture>
-  </a>&nbsp;&nbsp;
+  <a href="https://wind.surf/prompts-chat#gh-light-mode-only"><img height="35" alt="Cognition" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition.svg"></a>
+  <a href="https://wind.surf/prompts-chat#gh-dark-mode-only"><img height="35" alt="Cognition" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/cognition-dark.svg"></a>&nbsp;&nbsp;
   <!-- IronBee (py-1) -->
-  <a href="https://ironbee.ai/?utm_source=prompts.chat">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
-      <img height="35" alt="IronBee" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg">
-    </picture>
-  </a>&nbsp;&nbsp;
+  <a href="https://ironbee.ai/?utm_source=prompts.chat#gh-light-mode-only"><img height="35" alt="IronBee" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee.svg"></a>
+  <a href="https://ironbee.ai/?utm_source=prompts.chat#gh-dark-mode-only"><img height="35" alt="IronBee" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/ironbee-dark.svg"></a>&nbsp;&nbsp;
   <!-- CodeRabbit (py-1) -->
-  <a href="https://coderabbit.link/fatih">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/coderabbit-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/coderabbit.svg">
-      <img height="30" alt="CodeRabbit" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/coderabbit.svg">
-    </picture>
-  </a>&nbsp;&nbsp;
+  <a href="https://coderabbit.link/fatih#gh-light-mode-only"><img height="30" alt="CodeRabbit" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/coderabbit.svg"></a>
+  <a href="https://coderabbit.link/fatih#gh-dark-mode-only"><img height="30" alt="CodeRabbit" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/coderabbit-dark.svg"></a>&nbsp;&nbsp;
   <!-- Sentry (py-1) -->
-  <a href="https://sentry.io/?utm_source=prompts.chat">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/sentry-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/sentry.svg">
-      <img height="30" alt="Sentry" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/sentry.svg">
-    </picture>
-  </a>&nbsp;&nbsp;
+  <a href="https://sentry.io/?utm_source=prompts.chat#gh-light-mode-only"><img height="30" alt="Sentry" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/sentry.svg"></a>
+  <a href="https://sentry.io/?utm_source=prompts.chat#gh-dark-mode-only"><img height="30" alt="Sentry" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/sentry-dark.svg"></a>&nbsp;&nbsp;
   <!-- Each Labs (py-[6px]) -->
-  <a href="https://www.eachlabs.ai/?utm_source=promptschat&utm_medium=referral">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/eachlabs-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/eachlabs.png">
-      <img height="28" alt="Each Labs" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/eachlabs.png">
-    </picture>
-  </a>&nbsp;&nbsp;
+  <a href="https://www.eachlabs.ai/?utm_source=promptschat&utm_medium=referral#gh-light-mode-only"><img height="28" alt="Each Labs" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/eachlabs.png"></a>
+  <a href="https://www.eachlabs.ai/?utm_source=promptschat&utm_medium=referral#gh-dark-mode-only"><img height="28" alt="Each Labs" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/eachlabs-dark.png"></a>&nbsp;&nbsp;
   <!-- CommandCode (py-1) -->
-  <a href="https://commandcode.ai/?utm_source=prompts.chat">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/commandcode-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/commandcode.svg">
-      <img height="30" alt="CommandCode" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/commandcode.svg">
-    </picture>
-  </a>
+  <a href="https://commandcode.ai/?utm_source=prompts.chat#gh-light-mode-only"><img height="30" alt="CommandCode" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/commandcode.svg"></a>
+  <a href="https://commandcode.ai/?utm_source=prompts.chat#gh-dark-mode-only"><img height="30" alt="CommandCode" src="https://raw.githubusercontent.com/f/prompts.chat/main/public/sponsors/commandcode-dark.svg"></a>
 </p>
 
 <p align="center">
