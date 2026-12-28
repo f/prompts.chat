@@ -69,8 +69,14 @@ export function TagPicker({ tags, value, onChange }: TagPickerProps) {
               setOpen(true);
             }}
             onFocus={() => setOpen(true)}
-            onBlur={() => setTimeout(() => setOpen(false), 150)}
+            // Reopens the list after Escape, when the input still has focus
+            onClick={() => setOpen(true)}
+            onBlur={() => setOpen(false)}
             onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setOpen(false);
+                return;
+              }
               // Enter picks the first suggestion instead of submitting the surrounding form
               if (e.key !== "Enter") return;
               e.preventDefault();
@@ -90,7 +96,12 @@ export function TagPicker({ tags, value, onChange }: TagPickerProps) {
           />
         </div>
         {open && filteredTags.length > 0 && (
-          <div className="absolute z-10 w-full mt-1 bg-popover border rounded-md shadow-md max-h-48 overflow-auto">
+          <div
+            // Keep focus in the input, so the list stays open until a click on
+            // a tag registers and while its scrollbar is dragged
+            onMouseDown={(e) => e.preventDefault()}
+            className="absolute z-10 w-full mt-1 bg-popover border rounded-md shadow-md max-h-48 overflow-auto"
+          >
             {filteredTags.map((tag) => (
               <button
                 key={tag.id}
