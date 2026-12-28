@@ -173,6 +173,32 @@ function stripFencedCodeBlocks(text: string): string {
   );
 }
 
+// A destination can stand alone or be followed by a title, never arbitrary text
+// such as the rest of a heading on the line after "[NAME]:".
+function hasReferenceDestination(text: string): boolean {
+  const destination = /^(?:<(?:[^<>\\\n]|\\[^\n])*>|(?!<)[^ \t\n]+)/.exec(text)?.[0];
+  if (!destination) return false;
+
+  // Bare destinations require balanced, unescaped parentheses.
+  if (!destination.startsWith("<")) {
+    let depth = 0;
+    for (let i = 0; i < destination.length; i++) {
+      const char = destination[i];
+      if (char < " " || char === "\x7f") return false;
+      if (char === "(" && !isEscaped(destination, i)) depth++;
+      if (char === ")" && !isEscaped(destination, i)) depth--;
+      if (depth < 0) return false;
+    }
+    if (depth !== 0) return false;
+  }
+
+  const rest = text.slice(destination.length);
+  if (/^[ \t]*(?:\n|$)/.test(rest)) return true;
+  // Titles may wrap across lines but cannot contain a blank line.
+  const title = /^[ \t]+(?:"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|\((?:[^()\\]|\\[\s\S])*\))[ \t]*(?:\n|$)/.exec(rest);
+  return !!title && !/\n[ \t]*\n/.test(title[0]);
+}
+
 /**
  * Collect labels of Markdown reference definitions (`[ref]: url`). Labels may
  * span lines (but not blank lines) and cannot contain an unescaped `[`; the
@@ -180,10 +206,12 @@ function stripFencedCodeBlocks(text: string): string {
  */
 function getMarkdownReferenceLabels(text: string): Set<string> {
   const labels = new Set<string>();
-  const definitionPattern = /^ {0,3}\[((?:[^[\]\\\n]|\\[^\n]|\n(?![ \t]*\n))+)\]:[ \t]*\n?[ \t]*\S/gm;
-  const searchable = stripFencedCodeBlocks(text);
+  const definitionPattern = /^ {0,3}\[((?:[^[\]\\\n]|\\[^\n]|\n(?![ \t]*\n))+)\]:[ \t]*(?:\n[ \t]*)?/gm;
+  // Normalize only the Markdown scan so variable offsets still refer to the original text.
+  const searchable = stripFencedCodeBlocks(text.replace(/\r\n?/g, "\n"));
   let match: RegExpExecArray | null;
   while ((match = definitionPattern.exec(searchable)) !== null) {
+    if (!hasReferenceDestination(searchable.slice(definitionPattern.lastIndex))) continue;
     labels.add(normalizeReferenceLabel(match[1]));
   }
   return labels;
