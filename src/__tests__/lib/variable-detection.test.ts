@@ -434,6 +434,30 @@ describe("Markdown link preservation", () => {
     expect(convertAllVariables(text)).toBe(text.replace("[NAME]", "${name}"));
   });
 
+  it.each(["\n", "\r\n", "\r"])("should convert placeholders before a heading after %j", (eol) => {
+    const text = ["Fill [NAME].", "", "[NAME]:", "# Heading"].join(eol);
+    expect(convertAllVariables(text)).toBe(text.replaceAll("[NAME]", "${name}"));
+  });
+
+  it.each([
+    '</my docs> "A title"',
+    "/docs(v2) 'A title'",
+    "/docs (A title)",
+    '/docs\\) "A \\"quoted\\" title"',
+    '/docs "A\r\nlong title"',
+  ])("should preserve a valid reference with a title: %s", (target) => {
+    const text = `Read [Docs].\r\n\r\n[Docs]:\r\n  ${target}`;
+    expect(convertAllVariables(text)).toBe(text);
+  });
+
+  it.each(['/docs "title" extra', '/docs "a\n\nb"', "/docs(unclosed", "/docs)", "<unclosed"])(
+    "should convert placeholders with an invalid reference target: %s",
+    (target) => {
+      const text = `Fill [NAME].\r\n\r\n[NAME]: ${target}`;
+      expect(convertAllVariables(text)).toBe(text.replaceAll("[NAME]", "${name}"));
+    }
+  );
+
   it("should not treat an escaped exclamation mark as an image opener", () => {
     expect(convertAllVariables("Use \\![NAME] here.")).toBe("Use \\!${name} here.");
   });
