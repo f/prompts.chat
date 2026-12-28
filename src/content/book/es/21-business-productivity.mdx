@@ -1,4 +1,4 @@
-La IA puede mejorar dramáticamente la productividad profesional. Este capítulo cubre prompts para comunicación empresarial, análisis, planificación y optimización de flujos de trabajo.
+La IA puede mejorar enormemente la productividad profesional. Este capítulo cubre prompts para comunicación empresarial, análisis, planificación y optimización de flujos de trabajo.
 
 <Callout type="info" title="IA para Negocios">
 La IA destaca en redacción, análisis y estructuración—liberándote para enfocarte en estrategia, relaciones y decisiones que requieren juicio humano.
@@ -10,7 +10,7 @@ La IA destaca en redacción, análisis y estructuración—liberándote para enf
 
 <Compare 
   before={{ label: "❌ Solicitud vaga", content: "Escribe un email a mi jefe sobre el proyecto." }}
-  after={{ label: "✓ Contexto completo", content: "Escribe un email a mi gerente (Sara) actualizándola sobre el proyecto de marketing Q4.\n\nPuntos clave: Vamos en camino para la fecha límite del 15 de Nov, resolvimos el problema con el proveedor, necesito su aprobación para el aumento de presupuesto de $5K.\nTono: Profesional pero amigable (tenemos buena relación)\nMantén bajo 150 palabras con una petición clara al final." }}
+  after={{ label: "✓ Contexto completo", content: "Escribe un email a mi gerente (Sara) para ponerla al día sobre el proyecto de marketing del Q4.\n\nPuntos clave: Vamos bien encaminados para cumplir el plazo del 15 de noviembre, resolvimos el problema con el proveedor, necesito su aprobación para el aumento de presupuesto de $5K.\nTono: Profesional pero amigable (tenemos buena relación)\nQue no pase de 150 palabras y termine con una petición clara." }}
 />
 
 ### Redacción de Emails
@@ -24,17 +24,17 @@ Contexto:
 - Tono: [formal/profesional amigable/urgente]
 
 Restricciones:
-- Mantén bajo [X] oraciones
+- Máximo [X] oraciones
 - Llamado a la acción claro
 - Línea de asunto incluida`} />
 
 **Ejemplos por propósito:**
 
-<TryIt compact prompt={`\${emailType:Solicitud de Reunión}: Escribe un email solicitando una reunión con un cliente potencial para discutir oportunidades de asociación. Mantenlo breve y hazlo fácil de aceptar.`} />
+<TryIt compact prompt={`\${emailType:Solicitud de Reunión}: Escribe un email solicitando una reunión con un cliente potencial para discutir oportunidades de asociación. Que sea breve y que le resulte fácil decir que sí.`} />
 
 <TryIt compact prompt={`\${emailType:Conversación Difícil}: Escribe un email rechazando la propuesta de un proveedor mientras mantienes la relación para oportunidades futuras. Sé claro pero diplomático.`} />
 
-<TryIt compact prompt={`\${emailType:Actualización de Estado}: Escribe un email de estado de proyecto a stakeholders. El proyecto está 2 semanas atrasado debido a cambios de alcance. Presenta la situación profesionalmente con un plan de recuperación.`} />
+<TryIt compact prompt={`\${emailType:Actualización de Estado}: Escribe un email a las partes interesadas sobre el estado del proyecto. El proyecto está 2 semanas atrasado debido a cambios de alcance. Presenta la situación profesionalmente con un plan de recuperación.`} />
 
 ### Contenido de Presentación
 
@@ -63,7 +63,7 @@ Estructura:
 <TryIt compact prompt={`Escribe un informe de \${reportType:recomendación} sobre \${topic:expansión a mercados europeos}.
 
 Tipo de informe: \${type:recomendación}
-Audiencia: \${audience:C-suite}
+Audiencia: \${audience:alta dirección}
 Longitud: \${length:5 páginas}
 
 Estructura:
@@ -76,7 +76,7 @@ Estructura:
 7. Próximos Pasos
 
 Incluir: Sugerencias de visualización de datos donde sea relevante
-Tono: \${tone:negocios formal}`} />
+Tono: \${tone:formal y empresarial}`} />
 
 ## Análisis y Toma de Decisiones
 
@@ -106,7 +106,7 @@ Proporciona:
 - Al menos 4 puntos con explicaciones breves
 
 **Implicaciones Estratégicas**
-- Insight clave del análisis
+- Conclusión clave del análisis
 - Prioridades recomendadas`} />
 
 ### Marco de Decisión
@@ -124,7 +124,7 @@ Criterios que me importan:
 - \${criterion3:costo} (peso: medio)
 
 Proporciona:
-1. Puntúa cada opción contra cada criterio (1-5)
+1. Puntúa cada opción en cada criterio (1-5)
 2. Análisis ponderado
 3. Resumen de pros/contras para cada una
 4. Evaluación de riesgos
@@ -148,7 +148,9 @@ Compara con nosotros:
 - Brechas de oportunidad
 - Amenazas competitivas
 
-Recomienda: Acciones para mejorar nuestra posición competitiva`} />
+Recomienda: Acciones para mejorar nuestra posición competitiva
+
+Señala cualquier cifra de la que no estés seguro o que pueda estar desactualizada (precios, cuota de mercado) para que pueda contrastarla con fuentes actuales.`} />
 
 ## Planificación y Estrategia
 
@@ -157,8 +159,8 @@ Recomienda: Acciones para mejorar nuestra posición competitiva`} />
 <TryIt compact prompt={`Ayúdame a establecer OKRs para \${scope:equipo de marketing Q1}.
 
 Contexto:
-- Metas de la empresa: \${companyGoals:aumentar ingresos 25% YoY}
-- Situación actual: \${currentState:reconocimiento de marca es bajo en nuevos mercados}
+- Metas de la empresa: \${companyGoals:aumentar los ingresos un 25% interanual}
+- Situación actual: \${currentState:el reconocimiento de marca es bajo en los nuevos mercados}
 - Prioridades clave: \${priorities:generación de leads, marketing de contenido}
 
 Crea 3 Objetivos con 3-4 Resultados Clave cada uno.
@@ -169,7 +171,7 @@ Formato:
 - RC 1.2: Medida cuantitativa (Actual: X → Meta: Y)
 - RC 1.3: Medida cuantitativa (Actual: X → Meta: Y)
 
-Asegura que los RCs sean:
+Asegúrate de que los RC sean:
 - Medibles
 - Ambiciosos pero alcanzables
 - Con límite de tiempo
@@ -179,7 +181,7 @@ Asegura que los RCs sean:
 
 <TryIt compact prompt={`Crea un plan de proyecto para \${project:rediseño de sitio web}.
 
-Alcance: \${scope:nueva página de inicio, páginas de producto, flujo de checkout}
+Alcance: \${scope:nueva página de inicio, páginas de producto, flujo de pago}
 Línea de tiempo: \${timeline:3 meses}
 Equipo: \${team:2 desarrolladores, 1 diseñador, 1 PM}
 Presupuesto: \${budget:$50,000}
@@ -210,7 +212,7 @@ Incluir:
 - Asignaciones de tiempo
 - Responsable claro para cada punto
 - Resultados esperados específicos
-- Pre-trabajo requerido
+- Trabajo previo necesario
 - Plantilla de puntos de acción de seguimiento`} />
 
 ## Flujos de Trabajo de Productividad
@@ -252,7 +254,7 @@ Formato: Suficientemente claro para que un empleado nuevo lo siga`} />
 
 <TryIt compact prompt={`Escribe un POE para \${task:incorporar nuevos empleados a Slack}.
 
-Audiencia: \${audience:administradores de RH}
+Audiencia: \${audience:administradores de RR. HH.}
 Complejidad: \${complexity:usuarios básicos}
 
 Incluir:
@@ -267,12 +269,12 @@ Incluir:
 
 ## Plantillas de Comunicación
 
-### Actualización a Stakeholders
+### Actualización para las Partes Interesadas
 
-<TryIt compact prompt={`Escribe una actualización a stakeholders para \${project:proyecto de migración de CRM}.
+<TryIt compact prompt={`Escribe una actualización para las partes interesadas sobre el \${project:proyecto de migración de CRM}.
 
 Estado: \${status:en riesgo}
-Período: \${period:Semana del 6-10 de Enero}
+Período: \${period:Semana del 6 al 10 de enero}
 
 Formato:
 ## Actualización de Nombre del Proyecto
@@ -295,11 +297,11 @@ Formato:
 
 ### Solicitud de Retroalimentación
 
-<TryIt compact prompt={`Escribe un mensaje solicitando retroalimentación sobre \${deliverable:el nuevo documento de roadmap de producto}.
+<TryIt compact prompt={`Escribe un mensaje solicitando retroalimentación sobre \${deliverable:el nuevo documento de hoja de ruta del producto}.
 
 Contexto: \${context:Esto guiará nuestras prioridades Q2, quiero asegurarme de no haber omitido nada}
-Áreas específicas para retroalimentación: \${feedbackAreas:factibilidad de cronograma, asignación de recursos, características faltantes}
-Línea de tiempo: \${deadline:para el viernes EOD}
+Áreas específicas para retroalimentación: \${feedbackAreas:viabilidad del cronograma, asignación de recursos, funciones que faltan}
+Plazo: \${deadline:el viernes antes de terminar la jornada}
 
 Tono: Profesional pero no excesivamente formal
 Hazlo fácil de responder con preguntas específicas`} />
@@ -308,28 +310,28 @@ Hazlo fácil de responder con preguntas específicas`} />
 
 ### Actúa como Consultor de Negocios
 
-<TryIt compact prompt={`Quiero que actúes como un consultor de negocios. Describiré situaciones y desafíos de negocios, y proporcionarás consejo estratégico, marcos para pensar sobre problemas, y recomendaciones accionables. Basate en principios de negocios establecidos mientras eres práctico y específico.`} />
+<TryIt compact prompt={`Quiero que actúes como un consultor de negocios. Describiré situaciones y desafíos de negocios, y proporcionarás consejo estratégico, marcos para analizar los problemas y recomendaciones aplicables. Básate en principios de negocios consolidados, siendo práctico y concreto.`} />
 
 ### Actúa como Facilitador de Reuniones
 
-<TryIt compact prompt={`Quiero que actúes como un facilitador de reuniones. Ayúdame a planificar y ejecutar reuniones efectivas. Crea agendas, sugiere marcos de discusión, ayuda a sintetizar conversaciones, y redacta comunicaciones de seguimiento. Enfócate en hacer reuniones productivas y orientadas a la acción.`} />
+<TryIt compact prompt={`Quiero que actúes como un facilitador de reuniones. Ayúdame a planificar y ejecutar reuniones efectivas. Crea agendas, sugiere marcos de discusión, ayuda a sintetizar conversaciones y redacta comunicaciones de seguimiento. Enfócate en hacer reuniones productivas y orientadas a la acción.`} />
 
 ## Resumen
 
 <Callout type="tip" title="Técnicas Clave">
-Especifica la audiencia y sus necesidades, define el resultado deseado claramente, incluye contexto y restricciones relevantes, solicita formatos y estructuras específicas, y considera requisitos de tono profesional.
+Especifica la audiencia y sus necesidades, define el resultado deseado claramente, incluye contexto y restricciones relevantes, solicita formatos y estructuras específicas y ten en cuenta los requisitos de tono profesional.
 </Callout>
 
 <Quiz 
   question="¿Qué deberías incluir siempre cuando pides a la IA que escriba un email de negocios?"
   options={[
     "Solo el tema que quieres discutir",
-    "Destinatario, propósito, puntos clave, y tono deseado",
+    "Destinatario, propósito, puntos clave y tono deseado",
     "Solo el nombre del destinatario",
     "Una plantilla de internet"
   ]}
   correctIndex={1}
-  explanation="Los emails de negocios efectivos necesitan contexto: a quién estás escribiendo, por qué, qué debe comunicarse, y el tono apropiado. La IA no puede inferir tus relaciones profesionales o contexto organizacional."
+  explanation="Los emails de negocios efectivos necesitan contexto: a quién estás escribiendo, por qué, qué debe comunicarse y el tono apropiado. La IA no puede inferir tus relaciones profesionales o contexto organizacional."
 />
 
 La IA puede manejar comunicación de negocios rutinaria mientras tú te enfocas en estrategia y relaciones.

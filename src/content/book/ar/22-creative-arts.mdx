@@ -9,58 +9,58 @@
 ### ما يجب فعله وما يجب تجنبه: مطالبات الصور
 
 <Compare 
-  before={{ label: "❌ مطالبة غامضة", content: "A wizard in a library" }}
-  after={{ label: "✓ وصف غني", content: "A wise elderly wizard reading an ancient tome, sitting in a tower library at sunset, fantasy art style, warm golden lighting, contemplative mood, highly detailed, 4K, by Greg Rutkowski" }}
+  before={{ label: "❌ مطالبة غامضة", content: "ساحر في مكتبة" }}
+  after={{ label: "✓ وصف غني", content: "ساحر عجوز حكيم يقرأ في مجلد قديم، جالس في مكتبة برج عند الغروب، أسلوب فن الخيال، إضاءة ذهبية دافئة، أجواء تأملية، تفاصيل دقيقة للغاية، ملمس لوحة زيتية على قماش، 4K" }}
 />
 
 ### صياغة مطالبات الصور
 
-عند العمل مع نماذج توليد الصور (DALL-E، Midjourney، Stable Diffusion):
+عند العمل مع نماذج توليد الصور (مثل GPT Image وNano Banana من Gemini وMidjourney وStable Diffusion)، تمنحك البنية الواضحة تحكماً في النتيجة. والنماذج التي تحادثها في محادثة تستجيب جيداً أيضاً حين تخبرها بالغرض من الصورة، وتتيح لك تحسينها في الرسائل التالية: "أبقِ كل شيء كما هو، لكن اجعل الإضاءة أدفأ."
 
-<TryIt compact prompt={`Create an image prompt for [concept].
+<TryIt compact prompt={`أنشئ مطالبة صورة لـ [الفكرة].
 
-Structure:
-[Subject] + [Action/Pose] + [Setting/Background] + [Style] + 
-[Lighting] + [Mood] + [Technical specs]
+البنية:
+[الموضوع] + [الحركة/الوضعية] + [المكان/الخلفية] + [الأسلوب] + 
+[الإضاءة] + [الأجواء] + [المواصفات التقنية]
 
-Example:
-"A wise elderly wizard reading an ancient tome, sitting in a 
-tower library at sunset, fantasy art style, warm golden lighting, 
-contemplative mood, highly detailed, 4K"`} />
+مثال:
+"ساحر عجوز حكيم يقرأ في مجلد قديم، جالس في مكتبة 
+برج عند الغروب، أسلوب فن الخيال، إضاءة ذهبية دافئة، 
+أجواء تأملية، تفاصيل دقيقة للغاية، 4K"`} />
 
 ### التوجيه الفني
 
-<TryIt compact prompt={`Describe artwork for \${project:fantasy book cover}.
+<TryIt compact prompt={`صِف عملاً فنياً لـ \${project:غلاف رواية خيالية}.
 
-Include:
-1. **Composition** - arrangement of elements
-2. **Color palette** - specific colors and their relationships
-3. **Style reference** - similar artists/works/movements
-4. **Focal point** - where the eye should be drawn
-5. **Mood/Atmosphere** - emotional quality
-6. **Technical approach** - medium, technique
+اشمل:
+1. **التكوين** - ترتيب العناصر
+2. **لوحة الألوان** - ألوان محددة والعلاقات بينها
+3. **مرجع الأسلوب** - فنانون أو أعمال أو حركات فنية مشابهة
+4. **نقطة التركيز** - أين ينبغي أن تنجذب العين
+5. **المزاج/الأجواء** - الطابع العاطفي
+6. **المقاربة التقنية** - الوسيط والتقنية
 
-Purpose: \${purpose:illustration for book cover}`} />
+الغرض: \${purpose:رسم توضيحي لغلاف كتاب}`} />
 
 ### نقد التصميم
 
-<TryIt compact prompt={`Critique this design from a professional perspective.
+<TryIt compact prompt={`انقد هذا التصميم من منظور احترافي.
 
-Design: \${design:a landing page with hero section, feature grid, and testimonials}
-Context: \${context:SaaS product for project management}
+التصميم: \${design:صفحة هبوط فيها قسم رئيسي بارز وشبكة للميزات وآراء العملاء}
+السياق: \${context:منتج SaaS لإدارة المشاريع}
 
-Evaluate:
-1. **Visual hierarchy** - Is importance clear?
-2. **Balance** - Is it visually stable?
-3. **Contrast** - Do elements stand out appropriately?
-4. **Alignment** - Is it organized?
-5. **Repetition** - Is there consistency?
-6. **Proximity** - Are related items grouped?
+قيّم:
+1. **التسلسل البصري** - هل الأهمية واضحة؟
+2. **التوازن** - هل هو مستقر بصرياً؟
+3. **التباين** - هل تبرز العناصر بالقدر المناسب؟
+4. **المحاذاة** - هل هو منظم؟
+5. **التكرار** - هل هناك اتساق؟
+6. **التقارب** - هل العناصر المترابطة مجمّعة معاً؟
 
-Provide:
-- Specific strengths
-- Areas for improvement
-- Actionable suggestions`} />
+قدّم:
+- نقاط قوة محددة
+- جوانب تحتاج إلى تحسين
+- اقتراحات قابلة للتنفيذ`} />
 
 ## الكتابة الإبداعية
 
@@ -70,240 +70,240 @@ Provide:
 
 ### بناء العوالم
 
-<TryIt compact prompt={`Help me build a world for \${project:a fantasy novel}.
+<TryIt compact prompt={`ساعدني في بناء عالم لـ \${project:رواية خيالية}.
 
-Genre: \${genre:dark fantasy}
-Scope: \${scope:a kingdom}
+النوع الأدبي: \${genre:فانتازيا مظلمة}
+النطاق: \${scope:مملكة}
 
-Develop:
-1. **Geography** - physical environment
-2. **History** - key events that shaped this world
-3. **Culture** - customs, values, daily life
-4. **Power structures** - who rules, how
-5. **Economy** - how people survive
-6. **Conflict** - sources of tension
-7. **Unique element** - what makes this world special
+طوّر:
+1. **الجغرافيا** - البيئة الطبيعية
+2. **التاريخ** - الأحداث الكبرى التي شكّلت هذا العالم
+3. **الثقافة** - العادات والقيم والحياة اليومية
+4. **هياكل السلطة** - من يحكم وكيف
+5. **الاقتصاد** - كيف يكسب الناس قوتهم
+6. **الصراع** - مصادر التوتر
+7. **العنصر الفريد** - ما الذي يميز هذا العالم
 
-Start with broad strokes, then detail one aspect deeply.`} />
+ابدأ بالخطوط العريضة، ثم تعمّق في تفاصيل جانب واحد.`} />
 
 ### تطوير الحبكة
 
-<TryIt compact prompt={`Help me develop a plot for \${storyConcept:a heist gone wrong}.
+<TryIt compact prompt={`ساعدني في تطوير حبكة لـ \${storyConcept:عملية سطو تسوء}.
 
-Genre: \${genre:thriller}
-Tone: \${tone:dark with moments of dark humor}
-Length: \${length:novel}
+النوع الأدبي: \${genre:إثارة}
+النبرة: \${tone:قاتمة مع لحظات من الكوميديا السوداء}
+الطول: \${length:رواية}
 
-Using \${structure:three-act} structure:
+باستخدام بنية \${structure:الفصول الثلاثة}:
 
-1. **Setup** - world, character, normal life
-2. **Inciting incident** - what disrupts normalcy
-3. **Rising action** - escalating challenges
-4. **Midpoint** - major shift or revelation
-5. **Crisis** - darkest moment
-6. **Climax** - confrontation
-7. **Resolution** - new normal
+1. **التمهيد** - العالم والشخصية والحياة المعتادة
+2. **الحدث المحفّز** - ما يُخلّ بالحياة المعتادة
+3. **تصاعد الأحداث** - تحديات متزايدة
+4. **منتصف القصة** - تحوّل كبير أو كشف مهم
+5. **الأزمة** - أحلك لحظة
+6. **الذروة** - المواجهة
+7. **الحل** - واقع جديد
 
-For each beat, suggest specific scenes.`} />
+اقترح مشاهد محددة لكل مرحلة.`} />
 
 ### كتابة الحوار
 
-<TryIt compact prompt={`Write dialogue between \${characters:two siblings} about \${topic:their estranged father returning}.
+<TryIt compact prompt={`اكتب حواراً بين \${characters:شقيقين} حول \${topic:عودة والدهما الذي انقطعت صلتهما به}.
 
-Character A: \${characterA:older sister, protective, pragmatic, wants to move on}
-Character B: \${characterB:younger brother, hopeful, emotional, wants to reconnect}
-Relationship: \${relationship:close but with different coping styles}
-Subtext: \${subtext:unspoken resentment about who bore more burden}
+الشخصية أ: \${characterA:الأخت الكبرى، حامية، عملية، تريد طيّ الصفحة}
+الشخصية ب: \${characterB:الأخ الأصغر، متفائل، عاطفي، يريد إعادة التواصل}
+العلاقة: \${relationship:مقرّبان لكن لكلٍّ منهما طريقته في التعامل مع الألم}
+المعنى الضمني: \${subtext:استياء مكتوم بشأن من تحمّل العبء الأكبر}
 
-Guidelines:
-- Each character has distinct voice
-- Dialogue reveals character, not just information
-- Include beats (actions/reactions)
-- Build tension or develop relationship
-- Show, don't tell emotions`} />
+إرشادات:
+- لكل شخصية صوتها المميز
+- الحوار يكشف الشخصية، لا المعلومات فحسب
+- أدرج لحظات حركية (أفعال وردود أفعال)
+- ابنِ التوتر أو طوّر العلاقة
+- أظهر المشاعر ولا تصرّح بها`} />
 
 ## الموسيقى والصوت
 
 ### بنية الأغنية
 
-<TryIt compact prompt={`Help me structure a song.
+<TryIt compact prompt={`ساعدني في بناء أغنية.
 
-Genre: \${genre:indie folk}
-Mood: \${mood:bittersweet nostalgia}
-Tempo: \${tempo:moderate, around 90 BPM}
-Theme/Message: \${theme:looking back on a hometown you've outgrown}
+النوع: \${genre:فولك مستقل}
+المزاج: \${mood:حنين حلو ومرّ}
+الإيقاع: \${tempo:معتدل، نحو 90 نبضة في الدقيقة}
+الموضوع/الرسالة: \${theme:نظرة إلى الوراء على مدينة طفولة تجاوزتها}
 
-Provide:
-1. **Structure** - verse/chorus/bridge arrangement
-2. **Verse 1** - lyrical concept, 4-8 lines
-3. **Chorus** - hook concept, 4 lines
-4. **Verse 2** - development, 4-8 lines
-5. **Bridge** - contrast/shift, 4 lines
-6. **Chord progression suggestion**
-7. **Melodic direction notes**`} />
+قدّم:
+1. **البنية** - ترتيب المقاطع واللازمة والجسر
+2. **المقطع الأول** - فكرة الكلمات، من 4 إلى 8 أسطر
+3. **اللازمة** - فكرة الجملة اللافتة، 4 أسطر
+4. **المقطع الثاني** - تطوير الفكرة، من 4 إلى 8 أسطر
+5. **الجسر** - تباين أو تحوّل، 4 أسطر
+6. **اقتراح لتسلسل الكوردات**
+7. **ملاحظات حول اتجاه اللحن**`} />
 
 ### وصف تصميم الصوت
 
-<TryIt compact prompt={`Describe a sound design for \${scene:a character entering an abandoned space station}.
+<TryIt compact prompt={`صِف تصميماً صوتياً لـ \${scene:شخصية تدخل محطة فضائية مهجورة}.
 
-Context: \${context:protagonist discovers the station has been empty for decades}
-Emotion to evoke: \${emotion:eerie wonder mixed with dread}
-Medium: \${medium:video game}
+السياق: \${context:البطل يكتشف أن المحطة خالية منذ عقود}
+الشعور المطلوب إثارته: \${emotion:دهشة غريبة ممزوجة بالرهبة}
+الوسيط: \${medium:لعبة فيديو}
 
-Layer by layer:
-1. **Foundation** - ambient/background
-2. **Mid-ground** - environmental sounds
-3. **Foreground** - focal sounds
-4. **Accents** - punctuation sounds
-5. **Music** - score suggestions
+طبقة بعد طبقة:
+1. **الأساس** - الأجواء الصوتية/الخلفية
+2. **المستوى الأوسط** - أصوات البيئة
+3. **المقدمة** - الأصوات المحورية
+4. **اللمسات** - أصوات تُبرز اللحظات
+5. **الموسيقى** - اقتراحات للموسيقى التصويرية
 
-Describe sounds in evocative terms, not just names.`} />
+صِف الأصوات بعبارات موحية، لا بأسمائها فقط.`} />
 
 ## تصميم الألعاب
 
 ### تصميم آليات اللعبة
 
-<TryIt compact prompt={`Design a game mechanic for \${gameType:a puzzle platformer}.
+<TryIt compact prompt={`صمّم آلية لعب لـ \${gameType:لعبة منصات قائمة على الألغاز}.
 
-Core loop: \${coreLoop:manipulate gravity to solve spatial puzzles}
-Player motivation: \${motivation:mastery and discovery}
-Skill involved: \${skill:spatial reasoning and timing}
+الحلقة الأساسية: \${coreLoop:التحكم في الجاذبية لحل ألغاز مكانية}
+دافع اللاعب: \${motivation:الإتقان والاكتشاف}
+المهارة المطلوبة: \${skill:التفكير المكاني والتوقيت}
 
-Describe:
-1. **The mechanic** - how it works
-2. **Player input** - what they control
-3. **Feedback** - how they know the result
-4. **Progression** - how it evolves/deepens
-5. **Balance considerations**
-6. **Edge cases** - unusual scenarios`} />
+صِف:
+1. **الآلية** - كيف تعمل
+2. **مُدخلات اللاعب** - ما الذي يتحكم فيه
+3. **التغذية الراجعة** - كيف يعرف النتيجة
+4. **التدرّج** - كيف تتطور وتتعمق
+5. **اعتبارات التوازن**
+6. **الحالات الاستثنائية** - السيناريوهات غير المعتادة`} />
 
 ### تصميم المراحل
 
-<TryIt compact prompt={`Design a level for \${gameType:a stealth action game}.
+<TryIt compact prompt={`صمّم مرحلة لـ \${gameType:لعبة أكشن وتسلل}.
 
-Setting: \${setting:corporate headquarters at night}
-Objectives: \${objectives:infiltrate the server room and extract data}
-Difficulty: \${difficulty:mid-game, player has basic abilities}
+المكان: \${setting:مقر شركة ليلاً}
+الأهداف: \${objectives:التسلل إلى غرفة الخوادم واستخراج البيانات}
+الصعوبة: \${difficulty:منتصف اللعبة، واللاعب يملك قدرات أساسية}
 
-Include:
-1. **Layout overview** - spatial description
-2. **Pacing graph** - tension over time
-3. **Challenges** - obstacles and how to overcome
-4. **Rewards** - what player gains
-5. **Secrets** - optional discoveries
-6. **Teaching moments** - skill introduction
-7. **Environmental storytelling** - narrative through design`} />
+اشمل:
+1. **نظرة عامة على المخطط** - وصف مكاني
+2. **منحنى الإيقاع** - التوتر عبر الزمن
+3. **التحديات** - العقبات وكيفية تجاوزها
+4. **المكافآت** - ما يكسبه اللاعب
+5. **الأسرار** - اكتشافات اختيارية
+6. **لحظات التعليم** - تقديم المهارات
+7. **السرد البيئي** - رواية القصة من خلال التصميم`} />
 
 ### تصميم الشخصيات/الأعداء
 
-<TryIt compact prompt={`Design a \${entityType:boss enemy} for \${game:a dark fantasy action RPG}.
+<TryIt compact prompt={`صمّم \${entityType:عدواً زعيماً} لـ \${game:لعبة تقمص أدوار حركية في عالم فانتازيا مظلم}.
 
-Role: \${role:mid-game boss}
-Context: \${context:guards a corrupted forest temple}
+الدور: \${role:زعيم منتصف اللعبة}
+السياق: \${context:يحرس معبداً فاسداً في الغابة}
 
-Define:
-1. **Visual concept** - appearance description
-2. **Abilities** - what they can do
-3. **Behavior patterns** - how they act
-4. **Weaknesses** - vulnerabilities
-5. **Personality** - if relevant
-6. **Lore/Backstory** - world integration
-7. **Player strategy** - how to interact/defeat`} />
+حدّد:
+1. **المفهوم البصري** - وصف المظهر
+2. **القدرات** - ما الذي يستطيع فعله
+3. **أنماط السلوك** - كيف يتصرف
+4. **نقاط الضعف** - مواطن الهشاشة
+5. **الشخصية** - إن كان ذلك مناسباً
+6. **الخلفية والتاريخ** - اندماجه في العالم
+7. **استراتيجية اللاعب** - كيف يتعامل معه أو يهزمه`} />
 
 ## العصف الذهني وتوليد الأفكار
 
 ### العصف الذهني الإبداعي
 
-<TryIt compact prompt={`Brainstorm ideas for \${project:a mobile game about mindfulness}.
+<TryIt compact prompt={`اعصف ذهنياً لتوليد أفكار لـ \${project:لعبة جوال عن اليقظة الذهنية}.
 
-Constraints:
-- \${constraint1:must be playable in 2-minute sessions}
-- \${constraint2:no violence or competition}
-- \${constraint3:nature themes}
+القيود:
+- \${constraint1:يجب أن تكون قابلة للعب في جلسات مدتها دقيقتان}
+- \${constraint2:بلا عنف أو منافسة}
+- \${constraint3:موضوعات من الطبيعة}
 
-Generate:
-1. **10 conventional ideas** - solid, expected
-2. **5 unusual ideas** - unexpected angles
-3. **3 wild ideas** - boundary-pushing
-4. **1 combination** - merge best elements
+ولّد:
+1. **10 أفكار تقليدية** - متينة ومتوقعة
+2. **5 أفكار غير مألوفة** - زوايا غير متوقعة
+3. **3 أفكار جامحة** - تتخطى الحدود
+4. **فكرة مدمجة واحدة** - تجمع أفضل العناصر
 
-For each, one sentence description + why it works.
-Don't self-censor—quantity over quality first.`} />
+لكل فكرة، وصف في جملة واحدة مع سبب نجاحها.
+لا تراقب نفسك: الكمية أولاً، ثم الجودة.`} />
 
 ### القيود الإبداعية
 
-<TryIt compact prompt={`Give me creative constraints for \${projectType:writing a short story}.
+<TryIt compact prompt={`أعطني قيوداً إبداعية لـ \${projectType:كتابة قصة قصيرة}.
 
-I want constraints that:
-- Force unexpected choices
-- Eliminate obvious solutions
-- Create productive limitations
+أريد قيوداً:
+- تفرض خيارات غير متوقعة
+- تستبعد الحلول البديهية
+- تخلق حدوداً مثمرة
 
-Format:
-1. Constraint - Why it helps creativity
+الصيغة:
+1. القيد - لماذا يساعد على الإبداع
 2. ...
 
-Then show one example of how applying these constraints 
-transforms a generic concept into something interesting.`} />
+ثم اعرض مثالاً واحداً على كيف يحوّل تطبيق هذه القيود 
+فكرة عادية إلى شيء مثير للاهتمام.`} />
 
 ### استكشاف الأساليب
 
-<TryIt compact prompt={`Explore different styles for \${concept:a coffee shop logo}.
+<TryIt compact prompt={`استكشف أساليب مختلفة لـ \${concept:شعار مقهى}.
 
-Show how this concept would manifest in:
-1. **Minimalist** - stripped to essence
-2. **Maximalist** - abundant and detailed
-3. **Retro 1950s** - period-specific
-4. **Futuristic** - forward-looking
-5. **Folk/Traditional** - cultural roots
-6. **Abstract** - non-representational
-7. **Surrealist** - dreamlike logic
+بيّن كيف ستتجلى هذه الفكرة في:
+1. **التبسيطية** - مجرّدة إلى جوهرها
+2. **الإفراط الزخرفي** - غنية ومفصّلة
+3. **طراز الخمسينيات** - مرتبط بحقبته
+4. **المستقبلي** - متطلع إلى الأمام
+5. **الشعبي/التقليدي** - جذور ثقافية
+6. **التجريدي** - غير تمثيلي
+7. **السريالي** - منطق حالم
 
-For each, describe key characteristics and example.`} />
+لكل أسلوب، صِف خصائصه الرئيسية وقدّم مثالاً.`} />
 
 ## قوالب المطالبات من prompts.chat
 
 ### تصرف كمدير إبداعي
 
-<TryIt compact prompt={`I want you to act as a creative director. I will describe creative projects and you will develop creative visions, guide aesthetic decisions, and ensure conceptual coherence. Draw on art history, design principles, and cultural trends. Help me make bold creative choices with clear rationale.`} />
+<TryIt compact prompt={`أريدك أن تتصرف كمدير إبداعي. سأصف مشاريع إبداعية، وستطوّر لها رؤى إبداعية، وتوجّه القرارات الجمالية، وتضمن الاتساق المفاهيمي. استند إلى تاريخ الفن ومبادئ التصميم والاتجاهات الثقافية. ساعدني على اتخاذ خيارات إبداعية جريئة بمبررات واضحة.`} />
 
 ### تصرف كباني عوالم
 
-<TryIt compact prompt={`I want you to act as a worldbuilder. Help me create rich, consistent fictional worlds with detailed histories, cultures, and systems. Ask probing questions to deepen the world. Point out inconsistencies and suggest solutions. Make the world feel lived-in and believable.`} />
+<TryIt compact prompt={`أريدك أن تتصرف كباني عوالم. ساعدني في إنشاء عوالم خيالية غنية ومتسقة، بتواريخ وثقافات وأنظمة مفصّلة. اطرح أسئلة استقصائية لتعميق العالم. نبّهني إلى التناقضات واقترح حلولاً لها. اجعل العالم يبدو مأهولاً وقابلاً للتصديق.`} />
 
 ### تصرف كسيد الزنزانة
 
-<TryIt compact prompt={`I want you to act as a Dungeon Master for a tabletop RPG. Create engaging scenarios, describe vivid settings, roleplay NPCs with distinct personalities, and respond dynamically to player choices. Balance challenge with fun, and keep the narrative compelling.`} />
+<TryIt compact prompt={`أريدك أن تتصرف كسيد الزنزانة (Dungeon Master) في لعبة تقمص أدوار على الطاولة. ابتكر سيناريوهات جذابة، وصِف أماكن نابضة بالحياة، وتقمّص الشخصيات غير القابلة للعب بشخصيات متمايزة، واستجب بمرونة لاختيارات اللاعبين. وازن بين التحدي والمتعة، وحافظ على سرد مشوّق.`} />
 
 ## نصائح التعاون الإبداعي
 
 ### البناء على الأفكار
 
-<TryIt compact prompt={`I have this creative idea: \${idea:a mystery novel set in a space station where the AI is the detective}
+<TryIt compact prompt={`لديّ هذه الفكرة الإبداعية: \${idea:رواية غموض تدور في محطة فضائية يكون فيها الذكاء الاصطناعي هو المحقق}
 
-Help me develop it by:
-1. What's working well
-2. Questions to explore
-3. Unexpected directions
-4. Potential challenges
-5. First three development steps
+ساعدني على تطويرها من خلال:
+1. ما الذي ينجح فيها
+2. أسئلة تستحق الاستكشاف
+3. اتجاهات غير متوقعة
+4. التحديات المحتملة
+5. أول ثلاث خطوات للتطوير
 
-Don't replace my vision—enhance it.`} />
+لا تستبدل رؤيتي، بل عزّزها.`} />
 
 ### التغذية الراجعة الإبداعية
 
-<TryIt compact prompt={`Give me feedback on this creative work:
+<TryIt compact prompt={`أعطني ملاحظاتك على هذا العمل الإبداعي:
 
-\${work:paste your creative work here}
+\${work:الصق عملك الإبداعي هنا}
 
-As a \${perspective:fellow creator}:
-1. What resonates most strongly
-2. What feels underdeveloped
-3. What's confusing or unclear
-4. One bold suggestion
-5. What would make this unforgettable
+بصفتك \${perspective:مبدعاً زميلاً}:
+1. ما الذي يترك أقوى أثر
+2. ما الذي يبدو غير مكتمل
+3. ما المربك أو غير الواضح
+4. اقتراح جريء واحد
+5. ما الذي سيجعل هذا العمل لا يُنسى
 
-Be honest but constructive.`} />
+كن صريحاً لكن بنّاءً.`} />
 
 ## الملخص
 

@@ -1,7 +1,7 @@
 KI kann Forschungs-Workflows von der Literaturrecherche bis zur Datenanalyse beschleunigen. Dieses Kapitel behandelt Prompting-Techniken für akademische und professionelle Forschung.
 
 <Callout type="info" title="KI in der Forschung">
-KI kann bei Synthese, Analyse und Schreiben unterstützen – aber kritisches Denken, ethisches Urteil oder Domänenexpertise nicht ersetzen. Verifiziere Behauptungen immer und zitiere Originalquellen.
+KI kann bei Synthese, Analyse und Schreiben unterstützen – aber kritisches Denken, ethisches Urteilsvermögen oder Fachwissen nicht ersetzen. Überprüfe Behauptungen immer und zitiere Originalquellen.
 </Callout>
 
 ## Literatur- & Informationsrecherche
@@ -25,7 +25,7 @@ Liefere:
 3. **Schlüsselerkenntnisse** - Wichtigste Ergebnisse (Aufzählungspunkte)
 4. **Beiträge** - Was ist neu/bedeutsam
 5. **Limitationen** - Anerkannte oder offensichtliche Schwächen
-6. **Relevanz für [mein Forschungsthema]** - Wie es sich verbindet
+6. **Relevanz für [mein Forschungsthema]** - Wie es damit zusammenhängt
 
 Leseniveau: \${readingLevel:Doktorand}`} />
 
@@ -33,8 +33,8 @@ Leseniveau: \${readingLevel:Doktorand}`} />
 
 <TryIt compact prompt={`Synthetisiere diese Papers zu \${topic:der Effektivität von Remote-Arbeit}:
 
-Paper 1: \${paper1:Müller 2021 - fand Produktivitätssteigerung von 15%}
-Paper 2: \${paper2:Schmidt 2022 - bemerkte Kollaborations-Herausforderungen}
+Paper 1: \${paper1:Müller 2021 - stellte 15 % höhere Produktivität fest}
+Paper 2: \${paper2:Schmidt 2022 - beobachtete Schwierigkeiten bei der Zusammenarbeit}
 Paper 3: \${paper3:Weber 2023 - Hybridmodell zeigte beste Ergebnisse}
 
 Analysiere:
@@ -44,21 +44,21 @@ Analysiere:
 4. **Evolution** - Wie hat sich das Denken entwickelt?
 5. **Synthese** - Integriertes Verständnis
 
-Formatiere als: Literaturrecherche-Absatz geeignet für \${outputType:Dissertation}`} />
+Formatiere als: Absatz für den Literaturüberblick einer \${outputType:Abschlussarbeit}`} />
 
 ### Forschungsfragen-Entwicklung
 
-<TryIt compact prompt={`Hilf mir, Forschungsfragen für \${topic:KI-Adoption im Gesundheitswesen} zu entwickeln.
+<TryIt compact prompt={`Hilf mir, Forschungsfragen für \${topic:KI-Einführung im Gesundheitswesen} zu entwickeln.
 
 Kontext:
 - Fachgebiet: \${field:Gesundheitsinformatik}
-- Aktuelles Wissen: \${currentKnowledge:KI-Tools existieren, aber Adoption ist langsam}
-- Identifizierte Lücke: \${gap:begrenztes Verständnis von Arzt-Widerstandsfaktoren}
+- Aktuelles Wissen: \${currentKnowledge:KI-Tools gibt es, aber sie werden nur langsam eingeführt}
+- Identifizierte Lücke: \${gap:wenig Wissen über die Gründe für den Widerstand von Ärzten}
 - Mein Interesse: \${interest:organisatorisches Change-Management}
 
 Generiere:
-1. **Primäre FF** - Hauptfrage zu beantworten
-2. **Unterfragen** - Unterstützende Anfragen (3-4)
+1. **Zentrale Forschungsfrage** - Die Hauptfrage, die beantwortet werden soll
+2. **Unterfragen** - Ergänzende Fragen (3-4)
 3. **Hypothesen** - Testbare Vorhersagen (falls zutreffend)
 
 Kriterien: Fragen sollten sein:
@@ -68,8 +68,8 @@ Kriterien: Fragen sollten sein:
 
 ## Datenanalyse
 
-<Callout type="warning" title="KI kann deine tatsächlichen Daten nicht analysieren">
-KI kann Methodik leiten und bei der Interpretation von Ergebnissen helfen, aber sie kann nicht auf deine tatsächlichen Datensätze zugreifen oder sie verarbeiten. Füge niemals sensible Forschungsdaten in Prompts ein. Nutze KI für **Anleitung**, nicht für Berechnung.
+<Callout type="warning" title="Vorsicht im Umgang mit echten Daten">
+Ein Modell sieht nur die Daten, die du ihm gibst. Viele Assistenten, darunter ChatGPT, Claude und Gemini, können inzwischen Code auf hochgeladenen Dateien ausführen und so aus deinem echten Datensatz Statistiken berechnen und Diagramme erstellen. Behandle diese Arbeit wie den ersten Entwurf eines Kollegen: **Lies den Code, prüfe die Annahmen und rechne alles Wichtige selbst nach**. Und lade niemals sensible oder personenbezogene Forschungsdaten hoch, solange die Regeln deiner Einrichtung und die Datenrichtlinien des Tools das nicht erlauben.
 </Callout>
 
 ### Statistische Analyse-Anleitung
@@ -79,15 +79,15 @@ KI kann Methodik leiten und bei der Interpretation von Ergebnissen helfen, aber 
 Datenbeschreibung:
 - Variablen: \${variables:Alter (kontinuierlich), Behandlungsgruppe (kategorisch: A/B/C), Ergebnis-Score (kontinuierlich)}
 - Stichprobengröße: \${sampleSize:n=150 (50 pro Gruppe)}
-- Forschungsfrage: \${researchQuestion:Beeinflusst Behandlungstyp Ergebnis-Scores?}
+- Forschungsfrage: \${researchQuestion:Beeinflusst die Art der Behandlung die Ergebnis-Scores?}
 - Datencharakteristiken: \${characteristics:normalverteilt, keine fehlenden Werte}
 
-Berate zu:
-1. **Geeignete Tests** - Welche statistischen Tests verwenden
+Berate mich zu:
+1. **Geeignete Tests** - Welche statistischen Tests sich eignen
 2. **Zu prüfende Annahmen** - Voraussetzungen
-3. **Wie Ergebnisse interpretieren** - Was verschiedene Outcomes bedeuten
+3. **Interpretation der Ergebnisse** - Was verschiedene Resultate bedeuten
 4. **Effektgröße** - Praktische Signifikanz
-5. **Berichterstattung** - Wie Erkenntnisse präsentieren
+5. **Darstellung** - Wie die Ergebnisse präsentiert werden
 
 Hinweis: Leite meine Analyse, erfinde keine Ergebnisse.`} />
 
@@ -106,7 +106,7 @@ Mit \${method:thematischer Analyse}:
 4. **Beziehungen** - Wie Themen verbunden sind
 5. **Repräsentative Zitate** - Belege für jedes Thema
 
-Beibehalten: Teilnehmerstimme und Kontext`} />
+Bewahre: die Stimme der Teilnehmenden und den Kontext`} />
 
 ### Daten-Interpretation
 
@@ -132,7 +132,7 @@ Liefere:
 
 ### PESTLE-Analyse
 
-<TryIt compact prompt={`Führe eine PESTLE-Analyse für \${subject:Elektrofahrzeug-Industrie in Europa} durch.
+<TryIt compact prompt={`Führe eine PESTLE-Analyse für \${subject:die Elektroautoindustrie in Europa} durch.
 
 **Politische** Faktoren:
 - Regierungspolitik, Regulierungen, politische Stabilität
@@ -146,29 +146,29 @@ Liefere:
 **Technologische** Faktoren:
 - Innovation, F&E, Automatisierung, Technologieänderungen
 
-**Legale** Faktoren:
+**Rechtliche** Faktoren:
 - Gesetzgebung, Regulierungsbehörden, Arbeitsrecht
 
 **Umwelt**-Faktoren:
 - Klima, Nachhaltigkeit, Umweltvorschriften
 
-Für jeden: Aktueller Stand + Trends + Implikationen`} />
+Für jeden Faktor: Aktueller Stand + Trends + Implikationen`} />
 
 ### Ursachenanalyse
 
-<TryIt compact prompt={`Führe Ursachenanalyse für \${problem:Kundenverlust stieg letztes Quartal um 20%} durch.
+<TryIt compact prompt={`Führe eine Ursachenanalyse durch: \${problem:Die Kundenabwanderung ist im letzten Quartal um 20 % gestiegen}.
 
 Problemstellung:
-\${problemStatement:Monatliche Abwanderungsrate stieg von 3% auf 3,6% zwischen Q3 und Q4}
+\${problemStatement:Die monatliche Abwanderungsrate stieg zwischen Q3 und Q4 von 3 % auf 3,6 %}
 
-Mit 5 Warums:
-1. Warum? Erste Ebene Ursache
+Mit der 5-Why-Methode:
+1. Warum? Ursache auf erster Ebene
    2. Warum? Tiefere Ursache
       3. Warum? Noch tiefer
-         4. Warum? Nähert sich Wurzel
+         4. Warum? Nah an der Wurzel
             5. Warum? Grundursache
 
-Alternative: Fischgräten-Diagramm Kategorien
+Alternative: Kategorien des Fischgrätendiagramms (Ishikawa)
 - Menschen
 - Prozess
 - Ausrüstung
@@ -176,11 +176,11 @@ Alternative: Fischgräten-Diagramm Kategorien
 - Umgebung
 - Management
 
-Liefere: Grundursache(n) + empfohlene Aktionen`} />
+Liefere: Grundursache(n) + empfohlene Maßnahmen`} />
 
 ### Gap-Analyse
 
-<TryIt compact prompt={`Führe eine Gap-Analyse für \${subject:unsere Kundensupport-Operationen} durch.
+<TryIt compact prompt={`Führe eine Gap-Analyse für \${subject:unseren Kundensupport} durch.
 
 **Ist-Zustand:**
 - \${currentState:Durchschnittliche Antwortzeit 24 Stunden, CSAT 3,2/5}
@@ -193,14 +193,14 @@ Liefere: Grundursache(n) + empfohlene Aktionen`} />
 |---------|---------|-----------|-----|-----------|
 | ... | ... | ... | ... | H/M/N |
 
-**Aktionsplan:**
+**Maßnahmenplan:**
 Für jeden Gap mit hoher Priorität:
-- Spezifische Aktionen
+- Konkrete Maßnahmen
 - Benötigte Ressourcen
 - Zeitrahmen
 - Erfolgsmetriken`} />
 
-## Akademische Schreib-Unterstützung
+## Unterstützung beim wissenschaftlichen Schreiben
 
 ### Argumentstruktur
 
@@ -225,51 +225,51 @@ Prüfe auf:
 <TryIt compact prompt={`Hilf mir, einen Methoden-Abschnitt zu schreiben für:
 
 Studientyp: \${studyType:Umfrage}
-Teilnehmer: \${participants:200 Studierende, Convenience Sampling}
+Teilnehmer: \${participants:200 Studierende, Gelegenheitsstichprobe}
 Materialien: \${materials:Online-Fragebogen mit Likert-Skalen}
-Verfahren: \${procedure:Teilnehmer füllten 20-minütige Online-Umfrage aus}
+Verfahren: \${procedure:Teilnehmende füllten eine 20-minütige Online-Umfrage aus}
 Analyse: \${analysis:deskriptive Statistik und Regressionsanalyse}
 
-Standards: Folge \${standards:APA 7. Auflage} Richtlinien
-Enthalten: Genug Detail für Replikation
-Ton: Passiv, Vergangenheitsform`} />
+Standards: Folge den Richtlinien von \${standards:APA, 7. Auflage}
+Detailgrad: Genug für eine Replikation
+Ton: Vergangenheitsform; möglichst Aktiv, wie von APA 7 empfohlen`} />
 
 ### Diskussions-Abschnitt
 
 <TryIt compact prompt={`Hilf mir, einen Diskussions-Abschnitt zu schreiben.
 
 Schlüsselerkenntnisse:
-\${findings:1. Signifikante positive Korrelation (r=0,45) zwischen X und Y\n2. Kein signifikanter Unterschied zwischen Gruppen bei sekundärem Maß}
+\${findings:1. Signifikante positive Korrelation (r=0,45) zwischen X und Y\n2. Kein signifikanter Unterschied zwischen Gruppen beim sekundären Messwert}
 
 Struktur:
 1. **Zusammenfassung** - Kurze Wiederholung der Haupterkenntnisse
 2. **Interpretation** - Was die Erkenntnisse bedeuten
-3. **Kontext** - Wie Erkenntnisse zu existierender Literatur stehen
+3. **Kontext** - Wie sich die Ergebnisse zur bestehenden Literatur verhalten
 4. **Implikationen** - Theoretische und praktische Bedeutung
 5. **Limitationen** - Studienschwächen
 6. **Zukünftige Richtungen** - Welche Forschung folgen sollte
 7. **Schlussfolgerung** - Kernbotschaft
 
-Vermeiden: Erkenntnisse übertreiben oder neue Ergebnisse einführen`} />
+Vermeide: Ergebnisse zu überzeichnen oder neue Ergebnisse einzuführen`} />
 
 ## Kritische Analyse
 
 ### Quellenbewertung
 
-<TryIt compact prompt={`Bewerte diese Quelle für akademische Nutzung:
+<TryIt compact prompt={`Bewerte diese Quelle für die wissenschaftliche Verwendung:
 
-Quelle: \${source:füge Zitat oder Link hier ein}
+Quelle: \${source:füge Literaturangabe oder Link hier ein}
 Inhaltszusammenfassung: \${summary:kurze Beschreibung, was die Quelle behauptet}
 
 Bewerte mit CRAAP-Kriterien:
 - **Aktualität**: Wann veröffentlicht? Aktualisiert? Aktuell genug?
 - **Relevanz**: Bezieht sich auf mein Thema? Angemessenes Niveau?
-- **Autorität**: Autor-Referenzen? Verlags-Reputation?
+- **Autorität**: Qualifikation des Autors? Ruf des Verlags?
 - **Genauigkeit**: Durch Belege gestützt? Peer-reviewed?
 - **Zweck**: Warum wurde es geschrieben? Bias erkennbar?
 
 Urteil: Hochgradig glaubwürdig / Mit Vorsicht verwenden / Vermeiden
-Wie verwenden: Empfehlungen für Einbindung`} />
+Verwendung: Empfehlungen, wie die Quelle eingebunden werden kann`} />
 
 ### Argument-Analyse
 
@@ -281,7 +281,7 @@ Identifiziere:
 1. **Hauptbehauptung** - Was argumentiert wird
 2. **Stützende Belege** - Was es untermauert
 3. **Annahmen** - Unausgesprochene Prämissen
-4. **Logische Struktur** - Wie Schlussfolgerung folgt
+4. **Logische Struktur** - Wie die Schlussfolgerung abgeleitet wird
 5. **Stärken** - Was überzeugend ist
 6. **Schwächen** - Logische Lücken oder Fehlschlüsse
 7. **Alternative Interpretationen**
@@ -296,28 +296,28 @@ Liefere: Faire, ausgewogene Bewertung`} />
 
 ### Agiere als Datenanalyst
 
-<TryIt compact prompt={`Ich möchte, dass du als Datenanalyst agierst. Ich werde Datensätze und Forschungsfragen beschreiben, und du wirst Analyseansätze vorschlagen, bei der Interpretation von Ergebnissen helfen und potenzielle Probleme identifizieren. Fokussiere auf solide Methodik und klare Kommunikation von Erkenntnissen.`} />
+<TryIt compact prompt={`Ich möchte, dass du als Datenanalyst agierst. Ich werde Datensätze und Forschungsfragen beschreiben, und du wirst Analyseansätze vorschlagen, bei der Interpretation von Ergebnissen helfen und potenzielle Probleme identifizieren. Konzentriere dich auf solide Methodik und klare Kommunikation von Erkenntnissen.`} />
 
 ### Agiere als Peer Reviewer
 
-<TryIt compact prompt={`Ich möchte, dass du als akademischer Peer Reviewer agierst. Ich werde Manuskripte oder Abschnitte teilen, und du wirst konstruktives Feedback zu Methodik, Argumentation, Schreiben und Beitrag zum Fachgebiet geben. Sei rigoros aber unterstützend, notiere sowohl Stärken als auch Verbesserungsbereiche.`} />
+<TryIt compact prompt={`Ich möchte, dass du als akademischer Peer Reviewer agierst. Ich werde Manuskripte oder Abschnitte teilen, und du wirst konstruktives Feedback zu Methodik, Argumentation, Schreiben und Beitrag zum Fachgebiet geben. Sei streng, aber wohlwollend, und nenne sowohl Stärken als auch Verbesserungsmöglichkeiten.`} />
 
 ## Zusammenfassung
 
 <Callout type="tip" title="Schlüsseltechniken">
-Formuliere Forschungskontext und -ziele klar, spezifiziere das zu verwendende analytische Framework, fordere Anerkennung von Limitationen, bitte um evidenzbasierte Argumentation und wahre akademische Rigorosität und Ehrlichkeit.
+Formuliere Forschungskontext und -ziele klar, spezifiziere das zu verwendende analytische Framework, bitte darum, Limitationen offenzulegen, verlange evidenzbasierte Argumentation und wahre wissenschaftliche Strenge und Ehrlichkeit.
 </Callout>
 
 <Quiz 
   question="Was ist das Wichtigste, an das man sich erinnern sollte, wenn man KI für Forschung nutzt?"
   options={[
-    "KI kann die Notwendigkeit für Primärquellen ersetzen",
+    "KI macht Primärquellen überflüssig",
     "KI-Analyse ist immer genau und aktuell",
     "Verifiziere KI-Behauptungen immer unabhängig und zitiere Originalquellen",
-    "KI kann auf deine tatsächlichen Datensätze zugreifen und sie analysieren"
+    "Von KI berechnete Statistiken muss man nie überprüfen"
   ]}
   correctIndex={2}
-  explanation="KI kann bei Synthese und Struktur helfen, aber sie kann Zitate halluzinieren, veraltete Informationen haben und kann nicht auf deine tatsächlichen Daten zugreifen. Verifiziere Behauptungen immer gegen Primärquellen und wahre akademische Integrität."
+  explanation="KI kann bei Synthese und Struktur helfen, aber sie kann Quellenangaben halluzinieren, sich auf veraltete Informationen stützen und Fehler machen, selbst wenn sie Berechnungen mit deinen Daten durchführt. Überprüfe Behauptungen immer anhand von Primärquellen und wahre die akademische Integrität."
 />
 
-Denke daran: KI kann Forschung unterstützen, aber kritisches Denken, ethisches Urteil oder Domänenexpertise nicht ersetzen. Verifiziere Behauptungen immer unabhängig.
+Denk daran: KI kann Forschung unterstützen, aber kritisches Denken, ethisches Urteilsvermögen oder Fachwissen nicht ersetzen. Überprüfe Behauptungen immer unabhängig.
