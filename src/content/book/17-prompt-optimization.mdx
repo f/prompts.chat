@@ -10,7 +10,7 @@ Every optimization involves trade-offs. Understanding these helps you make inten
 
 <InfoGrid items={[
   { label: "Quality vs. Cost", description: "Higher quality often requires more tokens or better models", example: "Adding examples improves accuracy but increases token count", exampleType: "text", color: "blue" },
-  { label: "Speed vs. Quality", description: "Faster models may sacrifice some capability", example: "GPT-4 is smarter but slower than GPT-4o-mini", exampleType: "text", color: "purple" },
+  { label: "Speed vs. Quality", description: "Faster models may sacrifice some capability", example: "A flagship model (GPT-6.2 Astra, Claude Opus 5.5) reasons more deeply but answers more slowly than a small one (GPT-6 Luna, Claude Haiku 5.5)", exampleType: "text", color: "purple" },
   { label: "Consistency vs. Creativity", description: "Lower temperature = more predictable but less creative", example: "Temperature 0.2 for facts, 0.8 for brainstorming", exampleType: "text", color: "green" },
   { label: "Simplicity vs. Robustness", description: "Edge case handling adds complexity", example: "Simple prompts fail on unusual inputs", exampleType: "text", color: "amber" }
 ]} />
@@ -56,11 +56,11 @@ Tokens cost money and add latency. Here's how to say the same thing with fewer t
 ### The Compression Principle
 
 <Compare 
-  before={{ label: "Verbose (67 tokens)", content: "I would like you to please help me with the following task. I need you to take the text that I'm going to provide below and create a summary of it. The summary should capture the main points and be concise. Please make sure to include all the important information. Here is the text:\n\n[text]" }}
-  after={{ label: "Concise (12 tokens)", content: "Summarize this text, capturing main points concisely:\n\n[text]" }}
+  before={{ label: "Verbose (~60 tokens)", content: "I would like you to please help me with the following task. I need you to take the text that I'm going to provide below and create a summary of it. The summary should capture the main points and be concise. Please make sure to include all the important information. Here is the text:\n\n[text]" }}
+  after={{ label: "Concise (~15 tokens)", content: "Summarize this text, capturing main points concisely:\n\n[text]" }}
 />
 
-**Same result, 82% fewer tokens.**
+**Same result, about 75% fewer tokens.**
 
 ### Token-Saving Techniques
 
@@ -110,9 +110,13 @@ Sometimes you need better outputs, not cheaper ones. Here's how to improve quali
 <InfoGrid items={[
   { label: "Detailed Format Specs", description: "Show exactly what output should look like", example: "Include a template or schema", exampleType: "text", color: "purple" },
   { label: "Few-Shot Examples", description: "Provide 2-3 examples of ideal output", example: "\"Here's what good looks like: [examples]\"", color: "purple" },
-  { label: "Lower Temperature", description: "Reduce randomness for more predictable output", example: "Temperature 0.3-0.5 for consistent results", exampleType: "text", color: "purple" },
+  { label: "Lower Temperature", description: "Reduce randomness, on models that still accept it", example: "Temperature 0.3-0.5 for consistent results", exampleType: "text", color: "purple" },
   { label: "Output Validation", description: "Add a validation step for critical fields", example: "\"Verify all required fields are present\"", color: "purple" }
 ]} />
+
+<Callout type="info" title="When Temperature Isn't an Option">
+Many current reasoning models no longer let you set temperature. OpenAI's GPT-6.2 models don't accept it, Anthropic's latest API version has removed it, and Google's Gemini 4 models ignore it. With these models, consistency comes from the prompt itself: precise format specs, a few good examples, and a validation step. Where temperature is still available, lower values make outputs more predictable.
+</Callout>
 
 <TryIt 
   title="Quality Enhancer"
@@ -140,19 +144,19 @@ When speed matters, every millisecond counts.
 ### Model Selection by Speed Need
 
 <InfoGrid items={[
-  { label: "Real-time (< 500ms)", description: "Use smallest effective model + aggressive caching", example: "GPT-4o-mini, Claude Haiku, cached responses", exampleType: "text", color: "red" },
-  { label: "Interactive (< 2s)", description: "Fast models, streaming enabled", example: "GPT-4o-mini with streaming", exampleType: "text", color: "amber" },
-  { label: "Tolerant (< 10s)", description: "Mid-tier models, balance quality/speed", example: "GPT-4o, Claude Sonnet", exampleType: "text", color: "green" },
-  { label: "Async/Batch", description: "Use best model, process in background", example: "GPT-4, Claude Opus for offline processing", exampleType: "text", color: "blue" }
+  { label: "Real-time (< 500ms)", description: "Use smallest effective model + aggressive caching", example: "GPT-6 Luna, Claude Haiku 5.5, cached responses", exampleType: "text", color: "red" },
+  { label: "Interactive (< 2s)", description: "Fast models, streaming enabled", example: "Gemini 3.5 Flash-Lite with streaming and low reasoning effort", exampleType: "text", color: "amber" },
+  { label: "Tolerant (< 10s)", description: "Mid-tier models, balance quality/speed", example: "GPT-6.2 Sol, Claude Sonnet 5.5", exampleType: "text", color: "green" },
+  { label: "Async/Batch", description: "Use best model, process in background", example: "Gemini 4 Carbon, Claude Opus 5.5 through a batch API", exampleType: "text", color: "blue" }
 ]} />
 
 ### Speed Techniques
 
 <InfoGrid items={[
   { label: "Shorter Prompts", description: "Fewer input tokens = faster processing", example: "Compress prompts, remove unnecessary context", exampleType: "text", color: "cyan" },
-  { label: "Limit Output", description: "Set max_tokens to prevent runaway responses", example: "max_tokens: 500 for summaries", exampleType: "text", color: "cyan" },
+  { label: "Limit Output", description: "Set an output token limit to prevent runaway responses", example: "500 tokens for summaries; on reasoning models, leave room for thinking, which usually counts toward the limit", exampleType: "text", color: "cyan" },
   { label: "Use Streaming", description: "Get first tokens faster, better UX", example: "Stream for any response > 100 tokens", exampleType: "text", color: "cyan" },
-  { label: "Cache Aggressively", description: "Don't recompute identical queries", example: "Cache common questions, template outputs", exampleType: "text", color: "cyan" }
+  { label: "Cache Aggressively", description: "Don't recompute identical queries", example: "Cache common answers, and put stable instructions first so the provider's prompt caching can reuse them", exampleType: "text", color: "cyan" }
 ]} />
 
 ## Cost Optimization
@@ -168,10 +172,10 @@ Use this calculator to estimate your API costs across different models:
 ### Cost Reduction Strategies
 
 <InfoGrid items={[
-  { label: "Model Routing", description: "Use expensive models only when needed", example: "Simple questions → GPT-4o-mini, Complex → GPT-4", exampleType: "text", color: "green" },
+  { label: "Model Routing", description: "Use expensive models only when needed", example: "Simple questions → a small model, complex ones → a flagship model", exampleType: "text", color: "green" },
   { label: "Prompt Efficiency", description: "Shorter prompts = lower cost per request", example: "Cut 50% of tokens = 50% input cost savings", exampleType: "text", color: "green" },
   { label: "Output Control", description: "Limit response length when full detail isn't needed", example: "\"Answer in 2-3 sentences\" vs. unlimited", color: "green" },
-  { label: "Batching", description: "Combine related queries into single requests", example: "Analyze 10 items in one prompt vs. 10 separate calls", exampleType: "text", color: "green" },
+  { label: "Batching", description: "Combine related queries into single requests", example: "Analyze 10 items in one prompt vs. 10 separate calls; batch APIs charge about half for jobs that can wait", exampleType: "text", color: "green" },
   { label: "Pre-filtering", description: "Don't send requests that don't need AI", example: "Keyword matching before expensive classification", exampleType: "text", color: "green" }
 ]} />
 

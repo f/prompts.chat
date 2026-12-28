@@ -1,7 +1,7 @@
-좋은 프롬프트는 작업을 완료합니다. 최적화된 프롬프트는 작업을 효율적으로 완료합니다—더 빠르게, 더 저렴하게, 더 일관되게. 이 장에서는 여러 차원에서 프롬프트를 체계적으로 개선하는 방법을 알려드립니다.
+좋은 프롬프트는 일을 해냅니다. 최적화된 프롬프트는 같은 일을 더 빠르고, 더 저렴하고, 더 일관되게 해냅니다. 이 장에서는 여러 측면에서 프롬프트를 체계적으로 개선하는 방법을 알려드립니다.
 
 <Callout type="tip" title="프롬프트 향상 도구를 사용해 보세요">
-프롬프트를 자동으로 최적화하고 싶으신가요? [프롬프트 향상 도구](/developers#enhancer)를 사용해 보세요. 프롬프트를 분석하고, 최적화 기법을 적용하며, 영감을 위한 유사한 커뮤니티 프롬프트를 보여줍니다.
+프롬프트를 자동으로 최적화하고 싶으신가요? [프롬프트 향상 도구](/developers#enhancer)를 사용해 보세요. 프롬프트를 분석하고 최적화 기법을 적용하며, 참고할 만한 비슷한 커뮤니티 프롬프트도 보여줍니다.
 </Callout>
 
 ## 최적화의 트레이드오프
@@ -10,9 +10,9 @@
 
 <InfoGrid items={[
   { label: "품질 vs. 비용", description: "높은 품질은 종종 더 많은 토큰이나 더 좋은 모델을 필요로 합니다", example: "예시를 추가하면 정확도가 향상되지만 토큰 수가 증가합니다", exampleType: "text", color: "blue" },
-  { label: "속도 vs. 품질", description: "더 빠른 모델은 일부 기능을 희생할 수 있습니다", example: "GPT-4는 GPT-4o-mini보다 똑똒하지만 느립니다", exampleType: "text", color: "purple" },
-  { label: "일관성 vs. 창의성", description: "낮은 temperature = 더 예측 가능하지만 덜 창의적", example: "사실을 위해서는 Temperature 0.2, 브레인스토밍에는 0.8", exampleType: "text", color: "green" },
-  { label: "단순성 vs. 견고성", description: "엣지 케이스 처리는 복잡성을 추가합니다", example: "단순한 프롬프트는 비정상적인 입력에서 실패합니다", exampleType: "text", color: "amber" }
+  { label: "속도 vs. 품질", description: "더 빠른 모델은 일부 기능을 희생할 수 있습니다", example: "플래그십 모델(GPT-6.2 Astra, Claude Opus 5.5)은 소형 모델(GPT-6 Luna, Claude Haiku 5.5)보다 더 깊이 추론하지만 응답은 더 느립니다", exampleType: "text", color: "purple" },
+  { label: "일관성 vs. 창의성", description: "낮은 temperature = 더 예측 가능하지만 덜 창의적", example: "사실 관련 작업에는 Temperature 0.2, 브레인스토밍에는 0.8", exampleType: "text", color: "green" },
+  { label: "단순성 vs. 견고성", description: "엣지 케이스를 처리하면 복잡성이 늘어납니다", example: "단순한 프롬프트는 특이한 입력에서 실패합니다", exampleType: "text", color: "amber" }
 ]} />
 
 ## 중요한 것을 측정하기
@@ -29,7 +29,7 @@
 ]} />
 
 <Callout type="info" title="p50과 p95는 무엇을 의미합니까?">
-백분위수 지표는 응답 시간 분포를 보여줍니다. **p50**(중앙값)은 요청의 50%가 이 값보다 빠르다는 것을 의미합니다. **p95**는 95%가 더 빠르다는 것을 의미하며—느린 이상치를 잡아냅니다. p50이 1초이지만 p95가 10초라면, 대부분의 사용자는 만족하지만 5%는 불만족스러운 지연을 경험합니다.
+백분위수 지표는 응답 시간 분포를 보여줍니다. **p50**(중앙값)은 요청의 50%가 이 값보다 빠르다는 것을 의미합니다. **p95**는 요청의 95%가 이 값보다 빠르다는 뜻으로, 느린 이상치를 잡아냅니다. p50이 1초이지만 p95가 10초라면, 대부분의 사용자는 만족하지만 5%는 불만족스러운 지연을 경험합니다.
 </Callout>
 
 <TryIt 
@@ -56,19 +56,19 @@
 ### 압축 원칙
 
 <Compare 
-  before={{ label: "장황함 (67 토큰)", content: "I would like you to please help me with the following task. I need you to take the text that I'm going to provide below and create a summary of it. The summary should capture the main points and be concise. Please make sure to include all the important information. Here is the text:\n\n[text]" }}
-  after={{ label: "간결함 (12 토큰)", content: "Summarize this text, capturing main points concisely:\n\n[text]" }}
+  before={{ label: "장황함 (~60 토큰)", content: "다음 작업을 좀 도와주셨으면 합니다. 아래에 제가 제공할 텍스트를 읽고 그 요약을 만들어 주세요. 요약은 핵심 내용을 담으면서도 간결해야 합니다. 중요한 정보는 빠짐없이 꼭 포함해 주세요. 텍스트는 다음과 같습니다:\n\n[텍스트]" }}
+  after={{ label: "간결함 (~15 토큰)", content: "이 텍스트의 핵심을 간결하게 요약하세요:\n\n[텍스트]" }}
 />
 
-**동일한 결과, 82% 적은 토큰.**
+**결과는 같고, 토큰은 약 75% 적습니다.**
 
 ### 토큰 절약 기법
 
 <InfoGrid items={[
-  { label: "인사말 생략", description: "\"Please\"와 \"Thank you\"는 출력을 개선하지 않으면서 토큰을 추가합니다", example: "\"Please summarize\" → \"Summarize\"", color: "green" },
-  { label: "중복 제거", description: "반복하거나 명백한 것을 언급하지 마세요", example: "\"Write a summary that summarizes\" → \"Summarize\"", color: "green" },
-  { label: "약어 사용", description: "의미가 명확한 경우 약어를 사용하세요", example: "\"for example\" → \"e.g.\"", color: "green" },
-  { label: "위치로 참조", description: "내용을 반복하는 대신 가리키세요", example: "다시 인용하는 대신 \"the text above\"", color: "green" }
+  { label: "인사말 생략", description: "\"부탁드립니다\"나 \"감사합니다\"는 출력을 개선하지 않으면서 토큰만 늘립니다", example: "\"요약해 주시면 감사하겠습니다\" → \"요약하세요\"", color: "green" },
+  { label: "중복 제거", description: "같은 말을 반복하거나 뻔한 내용을 덧붙이지 마세요", example: "\"요약하는 요약문을 작성하세요\" → \"요약하세요\"", color: "green" },
+  { label: "약어 사용", description: "의미가 분명하다면 줄여 쓰세요", example: "\"예를 들어\" → \"예:\"", color: "green" },
+  { label: "위치로 참조", description: "내용을 반복하는 대신 위치를 가리키세요", example: "다시 인용하는 대신 \"위의 텍스트\"", color: "green" }
 ]} />
 
 <TryIt 
@@ -84,7 +84,7 @@
 2. 중복 제거
 3. 간결한 표현 사용
 4. 모든 필수 지침과 제약 유지
-5. 명확성 유지—간결함을 위해 이해도를 희생하지 마세요
+5. 명확성 유지: 간결함 때문에 이해를 해치지 마세요
 
 제공할 내용:
 - **압축 버전**: 최적화된 프롬프트
@@ -99,20 +99,24 @@
 ### 정확도 향상 기법
 
 <InfoGrid items={[
-  { label: "검증 추가", description: "모델에게 자신의 작업을 확인하도록 요청하세요", example: "\"...then verify your answer is correct\"", color: "blue" },
-  { label: "신뢰도 요청", description: "불확실성을 명시적으로 만드세요", example: "\"Rate your confidence 1-10 and explain any uncertainty\"", color: "blue" },
-  { label: "다중 접근법", description: "여러 관점을 얻은 다음 선택하세요", example: "\"Provide 3 approaches and recommend the best one\"", color: "blue" },
-  { label: "명시적 추론", description: "단계별 사고를 강제하세요", example: "\"Think step by step and show your reasoning\"", color: "blue" }
+  { label: "검증 추가", description: "모델에게 자신의 작업을 확인하도록 요청하세요", example: "\"...그런 다음 답이 맞는지 검증하세요\"", color: "blue" },
+  { label: "신뢰도 요청", description: "불확실성을 드러내게 하세요", example: "\"확신도를 1-10으로 평가하고 불확실한 부분을 설명하세요\"", color: "blue" },
+  { label: "다중 접근법", description: "여러 관점을 얻은 다음 선택하세요", example: "\"접근법 3가지를 제시하고 가장 좋은 것을 추천하세요\"", color: "blue" },
+  { label: "명시적 추론", description: "단계별로 생각하도록 유도하세요", example: "\"단계별로 생각하고 추론 과정을 보여주세요\"", color: "blue" }
 ]} />
 
 ### 일관성 향상 기법
 
 <InfoGrid items={[
   { label: "상세한 형식 명세", description: "출력이 어떻게 보여야 하는지 정확히 보여주세요", example: "템플릿이나 스키마 포함", exampleType: "text", color: "purple" },
-  { label: "Few-Shot 예시", description: "이상적인 출력의 2-3개 예시를 제공하세요", example: "\"Here's what good looks like: [examples]\"", color: "purple" },
-  { label: "낮은 Temperature", description: "더 예측 가능한 출력을 위해 무작위성을 줄이세요", example: "일관된 결과를 위해 Temperature 0.3-0.5", exampleType: "text", color: "purple" },
-  { label: "출력 검증", description: "중요한 필드에 대한 검증 단계를 추가하세요", example: "\"Verify all required fields are present\"", color: "purple" }
+  { label: "Few-Shot 예시", description: "이상적인 출력 예시를 2-3개 제공하세요", example: "\"좋은 결과물은 이런 모습입니다: [예시]\"", color: "purple" },
+  { label: "낮은 Temperature", description: "무작위성을 줄이세요(아직 이 설정을 지원하는 모델에서)", example: "일관된 결과를 위해 Temperature 0.3-0.5", exampleType: "text", color: "purple" },
+  { label: "출력 검증", description: "중요한 필드에 대한 검증 단계를 추가하세요", example: "\"필수 필드가 모두 있는지 확인하세요\"", color: "purple" }
 ]} />
+
+<Callout type="info" title="Temperature를 쓸 수 없을 때">
+최신 추론 모델 중 상당수는 더 이상 temperature를 설정할 수 없게 되어 있습니다. OpenAI의 GPT-6.2 모델은 이 값을 받지 않고, Anthropic은 최신 API 버전에서 이를 없앴으며, Google의 Gemini 4 모델은 이 값을 무시합니다. 이런 모델에서는 일관성이 프롬프트 자체에서 나옵니다. 정확한 형식 명세, 잘 고른 몇 가지 예시, 그리고 검증 단계가 그 역할을 합니다. temperature를 아직 쓸 수 있는 모델이라면 값을 낮출수록 출력이 더 예측 가능해집니다.
+</Callout>
 
 <TryIt 
   title="품질 향상기"
@@ -135,29 +139,29 @@
 
 ## 지연 시간 최적화
 
-속도가 중요할 때, 모든 밀리초가 중요합니다.
+속도가 중요할 때는 1밀리초도 소중합니다.
 
 ### 속도 요구에 따른 모델 선택
 
 <InfoGrid items={[
-  { label: "실시간 (< 500ms)", description: "가장 작은 효과적인 모델 + 적극적인 캐싱 사용", example: "GPT-4o-mini, Claude Haiku, 캐시된 응답", exampleType: "text", color: "red" },
-  { label: "대화형 (< 2s)", description: "빠른 모델, 스트리밍 활성화", example: "스트리밍이 있는 GPT-4o-mini", exampleType: "text", color: "amber" },
-  { label: "허용 가능 (< 10s)", description: "중간 계층 모델, 품질/속도 균형", example: "GPT-4o, Claude Sonnet", exampleType: "text", color: "green" },
-  { label: "비동기/배치", description: "최고의 모델 사용, 백그라운드에서 처리", example: "오프라인 처리를 위한 GPT-4, Claude Opus", exampleType: "text", color: "blue" }
+  { label: "실시간 (< 500ms)", description: "효과가 있는 가장 작은 모델 + 적극적인 캐싱 사용", example: "GPT-6 Luna, Claude Haiku 5.5, 캐시된 응답", exampleType: "text", color: "red" },
+  { label: "대화형 (< 2s)", description: "빠른 모델, 스트리밍 활성화", example: "스트리밍을 켜고 추론 강도를 낮춘 Gemini 3.5 Flash-Lite", exampleType: "text", color: "amber" },
+  { label: "허용 가능 (< 10s)", description: "중간급 모델, 품질/속도 균형", example: "GPT-6.2 Sol, Claude Sonnet 5.5", exampleType: "text", color: "green" },
+  { label: "비동기/배치", description: "최고의 모델 사용, 백그라운드에서 처리", example: "배치 API로 실행하는 Gemini 4 Carbon, Claude Opus 5.5", exampleType: "text", color: "blue" }
 ]} />
 
 ### 속도 기법
 
 <InfoGrid items={[
   { label: "짧은 프롬프트", description: "입력 토큰 감소 = 더 빠른 처리", example: "프롬프트 압축, 불필요한 맥락 제거", exampleType: "text", color: "cyan" },
-  { label: "출력 제한", description: "max_tokens를 설정하여 끝없는 응답 방지", example: "요약을 위해 max_tokens: 500", exampleType: "text", color: "cyan" },
+  { label: "출력 제한", description: "출력 토큰 한도를 설정해 끝없이 길어지는 응답 방지", example: "요약은 500 토큰. 추론 모델에서는 사고 과정도 보통 한도에 포함되므로 그만큼 여유를 두세요", exampleType: "text", color: "cyan" },
   { label: "스트리밍 사용", description: "첫 토큰을 더 빨리 받아 더 나은 UX 제공", example: "100 토큰 이상의 응답에는 스트리밍", exampleType: "text", color: "cyan" },
-  { label: "적극적 캐싱", description: "동일한 쿼리를 다시 계산하지 마세요", example: "일반적인 질문, 템플릿 출력 캐싱", exampleType: "text", color: "cyan" }
+  { label: "적극적 캐싱", description: "동일한 쿼리를 다시 계산하지 마세요", example: "자주 나오는 답변을 캐싱하고, 변하지 않는 지시문을 앞에 두어 제공업체의 프롬프트 캐싱이 재사용할 수 있게 하세요", exampleType: "text", color: "cyan" }
 ]} />
 
 ## 비용 최적화
 
-대규모에서 작은 절감이 상당한 예산 영향으로 확대됩니다.
+규모가 커지면 작은 절감이 모여 예산에 큰 차이를 만듭니다.
 
 ### 비용 이해하기
 
@@ -168,10 +172,10 @@
 ### 비용 절감 전략
 
 <InfoGrid items={[
-  { label: "모델 라우팅", description: "필요할 때만 비싼 모델 사용", example: "간단한 질문 → GPT-4o-mini, 복잡한 질문 → GPT-4", exampleType: "text", color: "green" },
+  { label: "모델 라우팅", description: "필요할 때만 비싼 모델 사용", example: "간단한 질문 → 소형 모델, 복잡한 질문 → 플래그십 모델", exampleType: "text", color: "green" },
   { label: "프롬프트 효율성", description: "짧은 프롬프트 = 요청당 낮은 비용", example: "토큰 50% 절감 = 입력 비용 50% 절감", exampleType: "text", color: "green" },
-  { label: "출력 제어", description: "전체 세부 사항이 필요하지 않을 때 응답 길이 제한", example: "\"Answer in 2-3 sentences\" vs. 무제한", color: "green" },
-  { label: "배칭", description: "관련 쿼리를 단일 요청으로 결합", example: "10개의 개별 호출 대신 하나의 프롬프트에서 10개 항목 분석", exampleType: "text", color: "green" },
+  { label: "출력 제어", description: "모든 세부 사항이 필요하지 않을 때 응답 길이 제한", example: "\"2-3문장으로 답하세요\" vs. 무제한", color: "green" },
+  { label: "배칭", description: "관련 쿼리를 단일 요청으로 결합", example: "10개의 개별 호출 대신 하나의 프롬프트에서 10개 항목 분석. 기다려도 되는 작업이라면 배치 API로 비용을 절반 정도로 줄일 수 있습니다", exampleType: "text", color: "green" },
   { label: "사전 필터링", description: "AI가 필요 없는 요청은 보내지 마세요", example: "비싼 분류 전에 키워드 매칭", exampleType: "text", color: "green" }
 ]} />
 
@@ -192,7 +196,7 @@
 
 <TryIt 
   title="기준선 문서화 템플릿"
-  description="최적화하기 전에 포괄적인 기준선을 만들기 위해 이것을 사용하세요."
+  description="최적화에 앞서 이 템플릿으로 포괄적인 기준선을 만드세요."
   prompt={`프롬프트 최적화 프로젝트를 위한 기준선 문서를 생성하세요.
 
 **현재 프롬프트**:
@@ -218,7 +222,7 @@
 
 4. **기준선 가설**: 현재 성능이 어떨 것으로 예상합니까?
 
-5. **성공 기준**: 어떤 수치가 최적화에 만족스러울 것입니까?`}
+5. **성공 기준**: 어떤 수치가 나오면 최적화에 만족할 수 있습니까?`}
 />
 
 ### 2단계: 가설 수립
@@ -238,7 +242,7 @@
 
 ### 5단계: 반복
 
-배운 것을 바탕으로 새로운 가설을 생성하세요. 목표에 도달하거나 수익 체감에 도달할 때까지 계속 반복하세요.
+배운 것을 바탕으로 새로운 가설을 생성하세요. 목표에 도달하거나 수확 체감이 나타날 때까지 계속 반복하세요.
 
 ## 최적화 체크리스트
 

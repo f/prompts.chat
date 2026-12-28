@@ -1,7 +1,7 @@
-IA se destaca em tarefas de escrita quando devidamente instruída. Este capítulo cobre técnicas para vários cenários de criação de conteúdo.
+A IA brilha em tarefas de escrita quando recebe os prompts certos. Este capítulo reúne técnicas para diversos cenários de criação de conteúdo.
 
 <Callout type="info" title="IA como Parceira de Escrita">
-IA funciona melhor como ferramenta colaborativa de escrita—use para gerar rascunhos, depois refine com sua expertise e voz.
+A IA funciona melhor como ferramenta colaborativa de escrita: use-a para gerar rascunhos e depois refine o resultado com sua experiência e sua própria voz.
 </Callout>
 
 ## Posts de Blog e Artigos
@@ -9,47 +9,47 @@ IA funciona melhor como ferramenta colaborativa de escrita—use para gerar rasc
 ### O Que Fazer e Não Fazer: Prompts de Escrita
 
 <Compare 
-  before={{ label: "❌ Requisição vaga", content: "Escreva um post de blog sobre produtividade." }}
-  after={{ label: "✓ Brief específico", content: "Escreva um post de blog de 800 palavras sobre produtividade para trabalhadores remotos.\n\nAudiência: Profissionais de tecnologia trabalhando de casa\nTom: Conversacional mas acionável\nIncluir: 3 técnicas específicas com exemplos\nPalavra-chave: 'dicas de produtividade remota'" }}
+  before={{ label: "❌ Pedido vago", content: "Escreva um post de blog sobre produtividade." }}
+  after={{ label: "✓ Briefing específico", content: "Escreva um post de blog de 800 palavras sobre produtividade para quem trabalha remotamente.\n\nPúblico: Profissionais de tecnologia que trabalham de casa\nTom: Descontraído, mas prático\nIncluir: 3 técnicas específicas com exemplos\nPalavra-chave: 'dicas de produtividade remota'" }}
 />
 
-### Framework de Post de Blog
+### Estrutura de Post de Blog
 
 <TryIt 
   title="Gerador de Post de Blog"
-  description="Gere um post de blog estruturado com otimização SEO."
+  description="Gere um post de blog estruturado e otimizado para SEO."
   prompt={`Escreva um post de blog sobre \${topico}.
 
 Especificações:
-- Comprimento: \${contagemPalavras:800-1000} palavras
-- Audiência: \${audiencia}
-- Tom: \${tom:conversacional}
-- Propósito: \${proposito:informar e fornecer conselho acionável}
+- Tamanho: \${contagemPalavras:800-1000} palavras
+- Público: \${audiencia}
+- Tom: \${tom:descontraído}
+- Propósito: \${proposito:informar e dar conselhos práticos}
 
 Estrutura:
-1. Abertura com gancho (capture atenção nas primeiras 2 frases)
-2. Introdução (declare o problema/oportunidade)
+1. Abertura com gancho (prenda a atenção nas 2 primeiras frases)
+2. Introdução (apresente o problema ou a oportunidade)
 3. Conteúdo principal (3-4 pontos-chave com exemplos)
-4. Conclusões práticas (conselho acionável)
-5. Conclusão com call-to-action
+4. Lições práticas (conselhos aplicáveis)
+5. Conclusão com chamada para ação
 
 Requisitos de SEO:
-- Inclua palavra-chave "\${palavraChave}" naturalmente 3-5 vezes
-- Use cabeçalhos H2 para seções principais
-- Inclua meta description (155 chars)`}
+- Inclua a palavra-chave "\${palavraChave}" de forma natural 3-5 vezes
+- Use cabeçalhos H2 nas seções principais
+- Inclua uma meta description (155 caracteres)`}
 />
 
 ### Tipos de Artigo
 
-**Artigo Como Fazer:**
-<TryIt compact prompt={`Escreva um artigo como fazer passo a passo sobre \${topico}.
+**Tutorial (passo a passo):**
+<TryIt compact prompt={`Escreva um tutorial passo a passo sobre \${topico}.
 
 Requisitos:
-- Passos numerados claros
+- Passos numerados e claros
 - Cada passo: ação + explicação + dica
-- Inclua seção "o que você vai precisar"
-- Adicione seção de troubleshooting para problemas comuns
-- Tempo estimado para completar`} />
+- Inclua uma seção "o que você vai precisar"
+- Adicione uma seção de solução de problemas comuns
+- Tempo estimado para concluir`} />
 
 **Listicle:**
 <TryIt compact prompt={`Escreva uma listicle: "\${quantidade} Dicas/Ferramentas/Ideias de \${topico}"
@@ -58,110 +58,110 @@ Para cada item:
 - Subtítulo chamativo
 - Explicação de 2-3 frases
 - Exemplo concreto ou caso de uso
-- Dica profissional ou ressalva
+- Dica de especialista ou ressalva
 
 Ordenar por: \${ordenacao:mais importante primeiro}`} />
 
 ## Copy de Marketing
 
 <Callout type="tip" title="Princípio de Copy de Marketing">
-Foque em **benefícios ao invés de funcionalidades**. Em vez de "Nosso software usa algoritmos de IA," escreva "Economize 10 horas por semana com relatórios automatizados." Mostre aos leitores como suas vidas melhoram.
+Foque em **benefícios, não em funcionalidades**. Em vez de "Nosso software usa algoritmos de IA", escreva "Economize 10 horas por semana com relatórios automatizados". Mostre aos leitores como a vida deles melhora.
 </Callout>
 
 ### Copy de Landing Page
 
-<TryIt compact prompt={`Escreva copy de landing page para \${produto}.
+<TryIt compact prompt={`Escreva o copy de uma landing page para \${produto}.
 
 Seções necessárias:
-1. Hero: Título (10 palavras máx) + subtítulo + texto do botão CTA
-2. Problema: Pontos de dor que a audiência enfrenta (3 bullet points)
-3. Solução: Como seu produto resolve estes (com benefícios, não funcionalidades)
-4. Prova social: Placeholder para depoimentos
-5. Funcionalidades: 3 funcionalidades-chave com descrições focadas em benefícios
-6. CTA: Call-to-action final com urgência
+1. Hero: Título (máx. 10 palavras) + subtítulo + texto do botão de CTA
+2. Problema: As dores que o público enfrenta (3 tópicos)
+3. Solução: Como seu produto resolve essas dores (com benefícios, não funcionalidades)
+4. Prova social: Espaço reservado para depoimentos
+5. Funcionalidades: 3 funcionalidades-chave descritas a partir dos benefícios
+6. CTA: Chamada para ação final com senso de urgência
 
 Voz: \${vozMarca}
-Audiência alvo: \${audienciaAlvo}
-Diferencial chave: \${diferencial}`} />
+Público-alvo: \${audienciaAlvo}
+Diferencial-chave: \${diferencial}`} />
 
-### Sequências de Email
+### Sequências de E-mail
 
-<TryIt compact prompt={`Escreva uma sequência de 5 emails de boas-vindas para novos assinantes.
+<TryIt compact prompt={`Escreva uma sequência de boas-vindas com 5 e-mails para novos assinantes.
 
 Marca: \${marca}
-Objetivo: \${objetivo:converter para pago}
+Objetivo: \${objetivo:converter para o plano pago}
 
-Para cada email forneça:
+Para cada e-mail, forneça:
 - Linha de assunto (+ 1 alternativa)
-- Texto de preview
+- Texto de pré-visualização
 - Corpo (150-200 palavras)
 - CTA
 
 Fluxo da sequência:
-Email 1 (Dia 0): Boas-vindas + valor imediato
-Email 2 (Dia 2): Compartilhe história/missão
-Email 3 (Dia 4): Conteúdo educacional
-Email 4 (Dia 7): Prova social + pitch suave
-Email 5 (Dia 10): Oferta direta com urgência`} />
+E-mail 1 (Dia 0): Boas-vindas + valor imediato
+E-mail 2 (Dia 2): Compartilhe a história/missão
+E-mail 3 (Dia 4): Conteúdo educativo
+E-mail 4 (Dia 7): Prova social + oferta sutil
+E-mail 5 (Dia 10): Oferta direta com urgência`} />
 
-### Posts de Mídia Social
+### Posts para Redes Sociais
 
-<TryIt compact prompt={`Crie conteúdo de mídia social para \${topico}.
+<TryIt compact prompt={`Crie conteúdo para redes sociais sobre \${topico}.
 
-Versões específicas por plataforma:
+Versões específicas para cada plataforma:
 
-Twitter/X (280 chars):
+Twitter/X (280 caracteres):
 - Gancho + ponto-chave + hashtags
-- Opção de thread (5 tweets) para tópicos complexos
+- Opção de thread (5 tweets) para temas complexos
 
-LinkedIn (1300 chars):
+LinkedIn (1300 caracteres):
 - Ângulo profissional
-- Estrutura de história
-- Termine com pergunta para engajamento
+- Estrutura narrativa
+- Termine com uma pergunta para gerar engajamento
 
-Legenda Instagram:
-- Gancho de abertura (aparece antes de "mais")
-- Corpo cheio de valor
+Legenda do Instagram:
+- Gancho de abertura (aparece antes do "mais")
+- Corpo repleto de valor
 - CTA
-- Hashtags (20-30 relevantes)`} />
+- Hashtags (até 5, específicas e relevantes)`} />
 
 ## Escrita Técnica
 
 <Callout type="info" title="Princípio de Escrita Técnica">
-**Clareza ao invés de inteligência.** Use palavras simples, frases curtas e voz ativa. Cada frase deve ter uma função. Se leitores precisam reler algo, simplifique.
+**Clareza acima de esperteza.** Use palavras simples, frases curtas e voz ativa. Cada frase deve ter uma única função. Se os leitores precisarem reler algo, simplifique.
 </Callout>
 
 ### Documentação
 
-<TryIt compact prompt={`Escreva documentação para \${funcionalidade}.
+<TryIt compact prompt={`Escreva a documentação de \${funcionalidade}.
 
 Estrutura:
 ## Visão Geral
-Breve descrição do que faz e por que você usaria.
+Breve descrição do que faz e de por que você usaria.
 
 ## Início Rápido
 Exemplo mínimo para começar em menos de 2 minutos.
 
 ## Instalação/Configuração
-Instruções de setup passo a passo.
+Instruções de configuração passo a passo.
 
 ## Uso
 Uso detalhado com exemplos.
 
-## Referência de API
+## Referência da API
 Parâmetros, valores de retorno, tipos.
 
 ## Exemplos
-3-4 exemplos de uso do mundo real.
+3-4 exemplos de uso reais.
 
-## Troubleshooting
+## Solução de Problemas
 Problemas comuns e soluções.
 
 Estilo: 
 - Segunda pessoa ("você")
 - Tempo presente
 - Voz ativa
-- Exemplos de código para todo conceito`} />
+- Exemplos de código para cada conceito`} />
 
 ### Arquivos README
 
@@ -171,24 +171,24 @@ Estilo:
   prompt={`Escreva um README.md para \${projeto}.
 
 Inclua estas seções:
-# Nome do Projeto - Descrição de uma linha
+# Nome do Projeto - Descrição em uma linha
 
 ## Funcionalidades
-- Lista de funcionalidades-chave em bullets
+- Lista com as principais funcionalidades
 
 ## Instalação
-(comandos de instalação bash)
+(comandos de instalação em bash)
 
 ## Início Rápido
 (exemplo mínimo funcionando)
 
 ## Configuração
-Opções de configuração-chave
+Principais opções de configuração
 
 ## Documentação
-Link para docs completos
+Link para a documentação completa
 
-## Contribuindo
+## Como Contribuir
 Breves diretrizes de contribuição
 
 ## Licença
@@ -200,11 +200,11 @@ Tipo de licença`}
 ### O Que Fazer e Não Fazer: Prompts Criativos
 
 <Compare 
-  before={{ label: "❌ Muito aberto", content: "Escreva uma história para mim." }}
-  after={{ label: "✓ Rico em restrições", content: "Escreva uma história de mistério de 1000 palavras ambientada em uma pequena cidade costeira. O protagonista é um detetive aposentado. Inclua um final surpreendente onde a vítima não é quem pensávamos. Tom: noir com humor negro." }}
+  before={{ label: "❌ Aberto demais", content: "Escreva uma história para mim." }}
+  after={{ label: "✓ Com restrições claras", content: "Escreva uma história de mistério de 1000 palavras ambientada em uma pequena cidade litorânea. O protagonista é um detetive aposentado. Inclua uma reviravolta no final em que a vítima não é quem pensávamos. Tom: noir com humor negro." }}
 />
 
-### Elementos de História
+### Elementos da História
 
 <TryIt compact prompt={`Escreva um conto de \${genero}.
 
@@ -213,10 +213,10 @@ Elementos a incluir:
 - Cenário: \${cenario}
 - Conflito central: \${conflito}
 - Tema: \${tema}
-- Contagem de palavras: \${contagemPalavras:1000}
+- Extensão: \${contagemPalavras:1000} palavras
 
 Preferências de estilo:
-- POV: \${pov:terceira pessoa}
+- Ponto de vista: \${pov:terceira pessoa}
 - Tempo verbal: \${tempo:passado}
 - Tom: \${tom:suspense}
 
@@ -224,46 +224,46 @@ Comece com: \${ganchoAbertura}`} />
 
 ### Desenvolvimento de Personagem
 
-<TryIt compact prompt={`Crie um perfil detalhado de personagem para \${nomePersonagem}.
+<TryIt compact prompt={`Crie um perfil detalhado do personagem \${nomePersonagem}.
 
-Informação Básica:
+Informações Básicas:
 - Nome, idade, ocupação
 - Descrição física
-- Background/história
+- Passado/história
 
 Personalidade:
 - 3 traços centrais
-- Pontos fortes e falhas
+- Pontos fortes e defeitos
 - Medos e desejos
-- Como fala (tiques verbais, nível de vocabulário)
+- Como fala (cacoetes, nível de vocabulário)
 
 Relacionamentos:
 - Relacionamentos-chave
-- Como trata estranhos vs amigos
+- Como trata estranhos vs. amigos
 
 Arco do personagem:
 - Estado inicial
 - O que precisa aprender
-- Transformação potencial`} />
+- Possível transformação`} />
 
 ## Edição e Reescrita
 
-### Edição Abrangente
+### Edição Completa
 
-<TryIt compact prompt={`Edite este texto para \${proposito}.
+<TryIt compact prompt={`Edite este texto com o objetivo de \${proposito}.
 
 Verifique e melhore:
 □ Gramática e ortografia
-□ Variedade de estrutura de frase
+□ Variedade na estrutura das frases
 □ Escolha de palavras (elimine palavras fracas)
-□ Fluxo e transições
+□ Fluidez e transições
 □ Clareza e concisão
 □ Consistência de tom
 
 Forneça:
 1. Versão editada
-2. Resumo das mudanças principais
-3. Sugestões para melhoria adicional
+2. Resumo das principais mudanças
+3. Sugestões para melhorar ainda mais
 
 Texto original:
 \${texto}`} />
@@ -271,25 +271,25 @@ Texto original:
 ### Transformação de Estilo
 
 <Compare 
-  before={{ label: "Técnico/Formal", content: "A implementação do novo algoritmo resultou em uma redução de 47% na sobrecarga computacional, melhorando significativamente o throughput do sistema e reduzindo métricas de latência em todos os endpoints medidos." }}
-  after={{ label: "Casual/Acessível", content: "Deixamos o sistema muito mais rápido! A nova abordagem cortou tempo de processamento quase pela metade, o que significa que tudo carrega mais rápido para você." }}
+  before={{ label: "Técnico/Formal", content: "A implementação do novo algoritmo resultou em uma redução de 47% na sobrecarga computacional, melhorando significativamente o throughput do sistema e reduzindo as métricas de latência em todos os endpoints medidos." }}
+  after={{ label: "Casual/Acessível", content: "Deixamos o sistema muito mais rápido! A nova abordagem cortou o tempo de processamento quase pela metade, então tudo carrega mais rápido para você." }}
 />
 
 <TryIt compact prompt={`Reescreva este texto em um estilo diferente.
 
 Estilo original: \${estiloOriginal}
-Estilo alvo: \${estiloAlvo}
+Estilo desejado: \${estiloAlvo}
 
 Preserve:
-- Significado e informação centrais
-- Terminologia-chave
-- Nomes próprios
+- O significado e as informações centrais
+- A terminologia-chave
+- Os nomes próprios
 
 Mude:
-- Comprimento e estrutura de frase
-- Nível de vocabulário
-- Tom e formalidade
-- Recursos retóricos
+- O tamanho e a estrutura das frases
+- O nível de vocabulário
+- O tom e o grau de formalidade
+- Os recursos retóricos
 
 Original:
 \${texto}`} />
@@ -298,96 +298,96 @@ Original:
 
 <TryIt compact prompt={`Simplifique este texto para \${audiencia}.
 
-Nível de leitura alvo: \${nivelLeitura:8ª série}
+Nível de leitura desejado: \${nivelLeitura:8º ano}
 
 Diretrizes:
-- Substitua jargão por linguagem simples
-- Encurte frases (mire em 15-20 palavras em média)
+- Substitua o jargão por linguagem simples
+- Encurte as frases (mire em uma média de 15-20 palavras)
 - Use palavras comuns
-- Adicione explicações para termos técnicos necessários
-- Quebre ideias complexas em passos
+- Explique os termos técnicos indispensáveis
+- Divida ideias complexas em etapas
 
 Original:
 \${texto}`} />
 
 ## Templates de Prompt do prompts.chat
 
-Aqui estão prompts populares de escrita da comunidade prompts.chat:
+Aqui estão alguns prompts de escrita populares da comunidade prompts.chat:
 
 ### Aja como um Copywriter
 
-<TryIt compact prompt={`Quero que você aja como um copywriter. Vou fornecer um produto ou serviço, e você criará copy persuasivo que destaca seus benefícios e convence clientes potenciais a agir. Seu copy deve ser criativo, chamativo e adaptado à audiência alvo.
+<TryIt compact prompt={`Quero que você aja como copywriter. Vou apresentar um produto ou serviço, e você vai criar textos persuasivos que destaquem seus benefícios e levem os clientes em potencial a agir. Seus textos devem ser criativos, chamar a atenção e ser adaptados ao público-alvo.
 
 Produto/Serviço: \${produto}`} />
 
-### Aja como um Escritor Técnico
+### Aja como um Redator Técnico
 
-<TryIt compact prompt={`Quero que você aja como um escritor técnico. Você criará documentação clara e concisa para produtos de software. Vou fornecer informação técnica, e você a transformará em documentação amigável ao usuário que seja fácil de entender tanto para audiências técnicas quanto não técnicas.
+<TryIt compact prompt={`Quero que você aja como redator técnico. Você vai criar documentação clara e concisa para produtos de software. Vou fornecer informações técnicas, e você vai transformá-las em uma documentação acessível, fácil de entender tanto para públicos técnicos quanto não técnicos.
 
 Tópico: \${topico}`} />
 
 ### Aja como um Contador de Histórias
 
-<TryIt compact prompt={`Quero que você aja como um contador de histórias. Você criará histórias divertidas que sejam envolventes, imaginativas e cativantes para a audiência. Podem ser contos de fadas, histórias educativas, ou qualquer outro tipo de história que tenha potencial de capturar a atenção e imaginação das pessoas.
+<TryIt compact prompt={`Quero que você aja como contador de histórias. Você vai criar histórias divertidas, envolventes, imaginativas e cativantes para o público. Podem ser contos de fadas, histórias educativas ou qualquer outro tipo de história capaz de prender a atenção e a imaginação das pessoas.
 
 Tema da história: \${tema}`} />
 
-## Dicas de Workflow de Escrita
+## Dicas de Fluxo de Trabalho para Escrita
 
-### 1. Esboce Primeiro
+### 1. Primeiro, o Esboço
 
 <TryIt compact prompt={`Antes de escrever, crie um esboço:
 
 Tópico: \${topico}
 
-1. Gere 5 possíveis ângulos
+1. Gere 5 ângulos possíveis
 2. Escolha o melhor ângulo e explique por quê
-3. Crie esboço detalhado com:
+3. Crie um esboço detalhado com:
    - Seções principais
-   - Pontos-chave por seção
-   - Evidências/exemplos de suporte necessários
+   - Pontos-chave de cada seção
+   - Evidências/exemplos de apoio necessários
 4. Identifique lacunas que precisam de pesquisa`} />
 
-### 2. Rascunhe Depois Refine
+### 2. Primeiro o Rascunho, Depois o Refinamento
 
 <TryIt compact prompt={`Fase 1 - Rascunho:
-"Escreva um rascunho focando em colocar ideias no papel. Não se preocupe com perfeição. Apenas capture os pontos-chave."
+"Escreva um rascunho focado em colocar as ideias no papel. Não se preocupe com perfeição. Apenas registre os pontos-chave."
 
 Fase 2 - Refinar:
-"Agora melhore este rascunho: aperte frases, adicione transições, fortaleça abertura e fechamento."
+"Agora melhore este rascunho: enxugue as frases, adicione transições, fortaleça a abertura e o fechamento."
 
 Fase 3 - Polir:
-"Passada final: verifique gramática, varie estrutura de frase, garanta tom consistente."
+"Revisão final: confira a gramática, varie a estrutura das frases e garanta um tom consistente."
 
 Tópico: \${topico}`} />
 
-### 3. Correspondência de Voz
+### 3. Imitando a Voz
 
-<TryIt compact prompt={`Analise esta amostra de escrita por características de voz:
+<TryIt compact prompt={`Analise as características de voz desta amostra de texto:
 \${amostra}
 
-Então escreva \${novoConteudo} correspondendo:
-- Padrões de comprimento de frase
-- Nível de vocabulário
-- Recursos retóricos usados
-- Tom e personalidade`} />
+Depois escreva \${novoConteudo} reproduzindo:
+- Os padrões de tamanho das frases
+- O nível de vocabulário
+- Os recursos retóricos usados
+- O tom e a personalidade`} />
 
 ## Resumo
 
 <Callout type="tip" title="Técnicas-Chave">
-Especifique audiência e propósito claramente, defina estrutura e formato, inclua diretrizes de estilo, forneça exemplos quando possível, e solicite entregas específicas.
+Especifique com clareza o público e o propósito, defina estrutura e formato, inclua diretrizes de estilo, forneça exemplos sempre que possível e peça entregas específicas.
 </Callout>
 
 <Quiz 
-  question="Qual é a forma mais eficaz de usar IA para tarefas de escrita?"
+  question="Qual é a forma mais eficaz de usar a IA em tarefas de escrita?"
   options={[
-    "Deixar IA escrever a versão final sem edição",
-    "Usar IA para gerar rascunhos, depois refinar com sua expertise",
-    "Usar IA apenas para verificação gramatical",
-    "Evitar IA para escrita criativa completamente"
+    "Deixar a IA escrever a versão final sem edição",
+    "Usar a IA para gerar rascunhos e depois refiná-los com sua experiência",
+    "Usar a IA apenas para revisão gramatical",
+    "Evitar completamente a IA na escrita criativa"
   ]}
   correctIndex={1}
-  explanation="IA funciona melhor como ferramenta colaborativa de escrita. Use para gerar rascunhos e ideias, depois aplique sua expertise, voz e julgamento para refinar a saída."
+  explanation="A IA funciona melhor como ferramenta colaborativa de escrita. Use-a para gerar rascunhos e ideias e depois aplique sua experiência, sua voz e seu senso crítico para refinar o resultado."
 />
 
-Escrever com IA funciona melhor como colaboração—deixe IA gerar rascunhos, depois refine com sua expertise e voz.
+Escrever com IA funciona melhor como colaboração: deixe a IA gerar rascunhos e depois refine-os com sua experiência e sua própria voz.

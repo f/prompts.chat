@@ -1,269 +1,273 @@
-Un buen prompt hace el trabajo. Un prompt optimizado hace el trabajo eficientemente—más rápido, más barato, más consistente. Este capítulo te enseña cómo mejorar sistemáticamente los prompts en múltiples dimensiones.
+Un buen prompt hace el trabajo. Un prompt optimizado lo hace con eficiencia: más rápido, más barato y de forma más consistente. Este capítulo te enseña a mejorar tus prompts de manera sistemática en varias dimensiones.
 
 <Callout type="tip" title="Prueba el Mejorador de Prompts">
-¿Quieres optimizar tus prompts automáticamente? Usa nuestra herramienta [Mejorador de Prompts](/developers#enhancer). Analiza tu prompt, aplica técnicas de optimización, y te muestra prompts similares de la comunidad para inspiración.
+¿Quieres optimizar tus prompts automáticamente? Usa nuestra herramienta [Mejorador de Prompts](/developers#enhancer). Analiza tu prompt, aplica técnicas de optimización y te muestra prompts similares de la comunidad como inspiración.
 </Callout>
 
-## Los Trade-offs de la Optimización
+## Las Compensaciones de la Optimización
 
-Toda optimización implica trade-offs. Entender estos te ayuda a tomar decisiones intencionales:
+Toda optimización implica compensaciones. Entenderlas te ayuda a tomar decisiones deliberadas:
 
 <InfoGrid items={[
-  { label: "Calidad vs. Costo", description: "Mayor calidad a menudo requiere más tokens o mejores modelos", example: "Agregar ejemplos mejora precisión pero aumenta conteo de tokens", exampleType: "text", color: "blue" },
-  { label: "Velocidad vs. Calidad", description: "Modelos más rápidos pueden sacrificar algo de capacidad", example: "GPT-4 es más inteligente pero más lento que GPT-4o-mini", exampleType: "text", color: "purple" },
-  { label: "Consistencia vs. Creatividad", description: "Menor temperatura = más predecible pero menos creativo", example: "Temperatura 0.2 para hechos, 0.8 para lluvia de ideas", exampleType: "text", color: "green" },
-  { label: "Simplicidad vs. Robustez", description: "El manejo de casos límite agrega complejidad", example: "Prompts simples fallan con entradas inusuales", exampleType: "text", color: "amber" }
+  { label: "Calidad vs. Costo", description: "Más calidad suele requerir más tokens o mejores modelos", example: "Agregar ejemplos mejora la precisión, pero aumenta la cantidad de tokens", exampleType: "text", color: "blue" },
+  { label: "Velocidad vs. Calidad", description: "Los modelos más rápidos pueden sacrificar algo de capacidad", example: "Un modelo insignia (GPT-6.2 Astra, Claude Opus 5.5) razona con más profundidad, pero responde más despacio que uno pequeño (GPT-6 Luna, Claude Haiku 5.5)", exampleType: "text", color: "purple" },
+  { label: "Consistencia vs. Creatividad", description: "Menor temperatura = más predecible, pero menos creativo", example: "Temperatura 0,2 para hechos, 0,8 para lluvia de ideas", exampleType: "text", color: "green" },
+  { label: "Simplicidad vs. Robustez", description: "Manejar casos límite añade complejidad", example: "Los prompts simples fallan con entradas inusuales", exampleType: "text", color: "amber" }
 ]} />
 
-## Midiendo lo que Importa
+## Medir lo que Importa
 
-Antes de optimizar, define el éxito. ¿Qué significa "mejor" para tu caso de uso?
+Antes de optimizar, define qué es el éxito. ¿Qué significa "mejor" para tu caso de uso?
 
 <InfoGrid items={[
-  { label: "Precisión", description: "¿Qué tan a menudo es correcta la salida?", example: "90% de sugerencias de código compilan sin errores", exampleType: "text", color: "blue" },
-  { label: "Relevancia", description: "¿Aborda lo que realmente se preguntó?", example: "Respuesta responde directamente la pregunta vs. tangentes", exampleType: "text", color: "blue" },
-  { label: "Completitud", description: "¿Están cubiertos todos los requisitos?", example: "Las 5 secciones solicitadas incluidas en la salida", exampleType: "text", color: "blue" },
-  { label: "Latencia", description: "¿Cuánto tiempo hasta que llega la respuesta?", example: "p50 < 2s, p95 < 5s para aplicaciones de chat", exampleType: "text", color: "purple" },
-  { label: "Eficiencia de Tokens", description: "¿Cuántos tokens para el mismo resultado?", example: "500 tokens vs. 1500 tokens para salida equivalente", exampleType: "text", color: "purple" },
-  { label: "Consistencia", description: "¿Qué tan similares son las salidas para entradas similares?", example: "Misma pregunta obtiene respuestas estructuralmente similares", exampleType: "text", color: "green" }
+  { label: "Precisión", description: "¿Con qué frecuencia es correcta la salida?", example: "El 90% de las sugerencias de código compilan sin errores", exampleType: "text", color: "blue" },
+  { label: "Relevancia", description: "¿Responde a lo que realmente se preguntó?", example: "La respuesta contesta directamente la pregunta en lugar de irse por las ramas", exampleType: "text", color: "blue" },
+  { label: "Completitud", description: "¿Se cubren todos los requisitos?", example: "Las 5 secciones solicitadas aparecen en la salida", exampleType: "text", color: "blue" },
+  { label: "Latencia", description: "¿Cuánto tarda en llegar la respuesta?", example: "p50 < 2 s, p95 < 5 s para aplicaciones de chat", exampleType: "text", color: "purple" },
+  { label: "Eficiencia de Tokens", description: "¿Cuántos tokens hacen falta para el mismo resultado?", example: "500 tokens vs. 1500 tokens para una salida equivalente", exampleType: "text", color: "purple" },
+  { label: "Consistencia", description: "¿Qué tan parecidas son las salidas ante entradas parecidas?", example: "La misma pregunta obtiene respuestas con una estructura similar", exampleType: "text", color: "green" }
 ]} />
 
 <Callout type="info" title="¿Qué Significan p50 y p95?">
-Las métricas de percentil muestran la distribución del tiempo de respuesta. **p50** (mediana) significa que 50% de las solicitudes son más rápidas que este valor. **p95** significa que 95% son más rápidas—captura los valores atípicos lentos. Si tu p50 es 1s pero p95 es 10s, la mayoría de usuarios están felices pero 5% experimentan retrasos frustrantes.
+Las métricas de percentil muestran cómo se distribuye el tiempo de respuesta. **p50** (la mediana) significa que el 50% de las solicitudes son más rápidas que ese valor. **p95** significa que el 95% son más rápidas, así que capta los casos lentos atípicos. Si tu p50 es de 1 s pero tu p95 es de 10 s, la mayoría de los usuarios está contenta, pero un 5% sufre esperas frustrantes.
 </Callout>
 
 <TryIt 
   title="Define Tus Métricas de Éxito"
-  description="Usa esta plantilla para clarificar qué estás optimizando antes de hacer cambios."
-  prompt={`Ayúdame a definir métricas de éxito para mi optimización de prompt.
+  description="Usa esta plantilla para aclarar qué quieres optimizar antes de hacer cambios."
+  prompt={`Ayúdame a definir métricas de éxito para optimizar mi prompt.
 
 **Mi caso de uso**: \${useCase}
-**Puntos de dolor actuales**: \${painPoints}
+**Problemas actuales**: \${painPoints}
 
 Para este caso de uso, ayúdame a definir:
 
-1. **Métrica primaria**: ¿Qué única métrica importa más?
-2. **Métricas secundarias**: ¿Qué más debería rastrear?
-3. **Trade-offs aceptables**: ¿Qué puedo sacrificar por la métrica primaria?
+1. **Métrica principal**: ¿Qué métrica importa más que ninguna otra?
+2. **Métricas secundarias**: ¿Qué más debería seguir?
+3. **Concesiones aceptables**: ¿Qué puedo sacrificar a cambio de la métrica principal?
 4. **Líneas rojas**: ¿Qué nivel de calidad es inaceptable?
 5. **Cómo medir**: Formas prácticas de evaluar cada métrica`}
 />
 
 ## Optimización de Tokens
 
-Los tokens cuestan dinero y añaden latencia. Así es como decir lo mismo con menos tokens.
+Los tokens cuestan dinero y añaden latencia. Así puedes decir lo mismo con menos tokens.
 
 ### El Principio de Compresión
 
 <Compare 
-  before={{ label: "Verboso (67 tokens)", content: "Me gustaría que por favor me ayudaras con la siguiente tarea. Necesito que tomes el texto que voy a proporcionar abajo y crees un resumen de él. El resumen debería capturar los puntos principales y ser conciso. Por favor asegúrate de incluir toda la información importante. Aquí está el texto:\n\n[texto]" }}
-  after={{ label: "Conciso (12 tokens)", content: "Resume este texto, capturando puntos principales concisamente:\n\n[texto]" }}
+  before={{ label: "Verboso (~60 tokens)", content: "Me gustaría que por favor me ayudaras con la siguiente tarea. Necesito que tomes el texto que voy a proporcionarte abajo y hagas un resumen de él. El resumen debería recoger los puntos principales y ser conciso. Por favor, asegúrate de incluir toda la información importante. Aquí está el texto:\n\n[texto]" }}
+  after={{ label: "Conciso (~15 tokens)", content: "Resume este texto de forma concisa, con los puntos principales:\n\n[texto]" }}
 />
 
-**Mismo resultado, 82% menos tokens.**
+**El mismo resultado, con alrededor de un 75% menos de tokens.**
 
 ### Técnicas para Ahorrar Tokens
 
 <InfoGrid items={[
-  { label: "Elimina Cortesías", description: "\"Por favor\" y \"Gracias\" añaden tokens sin mejorar la salida", example: "\"Por favor resume\" → \"Resume\"", color: "green" },
+  { label: "Elimina Cortesías", description: "\"Por favor\" y \"Gracias\" añaden tokens sin mejorar la salida", example: "\"Por favor, resume\" → \"Resume\"", color: "green" },
   { label: "Elimina Redundancia", description: "No te repitas ni digas lo obvio", example: "\"Escribe un resumen que resuma\" → \"Resume\"", color: "green" },
-  { label: "Usa Abreviaturas", description: "Donde el significado es claro, abrevia", example: "\"por ejemplo\" → \"ej.\"", color: "green" },
-  { label: "Referencia por Posición", description: "Señala contenido en lugar de repetirlo", example: "\"el texto de arriba\" en lugar de re-citar", color: "green" }
+  { label: "Usa Abreviaturas", description: "Abrevia donde el significado quede claro", example: "\"por ejemplo\" → \"p. ej.\"", color: "green" },
+  { label: "Remite por Posición", description: "Señala el contenido en lugar de repetirlo", example: "\"el texto de arriba\" en lugar de volver a citarlo", color: "green" }
 ]} />
 
 <TryIt 
   title="Compresor de Prompts"
-  description="Pega un prompt verboso para obtener una versión optimizada en tokens."
-  prompt={`Comprime este prompt mientras preservas su significado y efectividad:
+  description="Pega un prompt verboso para obtener una versión que use menos tokens."
+  prompt={`Comprime este prompt conservando su significado y su eficacia:
 
 Prompt original:
 "\${verbosePrompt}"
 
 Instrucciones:
 1. Elimina cortesías innecesarias y palabras de relleno
-2. Elimina redundancia
+2. Elimina la redundancia
 3. Usa frases concisas
-4. Mantén todas las instrucciones y restricciones esenciales
-5. Mantén claridad—no sacrifiques comprensión por brevedad
+4. Conserva todas las instrucciones y restricciones esenciales
+5. Mantén la claridad: no sacrifiques la comprensión por la brevedad
 
 Proporciona:
 - **Versión comprimida**: El prompt optimizado
-- **Reducción de tokens**: Porcentaje estimado ahorrado
-- **Lo que se eliminó**: Breve explicación de qué se eliminó y por qué era seguro eliminarlo`}
+- **Reducción de tokens**: Porcentaje estimado de ahorro
+- **Qué se eliminó**: Breve explicación de lo que se quitó y por qué era seguro quitarlo`}
 />
 
 ## Optimización de Calidad
 
-A veces necesitas mejores salidas, no más baratas. Así es como mejorar la calidad.
+A veces necesitas mejores salidas, no más baratas. Así puedes mejorar la calidad.
 
 ### Potenciadores de Precisión
 
 <InfoGrid items={[
-  { label: "Agrega Verificación", description: "Pide al modelo que revise su propio trabajo", example: "\"...luego verifica que tu respuesta es correcta\"", color: "blue" },
-  { label: "Solicita Confianza", description: "Haz explícita la incertidumbre", example: "\"Califica tu confianza 1-10 y explica cualquier incertidumbre\"", color: "blue" },
-  { label: "Múltiples Enfoques", description: "Obtén diferentes perspectivas, luego elige", example: "\"Proporciona 3 enfoques y recomienda el mejor\"", color: "blue" },
-  { label: "Razonamiento Explícito", description: "Fuerza pensamiento paso a paso", example: "\"Piensa paso a paso y muestra tu razonamiento\"", color: "blue" }
+  { label: "Agrega Verificación", description: "Pide al modelo que revise su propio trabajo", example: "\"...luego verifica que tu respuesta sea correcta\"", color: "blue" },
+  { label: "Pide un Nivel de Confianza", description: "Haz explícita la incertidumbre", example: "\"Califica tu confianza del 1 al 10 y explica cualquier duda\"", color: "blue" },
+  { label: "Varios Enfoques", description: "Obtén distintas perspectivas y luego elige", example: "\"Propón 3 enfoques y recomienda el mejor\"", color: "blue" },
+  { label: "Razonamiento Explícito", description: "Obliga a pensar paso a paso", example: "\"Piensa paso a paso y muestra tu razonamiento\"", color: "blue" }
 ]} />
 
 ### Potenciadores de Consistencia
 
 <InfoGrid items={[
-  { label: "Especificaciones de Formato Detalladas", description: "Muestra exactamente cómo debería verse la salida", example: "Incluye una plantilla o esquema", exampleType: "text", color: "purple" },
-  { label: "Ejemplos Few-Shot", description: "Proporciona 2-3 ejemplos de salida ideal", example: "\"Así es como se ve algo bueno: [ejemplos]\"", color: "purple" },
-  { label: "Menor Temperatura", description: "Reduce aleatoriedad para salida más predecible", example: "Temperatura 0.3-0.5 para resultados consistentes", exampleType: "text", color: "purple" },
-  { label: "Validación de Salida", description: "Agrega un paso de validación para campos críticos", example: "\"Verifica que todos los campos requeridos estén presentes\"", color: "purple" }
+  { label: "Especificaciones de Formato Detalladas", description: "Muestra exactamente cómo debe ser la salida", example: "Incluye una plantilla o un esquema", exampleType: "text", color: "purple" },
+  { label: "Ejemplos Few-Shot", description: "Proporciona 2 o 3 ejemplos de la salida ideal", example: "\"Así se ve una buena respuesta: [ejemplos]\"", color: "purple" },
+  { label: "Menor Temperatura", description: "Reduce la aleatoriedad, en los modelos que todavía lo permiten", example: "Temperatura 0,3-0,5 para resultados consistentes", exampleType: "text", color: "purple" },
+  { label: "Validación de Salida", description: "Agrega un paso de validación para los campos críticos", example: "\"Verifica que estén presentes todos los campos obligatorios\"", color: "purple" }
 ]} />
+
+<Callout type="info" title="Cuando la Temperatura No Es una Opción">
+Muchos modelos de razonamiento actuales ya no permiten ajustar la temperatura. Los modelos GPT-6.2 de OpenAI no la aceptan, la última versión de la API de Anthropic la ha eliminado y los modelos Gemini 4 de Google la ignoran. Con estos modelos, la consistencia sale del propio prompt: especificaciones de formato precisas, unos pocos buenos ejemplos y un paso de validación. Donde la temperatura sigue disponible, los valores bajos hacen que las salidas sean más predecibles.
+</Callout>
 
 <TryIt 
   title="Mejorador de Calidad"
-  description="Agrega elementos que mejoran la calidad a tu prompt."
-  prompt={`Mejora este prompt para salidas de mayor calidad:
+  description="Agrega a tu prompt elementos que mejoren la calidad."
+  prompt={`Mejora este prompt para obtener salidas de mayor calidad:
 
 Prompt original:
 "\${originalPrompt}"
 
-**Qué problema de calidad estoy viendo**: \${qualityIssue}
+**El problema de calidad que estoy viendo**: \${qualityIssue}
 
-Agrega potenciadores de calidad apropiados:
-1. Si la precisión es el problema → agrega pasos de verificación
-2. Si la consistencia es el problema → agrega especificaciones de formato o ejemplos
-3. Si la relevancia es el problema → agrega contexto y restricciones
-4. Si la completitud es el problema → agrega requisitos explícitos
+Agrega los potenciadores de calidad adecuados:
+1. Si el problema es la precisión → agrega pasos de verificación
+2. Si el problema es la consistencia → agrega especificaciones de formato o ejemplos
+3. Si el problema es la relevancia → agrega contexto y restricciones
+4. Si el problema es la completitud → agrega requisitos explícitos
 
-Proporciona el prompt mejorado con explicaciones para cada adición.`}
+Proporciona el prompt mejorado y explica cada añadido.`}
 />
 
 ## Optimización de Latencia
 
 Cuando la velocidad importa, cada milisegundo cuenta.
 
-### Selección de Modelo por Necesidad de Velocidad
+### Selección de Modelo según la Velocidad Necesaria
 
 <InfoGrid items={[
-  { label: "Tiempo real (< 500ms)", description: "Usa el modelo efectivo más pequeño + caché agresivo", example: "GPT-4o-mini, Claude Haiku, respuestas cacheadas", exampleType: "text", color: "red" },
-  { label: "Interactivo (< 2s)", description: "Modelos rápidos, streaming habilitado", example: "GPT-4o-mini con streaming", exampleType: "text", color: "amber" },
-  { label: "Tolerante (< 10s)", description: "Modelos de nivel medio, balance calidad/velocidad", example: "GPT-4o, Claude Sonnet", exampleType: "text", color: "green" },
-  { label: "Async/Batch", description: "Usa el mejor modelo, procesa en segundo plano", example: "GPT-4, Claude Opus para procesamiento offline", exampleType: "text", color: "blue" }
+  { label: "Tiempo real (< 500 ms)", description: "Usa el modelo eficaz más pequeño + caché agresiva", example: "GPT-6 Luna, Claude Haiku 5.5, respuestas en caché", exampleType: "text", color: "red" },
+  { label: "Interactivo (< 2 s)", description: "Modelos rápidos, con streaming activado", example: "Gemini 3.5 Flash-Lite con streaming y bajo esfuerzo de razonamiento", exampleType: "text", color: "amber" },
+  { label: "Tolerante (< 10 s)", description: "Modelos de gama media, equilibrio entre calidad y velocidad", example: "GPT-6.2 Sol, Claude Sonnet 5.5", exampleType: "text", color: "green" },
+  { label: "Asíncrono/Por lotes", description: "Usa el mejor modelo y procesa en segundo plano", example: "Gemini 4 Carbon, Claude Opus 5.5 a través de una API de lotes", exampleType: "text", color: "blue" }
 ]} />
 
 ### Técnicas de Velocidad
 
 <InfoGrid items={[
-  { label: "Prompts Más Cortos", description: "Menos tokens de entrada = procesamiento más rápido", example: "Comprime prompts, elimina contexto innecesario", exampleType: "text", color: "cyan" },
-  { label: "Limita Salida", description: "Establece max_tokens para prevenir respuestas descontroladas", example: "max_tokens: 500 para resúmenes", exampleType: "text", color: "cyan" },
-  { label: "Usa Streaming", description: "Obtén primeros tokens más rápido, mejor UX", example: "Stream para cualquier respuesta > 100 tokens", exampleType: "text", color: "cyan" },
-  { label: "Cachea Agresivamente", description: "No recalcules consultas idénticas", example: "Cachea preguntas comunes, salidas de plantilla", exampleType: "text", color: "cyan" }
+  { label: "Prompts Más Cortos", description: "Menos tokens de entrada = procesamiento más rápido", example: "Comprime los prompts y elimina el contexto innecesario", exampleType: "text", color: "cyan" },
+  { label: "Limita la Salida", description: "Fija un límite de tokens de salida para evitar respuestas desbocadas", example: "500 tokens para resúmenes; en los modelos de razonamiento, deja margen para su fase de pensamiento, que suele contar para el límite", exampleType: "text", color: "cyan" },
+  { label: "Usa Streaming", description: "Recibe antes los primeros tokens, mejor experiencia de usuario", example: "Streaming para cualquier respuesta de más de 100 tokens", exampleType: "text", color: "cyan" },
+  { label: "Usa la Caché a Fondo", description: "No vuelvas a calcular consultas idénticas", example: "Guarda en caché las respuestas habituales y pon primero las instrucciones estables para que la caché de prompts del proveedor pueda reutilizarlas", exampleType: "text", color: "cyan" }
 ]} />
 
 ## Optimización de Costos
 
-A escala, pequeños ahorros se multiplican en impacto significativo de presupuesto.
+A gran escala, los pequeños ahorros se multiplican hasta tener un impacto notable en el presupuesto.
 
-### Entendiendo los Costos
+### Entender los Costos
 
-Usa esta calculadora para estimar tus costos de API entre diferentes modelos:
+Usa esta calculadora para estimar tus costos de API con distintos modelos:
 
 <CostCalculatorDemo />
 
-### Estrategias de Reducción de Costos
+### Estrategias para Reducir Costos
 
 <InfoGrid items={[
-  { label: "Enrutamiento de Modelos", description: "Usa modelos caros solo cuando se necesita", example: "Preguntas simples → GPT-4o-mini, Complejas → GPT-4", exampleType: "text", color: "green" },
-  { label: "Eficiencia de Prompt", description: "Prompts más cortos = menor costo por solicitud", example: "Corta 50% de tokens = 50% ahorro en costo de entrada", exampleType: "text", color: "green" },
-  { label: "Control de Salida", description: "Limita longitud de respuesta cuando no se necesita todo el detalle", example: "\"Responde en 2-3 oraciones\" vs. ilimitado", color: "green" },
-  { label: "Batching", description: "Combina consultas relacionadas en solicitudes únicas", example: "Analiza 10 items en un prompt vs. 10 llamadas separadas", exampleType: "text", color: "green" },
-  { label: "Pre-filtrado", description: "No envíes solicitudes que no necesitan IA", example: "Coincidencia de palabras clave antes de clasificación costosa", exampleType: "text", color: "green" }
+  { label: "Enrutamiento de Modelos", description: "Usa modelos caros solo cuando haga falta", example: "Preguntas simples → un modelo pequeño; las complejas → un modelo insignia", exampleType: "text", color: "green" },
+  { label: "Eficiencia del Prompt", description: "Prompts más cortos = menor costo por solicitud", example: "Recortar un 50% de tokens = un 50% de ahorro en el costo de entrada", exampleType: "text", color: "green" },
+  { label: "Control de la Salida", description: "Limita la longitud de la respuesta cuando no necesitas todo el detalle", example: "\"Responde en 2 o 3 oraciones\" vs. sin límite", color: "green" },
+  { label: "Procesamiento por Lotes", description: "Combina consultas relacionadas en una sola solicitud", example: "Analizar 10 elementos en un prompt vs. 10 llamadas separadas; las API de lotes cobran alrededor de la mitad por trabajos que pueden esperar", exampleType: "text", color: "green" },
+  { label: "Filtrado Previo", description: "No envíes solicitudes que no necesitan IA", example: "Búsqueda por palabras clave antes de una clasificación costosa", exampleType: "text", color: "green" }
 ]} />
 
 ## El Ciclo de Optimización
 
-La optimización es iterativa. Aquí hay un proceso sistemático:
+La optimización es iterativa. Este es un proceso sistemático:
 
-### Paso 1: Establecer Línea Base
+### Paso 1: Establecer una Línea Base
 
-No puedes mejorar lo que no mides. Antes de cambiar algo, documenta tu punto de partida rigurosamente.
+No puedes mejorar lo que no mides. Antes de cambiar nada, documenta con rigor tu punto de partida.
 
 <InfoGrid items={[
-  { label: "Documentación de Prompt", description: "Guarda el texto exacto del prompt, incluyendo prompts de sistema y plantillas", example: "Control de versiones de tus prompts como código", exampleType: "text", color: "blue" },
-  { label: "Conjunto de Prueba", description: "Crea 20-50 entradas representativas que cubran casos comunes y límite", example: "Incluye ejemplos fáciles, medios y difíciles", exampleType: "text", color: "blue" },
-  { label: "Métricas de Calidad", description: "Puntúa cada salida contra tus criterios de éxito", example: "% de precisión, puntuación de relevancia, cumplimiento de formato", exampleType: "text", color: "purple" },
-  { label: "Métricas de Rendimiento", description: "Mide tokens y tiempo para cada caso de prueba", example: "Promedio entrada: 450 tokens, Promedio salida: 200 tokens, p50 latencia: 1.2s", exampleType: "text", color: "purple" }
+  { label: "Documentación del Prompt", description: "Guarda el texto exacto del prompt, incluidos los prompts de sistema y las plantillas", example: "Pon tus prompts bajo control de versiones, como el código", exampleType: "text", color: "blue" },
+  { label: "Conjunto de Prueba", description: "Crea entre 20 y 50 entradas representativas que cubran casos habituales y casos límite", example: "Incluye ejemplos fáciles, intermedios y difíciles", exampleType: "text", color: "blue" },
+  { label: "Métricas de Calidad", description: "Puntúa cada salida según tus criterios de éxito", example: "% de precisión, puntuación de relevancia, cumplimiento del formato", exampleType: "text", color: "purple" },
+  { label: "Métricas de Rendimiento", description: "Mide tokens y tiempos en cada caso de prueba", example: "Entrada media: 450 tokens, salida media: 200 tokens, latencia p50: 1,2 s", exampleType: "text", color: "purple" }
 ]} />
 
 <TryIt 
-  title="Plantilla de Documentación de Línea Base"
-  description="Usa esto para crear una línea base comprehensiva antes de optimizar."
-  prompt={`Crea una documentación de línea base para mi proyecto de optimización de prompt.
+  title="Plantilla para Documentar la Línea Base"
+  description="Úsala para crear una línea base completa antes de optimizar."
+  prompt={`Crea la documentación de línea base para mi proyecto de optimización de prompts.
 
 **Prompt actual**:
 "\${currentPrompt}"
 
 **Qué hace el prompt**: \${promptPurpose}
 
-**Problemas actuales que estoy viendo**: \${currentIssues}
+**Problemas que estoy viendo**: \${currentIssues}
 
 Genera una plantilla de documentación de línea base con:
 
-1. **Snapshot del Prompt**: El texto exacto del prompt (para control de versiones)
+1. **Instantánea del prompt**: El texto exacto del prompt (para el control de versiones)
 
-2. **Casos de Prueba**: Sugiere 10 entradas de prueba representativas que debería usar, cubriendo:
-   - 3 casos típicos/fáciles
+2. **Casos de prueba**: Sugiere 10 entradas de prueba representativas que debería usar, que cubran:
+   - 3 casos típicos o fáciles
    - 4 casos de complejidad media  
    - 3 casos límite o entradas difíciles
 
-3. **Métricas a Rastrear**:
-   - Métricas de calidad específicas para este caso de uso
+3. **Métricas a seguir**:
+   - Métricas de calidad específicas de este caso de uso
    - Métricas de eficiencia (tokens, latencia)
    - Cómo puntuar cada métrica
 
-4. **Hipótesis de Línea Base**: ¿Qué espero que sea el rendimiento actual?
+4. **Hipótesis de partida**: ¿Qué rendimiento espero que tenga ahora?
 
-5. **Criterios de Éxito**: ¿Qué números me harían estar satisfecho con la optimización?`}
+5. **Criterios de éxito**: ¿Qué cifras me dejarían satisfecho con la optimización?`}
 />
 
-### Paso 2: Formar una Hipótesis
+### Paso 2: Formular una Hipótesis
 
 <Compare 
-  before={{ label: "Meta vaga", content: "Quiero hacer mi prompt mejor." }}
-  after={{ label: "Hipótesis comprobable", content: "Si agrego 2 ejemplos few-shot, la precisión mejorará del 75% al 85% porque el modelo aprenderá el patrón esperado." }}
+  before={{ label: "Objetivo vago", content: "Quiero que mi prompt sea mejor." }}
+  after={{ label: "Hipótesis comprobable", content: "Si agrego 2 ejemplos few-shot, la precisión subirá del 75% al 85%, porque el modelo aprenderá el patrón esperado." }}
 />
 
-### Paso 3: Probar Un Cambio
+### Paso 3: Probar Un Solo Cambio
 
-Cambia una cosa a la vez. Ejecuta ambas versiones con las mismas entradas de prueba. Mide las métricas que importan.
+Cambia una cosa cada vez. Ejecuta ambas versiones con las mismas entradas de prueba. Mide las métricas que importan.
 
 ### Paso 4: Analizar y Decidir
 
-¿Funcionó? Mantén el cambio. ¿Empeoró? Revierte. ¿Fue neutral? Revierte (más simple es mejor).
+¿Funcionó? Conserva el cambio. ¿Empeoró las cosas? Deshazlo. ¿No tuvo efecto? Deshazlo también (lo más simple es mejor).
 
 ### Paso 5: Repetir
 
-Genera nuevas hipótesis basándote en lo que aprendiste. Sigue iterando hasta que alcances tus objetivos o llegues a rendimientos decrecientes.
+Formula nuevas hipótesis a partir de lo que aprendiste. Sigue iterando hasta alcanzar tus objetivos o hasta que las mejoras empiecen a ser marginales.
 
 ## Lista de Verificación de Optimización
 
 <Checklist 
   title="Antes de Desplegar un Prompt Optimizado"
   items={[
-    { text: "Definidas métricas de éxito claras" },
-    { text: "Medido rendimiento de línea base" },
-    { text: "Probados cambios en entradas representativas" },
-    { text: "Verificado que la calidad no regresó" },
-    { text: "Comprobado manejo de casos límite" },
-    { text: "Calculado costo a escala esperada" },
-    { text: "Probada latencia bajo carga" },
-    { text: "Documentado qué cambió y por qué" }
+    { text: "Definí métricas de éxito claras" },
+    { text: "Medí el rendimiento de la línea base" },
+    { text: "Probé los cambios con entradas representativas" },
+    { text: "Verifiqué que la calidad no empeoró" },
+    { text: "Comprobé cómo se manejan los casos límite" },
+    { text: "Calculé el costo a la escala prevista" },
+    { text: "Probé la latencia bajo carga" },
+    { text: "Documenté qué cambió y por qué" }
   ]}
 />
 
 <Quiz 
-  question="Tienes un prompt que funciona bien pero cuesta demasiado a escala. ¿Qué es lo PRIMERO que deberías hacer?"
+  question="Tienes un prompt que funciona bien, pero cuesta demasiado a gran escala. ¿Qué es lo PRIMERO que deberías hacer?"
   options={[
-    "Cambiar a un modelo más barato inmediatamente",
-    "Eliminar palabras del prompt para reducir tokens",
-    "Medir qué parte del prompt está usando más tokens",
-    "Agregar caché para todas las solicitudes"
+    "Cambiar de inmediato a un modelo más barato",
+    "Quitar palabras del prompt para reducir tokens",
+    "Medir qué parte del prompt consume más tokens",
+    "Agregar caché a todas las solicitudes"
   ]}
   correctIndex={2}
-  explanation="Antes de optimizar, mide. Necesitas entender a dónde van los tokens antes de poder reducirlos efectivamente. El prompt podría tener contexto innecesario, instrucciones verbosas, o generar salidas más largas de lo necesario. La medición te dice dónde enfocar tus esfuerzos de optimización."
+  explanation="Antes de optimizar, mide. Necesitas saber a dónde van los tokens antes de poder reducirlos con eficacia. Puede que el prompt tenga contexto innecesario o instrucciones verbosas, o que genere salidas más largas de lo necesario. La medición te dice dónde concentrar tus esfuerzos de optimización."
 />

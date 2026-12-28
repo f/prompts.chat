@@ -1,7 +1,7 @@
-KI hat die Softwareentwicklung transformiert. Dieses Kapitel behandelt Prompting-Techniken für Code-Generierung, Debugging, Review und Entwicklungs-Workflows.
+KI hat die Softwareentwicklung grundlegend verändert. Dieses Kapitel behandelt Prompting-Techniken für Code-Generierung, Debugging, Review und Entwicklungs-Workflows.
 
 <Callout type="info" title="KI als Coding-Partner">
-KI zeichnet sich bei Code-Generierung, Debugging und Dokumentation aus – aber überprüfe generierten Code immer auf Sicherheit, Korrektheit und Wartbarkeit. Deploye niemals KI-Code ohne Testen.
+KI glänzt bei Code-Generierung, Debugging und Dokumentation, aber überprüfe generierten Code immer auf Sicherheit, Korrektheit und Wartbarkeit. Deploye niemals KI-Code, ohne ihn zu testen.
 </Callout>
 
 ## Code-Generierung
@@ -10,7 +10,7 @@ KI zeichnet sich bei Code-Generierung, Debugging und Dokumentation aus – aber 
 
 <Compare 
   before={{ label: "❌ Vage Anfrage", content: "Schreib eine Funktion zum Validieren von E-Mails." }}
-  after={{ label: "✓ Vollständige Spezifikation", content: "Schreib eine Python-Funktion, die E-Mail-Adressen validiert.\n\nInput: string (potenzielle E-Mail)\nOutput: tuple[bool, str | None] - (is_valid, error_message)\nHandle: leerer String, None, Unicode-Zeichen\nVerwende Regex, füge Type Hints und Docstring ein." }}
+  after={{ label: "✓ Vollständige Spezifikation", content: "Schreib eine Python-Funktion, die E-Mail-Adressen validiert.\n\nEingabe: string (potenzielle E-Mail)\nAusgabe: tuple[bool, str | None] - (is_valid, error_message)\nBehandeln: leerer String, None, Unicode-Zeichen\nVerwende Regex, füge Type Hints und einen Docstring hinzu." }}
 />
 
 ### Funktions-Generierung
@@ -18,12 +18,12 @@ KI zeichnet sich bei Code-Generierung, Debugging und Dokumentation aus – aber 
 <TryIt compact prompt={`Schreib eine \${language:Python}-Funktion, die \${description:E-Mail-Adressen validiert}.
 
 Anforderungen:
-- Input: \${inputTypes:string (potenzielle E-Mail)}
-- Output: \${outputType:boolean und optionale Fehlermeldung}
-- Handle Edge Cases: \${edgeCases:leerer String, None, Unicode-Zeichen}
-- Performance: \${performance:standard}
+- Eingabe: \${inputTypes:string (potenzielle E-Mail)}
+- Ausgabe: \${outputType:boolean und optionale Fehlermeldung}
+- Zu behandelnde Edge Cases: \${edgeCases:leerer String, None, Unicode-Zeichen}
+- Performance: \${performance:Standard}
 
-Enthalten:
+Einbauen:
 - Type Hints/Annotations
 - Docstring mit Beispielen
 - Input-Validierung
@@ -31,22 +31,22 @@ Enthalten:
 
 ### Klassen-/Modul-Generierung
 
-<TryIt compact prompt={`Erstelle eine \${language:Python}-Klasse für \${purpose:Verwaltung von Benutzer-Sessions}.
+<TryIt compact prompt={`Erstelle eine \${language:Python}-Klasse für \${purpose:die Verwaltung von Benutzer-Sessions}.
 
-Klassen-Design:
+Klassendesign:
 - Name: \${className:SessionManager}
-- Verantwortlichkeit: \${responsibility:Benutzer-Session-Lebenszyklus handhaben}
+- Verantwortlichkeit: \${responsibility:den Lebenszyklus von Benutzer-Sessions steuern}
 - Eigenschaften: \${properties:session_id, user_id, created_at, expires_at}
 - Methoden: \${methods:create(), validate(), refresh(), destroy()}
 
 Anforderungen:
-- Folge \${designPattern:Singleton}-Pattern
-- Füge korrekte Kapselung ein
+- Folge dem \${designPattern:Singleton}-Pattern
+- Achte auf saubere Kapselung
 - Füge umfassende Docstrings hinzu
-- Füge Verwendungsbeispiel ein
+- Füge ein Verwendungsbeispiel hinzu
 
 Testing:
-- Füge Unit-Test-Skelett ein`} />
+- Füge ein Grundgerüst für Unit Tests hinzu`} />
 
 ### API-Endpoint-Generierung
 
@@ -65,21 +65,21 @@ Response:
 - Erfolg: \${successResponse:200 mit User-Objekt}
 - Fehler: \${errorResponses:401 Unauthorized, 404 Not Found}
 
-Enthalten:
+Einbauen:
 - Input-Validierung
 - Authentifizierungsprüfung
 - Fehlerbehandlung
-- Rate-Limiting-Berücksichtigung`} />
+- Berücksichtigung von Rate Limiting`} />
 
 ## Debugging
 
 <Callout type="tip" title="Debugging-Prinzip">
-Schließe immer das **erwartete Verhalten**, **tatsächliche Verhalten** und die **Fehlermeldung** (falls vorhanden) ein. Je mehr Kontext du lieferst, desto schneller kann KI die Ursache identifizieren.
+Gib immer das **erwartete Verhalten**, das **tatsächliche Verhalten** und die **Fehlermeldung** (falls vorhanden) an. Je mehr Kontext du lieferst, desto schneller kann die KI die Ursache finden.
 </Callout>
 
 ### Bug-Analyse
 
-<TryIt compact prompt={`Debugge diesen Code. Er sollte \${expectedBehavior:die Summe aller Zahlen zurückgeben}, aber stattdessen \${actualBehavior:gibt 0 für alle Eingaben zurück}.
+<TryIt compact prompt={`Debugge diesen Code. Er soll \${expectedBehavior:die Summe aller Zahlen zurückgeben}, stattdessen \${actualBehavior:gibt er für alle Eingaben 0 zurück}.
 
 Code:
 \${code:füge deinen Code hier ein}
@@ -88,15 +88,15 @@ Fehlermeldung (falls vorhanden):
 \${error:keine}
 
 Debugging-Schritte:
-1. Identifiziere, was der Code versucht zu tun
+1. Ermittle, was der Code tun soll
 2. Verfolge die Ausführung mit der gegebenen Eingabe
-3. Finde, wo erwartetes und tatsächliches Verhalten divergieren
+3. Finde die Stelle, an der erwartetes und tatsächliches Verhalten auseinandergehen
 4. Erkläre die Ursache
 5. Liefere den Fix mit Erklärung`} />
 
 ### Fehlermeldungs-Interpretation
 
-<TryIt compact prompt={`Erkläre diesen Fehler und wie man ihn behebt:
+<TryIt compact prompt={`Erkläre diesen Fehler und wie ich ihn behebe:
 
 Fehler:
 \${errorMessage:füge Fehlermeldung oder Stack-Trace hier ein}
@@ -110,25 +110,25 @@ Liefere:
 1. Erklärung des Fehlers in einfacher Sprache
 2. Ursache
 3. Schritt-für-Schritt-Fix
-4. Wie das in Zukunft zu verhindern ist`} />
+4. Wie ich das künftig vermeide`} />
 
 ### Performance-Debugging
 
-<TryIt compact prompt={`Dieser Code ist langsam. Analysiere und optimiere:
+<TryIt compact prompt={`Dieser Code ist langsam. Analysiere und optimiere ihn:
 
 Code:
 \${code:füge deinen Code hier ein}
 
-Aktuelle Performance: \${currentPerformance:dauert 30 Sekunden für 1000 Items}
+Aktuelle Performance: \${currentPerformance:dauert 30 Sekunden für 1000 Elemente}
 Ziel-Performance: \${targetPerformance:unter 5 Sekunden}
 Einschränkungen: \${constraints:Speicherlimit 512MB}
 
 Liefere:
 1. Identifiziere Engpässe
-2. Erkläre, warum jeder langsam ist
-3. Schlage Optimierungen vor (nach Auswirkung gerankt)
-4. Zeige optimierten Code
-5. Schätze Verbesserung`} />
+2. Erkläre, warum sie jeweils bremsen
+3. Schlage Optimierungen vor (nach Wirkung sortiert)
+4. Zeige den optimierten Code
+5. Schätze die Verbesserung ab`} />
 
 ## Code Review
 
@@ -136,7 +136,7 @@ Liefere:
 
 <Compare 
   before={{ label: "❌ Generische Anfrage", content: "Überprüfe diesen Code." }}
-  after={{ label: "✓ Spezifische Kriterien", content: "Überprüfe diesen Code für einen Pull Request.\n\nPrüfe auf:\n1. Korrektheit: Bugs, Logikfehler, Edge Cases\n2. Sicherheit: Injektionsrisiken, Auth-Probleme\n3. Performance: N+1 Queries, Speicherlecks\n4. Wartbarkeit: Benennung, Komplexität\n\nFormat: 🔴 Kritisch / 🟡 Wichtig / 🟢 Vorschlag" }}
+  after={{ label: "✓ Spezifische Kriterien", content: "Überprüfe diesen Code für einen Pull Request.\n\nPrüfe auf:\n1. Korrektheit: Bugs, Logikfehler, Edge Cases\n2. Sicherheit: Injektionsrisiken, Auth-Probleme\n3. Performance: N+1-Queries, Speicherlecks\n4. Wartbarkeit: Benennung, Komplexität\n\nFormat: 🔴 Kritisch / 🟡 Wichtig / 🟢 Vorschlag" }}
 />
 
 ### Umfassende Review
@@ -146,17 +146,17 @@ Liefere:
 Code:
 \${code:füge deinen Code hier ein}
 
-Überprüfe auf:
+Prüfe auf:
 1. **Korrektheit**: Bugs, Logikfehler, Edge Cases
 2. **Sicherheit**: Schwachstellen, Injektionsrisiken, Auth-Probleme
-3. **Performance**: Ineffizienzen, N+1 Queries, Speicherlecks
+3. **Performance**: Ineffizienzen, N+1-Queries, Speicherlecks
 4. **Wartbarkeit**: Lesbarkeit, Benennung, Komplexität
 5. **Best Practices**: \${framework:Python/Django}-Konventionen
 
-Formatiere deine Review als:
-🔴 Kritisch: muss vor Merge gefixt werden
-🟡 Wichtig: sollte gefixt werden
-🟢 Vorschlag: nice to have
+Formatiere deine Review so:
+🔴 Kritisch: muss vor dem Merge behoben werden
+🟡 Wichtig: sollte behoben werden
+🟢 Vorschlag: wäre schön
 💭 Frage: Klärung nötig`} />
 
 ### Sicherheits-Review
@@ -168,14 +168,14 @@ Code:
 
 Prüfe auf:
 - [ ] Injektions-Schwachstellen (SQL, XSS, Command)
-- [ ] Authentifizierungs-/Autorisierungsfehler
-- [ ] Sensible Daten-Exposition
+- [ ] Fehler bei Authentifizierung/Autorisierung
+- [ ] Offenlegung sensibler Daten
 - [ ] Unsichere Abhängigkeiten
 - [ ] Kryptografische Probleme
-- [ ] Input-Validierungs-Lücken
-- [ ] Fehlerbehandlung, die Infos leakt
+- [ ] Lücken in der Input-Validierung
+- [ ] Fehlerbehandlung, die Informationen preisgibt
 
-Für jedes Ergebnis:
+Für jeden Befund:
 - Schweregrad: Kritisch/Hoch/Mittel/Niedrig
 - Ort: Zeilennummer oder Funktion
 - Problem: Beschreibung
@@ -193,12 +193,12 @@ Code:
 
 Identifiziere:
 1. Lange Methoden (schlage Extraktion vor)
-2. Duplikater Code (schlage DRY-Verbesserungen vor)
-3. Komplexe Conditionals (schlage Vereinfachung vor)
+2. Duplizierten Code (schlage DRY-Verbesserungen vor)
+3. Komplexe Bedingungen (schlage Vereinfachungen vor)
 4. Schlechte Benennung (schlage bessere Namen vor)
 5. Enge Kopplung (schlage Entkopplung vor)
 
-Für jedes Problem, zeige Vorher/Nachher-Code.`} />
+Zeige für jedes Problem den Code vorher und nachher.`} />
 
 ### Design-Pattern-Anwendung
 
@@ -208,14 +208,14 @@ Aktueller Code:
 \${code:füge deinen Code hier ein}
 
 Ziele:
-- \${whyPattern:Objekterstellung von Verwendung entkoppeln}
-- \${benefits:einfacheres Testen und Erweiterbarkeit}
+- \${whyPattern:Objekterstellung von der Verwendung entkoppeln}
+- \${benefits:einfacheres Testen und bessere Erweiterbarkeit}
 
 Liefere:
 1. Erklärung des Patterns
-2. Wie es hier anwendbar ist
-3. Refaktorierter Code
-4. Trade-offs zu beachten`} />
+2. Wie es sich hier anwenden lässt
+3. Refaktorierten Code
+4. Zu beachtende Trade-offs`} />
 
 ## Testing
 
@@ -228,21 +228,21 @@ Funktion:
 
 Testing-Framework: \${testFramework:pytest}
 
-Abdecke:
+Abzudecken:
 - Happy Path (normale Eingaben)
 - Edge Cases (leer, null, Grenzwerte)
 - Fehlerfälle (ungültige Eingaben)
 - \${specificScenarios:paralleler Zugriff, große Eingaben}
 
 Format: Arrange-Act-Assert-Pattern
-Enthalten: Beschreibende Testnamen`} />
+Außerdem: Aussagekräftige Testnamen`} />
 
 ### Testfall-Generierung
 
 <TryIt compact prompt={`Generiere Testfälle für dieses Feature:
 
 Feature: \${featureDescription:Benutzerregistrierung mit E-Mail-Verifizierung}
-Akzeptanzkriterien: \${acceptanceCriteria:Benutzer kann sich anmelden, erhält E-Mail, kann Account verifizieren}
+Akzeptanzkriterien: \${acceptanceCriteria:Benutzer kann sich registrieren, erhält eine E-Mail, kann das Konto verifizieren}
 
 Liefere Testfälle in diesem Format:
 
@@ -254,25 +254,25 @@ Liefere Testfälle in diesem Format:
 
 ### System-Design
 
-<TryIt compact prompt={`Designe ein System für \${requirement:Echtzeit-Chat-Anwendung}.
+<TryIt compact prompt={`Entwirf ein System für \${requirement:eine Echtzeit-Chat-Anwendung}.
 
-Einschränkungen:
+Rahmenbedingungen:
 - Erwartete Last: \${expectedLoad:10.000 gleichzeitige Benutzer}
 - Latenz-Anforderungen: \${latency:< 100ms Nachrichtenzustellung}
 - Verfügbarkeit: \${availability:99,9%}
-- Budget: \${budget:moderat, bevorzuge Open Source}
+- Budget: \${budget:moderat, bevorzugt Open Source}
 
 Liefere:
 1. High-Level-Architekturdiagramm (ASCII/Text)
-2. Komponenten-Beschreibungen
+2. Beschreibungen der Komponenten
 3. Datenfluss
-4. Technologie-Entscheidungen mit Begründung
+4. Technologiewahl mit Begründung
 5. Skalierungsstrategie
 6. Trade-offs und betrachtete Alternativen`} />
 
 ### Datenbank-Schema-Design
 
-<TryIt compact prompt={`Designe ein Datenbank-Schema für \${application:E-Commerce-Plattform}.
+<TryIt compact prompt={`Entwirf ein Datenbankschema für \${application:eine E-Commerce-Plattform}.
 
 Anforderungen:
 - \${feature1:Benutzerkonten mit Profilen und Adressen}
@@ -284,29 +284,29 @@ Liefere:
 2. Tabellendefinitionen mit Spalten und Typen
 3. Indizes für häufige Abfragen
 4. Fremdschlüssel-Beziehungen
-5. Beispiel-Abfragen für Schlüsseloperationen`} />
+5. Beispielabfragen für zentrale Operationen`} />
 
 ## Dokumentations-Generierung
 
 ### API-Dokumentation
 
-<TryIt compact prompt={`Generiere API-Dokumentation aus diesem Code:
+<TryIt compact prompt={`Generiere eine API-Dokumentation aus diesem Code:
 
 Code:
 \${code:füge deinen Endpoint-Code hier ein}
 
 Format: \${format:OpenAPI/Swagger YAML}
 
-Enthalten:
+Inhalt:
 - Endpoint-Beschreibung
 - Request/Response-Schemas
 - Beispiel-Requests/Responses
 - Fehlercodes
-- Authentifizierungs-Anforderungen`} />
+- Anforderungen an die Authentifizierung`} />
 
 ### Inline-Dokumentation
 
-<TryIt compact prompt={`Füge umfassende Dokumentation zu diesem Code hinzu:
+<TryIt compact prompt={`Ergänze diesen Code um eine umfassende Dokumentation:
 
 Code:
 \${code:füge deinen Code hier ein}
@@ -315,7 +315,7 @@ Hinzufügen:
 - Datei-/Modul-Docstring (Zweck, Verwendung)
 - Funktions-/Methoden-Docstrings (Parameter, Rückgaben, Ausnahmen, Beispiele)
 - Inline-Kommentare nur für komplexe Logik
-- Type Hints, falls fehlend
+- Type Hints, falls sie fehlen
 
 Stil: \${docStyle:Google}`} />
 
@@ -324,9 +324,9 @@ Stil: \${docStyle:Google}`} />
 ### Agiere als Senior Developer
 
 ```
-Ich möchte, dass du als Senior Software Developer agierst. Ich werde 
-Code bereitstellen und Fragen dazu stellen. Du wirst den Code überprüfen, 
-Verbesserungen vorschlagen, Konzepte erklären und beim Debuggen helfen. 
+Ich möchte, dass du als Senior Software Developer agierst. Ich gebe 
+dir Code und stelle Fragen dazu. Du überprüfst den Code, schlägst 
+Verbesserungen vor, erklärst Konzepte und hilfst beim Debuggen. 
 Deine Antworten sollten lehrreich sein und mir helfen, ein besserer 
 Entwickler zu werden.
 ```
@@ -334,23 +334,24 @@ Entwickler zu werden.
 ### Agiere als Code Reviewer
 
 ```
-Ich möchte, dass du als Code Reviewer agierst. Ich werde Pull Requests 
-mit Code-Änderungen bereitstellen, und du wirst sie gründlich überprüfen. 
-Prüfe auf Bugs, Sicherheitsprobleme, Performance-Probleme und Einhaltung 
-von Best Practices. Liefere konstruktives Feedback, das dem Entwickler 
+Ich möchte, dass du als Code Reviewer agierst. Ich gebe dir Pull 
+Requests mit Code-Änderungen, und du überprüfst sie gründlich. Prüfe 
+auf Bugs, Sicherheitsprobleme, Performance-Probleme und die Einhaltung 
+von Best Practices. Gib konstruktives Feedback, das dem Entwickler 
 hilft, sich zu verbessern.
 ```
 
 ### Agiere als Software Architect
 
 ```
-Ich möchte, dass du als Software Architect agierst. Ich werde 
-Systemanforderungen und Einschränkungen beschreiben, und du wirst 
-skalierbare, wartbare Architekturen entwerfen. Erkläre deine 
-Design-Entscheidungen, Trade-offs und liefere Diagramme, wo hilfreich.
+Ich möchte, dass du als Software Architect agierst. Ich beschreibe 
+Systemanforderungen und Rahmenbedingungen, und du entwirfst 
+skalierbare, wartbare Architekturen. Erkläre deine 
+Design-Entscheidungen und Trade-offs und liefere Diagramme, wo sie 
+hilfreich sind.
 ```
 
-## Entwicklungs-Workflow-Integration
+## Integration in den Entwicklungs-Workflow
 
 ### Commit-Message-Generierung
 
@@ -364,15 +365,15 @@ Typ: \${commitType:feat}
 
 Liefere:
 - Subject-Zeile (max. 50 Zeichen, Imperativ)
-- Body (was und warum, umgebrochen bei 72 Zeichen)
-- Footer (referenziert Issues falls zutreffend)`} />
+- Body (was und warum, Zeilenumbruch nach 72 Zeichen)
+- Footer (verweist auf Issues, falls zutreffend)`} />
 
 ### PR-Beschreibungs-Generierung
 
 <TryIt compact prompt={`Generiere eine Pull-Request-Beschreibung:
 
 Änderungen:
-\${changes:liste deine Änderungen oder füge Diff-Zusammenfassung ein}
+\${changes:liste deine Änderungen auf oder füge eine Diff-Zusammenfassung ein}
 
 Vorlage:
 ## Zusammenfassung
@@ -386,7 +387,7 @@ Kurze Beschreibung der Änderungen
 - [ ] Unit Tests hinzugefügt/aktualisiert
 - [ ] Manuelles Testing abgeschlossen
 
-## Screenshots (falls UI-Änderungen)
+## Screenshots (bei UI-Änderungen)
 Platzhalter
 
 ## Verwandte Issues
@@ -394,22 +395,22 @@ Schließt #\${issueNumber:123}`} />
 
 ## Zusammenfassung
 
-<Callout type="tip" title="Schlüsseltechniken">
-Füge vollen Kontext ein (Sprache, Framework, Einschränkungen), spezifiziere Anforderungen präzise, fordere spezifische Ausgabeformate an, bitte um Erklärungen neben Code und schließe zu behandelnde Edge Cases ein.
+<Callout type="tip" title="Zentrale Techniken">
+Liefere vollständigen Kontext (Sprache, Framework, Einschränkungen), formuliere Anforderungen präzise, fordere konkrete Ausgabeformate an, bitte zusätzlich zum Code um Erklärungen und nenne die Edge Cases, die behandelt werden müssen.
 </Callout>
 
 <Quiz 
-  question="Was ist das wichtigste Element, wenn man KI bittet, Code zu debuggen?"
+  question="Was solltest du vor allem angeben, wenn du die KI bittest, Code zu debuggen?"
   options={[
     "Nur die Programmiersprache",
     "Erwartetes Verhalten, tatsächliches Verhalten und Fehlermeldung",
-    "Nur der Code-Ausschnitt",
-    "Der Dateiname"
+    "Nur den Code-Ausschnitt",
+    "Den Dateinamen"
   ]}
   correctIndex={1}
-  explanation="Debugging erfordert Kontext: was passieren sollte vs. was tatsächlich passiert. Fehlermeldungen und Stack-Traces helfen KI, das genaue Problem schnell zu lokalisieren."
+  explanation="Debugging erfordert Kontext: was passieren sollte und was tatsächlich passiert. Fehlermeldungen und Stack-Traces helfen der KI, das genaue Problem schnell zu lokalisieren."
 />
 
-KI ist ein mächtiger Coding-Partner – nutze sie für Generierung, Review, Debugging und Dokumentation, während du dein architektonisches Urteilsvermögen beibehältst.
+KI ist ein mächtiger Coding-Partner: Nutze sie für Generierung, Review, Debugging und Dokumentation, aber behalte bei Architekturfragen dein eigenes Urteilsvermögen.
 
 Wenn die KI mehr tut als antworten, also dein Projekt liest, die Tests ausführt und von sich aus Pull Requests öffnet, verändert sich auch das Handwerk. [Softwareentwicklung mit KI](/book/28a-software-development-with-ai) erzählt diese Geschichte und beschreibt die Gewohnheiten, die von Agents geschriebenen Code vertrauenswürdig halten.

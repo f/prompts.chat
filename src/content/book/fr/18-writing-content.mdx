@@ -1,177 +1,177 @@
-L'IA excelle dans les tâches d'écriture quand elle est correctement promptée. Ce chapitre couvre les techniques pour différents scénarios de création de contenu.
+L'IA excelle dans les tâches d'écriture quand on sait la solliciter. Ce chapitre présente des techniques pour différentes situations de création de contenu.
 
-<Callout type="info" title="L'IA comme Partenaire d'Écriture">
-L'IA fonctionne mieux comme outil d'écriture collaboratif—utilisez-la pour générer des brouillons, puis affinez avec votre expertise et votre voix.
+<Callout type="info" title="L'IA comme partenaire d'écriture">
+L'IA donne le meilleur d'elle-même comme outil d'écriture collaboratif : utilisez-la pour produire des premiers jets, puis affinez-les avec votre expertise et votre propre voix.
 </Callout>
 
-## Articles de Blog et Articles
+## Articles de blog et articles de fond
 
-### À Faire et À Éviter : Prompts d'Écriture
+### À faire et à éviter : prompts d'écriture
 
 <Compare 
   before={{ label: "❌ Demande vague", content: "Écris un article de blog sur la productivité." }}
-  after={{ label: "✓ Brief spécifique", content: "Écris un article de blog de 800 mots sur la productivité pour les télétravailleurs.\n\nAudience : Professionnels tech travaillant de chez eux\nTon : Conversationnel mais actionnable\nInclure : 3 techniques spécifiques avec exemples\nMot-clé : 'conseils productivité télétravail'" }}
+  after={{ label: "✓ Brief précis", content: "Écris un article de blog de 800 mots sur la productivité pour les télétravailleurs.\n\nPublic : professionnels de la tech travaillant depuis chez eux\nTon : conversationnel mais concret\nInclure : 3 techniques précises avec des exemples\nMot-clé : « conseils productivité télétravail »" }}
 />
 
-### Framework d'Article de Blog
+### Trame d'article de blog
 
 <TryIt 
-  title="Générateur d'Article de Blog"
-  description="Générez un article de blog structuré avec optimisation SEO."
-  prompt={`Écris un article de blog sur \${sujet}.
+  title="Générateur d'article de blog"
+  description="Générez un article de blog structuré et optimisé pour le référencement."
+  prompt={`Écris un article de blog sur \${topic}.
 
 Spécifications :
-- Longueur : \${nombreMots:800-1000} mots
-- Audience : \${audience}
-- Ton : \${ton:conversationnel}
-- Objectif : \${objectif:informer et fournir des conseils actionnables}
+- Longueur : \${wordCount:800-1000} mots
+- Public : \${audience}
+- Ton : \${tone:conversationnel}
+- Objectif : \${purpose:informer et donner des conseils concrets}
 
 Structure :
-1. Accroche d'ouverture (capter l'attention dans les 2 premières phrases)
-2. Introduction (énoncer le problème/opportunité)
-3. Contenu principal (3-4 points clés avec exemples)
-4. Points à retenir pratiques (conseils actionnables)
-5. Conclusion avec appel à l'action
+1. Accroche (capter l'attention dès les 2 premières phrases)
+2. Introduction (poser le problème ou l'opportunité)
+3. Corps de l'article (3 ou 4 points clés avec des exemples)
+4. Enseignements pratiques (conseils directement applicables)
+5. Conclusion avec un appel à l'action
 
 Exigences SEO :
-- Inclure le mot-clé "\${motCle}" naturellement 3-5 fois
-- Utiliser des titres H2 pour les sections principales
-- Inclure une méta description (155 caractères)`}
+- Intègre naturellement le mot-clé "\${keyword}" 3 à 5 fois
+- Utilise des titres H2 pour les sections principales
+- Ajoute une méta-description (155 caractères)`}
 />
 
-### Types d'Articles
+### Types d'articles
 
-**Article How-To :**
-<TryIt compact prompt={`Écris un article tutoriel étape par étape sur \${sujet}.
+**Article pratique (tutoriel) :**
+<TryIt compact prompt={`Écris un tutoriel pas à pas sur \${topic}.
 
 Exigences :
-- Étapes clairement numérotées
-- Chaque étape : action + explication + astuce
-- Inclure une section "ce dont vous aurez besoin"
-- Ajouter une section dépannage pour les problèmes courants
-- Temps estimé pour compléter`} />
+- Des étapes clairement numérotées
+- Pour chaque étape : action + explication + astuce
+- Une section « Ce dont vous aurez besoin »
+- Une section de dépannage pour les problèmes courants
+- Le temps estimé pour aller au bout`} />
 
-**Listicle :**
-<TryIt compact prompt={`Écris un listicle : "\${nombre} Conseils/Outils/Idées \${sujet}"
+**Article en liste :**
+<TryIt compact prompt={`Écris un article en liste : "\${count} conseils/outils/idées sur \${topic}"
 
 Pour chaque élément :
-- Sous-titre accrocheur
-- Explication en 2-3 phrases
-- Exemple concret ou cas d'usage
-- Astuce pro ou mise en garde
+- Un intertitre accrocheur
+- Une explication en 2 ou 3 phrases
+- Un exemple concret ou un cas d'usage
+- Une astuce de pro ou une mise en garde
 
-Ordre : \${ordre:plus important d'abord}`} />
+Ordre : \${ordering:du plus important au moins important}`} />
 
-## Copywriting Marketing
+## Rédaction marketing
 
-<Callout type="tip" title="Principe du Copywriting Marketing">
-Concentrez-vous sur les **bénéfices plutôt que les fonctionnalités**. Au lieu de "Notre logiciel utilise des algorithmes IA", écrivez "Économisez 10 heures par semaine avec des rapports automatisés." Montrez aux lecteurs comment leur vie s'améliore.
+<Callout type="tip" title="Le principe de la rédaction marketing">
+Mettez en avant les **bénéfices plutôt que les fonctionnalités**. Au lieu de « Notre logiciel utilise des algorithmes d'IA », écrivez « Gagnez 10 heures par semaine grâce aux rapports automatisés ». Montrez aux lecteurs en quoi leur vie s'améliore.
 </Callout>
 
-### Copywriting de Landing Page
+### Textes de page d'atterrissage
 
-<TryIt compact prompt={`Écris le copywriting de landing page pour \${produit}.
+<TryIt compact prompt={`Rédige les textes d'une page d'atterrissage pour \${product}.
 
 Sections nécessaires :
-1. Hero : Titre (10 mots max) + sous-titre + texte bouton CTA
-2. Problème : Points de douleur que l'audience affronte (3 puces)
-3. Solution : Comment votre produit résout ces problèmes (avec bénéfices, pas fonctionnalités)
-4. Preuve sociale : Espace pour témoignages
-5. Fonctionnalités : 3 fonctionnalités clés avec descriptions orientées bénéfices
-6. CTA : Appel à l'action final avec urgence
+1. Bandeau principal : titre (10 mots max) + sous-titre + texte du bouton d'appel à l'action
+2. Problème : les difficultés que rencontre le public (3 puces)
+3. Solution : comment le produit résout ces difficultés (en parlant de bénéfices, pas de fonctionnalités)
+4. Preuve sociale : emplacement pour des témoignages
+5. Fonctionnalités : 3 fonctionnalités clés, décrites sous l'angle des bénéfices
+6. Appel à l'action : un appel final qui crée un sentiment d'urgence
 
-Voix : \${voixMarque}
-Audience cible : \${audienceCible}
-Différenciateur clé : \${differenciateur}`} />
+Voix : \${brandVoice}
+Public cible : \${targetAudience}
+Principal élément différenciant : \${differentiator}`} />
 
-### Séquences Email
+### Séquences d'e-mails
 
-<TryIt compact prompt={`Écris une séquence de 5 emails de bienvenue pour les nouveaux abonnés.
+<TryIt compact prompt={`Écris une séquence de bienvenue de 5 e-mails pour les nouveaux abonnés.
 
-Marque : \${marque}
-Objectif : \${objectif:convertir en payant}
+Marque : \${brand}
+Objectif : \${goal:convertir en clients payants}
 
-Pour chaque email fournis :
-- Ligne d'objet (+ 1 alternative)
-- Texte d'aperçu
-- Corps (150-200 mots)
-- CTA
+Pour chaque e-mail, fournis :
+- L'objet (+ 1 variante)
+- Le texte d'aperçu
+- Le corps (150 à 200 mots)
+- L'appel à l'action
 
-Flux de séquence :
-Email 1 (Jour 0) : Bienvenue + valeur immédiate
-Email 2 (Jour 2) : Partager histoire/mission
-Email 3 (Jour 4) : Contenu éducatif
-Email 4 (Jour 7) : Preuve sociale + pitch doux
-Email 5 (Jour 10) : Offre directe avec urgence`} />
+Déroulé de la séquence :
+E-mail 1 (jour 0) : bienvenue + valeur immédiate
+E-mail 2 (jour 2) : raconter l'histoire ou la mission
+E-mail 3 (jour 4) : contenu pédagogique
+E-mail 4 (jour 7) : preuve sociale + proposition discrète
+E-mail 5 (jour 10) : offre directe avec un sentiment d'urgence`} />
 
-### Posts Réseaux Sociaux
+### Publications sur les réseaux sociaux
 
-<TryIt compact prompt={`Crée du contenu réseaux sociaux pour \${sujet}.
+<TryIt compact prompt={`Crée du contenu pour les réseaux sociaux sur \${topic}.
 
-Versions spécifiques par plateforme :
+Versions adaptées à chaque plateforme :
 
 Twitter/X (280 caractères) :
 - Accroche + point clé + hashtags
-- Option thread (5 tweets) pour sujets complexes
+- Option fil (5 tweets) pour les sujets complexes
 
-LinkedIn (1300 caractères) :
+LinkedIn (1 300 caractères) :
 - Angle professionnel
 - Structure narrative
-- Terminer par question pour engagement
+- Terminer par une question pour susciter des réactions
 
 Légende Instagram :
-- Accroche d'ouverture (visible avant "plus")
+- Accroche d'ouverture (visible avant « plus »)
 - Corps riche en valeur
-- CTA
-- Hashtags (20-30 pertinents)`} />
+- Appel à l'action
+- Hashtags (5 au maximum, précis et pertinents)`} />
 
-## Rédaction Technique
+## Rédaction technique
 
-<Callout type="info" title="Principe de Rédaction Technique">
-**Clarté avant élégance.** Utilisez des mots simples, des phrases courtes, et la voix active. Chaque phrase devrait avoir un seul travail. Si les lecteurs doivent relire quelque chose, simplifiez.
+<Callout type="info" title="Le principe de la rédaction technique">
+**La clarté avant l'élégance.** Employez des mots simples, des phrases courtes et la voix active. Chaque phrase doit avoir une seule fonction. Si les lecteurs doivent relire un passage, simplifiez-le.
 </Callout>
 
 ### Documentation
 
-<TryIt compact prompt={`Écris la documentation pour \${fonctionnalite}.
+<TryIt compact prompt={`Rédige la documentation de \${feature}.
 
 Structure :
 ## Vue d'ensemble
-Brève description de ce que ça fait et pourquoi vous l'utiliseriez.
+Brève description de ce que fait la fonctionnalité et des raisons de l'utiliser.
 
-## Démarrage Rapide
-Exemple minimal pour démarrer en moins de 2 minutes.
+## Démarrage rapide
+Un exemple minimal pour démarrer en moins de 2 minutes.
 
-## Installation/Configuration
-Instructions de setup étape par étape.
+## Installation/configuration
+Instructions d'installation pas à pas.
 
 ## Utilisation
-Utilisation détaillée avec exemples.
+Utilisation détaillée, avec des exemples.
 
-## Référence API
+## Référence de l'API
 Paramètres, valeurs de retour, types.
 
 ## Exemples
-3-4 exemples d'utilisation réelle.
+3 ou 4 exemples d'utilisation en situation réelle.
 
 ## Dépannage
 Problèmes courants et solutions.
 
 Style : 
-- Deuxième personne ("vous")
+- Deuxième personne (« vous »)
 - Présent
 - Voix active
-- Exemples de code pour chaque concept`} />
+- Un exemple de code pour chaque notion`} />
 
 ### Fichiers README
 
 <TryIt 
   title="Générateur de README"
   description="Générez un README.md professionnel pour votre projet."
-  prompt={`Écris un README.md pour \${projet}.
+  prompt={`Écris un README.md pour \${project}.
 
-Inclure ces sections :
-# Nom du Projet - Description en une ligne
+Inclus ces sections :
+# Nom du projet - Description en une ligne
 
 ## Fonctionnalités
 - Liste à puces des fonctionnalités clés
@@ -179,215 +179,215 @@ Inclure ces sections :
 ## Installation
 (commandes d'installation bash)
 
-## Démarrage Rapide
-(exemple de travail minimal)
+## Démarrage rapide
+(exemple minimal fonctionnel)
 
 ## Configuration
-Options de configuration clés
+Principales options de configuration
 
 ## Documentation
-Lien vers la doc complète
+Lien vers la documentation complète
 
 ## Contribuer
-Brèves directives de contribution
+Brèves consignes de contribution
 
 ## Licence
 Type de licence`}
 />
 
-## Écriture Créative
+## Écriture créative
 
-### À Faire et À Éviter : Prompts Créatifs
+### À faire et à éviter : prompts créatifs
 
 <Compare 
   before={{ label: "❌ Trop ouvert", content: "Écris-moi une histoire." }}
-  after={{ label: "✓ Riche en contraintes", content: "Écris une histoire mystère de 1000 mots située dans une petite ville côtière. Le protagoniste est un détective retraité. Inclure une fin surprise où la victime n'est pas qui on pensait. Ton : noir avec humour sombre." }}
+  after={{ label: "✓ Riche en contraintes", content: "Écris une nouvelle policière de 1 000 mots qui se déroule dans une petite ville côtière. Le protagoniste est un détective à la retraite. Inclus un rebondissement final : la victime n'est pas celle qu'on croyait. Ton : roman noir teinté d'humour grinçant." }}
 />
 
-### Éléments d'Histoire
+### Les éléments du récit
 
-<TryIt compact prompt={`Écris une nouvelle \${genre}.
+<TryIt compact prompt={`Écris une nouvelle de genre \${genre}.
 
 Éléments à inclure :
-- Protagoniste : \${protagoniste}
-- Cadre : \${cadre}
-- Conflit central : \${conflit}
+- Protagoniste : \${protagonist}
+- Cadre : \${setting}
+- Conflit central : \${conflict}
 - Thème : \${theme}
-- Nombre de mots : \${nombreMots:1000}
+- Nombre de mots : \${wordCount:1000}
 
 Préférences de style :
-- PDV : \${pdv:troisième personne}
-- Temps : \${temps:passé}
-- Ton : \${ton:suspense}
+- Point de vue : \${pov:troisième personne}
+- Temps : \${tense:passé}
+- Ton : \${tone:plein de suspense}
 
-Commencer par : \${accrocheOuverture}`} />
+Commence par : \${openingHook}`} />
 
-### Développement de Personnage
+### Construire un personnage
 
-<TryIt compact prompt={`Crée un profil de personnage détaillé pour \${nomPersonnage}.
+<TryIt compact prompt={`Crée un profil détaillé du personnage \${characterName}.
 
-Informations de Base :
+Informations de base :
 - Nom, âge, profession
 - Description physique
-- Contexte/histoire
+- Parcours/histoire
 
 Personnalité :
-- 3 traits principaux
+- 3 traits de caractère principaux
 - Forces et défauts
 - Peurs et désirs
-- Comment il parle (tics verbaux, niveau de vocabulaire)
+- Façon de parler (tics de langage, niveau de vocabulaire)
 
 Relations :
-- Relations clés
-- Comment il traite les étrangers vs les amis
+- Relations importantes
+- Attitude envers les inconnus et envers les amis
 
 Arc du personnage :
-- État de départ
+- Situation de départ
 - Ce qu'il doit apprendre
-- Transformation potentielle`} />
+- Transformation possible`} />
 
-## Édition et Réécriture
+## Révision et réécriture
 
-### Édition Complète
+### Révision complète
 
-<TryIt compact prompt={`Édite ce texte pour \${objectif}.
+<TryIt compact prompt={`Révise ce texte dans le but suivant : \${purpose}.
 
-Vérifier et améliorer :
-□ Grammaire et orthographe
-□ Variété de structure de phrases
-□ Choix des mots (éliminer les mots faibles)
-□ Fluidité et transitions
-□ Clarté et concision
-□ Cohérence du ton
+Vérifie et améliore :
+□ La grammaire et l'orthographe
+□ La variété de la structure des phrases
+□ Le choix des mots (élimine les mots faibles)
+□ La fluidité et les transitions
+□ La clarté et la concision
+□ La cohérence du ton
 
-Fournir :
-1. Version éditée
-2. Résumé des changements majeurs
-3. Suggestions pour amélioration supplémentaire
+Fournis :
+1. La version révisée
+2. Un résumé des principaux changements
+3. Des suggestions pour aller plus loin
 
 Texte original :
-\${texte}`} />
+\${text}`} />
 
-### Transformation de Style
+### Changer de style
 
 <Compare 
-  before={{ label: "Technique/Formel", content: "L'implémentation du nouvel algorithme a résulté en une réduction de 47% de la charge computationnelle, améliorant ainsi significativement le débit du système et réduisant les métriques de latence sur tous les points de mesure." }}
-  after={{ label: "Casual/Accessible", content: "On a rendu le système beaucoup plus rapide ! La nouvelle approche a coupé le temps de traitement presque de moitié, ce qui veut dire que tout charge plus vite pour vous." }}
+  before={{ label: "Technique/soutenu", content: "La mise en œuvre du nouvel algorithme a entraîné une réduction de 47 % de la charge de calcul, améliorant ainsi significativement le débit du système et réduisant les indicateurs de latence sur l'ensemble des points de terminaison mesurés." }}
+  after={{ label: "Décontracté/accessible", content: "On a rendu le système beaucoup plus rapide ! La nouvelle approche a presque divisé par deux le temps de traitement : tout se charge plus vite pour vous." }}
 />
 
-<TryIt compact prompt={`Réécris ce texte dans un style différent.
+<TryIt compact prompt={`Réécris ce texte dans un autre style.
 
-Style original : \${styleOriginal}
-Style cible : \${styleCible}
+Style d'origine : \${originalStyle}
+Style visé : \${targetStyle}
 
-Préserver :
-- Sens et information de base
-- Terminologie clé
-- Noms propres
+À préserver :
+- Le sens et les informations essentielles
+- La terminologie clé
+- Les noms propres
 
-Changer :
-- Longueur et structure des phrases
-- Niveau de vocabulaire
-- Ton et formalité
-- Procédés rhétoriques
+À changer :
+- La longueur et la structure des phrases
+- Le niveau de vocabulaire
+- Le ton et le registre
+- Les procédés rhétoriques
 
 Original :
-\${texte}`} />
+\${text}`} />
 
-### Simplification
+### Simplifier
 
 <TryIt compact prompt={`Simplifie ce texte pour \${audience}.
 
-Niveau de lecture cible : \${niveauLecture:collège}
+Niveau de lecture visé : \${readingLevel:élève de 4e}
 
-Directives :
-- Remplacer le jargon par du langage simple
-- Raccourcir les phrases (viser 15-20 mots en moyenne)
-- Utiliser des mots courants
-- Ajouter des explications pour les termes techniques nécessaires
-- Diviser les idées complexes en étapes
+Consignes :
+- Remplace le jargon par des mots simples
+- Raccourcis les phrases (vise 15 à 20 mots en moyenne)
+- Utilise des mots courants
+- Explique les termes techniques indispensables
+- Découpe les idées complexes en étapes
 
 Original :
-\${texte}`} />
+\${text}`} />
 
-## Templates de Prompts de prompts.chat
+## Modèles de prompts de prompts.chat
 
-Voici des prompts d'écriture populaires de la communauté prompts.chat :
+Voici quelques prompts d'écriture populaires de la communauté prompts.chat :
 
-### Agir comme Copywriter
+### Agis comme un rédacteur publicitaire
 
-<TryIt compact prompt={`Je veux que tu agisses comme copywriter. Je te fournirai un produit ou service, et tu créeras du copy convaincant qui met en avant ses bénéfices et persuade les clients potentiels d'agir. Ton copy doit être créatif, accrocheur et adapté à l'audience cible.
+<TryIt compact prompt={`Je veux que tu agisses comme un rédacteur publicitaire. Je te présenterai un produit ou un service, et tu rédigeras un texte convaincant qui met en avant ses bénéfices et pousse les clients potentiels à passer à l'action. Ton texte doit être créatif, accrocheur et adapté au public cible.
 
-Produit/Service : \${produit}`} />
+Produit/service : \${product}`} />
 
-### Agir comme Rédacteur Technique
+### Agis comme un rédacteur technique
 
-<TryIt compact prompt={`Je veux que tu agisses comme rédacteur technique. Tu créeras une documentation claire et concise pour les produits logiciels. Je te fournirai des informations techniques, et tu les transformeras en documentation conviviale facile à comprendre pour les audiences techniques et non-techniques.
+<TryIt compact prompt={`Je veux que tu agisses comme un rédacteur technique. Tu rédigeras une documentation claire et concise pour des produits logiciels. Je te fournirai des informations techniques, et tu les transformeras en une documentation conviviale, facile à comprendre pour un public technique comme non technique.
 
-Sujet : \${sujet}`} />
+Sujet : \${topic}`} />
 
-### Agir comme Conteur
+### Agis comme un conteur
 
-<TryIt compact prompt={`Je veux que tu agisses comme conteur. Tu inventeras des histoires divertissantes qui sont engageantes, imaginatives et captivantes pour l'audience. Ce peuvent être des contes de fées, des histoires éducatives, ou tout autre type d'histoire qui a le potentiel de capturer l'attention et l'imagination des gens.
+<TryIt compact prompt={`Je veux que tu agisses comme un conteur. Tu inventeras des histoires divertissantes, prenantes, inventives et captivantes pour le public. Il peut s'agir de contes de fées, d'histoires éducatives ou de tout autre type de récit capable de capter l'attention et l'imagination.
 
 Thème de l'histoire : \${theme}`} />
 
-## Conseils de Workflow d'Écriture
+## Conseils pour organiser l'écriture
 
-### 1. Plan d'Abord
+### 1. Commencer par un plan
 
-<TryIt compact prompt={`Avant d'écrire, crée un plan :
+<TryIt compact prompt={`Avant d'écrire, établis un plan :
 
-Sujet : \${sujet}
+Sujet : \${topic}
 
-1. Générer 5 angles possibles
-2. Choisir le meilleur angle et expliquer pourquoi
-3. Créer un plan détaillé avec :
-   - Sections principales
-   - Points clés par section
-   - Preuves/exemples de support nécessaires
-4. Identifier les lacunes nécessitant recherche`} />
+1. Propose 5 angles possibles
+2. Choisis le meilleur angle et explique pourquoi
+3. Rédige un plan détaillé avec :
+   - Les sections principales
+   - Les points clés de chaque section
+   - Les preuves et exemples nécessaires
+4. Repère les lacunes qui demandent des recherches`} />
 
-### 2. Brouillon Puis Affiner
+### 2. Écrire un premier jet, puis l'affiner
 
-<TryIt compact prompt={`Phase 1 - Brouillon :
-"Écris un brouillon rapide en te concentrant sur capturer les idées. Ne t'inquiète pas de la perfection. Capture juste les points clés."
+<TryIt compact prompt={`Phase 1 - Premier jet :
+"Écris un premier jet en te concentrant sur les idées. Ne cherche pas la perfection : contente-toi de poser les points clés."
 
-Phase 2 - Affiner :
-"Maintenant améliore ce brouillon : resserre les phrases, ajoute des transitions, renforce l'ouverture et la conclusion."
+Phase 2 - Affinage :
+"Améliore maintenant ce premier jet : resserre les phrases, ajoute des transitions, renforce l'introduction et la conclusion."
 
-Phase 3 - Polir :
-"Passage final : vérifie la grammaire, varie la structure des phrases, assure un ton cohérent."
+Phase 3 - Finitions :
+"Dernière relecture : vérifie la grammaire, varie la structure des phrases, assure un ton homogène."
 
-Sujet : \${sujet}`} />
+Sujet : \${topic}`} />
 
-### 3. Correspondance de Voix
+### 3. Reproduire une voix
 
-<TryIt compact prompt={`Analyse cet échantillon d'écriture pour les caractéristiques de voix :
-\${echantillon}
+<TryIt compact prompt={`Analyse les caractéristiques de la voix de cet extrait :
+\${sample}
 
-Puis écris \${nouveauContenu} en correspondant :
-- Patterns de longueur de phrases
-- Niveau de vocabulaire
-- Procédés rhétoriques utilisés
-- Ton et personnalité`} />
+Puis écris \${newContent} en reproduisant :
+- Les habitudes de longueur de phrase
+- Le niveau de vocabulaire
+- Les procédés rhétoriques employés
+- Le ton et la personnalité`} />
 
 ## Résumé
 
-<Callout type="tip" title="Techniques Clés">
-Spécifiez l'audience et l'objectif clairement, définissez la structure et le format, incluez des directives de style, fournissez des exemples quand possible, et demandez des livrables spécifiques.
+<Callout type="tip" title="Techniques clés">
+Précisez clairement le public et l'objectif, définissez la structure et le format, donnez des consignes de style, fournissez des exemples quand c'est possible et demandez des livrables précis.
 </Callout>
 
 <Quiz 
-  question="Quelle est la façon la plus efficace d'utiliser l'IA pour les tâches d'écriture ?"
+  question="Quelle est la façon la plus efficace d'utiliser l'IA pour écrire ?"
   options={[
-    "Laisser l'IA écrire la version finale sans édition",
-    "Utiliser l'IA pour générer des brouillons, puis affiner avec votre expertise",
-    "Utiliser l'IA uniquement pour la vérification grammaticale",
+    "Laisser l'IA écrire la version finale sans la relire",
+    "Utiliser l'IA pour produire des premiers jets, puis les affiner avec votre expertise",
+    "N'utiliser l'IA que pour la correction grammaticale",
     "Éviter complètement l'IA pour l'écriture créative"
   ]}
   correctIndex={1}
-  explanation="L'IA fonctionne mieux comme outil d'écriture collaboratif. Utilisez-la pour générer des brouillons et des idées, puis appliquez votre expertise, votre voix et votre jugement pour affiner le résultat."
+  explanation="L'IA donne le meilleur d'elle-même comme outil d'écriture collaboratif. Utilisez-la pour produire des premiers jets et des idées, puis mobilisez votre expertise, votre voix et votre jugement pour affiner le résultat."
 />
 
-Écrire avec l'IA fonctionne mieux comme collaboration—laissez l'IA générer des brouillons, puis affinez avec votre expertise et votre voix.
+Écrire avec l'IA fonctionne mieux comme une collaboration : laissez l'IA produire les premiers jets, puis affinez-les avec votre expertise et votre propre voix.
