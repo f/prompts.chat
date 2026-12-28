@@ -363,6 +363,25 @@ Ona görə də ağıllı vərdiş yaxşı aşpazlarda onsuz da olan vərdişdir:
   ]}
 />
 
+### Komanda Əslində Bir Resept Olanda
+
+Haqqında tez-tez eşitdiyimiz "agent komandalarının" neçəsi həqiqətən komandadır? University of North Carolina Wilmington və Oakland University-dən Meriem Mastouri, Emna Ksontini və Amine Barrak bunu yoxlamağa qərar verdilər. 3 dekabr 2026-cı ildə arXiv-ə göndərdikləri [*Are They Really Multi-Agent?*](https://arxiv.org/abs/2612.05071) ("Onlar həqiqətən çoxagentlidirmi?") adlı məqalədə süni intellekt addımlarını bir-birinə bağlamaq üçün istifadə olunan LangGraph ilə qurulmuş 443 açıq mənbəli sistemin mənbə kodunu oxudular. Yalnız həqiqətən işə salınmaq üçün lazım olan fayllarla birlikdə gələn layihələri seçdilər.
+
+Onların nəyin agent sayılması üçün qoyduğu meyarı yadda saxlamağa dəyər. Süni intellekt addımı yalnız öz cavabı sistemin icra edəcəyi növbəti addımı seçəndə **agentdir**. Əgər o, sadəcə bir şey hazırlayırsa, məsələn, qaralama və ya bal, sonra isə bununla nə ediləcəyinə tərtibatçının yazdığı qayda qərar verirsə, bu, agent deyil. Müəlliflər Anthropic-in apardığı bir fərqə söykənirlər: iş axınında addımlar əvvəlcədən kodda yazılmış yollarla gedir, agent isə öz prosesini özü idarə edir. Yəni bir neçə süni intellekt çağırışı və ya müxtəlif vəzifə adları verilmiş bir neçə prompt avtomatik olaraq bir neçə agent demək deyil. Hər aşpazın eyni çap olunmuş addımları izlədiyi, boşqabın həmişə eyni yolla əldən-ələ keçdiyi mətbəx, içəridə neçə aşpaz papağı olursa olsun, reseptlə işləyir.
+
+Bəs nə tapdılar? Sistemlərin 34,3%-i iş axını idi, yəni yolu heç vaxt model seçmirdi, 33,0%-i isə tək bir agentdən ibarət idi: birlikdə 67,3%. Yalnız 21,0%-də bir neçə agentdən ibarət sabit komanda var idi, 11,7%-i isə agentlərini işləyərkən yaradırdı. Öz quruluşu barədə iddia irəli sürən layihələrin 40,7%-i əslində olduğundan daha çox agenti olduğunu deyirdi. Bir neçə agentli sistemlər isə modelin yazdığı kodu xeyli tez-tez işə salırdı və çox vaxt bu kodu heç nə ilə təcrid etmirdi.
+
+Bunların heç biri uğursuzluq deyil. Əksinə, nərdivan məhz olması gərəkdiyi kimi işləyir: real işlərin çoxu aşağı pillələrdə yaxşı görülür və o pilləni seçmək çox vaxt ən ağıllı qərardır. Biri "Tədqiqatçı", digəri "Yazıçı" adlanan, heç vaxt dəyişməyən oxlarla bir-birinə bağlanan və hər biri yalnız öz payını hazırlayıb sonra nə olacağını seçməyən iki qutu komanda deyil, reseptdir. Amma qutulardan biri içəridə növbəti addımlarını özü seçirsə, aradakı oxlar nə qədər sabit görünsə də, o, agentdir. Yaxşı resept isə hər mətbəxdə qiymətlidir.
+
+Ona görə də qarşınıza çıxan hər sistemə, öz qurduğunuz da daxil, sadə bir sual verin: **Bundan sonra nə olacağına kim qərar verir, model, yoxsa kod?** Nəsə sizə "agent komandası" kimi təqdim olunanda, qutuların üstündəki etiketlərə yox, onun əslində nə etdiyinə baxın. Və unutmayın: modelə nə qədər çox qərar buraxsanız və ona nə qədər çox kod işlətdirsəniz, yuxarıdakı yoxlama siyahısı bir o qədər vacib olur. Onun işə saldığı hər şeyi sandbox içində saxlayın, geri qaytarılması çətin olan hər addımın qarşısına isə insanın təsdiqini qoyun. [Harness-lər](/book/26-the-harnesses) fəsli iş axını ilə agent arasındakı bu sərhədə bu dəfə sistemi quranın gözü ilə baxır.
+
+<Quiz
+  question="Ev tapşırığı tətbiqində Planlaşdırıcı, Yazıçı və Yoxlayıcı adlı üç qutu var və onlar sabit oxlarla bir-birinə bağlıdır. Planlaşdırıcı mətnin planını hazırlayır, Yazıçı onu bir paraqrafa çevirir, Yoxlayıcı isə paraqrafa 1-dən 10-a qədər bal verir. Tərtibatçının yazdığı qayda 7-dən aşağı olan hər şeyi Yazıçıya geri göndərir. Bu tətbiqdə neçə agent var?"
+  options={["Üç, hər qutu üçün bir", "İki, Yazıçı və Yoxlayıcı", "Bir, yalnız Yoxlayıcı", "Heç biri, bu bir reseptdir (iş axını)"]}
+  correctIndex={3}
+  explanation="Hər qutu süni intellektlə nəsə hazırlayır, amma heç biri bundan sonra nə olacağını seçmir. Oxlar əvvəlcədən çəkilib, hətta Yazıçıya geri qayıtmağa da balı 7 ilə müqayisə edən tərtibatçı qaydası qərar verir. Qərarı kod verdiyinə görə bu, iş axınıdır, yəni addım-addım izlənən reseptdir. Belə bir iş üçün çox vaxt elə doğru seçim budur."
+/>
+
 Hansı pilləyə ehtiyacınız olduğundan əmin deyilsinizsə, bunu götür-qoy etmək üçün süni intellektdən kömək istəyə bilərsiniz. Aşağıdakı prompt özü də birinci pilləyə yaxşı nümunədir:
 
 <TryIt compact prompt={`Bu tapşırıqda köməyə ehtiyacım var: \${task:iki uşağım üçün hər həftə sağlam məktəb yeməyi planlamaq}.
