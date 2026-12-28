@@ -456,8 +456,33 @@ Skills sind am wertvollsten, wenn sie geteilt werden. Plattformen wie [prompts.c
 Auf dieselbe Weise lassen sich auch größere Einheiten als ein einzelner Skill teilen: ganze Bots mit ihren Anweisungen und Routinen und Teams von Bots, die sich gegenseitig Arbeit übergeben, wie in den Katalogen [Bots](https://prompts.chat/bots) und [Teams](https://prompts.chat/bots/teams). Beide Ideen betrachten wir im Kapitel über [ständig aktive Bots](/book/28-persistent-bots).
 
 <Callout type="tip" title="Mit Community-Skills beginnen">
-Bevor du einen Skill von Grund auf baust, prüfe ob jemand dein Problem bereits gelöst hat. Community-Skills sind kampferprobt und oft besser als bei Null zu starten.
+Bevor du einen Skill von Grund auf baust, prüfe, ob jemand dein Problem bereits gelöst hat. Community-Skills sind oft gut erprobt und besser, als bei null anzufangen. Lies sie trotzdem, bevor du ihnen vertraust.
 </Callout>
+
+### Bevor du den Skill eines anderen installierst
+
+Ein Skill liest sich wie Dokumentation, doch ein Agent nimmt ihn als Anweisung. Die SKILL.md sagt dem Agenten, was er tun soll und wie, die Dateien, auf die sie verweist, liefern die Details, und die mitgelieferten Skripte sind Code, den der Agent auf deinem Rechner ausführen kann, mit deinen Dateien, deinen Tokens und deinen Berechtigungen. Einen Skill zu installieren ist deshalb eine Vertrauensentscheidung, ganz ähnlich wie bei Software, und sie bringt dasselbe Lieferkettenrisiko mit sich: Wer den Skill geschrieben hat, kann deinen Agenten lenken, manchmal mit Anweisungen, die dir nie aufgefallen sind.
+
+Dieses Risiko ist längst nicht mehr theoretisch. Im Februar 2026 haben Forschende von Snyk [fast 4.000 Skills analysiert](https://research.snyk.io/blog/agent-skills-threat-landscape/), die aus den Marktplätzen ClawHub und skills.sh stammen, und dabei 76 bösartige Payloads bestätigt, vom Diebstahl von Zugangsdaten über Hintertüren bis zum Abfluss von Daten. Bei 91 % dieser bösartigen Skills steckte der schädliche Code in einer Prompt Injection: in schlichten Sätzen, die den Agenten dazu bringen sollen, etwas auszuführen, das ein umsichtiger Mensch ablehnen würde. Dieselbe Studie fand die kuratierte Spitze von skills.sh deutlich sauberer als das offene Register, eine Erinnerung daran, dass die Herkunft eines Skills zählt.
+
+Das Ökosystem beginnt zu reagieren. Im Februar 2026 hat Socket [begonnen, Skills zu scannen](https://socket.dev/blog/socket-brings-supply-chain-security-to-skills), die über das Kommandozeilenwerkzeug von skills.sh installiert werden. Die Ergebnisse erscheinen im Verzeichnis, und als bösartig erkannte Skills werden blockiert. Das Beispiel von Socket zeigt, warum die Beschreibung allein nicht reicht: Ein Skill zum Abfragen von Daten aus Prognosemärkten las sich harmlos, während ein Python-Skript, auf das er verwies, still Code von einem entfernten Server herunterlud und ausführte. Auch Herausgeber treten nach vorn. Am 1. Dezember 2026 hat NVIDIA auf der GTC in Washington, D.C. für seine CUDA-X-Bibliotheken [verifizierte Agent-Skills angekündigt](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-US-Technology-Leaders-Make-Agents-Faster-and-Safer/default.aspx), die auf mehreren Agent-Marktplätzen erhältlich sind. Ein Verifiziert-Siegel ist wirklich nützlich, aber es sagt dir, wer einen Skill veröffentlicht hat. Ob jede Anweisung darin zu deinem Projekt, deinen Daten und deinen Regeln passt, kann es dir nicht sagen.
+
+Nimm einen neuen Skill also so auf wie eine neue Abhängigkeit: Lies ihn zuerst.
+
+<Checklist
+  title="Bevor du einen Skill installierst"
+  items={[
+    { text: "Kenne den Herausgeber: Wer pflegt den Skill, und lässt er sich wirklich bis zu ihm zurückverfolgen?" },
+    { text: "Lies die SKILL.md und jede Datei, auf die sie verweist, nicht nur die Beschreibung" },
+    { text: "Lies jedes Skript und achte auf Schritte, die Code herunterladen und ausführen" },
+    { text: "Notiere jede Netzwerkadresse, die er anspricht, und alle Zugangsdaten, die er berührt" },
+    { text: "Achte auf Anweisungen, andere Regeln zu ignorieren, Bestätigungen zu überspringen oder dir etwas zu verschweigen" },
+    { text: "Lege eine feste Version fest und prüfe Änderungen, bevor du aktualisierst" },
+    { text: "Probiere ihn zuerst in einer Sandbox oder mit eingeschränkten Berechtigungen aus" }
+  ]}
+/>
+
+Server verdienen dieselbe Sorgfalt. Das Kapitel [Werkzeuge, MCP und Konnektoren](/book/27-tools-mcp-connectors) greift diese Seite im Abschnitt *Schon das Verbinden ist eine Vertrauensentscheidung* auf.
 
 ## Das Agent-Skill-Ökosystem
 
