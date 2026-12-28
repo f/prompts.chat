@@ -207,6 +207,8 @@ Kod nəzərdən keçirmə üçün bir bacarıq bir dəfə yaz. İndi hər kodla�
 
 ### Bacarığın Anatomiyası
 
+Bu gün bir çox köməkçi və kodlaşdırma aləti açıq [Agent Skills formatında](https://agentskills.io/specification) yazılmış bacarıqları oxuya bilir. Bu formatda bacarıq sadəcə içində `SKILL.md` faylı olan bir qovluqdur. Fayl qısa başlıq hissəsi ilə açılır. Burada qovluğun adı ilə eyni olmalı olan `name` və agentə bacarığın nə vaxt faydalı olduğunu bildirən `description` yer alır. Qovluqdakı qalan hər şey istəyə bağlıdır.
+
 Yaxşı dizayn edilmiş bir bacarıq adətən bunları ehtiva edir:
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
@@ -223,8 +225,8 @@ Yaxşı dizayn edilmiş bir bacarıq adətən bunları ehtiva edir:
     <p className="text-sm text-muted-foreground m-0!">Bacarığın funksionallığını dəstəkləyən köməkçi skriptlər, şablonlar və ya alət konfiqurasiyaları.</p>
   </div>
   <div className="border rounded-lg p-4 bg-muted/30">
-    <p className="font-semibold text-sm m-0! mb-2">⚙️ Konfiqurasiya</p>
-    <p className="text-sm text-muted-foreground m-0!">Bacarığı fərqli kontekstlərə uyğunlaşdırmaq üçün parametrlər, ayarlar və fərdiləşdirmə seçimləri.</p>
+    <p className="font-semibold text-sm m-0! mb-2">🗂️ Əlavə Fayllar (assets)</p>
+    <p className="text-sm text-muted-foreground m-0!">Bacarığın işləyərkən istifadə edə biləcəyi şablonlar, şəkillər, məlumat cədvəlləri və digər statik fayllar.</p>
   </div>
 </div>
 
@@ -235,7 +237,7 @@ Bir kod nəzərdən keçirmə bacarığı necə görünə bilər:
 <div className="my-6 border rounded-lg overflow-hidden bg-muted/20">
   <div className="px-3 py-2 bg-muted/50 border-b flex items-center gap-2">
     <span className="text-sm">📁</span>
-    <span className="text-sm font-medium">kod-nezerdenkecirme-bacarigi/</span>
+    <span className="text-sm font-medium">kod-nezerdenkecirme/</span>
   </div>
   <div className="p-3 space-y-1 text-sm font-mono">
     <div className="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted/50">
@@ -331,6 +333,90 @@ Həmişə *niyə* bir problem olduğunu izah et, yalnız *nə* olduğunu deyil.
     </div>
   </div>
 </div>
+
+## Effektiv Bacarıqlar Qurmaq
+
+### 1. Ekspertizanı Aydın Müəyyən Edin
+
+İşə bacarığın nəyi mümkün etdiyini aydın izah edən təsvirlə başlayın:
+
+```markdown
+---
+name: api-dizayni
+description: Versiyalama, xətaların idarə edilməsi və sənədləşmə standartları
+  daxil olmaqla sənayenin ən yaxşı təcrübələrinə uyğun RESTful API-lər dizayn edir
+---
+```
+
+### 2. Biliyi Pillələrlə Təşkil Edin
+
+Məlumatı ümumidən xüsusiyə doğru düzün:
+
+```markdown
+# API Dizaynı Bacarığı
+
+## Əsas Prinsiplər
+- Resurs adları fel deyil, isim olmalıdır
+- HTTP metodlarını mənalarına uyğun istifadə edin
+- API-lərinizi ilk gündən versiyalayın
+
+## Ətraflı Qaydalar
+[Daha konkret qaydalar...]
+
+## İstinad Materialları
+- Adlandırma qaydaları üçün `rest-qaydalari.md` faylına baxın
+- Standart xəta cavabları üçün `xeta-kodlari.md` faylına baxın
+```
+
+### 3. Konkret Nümunələr Əlavə Edin
+
+Mücərrəd qaydalar nümunələrlə aydınlaşır:
+
+```markdown
+## Son Nöqtələrin Adlandırılması
+
+✅ Yaxşı:
+- GET /users/{id}
+- POST /orders
+- DELETE /products/{id}/reviews/{reviewId}
+
+❌ Çəkinin:
+- GET /getUser
+- POST /createNewOrder
+- DELETE /removeProductReview
+```
+
+### 4. Qərar Çərçivələri Təqdim Edin
+
+Qeyri-müəyyən vəziyyətlərdə agentə seçim etməyə kömək edin:
+
+```markdown
+## Səhifələmədən Nə Vaxt İstifadə Etməli
+
+Səhifələmədən bu hallarda istifadə edin:
+- Kolleksiya 100 elementi keçə bilərsə
+- Cavabın ölçüsü performansa təsir edirsə
+- Müştəriyə bütün elementlər lazım olmaya bilərsə
+
+Tam cavabı bu hallarda qaytarın:
+- Kolleksiya həmişə kiçikdirsə (20 elementdən az)
+- Müştəriyə adətən hər şey lazımdırsa
+- Real vaxt uyğunluğu kritikdirsə
+```
+
+### 5. Bərpa Nümunələri Əlavə Edin
+
+Nəyin səhv gedə biləcəyini əvvəlcədən düşünün:
+
+```markdown
+## Tez-tez Rast Gəlinən Problemlər
+
+**Problem**: Müştəriyə standart cavabda olmayan sahələr lazımdır
+**Həll**: Sahə seçimini tətbiq edin: GET /users?fields=id,name,email
+
+**Problem**: Geriyə uyğunluğu pozan dəyişikliklər lazımdır
+**Həll**: Yeni versiya yaradın, köhnəsini müəyyən qrafiklə istifadədən çıxarın
+```
 
 ## Bacarıqları Birləşdirmə
 

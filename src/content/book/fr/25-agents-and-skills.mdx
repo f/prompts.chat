@@ -207,6 +207,8 @@ Un **skill** est un package complet et portable d'instructions qui donne à un a
 
 ### Anatomie d'un Skill
 
+De nombreux assistants et outils de programmation lisent aujourd'hui des skills écrits dans le [format ouvert Agent Skills](https://agentskills.io/specification). Dans ce format, un skill est simplement un dossier contenant un fichier `SKILL.md`. Ce fichier commence par un court en-tête qui donne un `name`, qui doit correspondre au nom du dossier, et une `description` qui indique à l'agent quand le skill est utile. Tout le reste du dossier est facultatif.
+
 Un skill bien conçu inclut typiquement :
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
@@ -223,8 +225,8 @@ Un skill bien conçu inclut typiquement :
     <p className="text-sm text-muted-foreground m-0!">Scripts d'aide, templates ou configurations d'outils qui supportent la fonctionnalité du skill.</p>
   </div>
   <div className="border rounded-lg p-4 bg-muted/30">
-    <p className="font-semibold text-sm m-0! mb-2">⚙️ Configuration</p>
-    <p className="text-sm text-muted-foreground m-0!">Paramètres, réglages et options de personnalisation pour adapter le skill à différents contextes.</p>
+    <p className="font-semibold text-sm m-0! mb-2">🗂️ Ressources (assets)</p>
+    <p className="text-sm text-muted-foreground m-0!">Modèles, images, tableaux de données et autres fichiers statiques sur lesquels le skill peut s'appuyer pendant son travail.</p>
   </div>
 </div>
 
@@ -235,7 +237,7 @@ Voici à quoi pourrait ressembler un skill de revue de code :
 <div className="my-6 border rounded-lg overflow-hidden bg-muted/20">
   <div className="px-3 py-2 bg-muted/50 border-b flex items-center gap-2">
     <span className="text-sm">📁</span>
-    <span className="text-sm font-medium">code-review-skill/</span>
+    <span className="text-sm font-medium">code-review/</span>
   </div>
   <div className="p-3 space-y-1 text-sm font-mono">
     <div className="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted/50">

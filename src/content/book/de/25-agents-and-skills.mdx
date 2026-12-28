@@ -207,6 +207,8 @@ Schreibe einmal einen Skill für Code-Review. Jetzt kann jeder Coding-Agent – 
 
 ### Anatomie eines Skills
 
+Viele Assistenten und Coding-Tools lesen heute Skills im offenen [Agent-Skills-Format](https://agentskills.io/specification). Dort ist ein Skill einfach ein Ordner mit einer Datei `SKILL.md`. Die Datei beginnt mit einem kurzen Kopfbereich: Er enthält einen `name`, der dem Ordnernamen entsprechen muss, und eine `description`, die dem Agenten sagt, wann der Skill nützlich ist. Alles andere im Ordner ist optional.
+
 Ein gut designter Skill enthält typischerweise:
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
@@ -223,8 +225,8 @@ Ein gut designter Skill enthält typischerweise:
     <p className="text-sm text-muted-foreground m-0!">Hilfs-Skripte, Vorlagen oder Tool-Konfigurationen, die die Funktionalität des Skills unterstützen.</p>
   </div>
   <div className="border rounded-lg p-4 bg-muted/30">
-    <p className="font-semibold text-sm m-0! mb-2">⚙️ Konfiguration</p>
-    <p className="text-sm text-muted-foreground m-0!">Einstellungen, Parameter und Anpassungsoptionen für die Adaption des Skills an verschiedene Kontexte.</p>
+    <p className="font-semibold text-sm m-0! mb-2">🗂️ Assets</p>
+    <p className="text-sm text-muted-foreground m-0!">Vorlagen, Bilder, Datentabellen und andere statische Dateien, auf die der Skill bei der Arbeit zurückgreifen kann.</p>
   </div>
 </div>
 
@@ -235,7 +237,7 @@ So könnte ein Code-Review-Skill aussehen:
 <div className="my-6 border rounded-lg overflow-hidden bg-muted/20">
   <div className="px-3 py-2 bg-muted/50 border-b flex items-center gap-2">
     <span className="text-sm">📁</span>
-    <span className="text-sm font-medium">code-review-skill/</span>
+    <span className="text-sm font-medium">code-review/</span>
   </div>
   <div className="p-3 space-y-1 text-sm font-mono">
     <div className="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted/50">

@@ -207,6 +207,8 @@ If an action fails:
 
 ### Анатомия навыка
 
+Сегодня многие ассистенты и инструменты для программирования читают навыки, написанные в открытом [формате Agent Skills](https://agentskills.io/specification). В этом формате навык представляет собой обычную папку с файлом `SKILL.md`. Файл начинается с короткого заголовка, в котором указаны `name`, совпадающее с именем папки, и `description`, подсказывающее агенту, когда навык полезен. Всё остальное в папке необязательно.
+
 Хорошо спроектированный навык обычно включает:
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
@@ -223,8 +225,8 @@ If an action fails:
     <p className="text-sm text-muted-foreground m-0!">Вспомогательные скрипты, шаблоны или конфигурации инструментов, поддерживающие функциональность навыка.</p>
   </div>
   <div className="border rounded-lg p-4 bg-muted/30">
-    <p className="font-semibold text-sm m-0! mb-2">⚙️ Конфигурация</p>
-    <p className="text-sm text-muted-foreground m-0!">Настройки, параметры и опции кастомизации для адаптации навыка к различным контекстам.</p>
+    <p className="font-semibold text-sm m-0! mb-2">🗂️ Ресурсы (assets)</p>
+    <p className="text-sm text-muted-foreground m-0!">Шаблоны, изображения, таблицы данных и другие статические файлы, к которым навык может обращаться в работе.</p>
   </div>
 </div>
 
@@ -235,7 +237,7 @@ If an action fails:
 <div className="my-6 border rounded-lg overflow-hidden bg-muted/20">
   <div className="px-3 py-2 bg-muted/50 border-b flex items-center gap-2">
     <span className="text-sm">📁</span>
-    <span className="text-sm font-medium">code-review-skill/</span>
+    <span className="text-sm font-medium">code-review/</span>
   </div>
   <div className="p-3 space-y-1 text-sm font-mono">
     <div className="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted/50">

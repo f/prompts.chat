@@ -1,4 +1,4 @@
-Yapay zeka sistemleri basit soru-cevaplamadan otonom görev yürütmeye evrimleştikçe, **ajanları** ve **becerileri** anlamak esansiyel hale gelir. Bu bölüm, promptların yapay zeka ajanları için temel yapı taşları olarak nasıl hizmet ettiğini ve becerilerin uzmanlığı yeniden kullanılabilir, kapsamlı talimat setlerine nasıl paketlediğini keşfeder.
+Yapay zeka sistemleri basit soru-cevap etkileşimlerinden görevleri kendi başına yürütmeye doğru geliştikçe, **ajanları** ve **becerileri** anlamak giderek daha önemli hale geliyor. Bu bölümde, promptların yapay zeka ajanlarının temel yapı taşları olarak nasıl işlev gördüğünü ve becerilerin uzmanlığı yeniden kullanılabilir, kapsamlı talimat setlerinde nasıl bir araya getirdiğini inceleyeceğiz.
 
 Prompt, beceri, ajan, bot ve ekip kelimeleri zihninizde hâlâ birbirine karışıyorsa, bir önceki bölüm olan [Prompttan Ekibe](/book/24a-from-prompt-to-team) bu kavramları en basitinden en gelişmişine doğru sıraya diziyor.
 
@@ -70,11 +70,11 @@ Prompt, beceri, ajan, bot ve ekip kelimeleri zihninizde hâlâ birbirine karış
 
 ## Yapay Zeka Ajanları Nedir?
 
-Bir **yapay zeka ajanı**, görevleri otonom olarak planlayabilen, yürütebilen ve iterasyon yapabilen bir yapay zeka sistemidir. Basit prompt-yanıt etkileşimlerinden farklı olarak, ajanlar şunları yapabilir:
+Bir **yapay zeka ajanı**, görevleri otonom olarak planlayabilen, yürütebilen ve sonuçlara göre adım adım iyileştirebilen bir yapay zeka sistemidir. Basit prompt-yanıt etkileşimlerinden farklı olarak, ajanlar şunları yapabilir:
 
 - **Planla** - Karmaşık hedefleri uygulanabilir adımlara böl
-- **Yürüt** - Gerçek dünyada araçlar kullan ve eylemler al
-- **Gözlemle** - Eylemlerinden geri bildirim işle
+- **Yürüt** - Araçları kullanarak gerçek dünyada harekete geç
+- **Gözlemle** - Eylemlerinin sonuçlarından geri bildirim al
 - **Uyum Sağla** - Sonuçlara göre yaklaşımını ayarla
 - **Sürdür** - Etkileşimler arasında bağlam ve hafızayı koru
 
@@ -117,7 +117,7 @@ Bir **yapay zeka ajanı**, görevleri otonom olarak planlayabilen, yürütebilen
 
 ## Yapı Taşları Olarak Promptlar
 
-Her ajan, ne kadar sofistike olursa olsun, promptlardan oluşur. Tıpkı atomların birleşerek molekülleri ve moleküllerin birleşerek karmaşık yapıları oluşturması gibi, promptlar birleşerek akıllı ajan davranışı oluşturur.
+Her ajan, ne kadar gelişmiş olursa olsun, promptlardan oluşur. Tıpkı atomların birleşerek molekülleri ve moleküllerin birleşerek karmaşık yapıları oluşturması gibi, promptlar birleşerek akıllı ajan davranışı oluşturur.
 
 <div className="my-6 grid md:grid-cols-4 gap-3 text-center text-sm">
   <div className="border rounded-lg p-4 bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
@@ -138,7 +138,7 @@ Her ajan, ne kadar sofistike olursa olsun, promptlardan oluşur. Tıpkı atomlar
   </div>
 </div>
 
-Bu prompt türleri bir araya gelerek tam ajan davranışı oluşturur:
+Bu prompt türleri bir araya gelerek ajanın davranışını eksiksiz biçimde oluşturur:
 
 ### Sistem Promptları (Ajanın Kimliği)
 
@@ -159,8 +159,8 @@ Dosya okuma, kod arama ve test çalıştırma araçlarına erişimin var.
 Ajanın muhakeme ve planlama sürecini yönlendiren talimatlar:
 
 ```markdown
-Eylem almadan önce, her zaman:
-1. Tam isteği anla
+Harekete geçmeden önce her zaman:
+1. İsteğin tamamını anla
 2. Daha küçük, doğrulanabilir adımlara böl
 3. Hangi araçlara ihtiyacın olacağını belirle
 4. Uç durumları ve potansiyel sorunları düşün
@@ -176,12 +176,12 @@ Bir kod tabanını anlamak için:
 - Belirli kalıpları bulmak için grep_search kullan
 - Dosya içeriklerini incelemek için read_file kullan
 - Dizin yapısını keşfetmek için list_dir kullan
-- Değişiklik yapmadan önce anlayışını her zaman doğrula
+- Değişiklik yapmadan önce doğru anladığından her zaman emin ol
 ```
 
 ### Kurtarma Promptları (Başarısızlık Nasıl Ele Alınır)
 
-İşler ters gittiğinde talimatlar:
+İşler ters gittiğinde izlenecek talimatlar:
 
 ```markdown
 Bir eylem başarısız olursa:
@@ -192,20 +192,22 @@ Bir eylem başarısız olursa:
 ```
 
 <Callout type="info" title="Prompt Yığını">
-Bir ajanın davranışı, birlikte çalışan prompt katmanlarından ortaya çıkar. Sistem promptu temeli atar, planlama promptları muhakemeyi yönlendirir, araç promptları eylemi mümkün kılar ve kurtarma promptları başarısızlıkları ele alır. Birlikte, tutarlı, yetenekli davranış oluştururlar.
+Bir ajanın davranışı, birlikte çalışan prompt katmanlarından ortaya çıkar. Sistem promptu temeli atar, planlama promptları muhakemeyi yönlendirir, araç promptları eylemi mümkün kılar ve kurtarma promptları başarısızlıkları ele alır. Hep birlikte tutarlı ve yetkin bir davranış ortaya koyarlar.
 </Callout>
 
 ## Beceriler Nedir?
 
-Promptlar atomlarsa, **beceriler moleküllerdir**—ajanlara spesifik yetenekler veren yeniden kullanılabilir yapı taşları.
+Promptlar atomlarsa, **beceriler moleküllerdir**: ajanlara belirli yetenekler kazandıran, yeniden kullanılabilir yapı taşları.
 
-Bir **beceri**, bir yapay zeka ajanına spesifik bir alan veya görevde uzmanlık veren kapsamlı, taşınabilir bir talimat paketidir. Beceriler ajanların yeniden kullanılabilir bloklarıdır: bir kez oluşturursunuz ve herhangi bir ajan kullanabilir.
+Bir **beceri**, bir yapay zeka ajanına belirli bir alanda veya görevde uzmanlık veren kapsamlı, taşınabilir bir talimat paketidir. Beceriler ajanların yeniden kullanılabilir bloklarıdır: bir kez oluşturursunuz ve herhangi bir ajan kullanabilir.
 
 <Callout type="tip" title="Beceriler = Yeniden Kullanılabilir Ajan Blokları">
-Kod inceleme için bir beceri bir kez yaz. Şimdi her kodlama ajanı—Python, JavaScript veya Rust için olsun—o beceriyi yükleyerek anında uzman kod inceleyici olabilir. Beceriler, ajan yeteneklerini LEGO blokları gibi oluşturmanızı sağlar.
+Kod inceleme için bir beceriyi bir kez yazın. Artık Python, JavaScript ya da Rust fark etmeksizin her kodlama ajanı bu beceriyi yükleyerek anında uzman bir kod inceleyiciye dönüşebilir. Beceriler, ajan yeteneklerini LEGO parçaları gibi birleştirerek kurmanızı sağlar.
 </Callout>
 
 ### Becerinin Anatomisi
+
+Bugün pek çok asistan ve kodlama aracı, açık [Agent Skills biçiminde](https://agentskills.io/specification) yazılmış becerileri okuyabiliyor. Bu biçimde bir beceri, içinde `SKILL.md` dosyası bulunan bir klasörden ibarettir. Dosya kısa bir başlık bölümüyle açılır. Burada klasörün adıyla aynı olması gereken bir `name` ve ajana becerinin ne zaman işe yarayacağını söyleyen bir `description` yer alır. Klasördeki geri kalan her şey isteğe bağlıdır.
 
 İyi tasarlanmış bir beceri genellikle şunları içerir:
 
@@ -223,19 +225,19 @@ Kod inceleme için bir beceri bir kez yaz. Şimdi her kodlama ajanı—Python, J
     <p className="text-sm text-muted-foreground m-0!">Becerinin işlevselliğini destekleyen yardımcı scriptler, şablonlar veya araç yapılandırmaları.</p>
   </div>
   <div className="border rounded-lg p-4 bg-muted/30">
-    <p className="font-semibold text-sm m-0! mb-2">⚙️ Yapılandırma</p>
-    <p className="text-sm text-muted-foreground m-0!">Beceriyi farklı bağlamlara uyarlamak için ayarlar, parametreler ve özelleştirme seçenekleri.</p>
+    <p className="font-semibold text-sm m-0! mb-2">🗂️ Ek Dosyalar (assets)</p>
+    <p className="text-sm text-muted-foreground m-0!">Becerinin çalışırken başvurabileceği şablonlar, görseller, veri tabloları ve benzeri sabit dosyalar.</p>
   </div>
 </div>
 
 ### Örnek: Kod İnceleme Becerisi
 
-İşte bir kod inceleme becerisi nasıl görünebilir:
+Bir kod inceleme becerisi şöyle görünebilir:
 
 <div className="my-6 border rounded-lg overflow-hidden bg-muted/20">
   <div className="px-3 py-2 bg-muted/50 border-b flex items-center gap-2">
     <span className="text-sm">📁</span>
-    <span className="text-sm font-medium">kod-inceleme-becerisi/</span>
+    <span className="text-sm font-medium">kod-inceleme/</span>
   </div>
   <div className="p-3 space-y-1 text-sm font-mono">
     <div className="flex items-center gap-2 px-2 py-1 rounded hover:bg-muted/50">
@@ -332,6 +334,90 @@ Her zaman *neden* bir sorun olduğunu açıkla, sadece *ne* olduğunu değil.
   </div>
 </div>
 
+## Etkili Beceriler Oluşturmak
+
+### 1. Uzmanlık Alanını Açıkça Tanımlayın
+
+İşe, becerinin neyi mümkün kıldığını net biçimde anlatan bir açıklamayla başlayın:
+
+```markdown
+---
+name: api-tasarimi
+description: Sürümleme, hata yönetimi ve dokümantasyon standartları dahil
+  olmak üzere sektörün en iyi uygulamalarına uygun RESTful API'ler tasarlar
+---
+```
+
+### 2. Bilgiyi Katmanlar Halinde Düzenleyin
+
+Bilgiyi genelden özele doğru sıralayın:
+
+```markdown
+# API Tasarımı Becerisi
+
+## Temel İlkeler
+- Kaynak adları fiil değil, isim olmalı
+- HTTP metotlarını anlamlarına uygun kullanın
+- API'lerinizi ilk günden sürümleyin
+
+## Ayrıntılı Kurallar
+[Daha özel kurallar...]
+
+## Başvuru Kaynakları
+- Adlandırma kuralları için `rest-kurallari.md` dosyasına bakın
+- Standart hata yanıtları için `hata-kodlari.md` dosyasına bakın
+```
+
+### 3. Somut Örnekler Ekleyin
+
+Soyut kurallar, örneklerle birlikte netleşir:
+
+```markdown
+## Uç Nokta Adlandırma
+
+✅ İyi:
+- GET /users/{id}
+- POST /orders
+- DELETE /products/{id}/reviews/{reviewId}
+
+❌ Kaçının:
+- GET /getUser
+- POST /createNewOrder
+- DELETE /removeProductReview
+```
+
+### 4. Karar Vermeyi Kolaylaştıran Çerçeveler Sunun
+
+Belirsiz durumlarda ajanın doğru seçimi yapmasına yardım edin:
+
+```markdown
+## Sayfalama Ne Zaman Kullanılmalı
+
+Şu durumlarda sayfalama kullanın:
+- Koleksiyon 100 öğeyi aşabilecekse
+- Yanıtın boyutu performansı etkiliyorsa
+- İstemcinin tüm öğelere ihtiyacı olmayabilecekse
+
+Şu durumlarda yanıtın tamamını döndürün:
+- Koleksiyon her zaman küçükse (20 öğeden az)
+- İstemci genellikle her şeye ihtiyaç duyuyorsa
+- Anlık tutarlılık kritikse
+```
+
+### 5. Sorunlara Karşı Çözüm Yolları Ekleyin
+
+Nelerin ters gidebileceğini önceden düşünün:
+
+```markdown
+## Sık Karşılaşılan Sorunlar
+
+**Sorun**: İstemci, standart yanıtta bulunmayan alanlara ihtiyaç duyuyor
+**Çözüm**: Alan seçimi ekleyin: GET /users?fields=id,name,email
+
+**Sorun**: Geriye dönük uyumluluğu bozan değişiklikler gerekiyor
+**Çözüm**: Yeni bir sürüm oluşturun, eskisini bir takvimle kullanımdan kaldırın
+```
+
 ## Becerileri Birleştirme
 
 Birden fazla beceri birlikte çalıştığında ajanlar güçlü hale gelir:
@@ -364,10 +450,10 @@ Becerileri birleştirirken, çatışmadıklarından emin olun. Beceriler şöyle
 
 Beceriler paylaşıldığında en değerlidir. [prompts.chat](https://prompts.chat/skills) gibi platformlar şunları yapmanıza izin verir:
 
-- **Keşfet** - Yaygın görevler için topluluk tarafından oluşturulan becerileri
-- **İndir** - Becerileri doğrudan projelerinize
-- **Paylaş** - Kendi uzmanlığınızı yeniden kullanılabilir beceriler olarak
-- **İtere Et** - Gerçek dünya kullanımına göre becerileri geliştir
+- **Keşfet** - Yaygın görevler için topluluğun oluşturduğu becerileri bul
+- **İndir** - Becerileri doğrudan projelerine indir
+- **Paylaş** - Kendi uzmanlığını yeniden kullanılabilir beceriler olarak paylaş
+- **Geliştir** - Becerileri gerçek kullanımdan gelen deneyimle iyileştir
 
 Aynı yolla tek bir beceriden daha büyük birimler de paylaşılabilir: talimatları ve rutinleriyle bütün botlar, işi birbirine devreden bot ekipleri. [Bots](https://prompts.chat/bots) ve [Teams](https://prompts.chat/bots/teams) katalogları buna birer örnek. Bu iki fikri [sürekli çalışan botlar](/book/28-persistent-bots) bölümünde ele alıyoruz.
 
