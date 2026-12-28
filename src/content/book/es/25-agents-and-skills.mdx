@@ -497,6 +497,24 @@ El agente proporciona el marco de ejecución—planificación, uso de herramient
 - **Los skills son portátiles** - El mismo skill funciona con diferentes agentes
 - **Los agentes son extensibles** - Añade nuevas capacidades agregando skills
 - **La experiencia es compartible** - Expertos de dominio pueden contribuir skills sin construir agentes completos
+## Cuando un Skill Estorba
+
+Los skills no son gratis. Un skill que le dice a un modelo potente *cómo* trabajar, paso a paso, puede volverlo más lento, más caro e incluso menos preciso.
+
+El 12 de diciembre de 2026, Randal Olson, ingeniero de IA aplicada en OpenAI que escribe sobre evals, [lo puso a prueba](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/). Pasó 42 issues de código reales (30 de la parte difícil de Longtail-SWE, 12 de SWE-bench-Live) por Codex con tres modelos, Sol, Terra y Luna, cada uno con y sin Superpowers. Superpowers es un plugin de skills muy popular que hace que el agente escriba una especificación y un plan, desarrolle con tests primero y haga revisión. Con el plugin, el modelo más fuerte, Sol, resolvió el 54.8% en lugar del 65.5%, y su costo mediano por issue subió de $0.75 a $2.19. Terra bajó del 56.0% al 53.6%. Solo Luna, el modelo más débil, mejoró, del 27.4% al 34.5%. El tiempo de ejecución y el costo medianos subieron en los tres.
+
+Olson no probó cada paso por separado, así que su explicación es una suposición: los skills les decían a modelos potentes cómo hacer cosas que ya podían decidir solos. Según él, las instrucciones sobre *qué* hay que hacer y cómo se ve algo "bueno" envejecen mejor que las instrucciones sobre el *cómo*. También señala que Anthropic informó haber eliminado más del 80% del system prompt de Claude Code para modelos más nuevos sin pérdida medible en sus evals de código.
+
+Una segunda lección: una regla escrita en un skill es una petición, no un candado. Ajay Chavda [registró cada llamada a herramientas que su configuración bloqueó](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models) del 26 de octubre al 13 de diciembre de 2026. Opus o Sonnet rompieron 3.787 veces una regla que ya estaba escrita en el texto del skill, por ejemplo un revisor de solo lectura que intentaba editar código, o un orquestador que hacía push de una rama que debía entregar a un gate runner. Lo que funcionó fue un ship gate con script que decide por código de salida: tests en verde, archivo de revisión presente, cero hallazgos P0/P1 abiertos, capturas de pantalla que coinciden con el mockup. Aprobó 869 ejecuciones.
+
+Para ser justos, la prueba de Olson cubre arreglar un issue a la vez, y en modelos más pequeños el plugin ayudó. Algunos hábitos ayudan:
+
+- **Vuelve a probar cuando cambies de modelo.** Ejecuta las mismas tareas con y sin tus skills y tu `AGENTS.md`, y compara resultados, tiempo y costo.
+- **Describe el objetivo, no cada paso.** Escribe sobre el objetivo, las restricciones y cuándo se considera terminado el trabajo.
+- **Convierte las reglas importantes en controles.** Si una regla se rompe una y otra vez, hazla cumplir con un hook, un permiso, un test o un gate. Luego el skill puede quitarla o acortarla.
+- **Conserva los skills que ayudan a modelos más débiles o más baratos.**
+
+Es la misma idea que "Las reglas de verdad van en los controles, no solo en la memoria" en [Bots siempre activos](/book/28-persistent-bots), y la razón por la que los [harnesses](/book/26-the-harnesses) imponen las aprobaciones.
 
 ## Mejores Prácticas
 
@@ -506,6 +524,7 @@ El agente proporciona el marco de ejecución—planificación, uso de herramient
 2. **Incluye casos de fallo** - Documenta lo que el skill no puede hacer y cómo manejarlo
 3. **Versiona tus skills** - Rastrea cambios para que los agentes puedan depender de versiones estables
 4. **Prueba con tareas reales** - Valida skills contra trabajo real, no solo teoría
+5. **Prueba con y sin el skill** - Compara resultados, sobre todo después de cambiar de modelo
 
 ### Para Usar Skills con Agentes
 

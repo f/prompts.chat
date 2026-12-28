@@ -497,6 +497,24 @@ De agent biedt het uitvoeringsraamwerk—planning, toolgebruik en geheugen—ter
 - **Skills zijn draagbaar** - Dezelfde skill werkt met verschillende agents
 - **Agents zijn uitbreidbaar** - Voeg nieuwe capaciteiten toe door skills toe te voegen
 - **Expertise is deelbaar** - Domeinexperts kunnen skills bijdragen zonder volledige agents te bouwen
+## Als een skill in de weg zit
+
+Skills zijn niet gratis. Een skill die een sterk model stap voor stap vertelt *hoe* het moet werken, kan het trager, duurder en zelfs minder nauwkeurig maken.
+
+Op 12 december 2026 heeft Randal Olson, applied AI engineer bij OpenAI die over evals schrijft, [dit getest](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/). Hij liet Codex 42 echte codeerissues oplossen (30 uit het moeilijke deel van Longtail-SWE, 12 uit SWE-bench-Live) met drie modellen, Sol, Terra en Luna, elk met en zonder Superpowers. Superpowers is een zeer populaire skills-plugin die de agent een specificatie en een plan laat schrijven, test-first laat ontwikkelen en laat reviewen. Met de plugin loste het sterkste model, Sol, 54,8% op in plaats van 65,5%, en de mediane kosten per issue stegen van $ 0,75 naar $ 2,19. Terra zakte van 56,0% naar 53,6%. Alleen Luna, het zwakste model, ging erop vooruit, van 27,4% naar 34,5%. De mediane looptijd en kosten stegen bij alle drie.
+
+Olson testte niet elke stap apart, dus zijn verklaring is een vermoeden: de skills vertelden sterke modellen hoe ze dingen moesten doen die ze zelf al konden beslissen. Volgens hem verouderen instructies over *wat* er moet gebeuren en hoe "goed" eruitziet beter dan instructies over het *hoe*. Hij wijst er ook op dat Anthropic meldde meer dan 80% van de systeemprompt van Claude Code te hebben geschrapt voor nieuwere modellen, zonder meetbaar verlies op zijn code-evals.
+
+Een tweede les: een regel in een skill is een verzoek, geen slot. Ajay Chavda [legde elke toolaanroep vast die zijn setup blokkeerde](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models), van 26 oktober tot 13 december 2026. Opus of Sonnet overtrad 3.787 keer een regel die al in de skilltekst stond, bijvoorbeeld een reviewer met alleen leesrechten die code probeerde te bewerken, of een orchestrator die een branch pushte die hij aan een gate runner moest overdragen. Wat standhield, was een gescripte ship gate die op exitcode beslist: tests groen, reviewbestand aanwezig, nul open P0/P1-bevindingen, screenshots die bij de mockup passen. Die keurde 869 runs goed.
+
+Eerlijk is eerlijk: Olsons test gaat over het oplossen van één issue tegelijk, en bij kleinere modellen hielp de plugin. Een paar gewoontes helpen:
+
+- **Test opnieuw als je van model wisselt.** Draai dezelfde taken met en zonder je skills en je `AGENTS.md`, en vergelijk resultaat, tijd en kosten.
+- **Beschrijf het doel, niet elke stap.** Schrijf over het doel, de randvoorwaarden en wanneer het werk af is.
+- **Maak van belangrijke regels controles.** Wordt een regel steeds overtreden, dwing hem dan af met een hook, een permissie, een test of een gate. Daarna kan de skill hem schrappen of inkorten.
+- **Houd skills die zwakkere of goedkopere modellen helpen.**
+
+Het is hetzelfde idee als "Echte regels horen in controles, niet alleen in het geheugen" in [Altijd-aan-bots](/book/28-persistent-bots), en de reden dat [harnesses](/book/26-the-harnesses) goedkeuringen afdwingen.
 
 ## Best practices
 
@@ -506,6 +524,7 @@ De agent biedt het uitvoeringsraamwerk—planning, toolgebruik en geheugen—ter
 2. **Neem faalgevallen op** - Documenteer wat de skill niet kan en hoe daarmee om te gaan
 3. **Versiebeheer van je skills** - Houd wijzigingen bij zodat agents kunnen vertrouwen op stabiele versies
 4. **Test met echte taken** - Valideer skills tegen daadwerkelijk werk, niet alleen theorie
+5. **Test met en zonder de skill** - Vergelijk resultaten, vooral na een modelwissel
 
 ### Voor het gebruiken van skills met agents
 

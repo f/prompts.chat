@@ -497,6 +497,24 @@ The agent provides the execution framework—planning, tool use, and memory—wh
 - **Skills are portable** - The same skill works with different agents
 - **Agents are extensible** - Add new capabilities by adding skills
 - **Expertise is shareable** - Domain experts can contribute skills without building full agents
+## When a Skill Gets in the Way
+
+Skills are not free. A skill that tells a strong model *how* to work, step by step, can make it slower, costlier, and even less accurate.
+
+On December 12, 2026, Randal Olson, an applied AI engineer at OpenAI who writes about evals, [tested this](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/). He ran 42 real coding issues (30 from the hard split of Longtail-SWE, 12 from SWE-bench-Live) through Codex with three models, Sol, Terra and Luna, each with and without Superpowers, a very popular skills plugin that makes the agent write a spec and a plan, work test-first, and review. With the plugin, the strongest model, Sol, solved 54.8% instead of 65.5%, and its median cost per issue rose from $0.75 to $2.19. Terra slipped from 56.0% to 53.6%. Only Luna, the weakest model, improved, from 27.4% to 34.5%. Median runtime and cost rose for all three.
+
+Olson did not test each step separately, so his explanation is a guess: the skills told strong models how to do things they could already decide. In his view, instructions about *what* needs doing and what "good" looks like age better than instructions about *how*. He also notes that Anthropic reported removing over 80% of the Claude Code system prompt for newer models with no measurable loss on its coding evals.
+
+A second lesson: a rule written in a skill is a request, not a lock. Ajay Chavda [logged every tool call his setup blocked](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models) from October 26 to December 13, 2026. Opus or Sonnet broke a rule already written in the skill text 3,787 times, such as a read-only reviewer trying to edit code, or an orchestrator pushing a branch it was told to hand to a gate runner. What held was a scripted ship gate that decides by exit code: tests green, review file present, zero open P0/P1 findings, screenshots matching the mockup. It approved 869 runs.
+
+To be fair, Olson's test covers fixing one issue at a time, and on smaller models the plugin helped. A few habits help:
+
+- **Re-test when you change models.** Run the same tasks with and without your skills and `AGENTS.md`, and compare results, time and cost.
+- **Describe the goal, not every step.** Write about the goal, the constraints and the definition of done.
+- **Turn rules that matter into checks.** If a rule keeps getting broken, enforce it with a hook, a permission, a test or a gate. The skill can then drop or shorten it.
+- **Keep skills that help weaker or cheaper models.**
+
+It is the same point as "real rules belong in controls, not only in memory" in [Always-On Bots](/book/28-persistent-bots), and why [harnesses](/book/26-the-harnesses) enforce approvals.
 
 ## Best Practices
 
@@ -506,6 +524,7 @@ The agent provides the execution framework—planning, tool use, and memory—wh
 2. **Include failure cases** - Document what the skill can't do and how to handle it
 3. **Version your skills** - Track changes so agents can depend on stable versions
 4. **Test with real tasks** - Validate skills against actual work, not just theory
+5. **Test with and without the skill** - Compare results, especially after a model change
 
 ### For Using Skills with Agents
 

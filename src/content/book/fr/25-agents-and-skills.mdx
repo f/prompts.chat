@@ -497,6 +497,24 @@ L'agent fournit le framework d'exécution—planification, utilisation d'outils 
 - **Les skills sont portables** - Le même skill fonctionne avec différents agents
 - **Les agents sont extensibles** - Ajoutez de nouvelles capacités en ajoutant des skills
 - **L'expertise est partageable** - Les experts du domaine peuvent contribuer des skills sans construire des agents complets
+## Quand un Skill Devient un Frein
+
+Les skills ne sont pas gratuits. Un skill qui dit à un modèle puissant *comment* travailler, étape par étape, peut le rendre plus lent, plus coûteux, et même moins précis.
+
+Le 12 décembre 2026, Randal Olson, ingénieur en IA appliquée chez OpenAI qui écrit sur les evals, [l'a testé](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/). Il a fait traiter 42 vrais tickets de code (30 issus de la partie difficile de Longtail-SWE, 12 de SWE-bench-Live) par Codex avec trois modèles, Sol, Terra et Luna, chacun avec et sans Superpowers. Superpowers est un plugin de skills très populaire qui fait écrire à l'agent une spécification et un plan, développer en commençant par les tests, et faire une revue. Avec le plugin, le modèle le plus fort, Sol, a résolu 54.8% des tickets au lieu de 65.5%, et son coût médian par ticket est passé de $0.75 à $2.19. Terra a glissé de 56.0% à 53.6%. Seul Luna, le modèle le plus faible, a progressé, de 27.4% à 34.5%. La durée et le coût médians ont augmenté pour les trois.
+
+Olson n'a pas testé chaque étape séparément, son explication est donc une hypothèse : les skills disaient à des modèles puissants comment faire des choses qu'ils savaient déjà décider seuls. Selon lui, les instructions sur *ce qu'il* faut faire et sur ce à quoi ressemble un « bon » résultat vieillissent mieux que les instructions sur le *comment*. Il rappelle aussi qu'Anthropic a indiqué avoir retiré plus de 80% du system prompt de Claude Code pour ses modèles récents, sans perte mesurable sur ses evals de code.
+
+Deuxième leçon : une règle écrite dans un skill est une demande, pas un verrou. Ajay Chavda [a enregistré chaque appel d'outil bloqué par son installation](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models) du 26 octobre au 13 décembre 2026. Opus ou Sonnet ont enfreint 3 787 fois une règle déjà écrite dans le texte du skill, par exemple un relecteur en lecture seule qui essayait de modifier du code, ou un orchestrateur qui poussait une branche qu'il devait confier à un gate runner. Ce qui a tenu, c'est un ship gate scripté qui décide selon le code de sortie : tests au vert, fichier de revue présent, zéro problème P0/P1 ouvert, captures d'écran conformes à la maquette. Il a validé 869 exécutions.
+
+Pour être juste, le test d'Olson porte sur la correction d'un ticket à la fois, et sur les petits modèles le plugin a aidé. Quelques habitudes aident :
+
+- **Retestez quand vous changez de modèle.** Lancez les mêmes tâches avec et sans vos skills et votre `AGENTS.md`, puis comparez résultats, temps et coût.
+- **Décrivez l'objectif, pas chaque étape.** Écrivez l'objectif, les contraintes et ce que veut dire « terminé ».
+- **Transformez les règles importantes en contrôles.** Si une règle est sans cesse enfreinte, imposez-la avec un hook, une permission, un test ou un gate. Le skill peut ensuite la retirer ou la raccourcir.
+- **Gardez les skills qui aident les modèles plus faibles ou moins chers.**
+
+C'est la même idée que « Les vraies règles ont leur place dans des contrôles, pas seulement dans la mémoire » dans [Bots toujours actifs](/book/28-persistent-bots), et la raison pour laquelle les [harnesses](/book/26-the-harnesses) imposent les validations.
 
 ## Bonnes Pratiques
 
@@ -506,6 +524,7 @@ L'agent fournit le framework d'exécution—planification, utilisation d'outils 
 2. **Incluez les cas d'échec** - Documentez ce que le skill ne peut pas faire et comment le gérer
 3. **Versionnez vos skills** - Suivez les changements pour que les agents puissent dépendre de versions stables
 4. **Testez avec de vraies tâches** - Validez les skills contre du vrai travail, pas juste de la théorie
+5. **Testez avec et sans le skill** - Comparez les résultats, surtout après un changement de modèle
 
 ### Pour Utiliser les Skills avec les Agents
 

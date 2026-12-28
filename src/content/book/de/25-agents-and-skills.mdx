@@ -497,6 +497,24 @@ Der Agent liefert das Ausführungs-Framework – Planung, Tool-Nutzung und Gedä
 - **Skills sind portabel** - Der gleiche Skill funktioniert mit verschiedenen Agents
 - **Agents sind erweiterbar** - Füge neue Fähigkeiten hinzu, indem du Skills hinzufügst
 - **Expertise ist teilbar** - Domänen-Experten können Skills beitragen ohne volle Agents zu bauen
+## Wenn ein Skill im Weg steht
+
+Skills sind nicht kostenlos. Ein Skill, der einem starken Modell Schritt für Schritt vorschreibt, *wie* es arbeiten soll, kann es langsamer, teurer und sogar ungenauer machen.
+
+Am 12. Dezember 2026 hat Randal Olson, Applied AI Engineer bei OpenAI, der über Evals schreibt, [das getestet](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/). Er ließ 42 echte Coding-Issues (30 aus dem schweren Teil von Longtail-SWE, 12 aus SWE-bench-Live) in Codex von drei Modellen bearbeiten, Sol, Terra und Luna, jeweils mit und ohne Superpowers. Superpowers ist ein sehr beliebtes Skill-Plugin, das den Agent eine Spezifikation und einen Plan schreiben, testgetrieben entwickeln und Reviews machen lässt. Mit dem Plugin löste das stärkste Modell, Sol, 54,8 % statt 65,5 %, und seine Mediankosten pro Issue stiegen von 0,75 $ auf 2,19 $. Terra rutschte von 56,0 % auf 53,6 %. Nur Luna, das schwächste Modell, wurde besser, von 27,4 % auf 34,5 %. Mediane Laufzeit und Kosten stiegen bei allen dreien.
+
+Olson hat die einzelnen Schritte nicht getrennt getestet, seine Erklärung ist also eine Vermutung: Die Skills sagten starken Modellen, wie sie Dinge tun sollen, die sie schon selbst entscheiden konnten. Er meint, dass Anweisungen darüber, *was* zu tun ist und wie „gut“ aussieht, besser altern als Anweisungen über das *Wie*. Außerdem weist er darauf hin, dass Anthropic für neuere Modelle über 80 % des Claude-Code-System-Prompts entfernt hat, ohne messbaren Verlust in seinen Coding-Evals.
+
+Eine zweite Lehre: Eine Regel in einem Skill ist eine Bitte, kein Schloss. Ajay Chavda [protokollierte jeden Tool-Aufruf, den sein Setup blockierte](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models), vom 26. Oktober bis 13. Dezember 2026. Opus oder Sonnet brachen dabei 3.787 Mal eine Regel, die bereits im Skill-Text stand, etwa ein Reviewer mit reinen Leserechten, der Code bearbeiten wollte, oder ein Orchestrator, der einen Branch pushte, den er an einen Gate Runner übergeben sollte. Was hielt, war ein geskriptetes Ship Gate, das per Exit-Code entscheidet: Tests grün, Review-Datei vorhanden, null offene P0/P1-Befunde, Screenshots passend zum Mockup. Es gab 869 Läufe frei.
+
+Fairerweise: Olsons Test betrifft das Lösen eines Issues nach dem anderen, und bei kleineren Modellen half das Plugin. Ein paar Gewohnheiten helfen:
+
+- **Nach einem Modellwechsel neu testen.** Führe dieselben Aufgaben mit und ohne deine Skills und `AGENTS.md` aus und vergleiche Ergebnis, Zeit und Kosten.
+- **Das Ziel beschreiben, nicht jeden Schritt.** Schreibe über Ziel, Rahmenbedingungen und wann die Aufgabe erledigt ist.
+- **Wichtige Regeln in Prüfungen verwandeln.** Wird eine Regel immer wieder gebrochen, setze sie mit einem Hook, einer Berechtigung, einem Test oder einem Gate durch. Der Skill kann sie dann streichen oder kürzen.
+- **Skills behalten, die schwächeren oder günstigeren Modellen helfen.**
+
+Das ist derselbe Gedanke wie „Echte Regeln gehören in Kontrollen, nicht nur ins Gedächtnis“ in [Always-On-Bots](/book/28-persistent-bots), und der Grund, warum [Harnesses](/book/26-the-harnesses) Freigaben selbst durchsetzen.
 
 ## Best Practices
 
@@ -506,6 +524,7 @@ Der Agent liefert das Ausführungs-Framework – Planung, Tool-Nutzung und Gedä
 2. **Fehlerfälle einschließen** - Dokumentiere was der Skill nicht kann und wie damit umzugehen ist
 3. **Skills versionieren** - Verfolge Änderungen, damit Agents auf stabile Versionen vertrauen können
 4. **Mit echten Aufgaben testen** - Validiere Skills gegen tatsächliche Arbeit, nicht nur Theorie
+5. **Mit und ohne den Skill testen** - Ergebnisse vergleichen, besonders nach einem Modellwechsel
 
 ### Für die Nutzung von Skills mit Agents
 

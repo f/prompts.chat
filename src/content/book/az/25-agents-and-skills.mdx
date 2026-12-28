@@ -374,6 +374,24 @@ Eyni şəkildə tək bir bacarıqdan daha böyük vahidləri də paylaşmaq olar
 <Callout type="tip" title="İcma Bacarıqları ilə Başla">
 Sıfırdan bacarıq yaratmadan əvvəl, birinin probleminizi artıq həll edib-etmədiyini yoxlayın. İcma bacarıqları döyüşdə test edilmişdir və adətən sıfırdan başlamaqdan daha yaxşıdır.
 </Callout>
+## Bacarıq Mane Olanda
+
+Bacarıqlar pulsuz deyil. Güclü modelə işi addım-addım *necə* görməli olduğunu deyən bacarıq onu yavaşlada, bahalaşdıra və hətta daha az dəqiq edə bilər.
+
+OpenAI-da tətbiqi süni intellekt mühəndisi işləyən və qiymətləndirmələr (eval) haqqında yazan Randal Olson 12 dekabr 2026-cı ildə [bunu yoxladı](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/). O, 42 real kodlaşdırma problemini (30-u Longtail-SWE-nin çətin hissəsindən, 12-si SWE-bench-Live-dan) Codex-də üç modellə, Sol, Terra və Luna ilə işə saldı, hər birini Superpowers ilə və onsuz sınadı. Superpowers agentə spesifikasiya və plan yazdıran, test əsaslı inkişaf və nəzərdən keçirmə etdirən çox populyar bacarıq plaginidir. Plaginlə ən güclü model Sol problemlərin %65.5-i əvəzinə %54.8-ni həll etdi, problem başına median xərci isə $0.75-dan $2.19-a qalxdı. Terra %56.0-dan %53.6-ya düşdü. Yalnız ən zəif model Luna yaxşılaşdı: %27.4-dən %34.5-ə. Median icra müddəti və xərc hər üç modeldə artdı.
+
+Olson hər addımı ayrıca yoxlamayıb, ona görə də onun izahı bir təxmindir: bacarıqlar güclü modellərə onsuz da özləri qərar verə bildikləri işləri necə görməli olduqlarını deyirdi. Onun fikrincə, *nəyin* edilməli olduğu və "yaxşı"nın necə göründüyü haqqında təlimatlar *necə* haqqında təlimatlardan daha uzunömürlüdür. O, həmçinin Anthropic-in yeni modellər üçün Claude Code sistem promptunun %80-dən çoxunu çıxardığını və kodlaşdırma qiymətləndirmələrində ölçülə bilən itki görmədiyini bildirdiyini qeyd edir.
+
+İkinci dərs də var: bacarıqda yazılmış qayda xahişdir, kilid deyil. Ajay Chavda 26 oktyabrdan 13 dekabr 2026-cı ilədək [qurğusunun blokladığı hər alət çağırışını qeydə aldı](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models). Bu müddətdə Opus və ya Sonnet bacarıq mətnində artıq yazılmış qaydanı 3.787 dəfə pozdu, məsələn, yalnız oxumaq hüququ olan rəyçi kodu redaktə etməyə çalışdı və ya orkestrator gate runner-ə ötürməli olduğu budağı özü push etdi. İşləyən şey çıxış koduna görə qərar verən skriptli buraxılış qapısı oldu: testlər yaşıl, rəy faylı mövcud, açıq P0/P1 tapıntısı sıfır, ekran görüntüləri maketə uyğun. Bu qapı 869 icranı təsdiqlədi.
+
+Ədalətli olmaq üçün deyək: Olsonun testi hər dəfə bir problemin düzəldilməsini əhatə edir və kiçik modellərdə plagin kömək etdi. Bir neçə vərdiş faydalıdır:
+
+- **Modeli dəyişəndə yenidən yoxlayın.** Eyni tapşırıqları bacarıqlarınız və `AGENTS.md` ilə və onlarsız işə salın, sonra nəticələri, vaxtı və xərci müqayisə edin.
+- **Hər addımı deyil, məqsədi təsvir edin.** Məqsədi, məhdudiyyətləri və işin nə vaxt bitmiş sayıldığını yazın.
+- **Vacib qaydaları yoxlamaya çevirin.** Qayda dəfələrlə pozulursa, onu hook, icazə, test və ya qapı ilə məcburi edin. Sonra bacarıq onu çıxara və ya qısalda bilər.
+- **Zəif və ya ucuz modellərə kömək edən bacarıqları saxlayın.**
+
+Bu, [Daim İşləyən Botlar](/book/28-persistent-bots) fəslindəki "Əsl qaydalar yalnız yaddaşda deyil, nəzarət mexanizmlərində yaşamalıdır" fikri ilə eynidir. [Harness-lərin](/book/26-the-harnesses) təsdiqləri özlərinin məcburi etməsinin səbəbi də budur.
 
 ## Ən Yaxşı Təcrübələr
 
@@ -383,6 +401,7 @@ Sıfırdan bacarıq yaratmadan əvvəl, birinin probleminizi artıq həll edib-e
 2. **Uğursuzluq hallarını daxil et** - Bacarığın nə edə bilməyəcəyini və necə idarə ediləcəyini sənədləşdir
 3. **Bacarıqlarınızı versiyalayın** - Agentlərin sabit versiyalara bağlı qala bilməsi üçün dəyişiklikləri izləyin
 4. **Real tapşırıqlarla test edin** - Bacarıqları nəzəriyyəyə deyil, real işə qarşı doğrulayın
+5. **Bacarıqla və bacarıqsız test edin** - Xüsusilə model dəyişəndən sonra nəticələri müqayisə edin
 
 ### Agentlərlə Bacarıq İstifadə Etmək Üçün
 
