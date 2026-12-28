@@ -12,7 +12,7 @@
 
 ### 行の続きを書く
 
-2021年6月、GitHubはCopilotのテクニカルプレビューを公開し、それを「あなたのAIペアプログラマー」と紹介しました。土台になったのはOpenAI Codexという、大量の公開ソースコードで訓練されたモデルです。その仕事は控えめでありながら、同時に魔法のようでもありました。入力していくそばから、「行全体や関数まるごと」を提案してくれるのです（[GitHub](https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/)）。このモデルの背後にある研究は、同じ年の夏に*Evaluating Large Language Models Trained on Code*という論文として発表されました（[Chen et al., 2021](https://arxiv.org/abs/2107.03374)）。
+2021年6月、GitHubはCopilotのテクニカルプレビューを公開し、それを「あなたのAIペアプログラマー」と紹介しました。土台になったのはOpenAI Codexという、大量の公開ソースコードで訓練されたモデルです。その仕事は控えめでありながら、同時に魔法のようでもありました。入力していくそばから、「行全体や関数まるごと」を提案してくれるのです（[GitHub](https://blog.github.com/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/)）。このモデルの背後にある研究は、同じ年の夏に*Evaluating Large Language Models Trained on Code*という論文として発表されました（[Chen et al., 2021](https://arxiv.org/abs/2107.03374)）。
 
 その身ぶりは昔ながらのオートコンプリートで、ただ一語をはるかに超えて引き伸ばされていました。関数名とコメントを書くと、モデルが中身を推測します。一行一行の書き手は、相変わらずあなたでした。AIは速く、ときに不気味なほど勘のいい推測役で、あなたの役割はほとんど変わりませんでした。書き、候補にちらりと目をやり、受け入れるか無視する。判断はすべて、一打鍵ずつ、あなたの手の中に残っていたのです。
 
@@ -20,7 +20,7 @@
 
 2022年の終わりにチャットアシスタントが登場すると、開発者は新しい習慣を身につけました。エディターからコードをコピーし、チャット画面に貼り付けて質問し、答えをまたコピーして戻すのです。不格好なやり方でしたが、大切なことを明らかにしました。人々がほしかったのは、次の一行だけではなかったのです。*尋ねたかった*のです。なぜこれは失敗するのか、この正規表現は何をしているのか、これをどうテストすればいいのか。
 
-やがて会話はエディターの中へ移ってきました。2023年3月、GitHubはCopilot Chatを発表しました。「開発者がどんなコードを入力したか、どんなエラーメッセージが表示されているかを認識する」チャットです（[GitHub](https://github.blog/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/)）。ほかのエディターや拡張機能も、それぞれの版を用意しました。こうしてアシスタントは、あなたが見ているものを見られるようになりました。あなたの役割も少し動きます。コードを打ち込むだけでなく、ほしいものを*説明し*、ときに何十行にもなる答えを判断するようになったのです。
+やがて会話はエディターの中へ移ってきました。2023年3月、GitHubはCopilot Chatを発表しました。「開発者がどんなコードを入力したか、どんなエラーメッセージが表示されているかを認識する」チャットです（[GitHub](https://blog.github.com/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/)）。ほかのエディターや拡張機能も、それぞれの版を用意しました。こうしてアシスタントは、あなたが見ているものを見られるようになりました。あなたの役割も少し動きます。コードを打ち込むだけでなく、ほしいものを*説明し*、ときに何十行にもなる答えを判断するようになったのです。
 
 ### コードをその場で書き換える
 
@@ -38,7 +38,7 @@
 
 ### タスクをまるごと任せる
 
-最後の段階で、エージェントはあなたのマシンを離れました。2025年5月のわずか一週間のうちに、OpenAIはCodexをクラウドエージェントとして公開しました。「多くのタスクを並列に」こなし、それぞれが「あなたのリポジトリをあらかじめ読み込んだ、専用のクラウドサンドボックス環境」で動くというものです（[OpenAI](https://openai.com/index/introducing-codex/)）。GitHubでは、issueをCopilotのコーディングエージェントに「ほかの開発者に割り当てるのとまったく同じように」割り当て、レビュー用のプルリクエストを受け取れるようになりました（[GitHub](https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/)）。Googleは、クラウドの仮想マシンで作業し、そのあと「計画、推論、そして加えた変更の差分」を示す非同期エージェント、Julesのパブリックベータを公開しました（[Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/)）。今や、タスクを手渡したら、あとは見ていなくてもよくなったのです。あなたの仕事は、タスクをうまく書くこと、それが動く場所を整えること、そして戻ってきたものをレビューすることになりました。
+最後の段階で、エージェントはあなたのマシンを離れました。2025年5月のわずか一週間のうちに、OpenAIはCodexをクラウドエージェントとして公開しました。「多くのタスクを並列に」こなし、それぞれが「あなたのリポジトリをあらかじめ読み込んだ、専用のクラウドサンドボックス環境」で動くというものです（[OpenAI](https://openai.com/index/introducing-codex/)）。GitHubでは、issueをCopilotのコーディングエージェントに「ほかの開発者に割り当てるのとまったく同じように」割り当て、レビュー用のプルリクエストを受け取れるようになりました（[GitHub](https://blog.github.com/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/)）。Googleは、クラウドの仮想マシンで作業し、そのあと「計画、推論、そして加えた変更の差分」を示す非同期エージェント、Julesのパブリックベータを公開しました（[Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/)）。今や、タスクを手渡したら、あとは見ていなくてもよくなったのです。あなたの仕事は、タスクをうまく書くこと、それが動く場所を整えること、そして戻ってきたものをレビューすることになりました。
 
 <div className="my-8 p-6 bg-muted/30 rounded-xl border">
   <p className="text-sm font-semibold text-center text-muted-foreground m-0! mb-4!">五つの段階：AIがすること、あなたがすること</p>
@@ -321,7 +321,7 @@
     <tr>
       <td>OpenAI</td>
       <td><code>reasoning.effort</code></td>
-      <td>値はモデルによって異なり、<code>none</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>などがあります。エフォートが低いほど速さと少ないトークン数が優先され、高いほどより徹底して考えます（<a href="https://platform.openai.com/docs/guides/reasoning">OpenAI</a>）。</td>
+      <td>値はモデルによって異なり、<code>none</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>などがあります。エフォートが低いほど速さと少ないトークン数が優先され、高いほどより徹底して考えます（<a href="https://developers.openai.com/api/docs/guides/reasoning">OpenAI</a>）。</td>
     </tr>
     <tr>
       <td>Anthropic</td>
@@ -331,7 +331,7 @@
     <tr>
       <td>Google</td>
       <td><code>thinking_level</code></td>
-      <td>モデルはデフォルトで動的に考え、依頼の難しさに合わせて調整します。<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>など、対応するレベルはモデルによって異なります（<a href="https://ai.google.dev/gemini-api/docs/thinking">Google</a>）。</td>
+      <td>モデルはデフォルトで動的に考え、依頼の難しさに合わせて調整します。<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>など、対応するレベルはモデルによって異なります（<a href="https://ai.google.dev/gemini-api/docs/thinking">Google</a>）。</td>
     </tr>
   </tbody>
 </table>

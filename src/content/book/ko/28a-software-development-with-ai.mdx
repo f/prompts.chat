@@ -12,7 +12,7 @@
 
 ### 줄을 마무리해 주던 시절
 
-2021년 6월, GitHub는 Copilot의 기술 프리뷰를 공개하며 이를 “여러분의 AI 페어 프로그래머”라고 소개했습니다. Copilot은 방대한 공개 소스 코드로 학습한 모델인 OpenAI Codex를 바탕으로 만들어졌고, 그 일은 소박하면서도 마법 같았습니다. 여러분이 입력하는 동안 “몇 줄 전체나 함수 전체”를 제안해 준 것입니다([GitHub](https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/)). 이 모델의 바탕이 된 연구는 같은 해 여름 *Evaluating Large Language Models Trained on Code*라는 논문으로 발표되었습니다([Chen et al., 2021](https://arxiv.org/abs/2107.03374)).
+2021년 6월, GitHub는 Copilot의 기술 프리뷰를 공개하며 이를 “여러분의 AI 페어 프로그래머”라고 소개했습니다. Copilot은 방대한 공개 소스 코드로 학습한 모델인 OpenAI Codex를 바탕으로 만들어졌고, 그 일은 소박하면서도 마법 같았습니다. 여러분이 입력하는 동안 “몇 줄 전체나 함수 전체”를 제안해 준 것입니다([GitHub](https://blog.github.com/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/)). 이 모델의 바탕이 된 연구는 같은 해 여름 *Evaluating Large Language Models Trained on Code*라는 논문으로 발표되었습니다([Chen et al., 2021](https://arxiv.org/abs/2107.03374)).
 
 몸짓 자체는 예전의 자동 완성과 같았지만, 단어 하나를 훌쩍 넘어 멀리까지 늘어난 것이었습니다. 함수 이름과 주석을 쓰면 모델이 본문을 짐작했습니다. 그래도 모든 줄의 작성자는 여전히 여러분이었습니다. AI는 빠르고 때로는 섬뜩할 만큼 잘 맞히는 추측꾼이었고, 여러분의 역할은 거의 바뀌지 않았습니다. 쓰고, 제안을 힐끗 보고, 받아들이거나 무시했습니다. 모든 결정은 키 입력 한 번 한 번마다 여러분 손에 남아 있었습니다.
 
@@ -20,7 +20,7 @@
 
 2022년 말 채팅 어시스턴트가 등장하자 개발자들에게는 새로운 의식이 생겼습니다. 편집기에서 코드를 복사해 채팅 창에 붙여 넣고, 질문하고, 답을 다시 복사해 오는 것이지요. 번거로웠지만, 중요한 사실 하나를 드러냈습니다. 사람들이 원한 것은 다음 줄만이 아니었습니다. *묻고* 싶었던 것입니다. 이건 왜 실패하지? 이 정규 표현식은 무슨 일을 하지? 이걸 어떻게 테스트하면 좋을까?
 
-곧 대화는 편집기 안으로 들어왔습니다. 2023년 3월 GitHub는 Copilot Chat을 발표했습니다. 이 채팅은 “개발자가 어떤 코드를 입력했는지, 어떤 오류 메시지가 표시되는지 인식”했고([GitHub](https://github.blog/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/)), 다른 편집기와 확장 프로그램들도 저마다의 버전을 내놓았습니다. 이제 어시스턴트는 여러분이 보는 것을 함께 볼 수 있었습니다. 여러분의 역할도 조금 달라졌습니다. 더는 코드를 입력하기만 하는 것이 아니라, 원하는 것을 *설명*하고, 수십 줄에 이를 수도 있는 답을 판단하게 되었습니다.
+곧 대화는 편집기 안으로 들어왔습니다. 2023년 3월 GitHub는 Copilot Chat을 발표했습니다. 이 채팅은 “개발자가 어떤 코드를 입력했는지, 어떤 오류 메시지가 표시되는지 인식”했고([GitHub](https://blog.github.com/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/)), 다른 편집기와 확장 프로그램들도 저마다의 버전을 내놓았습니다. 이제 어시스턴트는 여러분이 보는 것을 함께 볼 수 있었습니다. 여러분의 역할도 조금 달라졌습니다. 더는 코드를 입력하기만 하는 것이 아니라, 원하는 것을 *설명*하고, 수십 줄에 이를 수도 있는 답을 판단하게 되었습니다.
 
 ### 코드가 있는 자리에서 바꾸기
 
@@ -38,7 +38,7 @@
 
 ### 작업 전체를 넘기기
 
-마지막 단계는 에이전트를 여러분의 컴퓨터 밖으로 옮겼습니다. 2025년 5월의 단 한 주 사이에 여러 일이 한꺼번에 일어났습니다. OpenAI는 Codex를 클라우드 에이전트로 출시했는데, Codex는 “여러 작업을 병렬로” 처리할 수 있고, 각 작업은 “여러분의 저장소가 미리 담긴 자체 클라우드 샌드박스 환경”에서 실행됩니다([OpenAI](https://openai.com/index/introducing-codex/)). GitHub는 이슈를 Copilot 코딩 에이전트에게 “다른 개발자에게 하듯” 배정하고 리뷰할 풀 리퀘스트를 받아 볼 수 있게 했습니다([GitHub](https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/)). Google은 클라우드 가상 머신에서 일한 뒤 “계획, 추론, 그리고 변경 사항의 diff”를 내놓는 비동기 에이전트 Jules의 공개 베타를 열었습니다([Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/)). 이제는 작업을 넘겨 놓고 아예 지켜보지 않아도 되었습니다. 여러분의 일은 작업을 잘 쓰고, 그것이 실행될 자리를 준비하고, 돌아온 것을 리뷰하는 것이 되었습니다.
+마지막 단계는 에이전트를 여러분의 컴퓨터 밖으로 옮겼습니다. 2025년 5월의 단 한 주 사이에 여러 일이 한꺼번에 일어났습니다. OpenAI는 Codex를 클라우드 에이전트로 출시했는데, Codex는 “여러 작업을 병렬로” 처리할 수 있고, 각 작업은 “여러분의 저장소가 미리 담긴 자체 클라우드 샌드박스 환경”에서 실행됩니다([OpenAI](https://openai.com/index/introducing-codex/)). GitHub는 이슈를 Copilot 코딩 에이전트에게 “다른 개발자에게 하듯” 배정하고 리뷰할 풀 리퀘스트를 받아 볼 수 있게 했습니다([GitHub](https://blog.github.com/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/)). Google은 클라우드 가상 머신에서 일한 뒤 “계획, 추론, 그리고 변경 사항의 diff”를 내놓는 비동기 에이전트 Jules의 공개 베타를 열었습니다([Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/)). 이제는 작업을 넘겨 놓고 아예 지켜보지 않아도 되었습니다. 여러분의 일은 작업을 잘 쓰고, 그것이 실행될 자리를 준비하고, 돌아온 것을 리뷰하는 것이 되었습니다.
 
 <div className="my-8 p-6 bg-muted/30 rounded-xl border">
   <p className="text-sm font-semibold text-center text-muted-foreground m-0! mb-4!">다섯 단계: AI가 하는 일, 그리고 여러분이 하는 일</p>
@@ -321,7 +321,7 @@
     <tr>
       <td>OpenAI</td>
       <td><code>reasoning.effort</code></td>
-      <td>값은 모델에 따라 다르며 <code>none</code>, <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>가 포함될 수 있습니다. 추론 강도가 낮으면 속도와 적은 토큰을 우선하고, 높으면 더 철저하게 생각합니다(<a href="https://platform.openai.com/docs/guides/reasoning">OpenAI</a>).</td>
+      <td>값은 모델에 따라 다르며 <code>none</code>, <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>가 포함될 수 있습니다. 추론 강도가 낮으면 속도와 적은 토큰을 우선하고, 높으면 더 철저하게 생각합니다(<a href="https://developers.openai.com/api/docs/guides/reasoning">OpenAI</a>).</td>
     </tr>
     <tr>
       <td>Anthropic</td>
@@ -331,7 +331,7 @@
     <tr>
       <td>Google</td>
       <td><code>thinking_level</code></td>
-      <td>모델은 기본적으로 요청의 난이도에 맞춰 동적으로 생각합니다. <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code> 같은 지원 단계는 모델마다 다릅니다(<a href="https://ai.google.dev/gemini-api/docs/thinking">Google</a>).</td>
+      <td>모델은 기본적으로 요청의 난이도에 맞춰 동적으로 생각합니다. <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> 같은 지원 단계는 모델마다 다릅니다(<a href="https://ai.google.dev/gemini-api/docs/thinking">Google</a>).</td>
     </tr>
   </tbody>
 </table>
