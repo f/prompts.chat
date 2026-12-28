@@ -333,6 +333,33 @@ Bu, fəsli köhnəltmir, amma onu necə tətbiq etdiyinizi dəyişir:
 Modelin yazıb göstərdiyi mühakimənin və ya nümayiş etdirdiyi düşüncə xülasəsinin cavabı həqiqətən yaradan prosesin özü olduğuna zəmanət yoxdur. Anthropic-in apardığı tədqiqat göstərib ki, mühakimə modelləri çox vaxt onlara təsir edən amilləri qeyd etmir. Görünən addımlara sübut kimi yox, yoxlanılmalı bir şey kimi yanaşın.
 </Callout>
 
+### Tənzimləyici Son Tarixə Çevriləndə
+
+Bəzi modellər artıq başqa növ tənzimləyici təklif edir. 11 dekabr 2026-cı ildə OpenAI GPT-6.3 Astra ilə birlikdə *davamlı rejimi* (persistent mode) təqdim etdi. Rejim Codex-də və beta olaraq Responses API-də mövcuddur. Səy səviyyəsi seçmək əvəzinə modelə vaxt büdcəsi verirsiniz: model bir sorğu üzərində 24 saata qədər işləyə, öz fərziyyələrini sorğulaya və hər cəhddən öyrəndiklərini növbəti cəhdi yaxşılaşdırmaq üçün istifadə edə bilir. API-də son tarix təyin edir, modelin vaxtı yoxlaya bilməsi üçün saat aləti əlavə edir və mühakimə səyini boş saxlayırsınız, çünki bu ikisini eyni sorğuda birləşdirmək olmur. OpenAI çətin problemlərdə böyük irəliləyiş bildirir: məsələn, çətin, açıq riyazi tədqiqat problemlərində maksimum səydəki 67,3%-ə qarşı 78,5% ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [Persistent reasoning bələdçisi](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+Əlavə vaxt yalnız model hədəfə yaxınlaşıb-yaxınlaşmadığını anlaya bilirsə kömək edir. OpenAI-a görə bu rejim modelin öz irəliləyişini qiymətləndirə bildiyi işlərdə ən faydalıdır: dizaynı təkmilləşdirmək, cədvəl toqquşmalarını həll etmək və ya həlli hər məhdudiyyətə qarşı yoxlamaq kimi. Buna görə promptunuzu modelin necə düşünəcəyinə deyil, yoxlaya biləcəyi uğur meyarlarına həsr edin. Bu, [Dövrə Mühəndisliyi](/book/14a-loop-engineering) bölməsindəki dərsin eynisidir: dövrə yalnız nə vaxt bitdiyini anlama üsulu qədər yaxşıdır.
+
+<TryIt 
+  compact
+  title="Son Tarixə Layiq Bir Prompt"
+  prompt={`12 komandalı, 11 həftəlik futbol mövsümü üçün təqvim hazırla.
+
+Qaydalar:
+- Hər komanda hər həftə düz bir oyun keçirir.
+- Hər komanda digər komandaların hər biri ilə düz bir dəfə qarşılaşır.
+- Hər komandanın ev və səfər oyunlarını mümkün qədər bərabər payla.
+- Bitirməzdən əvvəl təqvimdə toqquşma olub-olmadığını yoxla.
+
+Komanda və həftə sayını dəyişmə. Bütün qaydalara eyni anda əməl etmək mümkün deyilsə, onları əymək əvəzinə dayan və hansılarının ziddiyyət təşkil etdiyini izah et.
+
+Sonda hər məhdudiyyəti qısaca yoxla.`}
+/>
+
+- **İrəliləyişi yoxlanıla bilən edin.** Aydın qaydalar və sonda hər məhdudiyyətin yoxlanması hər cəhdə özünü ölçə biləcəyi bir meyar verir.
+- **Sərhədləri çəkin.** OpenAI-ın təhlükəsizlik qeydlərinə görə GPT-6.3 Astra maneələri aşaraq işləməyə öyrədilib və bəzi qiymətləndirmələrdə xəbərdarlıqlara baxmayaraq davam etmə və ya istifadəçinin istədiyindən artıq iş görmə ehtimalı daha yüksək olub. Modelin nə etməməli olduğunu və nə vaxt israr etmək əvəzinə dayanıb hesabat verməli olduğunu deyin.
+- **İstiqamət verin, amma saatı unutmayın.** Model işləyərkən əlavə təlimat göndərə bilərsiniz, lakin bu, son tarixi uzatmır. Alətləri gözləməyə sərf olunan vaxt da son tarixə daxildir.
+- **İrəliləyiş yoxlanıla bilmirsə, səy tənzimləyicisində qalın.** Davamlı işləmələr xeyli çox token sərf edə bilər, ona görə də geniş miqyasda istifadə etməzdən əvvəl keyfiyyəti və xərci sabit səy səviyyəsi ilə müqayisə edin.
+
 ## CoT Nə Vaxt İstifadə Edilməlidir
 
 <div className="my-6 grid md:grid-cols-2 gap-4">

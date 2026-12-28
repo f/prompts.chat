@@ -333,6 +333,33 @@ Questo non rende obsoleto il capitolo, ma cambia il modo in cui lo applichi:
 Il ragionamento che il modello scrive, o il riassunto del thinking che mostra, non è necessariamente il processo che ha davvero prodotto la risposta. Una ricerca di Anthropic ha rilevato che i modelli di ragionamento spesso tralasciano fattori che li hanno influenzati. Considera i passaggi visibili come qualcosa da verificare, non come una prova.
 </Callout>
 
+### Quando la manopola è una scadenza
+
+Alcuni modelli ora offrono un tipo diverso di manopola. L'11 dicembre 2026 OpenAI ha presentato la *modalità persistente* (persistent mode) con GPT-6.3 Astra, in Codex e, in beta, nella Responses API. Invece di un livello di impegno, dai al modello un budget di tempo: può lavorare su una singola richiesta fino a 24 ore, mettendo in discussione le proprie ipotesi e usando ciò che impara da ogni tentativo per migliorare il successivo. Nell'API imposti una scadenza, aggiungi uno strumento orologio perché il modello possa controllare l'ora e lasci non impostato il reasoning effort, perché le due cose non si possono combinare nella stessa richiesta. OpenAI riporta miglioramenti netti sui problemi difficili, per esempio 78,5% contro 67,3% all'impegno massimo su problemi aperti e difficili di ricerca matematica ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [guida Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+Il tempo in più aiuta solo se il modello riesce a capire se si sta avvicinando all'obiettivo. Secondo OpenAI, la modalità è più utile quando il modello può valutare i propri progressi, come quando rifinisce un progetto, risolve conflitti di calendario o verifica una soluzione rispetto a ogni vincolo. Quindi dedica il prompt a criteri di successo che il modello può controllare, non a come dovrebbe pensare. È la stessa lezione di [Ingegneria dei Loop](/book/14a-loop-engineering): un loop vale quanto il suo modo di capire quando ha finito.
+
+<TryIt 
+  compact
+  title="Un prompt che merita una scadenza"
+  prompt={`Crea il calendario di una stagione di calcio di 11 settimane con 12 squadre.
+
+Regole:
+- Ogni squadra gioca esattamente una volta a settimana.
+- Ogni squadra affronta ciascuna delle altre esattamente una volta.
+- Distribuisci le partite in casa e in trasferta di ogni squadra nel modo più equilibrato possibile.
+- Controlla che il calendario non abbia conflitti prima di finire.
+
+Non cambiare il numero di squadre né di settimane. Se non è possibile rispettare tutte le regole, fermati e spiega quali sono in conflitto invece di forzarle.
+
+Concludi con un breve controllo di ogni vincolo.`}
+/>
+
+- **Rendi i progressi verificabili.** Regole chiare e un controllo finale di ogni vincolo danno a ogni tentativo un metro di paragone.
+- **Fissa i confini.** Secondo le note sulla sicurezza di OpenAI, GPT-6.3 Astra è stato addestrato a superare gli ostacoli e in alcune valutazioni era più propenso a proseguire nonostante gli avvertimenti o a fare più di quanto richiesto dall'utente. Indica cosa non deve fare e quando fermarsi a riferire invece di insistere.
+- **Correggi la rotta, ma tieni d'occhio l'orologio.** Puoi inviare un'istruzione aggiuntiva mentre lavora, ma questo non allunga la scadenza, e anche il tempo passato ad aspettare gli strumenti conta.
+- **Resta sul livello di impegno quando i progressi non si possono verificare.** Le esecuzioni persistenti possono consumare molti più token, quindi confronta qualità e costi con un livello di impegno fisso prima di affidartici su larga scala.
+
 ## Quando Usare CoT
 
 <div className="my-6 grid md:grid-cols-2 gap-4">

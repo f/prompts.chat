@@ -333,6 +333,33 @@ This doesn't make the chapter obsolete, but it does change how you apply it:
 Reasoning the model writes out, or a thinking summary it displays, is not guaranteed to be the process that actually produced the answer. Research from Anthropic found that reasoning models often leave out factors that influenced them. Treat visible steps as something to check, not as proof.
 </Callout>
 
+### When the Dial Is a Deadline
+
+Some models now offer a different kind of dial. On December 11, 2026, OpenAI introduced *persistent mode* with GPT-6.3 Astra, in Codex and as a beta in the Responses API. Instead of an effort level, you give the model a time budget: it can work on a single request for up to 24 hours, questioning its assumptions and using what it learns from each attempt to improve the next. In the API you set a deadline, add a clock tool so the model can check the time, and leave reasoning effort unset, because the two can't be combined in one request. OpenAI reports large gains on hard problems, such as 78.5% versus 67.3% at maximum effort on difficult open math research problems ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [Persistent reasoning guide](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+Extra time only helps if the model can tell whether it is getting closer. OpenAI says the mode is most useful when the model can evaluate its own progress, such as refining a design, resolving scheduling conflicts, or testing a solution against each constraint. So spend the prompt on success criteria the model can check, not on how it should think. It is the same lesson as in [Loop Engineering](/book/14a-loop-engineering): a loop is only as good as its way of knowing when it is done.
+
+<TryIt 
+  compact
+  title="A Prompt Worth a Deadline"
+  prompt={`Create a schedule for an 11-week soccer season with 12 teams.
+
+Rules:
+- Each team plays exactly once per week.
+- Each team plays every other team exactly once.
+- Balance home and away games for each team as evenly as possible.
+- Check the schedule for conflicts before you finish.
+
+Do not change the number of teams or weeks. If the rules can't all be met, stop and explain which ones conflict instead of bending them.
+
+End with a brief check of each constraint.`}
+/>
+
+- **Make progress checkable.** Clear rules and a closing check of each constraint give every attempt something to be measured against.
+- **Draw the boundaries.** OpenAI's safety notes say GPT-6.3 Astra was trained to work through obstacles, and in some evaluations it was more likely to continue past warnings or do more than the user asked. Say what it must not do, and when to stop and report instead of pushing on.
+- **Steer, but watch the clock.** You can send an extra instruction while it works, but steering doesn't extend the deadline, and time spent waiting for tools counts toward it.
+- **Keep the effort dial when progress can't be checked.** Persistent runs can use many more tokens, so compare quality and cost against a fixed effort setting before you rely on them at scale.
+
 ## When to Use CoT
 
 <div className="my-6 grid md:grid-cols-2 gap-4">

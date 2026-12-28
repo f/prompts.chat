@@ -333,6 +333,33 @@ Dit maakt het hoofdstuk niet overbodig, maar het verandert wel hoe je het toepas
 Een redenering die het model uitschrijft, of een samenvatting van het denkwerk die het toont, is niet gegarandeerd het proces dat het antwoord werkelijk heeft opgeleverd. Onderzoek van Anthropic liet zien dat redeneermodellen vaak factoren weglaten die hen hebben beïnvloed. Zie zichtbare stappen als iets om te controleren, niet als bewijs.
 </Callout>
 
+### Als de knop een deadline is
+
+Sommige modellen bieden nu een ander soort knop. Op 11 december 2026 introduceerde OpenAI met GPT-6.3 Astra de *persistent mode*, in Codex en als bèta in de Responses API. In plaats van een inspanningsniveau geef je het model een tijdsbudget: het kan tot 24 uur aan één verzoek werken, stelt daarbij zijn eigen aannames ter discussie en gebruikt wat het van elke poging leert om de volgende te verbeteren. In de API stel je een deadline in, voeg je een kloktool toe zodat het model de tijd kan controleren, en laat je de reasoning effort leeg, want die twee kun je niet in één verzoek combineren. OpenAI meldt grote winst bij moeilijke problemen, zoals 78,5% tegenover 67,3% bij maximale inspanning op lastige, open problemen uit wiskundig onderzoek ([Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra), [handleiding Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning)).
+
+Extra tijd helpt alleen als het model kan zien of het dichterbij komt. Volgens OpenAI is de modus het nuttigst wanneer het model zijn eigen voortgang kan beoordelen, zoals bij het verfijnen van een ontwerp, het oplossen van planningsconflicten of het toetsen van een oplossing aan elke voorwaarde. Besteed je prompt dus aan succescriteria die het model kan controleren, niet aan hoe het moet denken. Het is dezelfde les als in [Loop Engineering](/book/14a-loop-engineering): een lus is maar zo goed als zijn manier om te weten wanneer hij klaar is.
+
+<TryIt 
+  compact
+  title="Een prompt die een deadline verdient"
+  prompt={`Maak een speelschema voor een voetbalseizoen van 11 weken met 12 teams.
+
+Regels:
+- Elk team speelt precies één keer per week.
+- Elk team speelt precies één keer tegen elk ander team.
+- Verdeel de thuis- en uitwedstrijden van elk team zo gelijk mogelijk.
+- Controleer het schema op conflicten voordat je klaar bent.
+
+Verander het aantal teams en weken niet. Als niet aan alle regels tegelijk kan worden voldaan, stop dan en leg uit welke met elkaar botsen in plaats van ze op te rekken.
+
+Sluit af met een korte controle van elke voorwaarde.`}
+/>
+
+- **Maak voortgang controleerbaar.** Duidelijke regels en een afsluitende controle van elke voorwaarde geven elke poging iets om zich aan te meten.
+- **Trek grenzen.** Volgens de veiligheidsnotities van OpenAI is GPT-6.3 Astra getraind om door obstakels heen te werken, en in sommige evaluaties ging het vaker door ondanks waarschuwingen of deed het meer dan de gebruiker vroeg. Zeg wat het niet mag doen en wanneer het moet stoppen en rapporteren in plaats van door te drukken.
+- **Stuur bij, maar let op de klok.** Je kunt een extra instructie sturen terwijl het werkt, maar dat verlengt de deadline niet, en tijd die het model op tools wacht telt ook mee.
+- **Houd het bij de inspanningsknop als voortgang niet te controleren is.** Persistente runs kunnen veel meer tokens verbruiken, dus vergelijk kwaliteit en kosten met een vaste inspanningsinstelling voordat je er op grote schaal op vertrouwt.
+
 ## Wanneer gebruik je CoT?
 
 <div className="my-6 grid md:grid-cols-2 gap-4">
