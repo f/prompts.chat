@@ -22,8 +22,15 @@ export default async function CollectionPage() {
     redirect("/login");
   }
 
+  const isAdmin = session.user.role === "ADMIN";
   const collectionsRaw = await db.collection.findMany({
-    where: { userId: session.user.id },
+    where: {
+      userId: session.user.id,
+      prompt: {
+        deletedAt: null,
+        ...(isAdmin ? {} : { OR: [{ isPrivate: false }, { authorId: session.user.id }] }),
+      },
+    },
     orderBy: { createdAt: "desc" },
     include: {
       prompt: {
