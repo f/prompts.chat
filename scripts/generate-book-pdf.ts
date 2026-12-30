@@ -15,6 +15,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import ts from 'typescript';
 import { parts, type Chapter } from '../src/lib/book/chapters';
 import { getLocaleData, type LocaleData } from '../src/components/book/elements/locales';
 
@@ -305,6 +306,34 @@ function extractObjectStringFields(source: string): Record<string, string> {
   return values;
 }
 
+/** Read literal InfoGrid fields without executing expressions in the chapter. */
+function extractInfoGridItems(component: string): Record<string, string>[] {
+  const file = ts.createSourceFile('grid.tsx', component, ts.ScriptTarget.Latest);
+  const statement = file.statements[0];
+  if (!ts.isExpressionStatement(statement) || !ts.isJsxSelfClosingElement(statement.expression)) return [];
+
+  for (const prop of statement.expression.attributes.properties) {
+    if (!ts.isJsxAttribute(prop) || prop.name.getText(file) !== 'items') continue;
+    const value = prop.initializer;
+    if (!value || !ts.isJsxExpression(value) || !value.expression || !ts.isArrayLiteralExpression(value.expression)) continue;
+
+    const items: Record<string, string>[] = [];
+    for (const element of value.expression.elements) {
+      if (!ts.isObjectLiteralExpression(element)) continue;
+      const item: Record<string, string> = {};
+      for (const field of element.properties) {
+        if (!ts.isPropertyAssignment(field) || !ts.isStringLiteralLike(field.initializer)) continue;
+        if (ts.isIdentifier(field.name) || ts.isStringLiteral(field.name)) {
+          item[field.name.text] = field.initializer.text;
+        }
+      }
+      if (item.title || item.label || item.description) items.push(item);
+    }
+    return items;
+  }
+  return [];
+}
+
 /**
  * Extract array of objects from items={[...]} prop
  */
@@ -314,8 +343,7 @@ function extractArrayProp(content: string, propName: string): Record<string, str
   if (!match) return [];
   
   const items: Record<string, string>[] = [];
-  // Braces in quoted examples belong to the string, not the surrounding item.
-  const objRegex = /\{((?:[^{}"]|"(?:[^"\\]|\\.)*")*)\}/g;
+  const objRegex = /\{([^{}]*?)\}/g;
   let m;
   while ((m = objRegex.exec(match[1])) !== null) {
     const obj: Record<string, string> = {};
@@ -430,8 +458,10 @@ function transformMdxForPdf(content: string, locale: string, localeData?: Locale
   // ============================================================
   // InfoGrid - Static grid
   // ============================================================
-  result = result.replace(/<InfoGrid\s+([\s\S]*?)\/>/g, (match) => {
-    const items = extractArrayProp(match, 'items');
+  // A quoted example can itself contain a self-closing tag.
+  const infoGrid = /<InfoGrid\s+(?:[^"'`]|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)*?\/>/g;
+  result = result.replace(infoGrid, (match) => {
+    const items = extractInfoGridItems(match);
     if (!items.length) return '';
 
     const itemsHtml = items.map(item => {
@@ -2791,6 +2821,7 @@ function generateHtmlDocument(chapters: ProcessedChapter[], locale: string, mess
     .info-example {
       margin-top: 0.4em;
       overflow-wrap: anywhere;
+      white-space: pre-wrap;
     }
     
     /* ========================================
