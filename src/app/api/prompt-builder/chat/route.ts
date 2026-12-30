@@ -117,6 +117,8 @@ export async function POST(request: NextRequest) {
 
   // Start processing in background
   (async () => {
+    let state = { ...currentState };
+    const allToolCalls: Array<{ id: string; name: string; arguments: string; result: unknown }> = [];
 
     try {
       const openai = new OpenAI({
@@ -197,10 +199,9 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
       }
 
       // Agentic loop with streaming
-      let state = { ...currentState };
       let loopCount = 0;
       const maxLoops = 10;
-      const allToolCalls: Array<{ id: string; name: string; arguments: string; result: unknown }> = [];
+      let lastRoundFailed = false;
 
       while (loopCount < maxLoops) {
         loopCount++;
@@ -211,16 +212,18 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
           messages: openaiMessages,
           tools: PROMPT_BUILDER_TOOLS,
           tool_choice: "auto",
-          temperature: 0.7,
-          max_tokens: 2000,
+          temperature: promptBuilderAgentPrompt.modelParameters?.temperature ?? 0.7,
+          max_tokens: promptBuilderAgentPrompt.modelParameters?.maxTokens ?? 16000,
           stream: true,
         });
 
         let fullContent = "";
+        let hitOutputLimit = false;
         const toolCallsAccumulator: Map<number, { id: string; name: string; arguments: string }> = new Map();
 
         for await (const chunk of response) {
           const delta = chunk.choices[0]?.delta;
+          if (chunk.choices[0]?.finish_reason === "length") hitOutputLimit = true;
 
           // Stream text content
           if (delta?.content) {
@@ -256,6 +259,7 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
 
         // If no tool calls, we're done
         if (toolCalls.length === 0) {
+          if (hitOutputLimit) await send({ type: "warning", code: "output_limit" });
           await send({ type: "state", state });
           await send({ type: "done" });
           await writer.write(encoder.encode("data: [DONE]\n\n"));
@@ -264,6 +268,7 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
         }
 
         // Process tool calls
+        lastRoundFailed = false;
         const toolResults: Array<{ id: string; name: string; result: unknown }> = [];
 
         for (const toolCall of toolCalls) {
@@ -293,11 +298,30 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
 
             allToolCalls.push(toolCallResult);
 
-            // Stream tool call result
-            await send({ type: "tool_call", toolCall: toolCallResult });
+            // Stream tool call result with the state it produced, so the client can
+            // apply the change even if the connection drops before the final state
+            await send({ type: "tool_call", toolCall: toolCallResult, state });
           } catch (e) {
             console.error("Tool call error:", e);
+            lastRoundFailed = true;
+            // Every tool call needs a result, or the API rejects the next request
+            toolResults.push({
+              id: toolCall.id,
+              name: toolCall.name,
+              result: { success: false, error: "Tool call failed. Check the arguments and try again." },
+            });
           }
+        }
+
+        // The last tool call was cut off. Retrying would hit the same limit, so keep
+        // the changes that completed and tell the user.
+        if (hitOutputLimit) {
+          await send({ type: "warning", code: "output_limit" });
+          await send({ type: "state", state });
+          await send({ type: "done" });
+          await writer.write(encoder.encode("data: [DONE]\n\n"));
+          await writer.close();
+          return;
         }
 
         // Add assistant message with tool calls to conversation
@@ -324,7 +348,9 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
         }
       }
 
-      // Max loops reached
+      // Max loops reached. Don't claim success if the model was still failing.
+      if (lastRoundFailed) throw new Error("Tool calls still failing after the maximum number of attempts");
+
       await send({ type: "text", content: "I've made several changes. Let me know if you need anything else!" });
       await send({ type: "state", state });
       await send({ type: "done" });
@@ -332,8 +358,14 @@ CRITICAL: When editing content, you MUST preserve the FULL content above. Do NOT
       await writer.close();
     } catch (error) {
       console.error("Prompt builder chat error:", error);
-      await send({ type: "error", error: "Failed to process request" });
-      await writer.close();
+      try {
+        // Keep changes from tool calls that completed before the failure
+        if (allToolCalls.length > 0) await send({ type: "state", state });
+        await send({ type: "error", error: "Failed to process request" });
+        await writer.close();
+      } catch {
+        // The client disconnected, so the stream is already closed
+      }
     }
   })();
 

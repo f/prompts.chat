@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useImperativeHandle, forwardRef } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowUp, Loader2, Sparkles, X, ChevronRight, Bot } from "lucide-react";
+import { AlertTriangle, ArrowUp, Loader2, Sparkles, X, ChevronRight, Bot } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -40,6 +40,7 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   isStreaming?: boolean;
+  notice?: "outputLimitWarning" | "errorMessage"; // Translation key of a problem to show under the message
   toolCalls?: ToolCall[];
   searchResults?: Array<{
     id: string;
@@ -139,12 +140,20 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
     // Add a placeholder for streaming
     const assistantMessageId = crypto.randomUUID();
 
+    let fullContent = "";
+    const toolCalls: ToolCall[] = [];
+    const searchResults: NonNullable<Message["searchResults"]> = [];
+    let newState: PromptBuilderState | null = null;
+    let notice: Message["notice"];
+    let isComplete = false;
+
     try {
       const response = await fetch("/api/prompt-builder/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: [...messages, userMessage].map((m) => ({
+          // Some providers reject empty messages, which a turn without any text leaves behind
+          messages: [...messages, userMessage].filter((m) => m.content).map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -165,17 +174,16 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
         throw new Error("No response body");
       }
 
-      let fullContent = "";
-      const toolCalls: ToolCall[] = [];
-      const searchResults: Message["searchResults"] = [];
-      let newState: PromptBuilderState | null = null;
+      let buffer = "";
 
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
 
-        const chunk = decoder.decode(value);
-        const lines = chunk.split("\n");
+        // An event can span several reads, so keep the incomplete last line for the next one
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
 
         for (const line of lines) {
           if (line.startsWith("data: ")) {
@@ -190,6 +198,7 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
                 setStreamingContent(fullContent);
               } else if (parsed.type === "tool_call") {
                 toolCalls.push(parsed.toolCall);
+                newState = parsed.state ?? newState;
                 // Extract search results
                 if (parsed.toolCall.name === "search_prompts" && 
                     parsed.toolCall.result?.success && 
@@ -198,23 +207,10 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
                 }
               } else if (parsed.type === "state") {
                 newState = parsed.state;
+              } else if (parsed.type === "warning" && parsed.code === "output_limit") {
+                notice = "outputLimitWarning";
               } else if (parsed.type === "done") {
-                // Finalize the message
-                setMessages((prev) => [
-                  ...prev,
-                  {
-                    id: assistantMessageId,
-                    role: "assistant",
-                    content: fullContent,
-                    toolCalls: toolCalls.length > 0 ? toolCalls : undefined,
-                    searchResults: searchResults.length > 0 ? searchResults : undefined,
-                  },
-                ]);
-                setStreamingContent("");
-
-                if (newState) {
-                  onStateChange(newState);
-                }
+                isComplete = true;
               }
             } catch {
               // Skip invalid JSON
@@ -224,17 +220,28 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
       }
     } catch (error) {
       console.error("Chat error:", error);
-      setStreamingContent("");
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: crypto.randomUUID(),
-          role: "assistant",
-          content: t("errorMessage"),
-        },
-      ]);
-    } finally {
-      setIsLoading(false);
+    }
+
+    // The request failed, or the stream reported an error or ended early
+    if (!isComplete) notice = "errorMessage";
+
+    // Finalize the message with everything received, even if the connection dropped
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: assistantMessageId,
+        role: "assistant",
+        content: fullContent,
+        notice,
+        toolCalls: toolCalls.length > 0 ? toolCalls : undefined,
+        searchResults: searchResults.length > 0 ? searchResults : undefined,
+      },
+    ]);
+    setStreamingContent("");
+    setIsLoading(false);
+
+    if (newState) {
+      onStateChange(newState);
     }
   };
 
@@ -432,7 +439,7 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
                 message.role === "user" ? "ml-8" : "mr-4"
               )}
             >
-              <div
+              {message.content && <div
                 className={cn(
                   "rounded-lg px-3 py-2",
                   message.role === "user"
@@ -474,7 +481,17 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
                     </ReactMarkdown>
                   </div>
                 )}
-              </div>
+              </div>}
+
+              {message.notice && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-1.5 mt-2 text-xs px-2 py-1.5 rounded border bg-amber-500/5 border-amber-500/20 text-amber-700 dark:text-amber-400"
+                >
+                  <AlertTriangle className="h-3.5 w-3.5 mt-px flex-shrink-0" />
+                  <span>{t(message.notice)}</span>
+                </div>
+              )}
 
               {/* Tool calls indicator */}
               {message.toolCalls && message.toolCalls.length > 0 && (
