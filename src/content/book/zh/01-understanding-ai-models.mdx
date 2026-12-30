@@ -32,7 +32,7 @@ Token 是 AI 模型处理的最小文本单位。它不总是一个完整的单�
 
 <ContextWindowDemo />
 
-上下文窗口因模型而异，并且增长迅速：从第一版 ChatGPT 的几千个 tokens，到如今许多模型的一百万个甚至更多：
+上下文窗口因模型而异，并且增长迅速：从第一版 ChatGPT 的几千个 tokens，到如今许多模型的一百万个甚至更多。在撰写本文时，一些典型的大小如下：
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Token 是 AI 模型处理的最小文本单位。它不总是一个完整的单�
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Token 是 AI 模型处理的最小文本单位。它不总是一个完整的单�
 
 窗口更大，并不意味着 AI 能同样好地利用其中的每一部分。随着上下文被逐渐填满，模型可能会漏掉细节，所以聚焦的上下文依然胜过塞满的上下文。
 
-**Temperature（温度）**：这控制 AI 的创造性或可预测性。低温度（0.0-0.3）给你专注、一致的答案。高温度（0.7-1.0）给你更有创意、更出人意料的回应。一些较新的推理模型会自行管理这个设置，并忽略自定义的值。
+**Temperature（温度）**：这控制 AI 的创造性或可预测性。低温度（0.0-0.3）给你专注、一致的答案。高温度（0.7-1.0）给你更有创意、更出人意料的回应。如今许多推理模型会自行设定温度：根据模型不同，自定义的值要么被忽略，要么被拒绝，你需要转而通过提示词或推理强度（reasoning effort）设置来引导回答。
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ Token 是 AI 模型处理的最小文本单位。它不总是一个完整的单�
 />
 
 ### 专业模型
-针对特定任务进行微调的模型，如代码生成（Codestral、OpenAI 的 Codex 模型）、音乐生成（Suno、Udio），或特定领域的应用，如医疗诊断或法律文档分析。
+针对特定任务进行微调的模型，如代码生成（Mistral 的 Codestral、Qwen3-Coder）、音乐生成（Suno、Udio），或特定领域的应用，如医疗诊断或法律文档分析。在代码领域，这条界线正在变得模糊：一些厂商现在也推荐把自家的通用模型用于编程工作。
 
 ## 模型的能力和局限性
 
@@ -254,16 +254,16 @@ AI 根据你的文字预测接下来会出现什么。模糊的提示词导致�
 
 ## 选择合适的 AI
 
-不同的 AI 模型擅长不同的事情：
+不同的 AI 模型擅长不同的事情。以下名称只是撰写本文时的示例；每个模型系列都更新频繁，请查看各厂商目前提供的模型：
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">快速问答</span>
-    <span className="text-muted-foreground">更快的模型如 GPT-6 Luna、Claude Haiku 5.5 或 Gemini Flash</span>
+    <span className="text-muted-foreground">更快的模型如 GPT-6 Luna、Claude Haiku 5.5 或 Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">难题</span>
-    <span className="text-muted-foreground">更智能的模型如 GPT-6 Astra、Claude Fable 5.1 或 Gemini 4 Argon</span>
+    <span className="text-muted-foreground">更智能的模型如 GPT-6.3 Astra、Claude Fable 5.2 或 Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">编写代码</span>
