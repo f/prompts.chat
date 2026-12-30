@@ -32,7 +32,7 @@ Token은 AI 모델이 처리하는 텍스트의 가장 작은 단위입니다. �
 
 <ContextWindowDemo />
 
-Context window는 모델마다 다르며, 초기 ChatGPT의 수천 token에서 오늘날 많은 모델의 100만 token 이상까지 빠르게 커졌습니다:
+Context window는 모델마다 다르며, 초기 ChatGPT의 수천 token에서 오늘날 많은 모델의 100만 token 이상까지 빠르게 커졌습니다. 이 글을 쓰는 시점의 대표적인 크기는 다음과 같습니다:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Context window는 모델마다 다르며, 초기 ChatGPT의 수천 token에서 �
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Context window는 모델마다 다르며, 초기 ChatGPT의 수천 token에서 �
 
 Context window가 크다고 해서 AI가 그 모든 부분을 똑같이 잘 활용하는 것은 아닙니다. 컨텍스트가 채워질수록 모델이 세부 사항을 놓칠 수 있으므로, 이것저것 채워 넣은 컨텍스트보다 핵심에 집중한 컨텍스트가 여전히 더 낫습니다.
 
-**Temperature**: 이것은 AI가 얼마나 창의적이거나 예측 가능한지를 조절합니다. 낮은 temperature(0.0-0.3)는 집중적이고 일관된 답변을 제공합니다. 높은 temperature(0.7-1.0)는 더 창의적이고 의외의 응답을 제공합니다. 일부 최신 추론 모델은 이 설정을 스스로 관리하며 사용자가 지정한 값을 무시합니다.
+**Temperature**: 이것은 AI가 얼마나 창의적이거나 예측 가능한지를 조절합니다. 낮은 temperature(0.0-0.3)는 집중적이고 일관된 답변을 제공합니다. 높은 temperature(0.7-1.0)는 더 창의적이고 의외의 응답을 제공합니다. 오늘날 많은 추론 모델은 이 값을 스스로 정합니다. 모델에 따라 사용자가 지정한 값은 무시되거나 거부되며, 그 대신 프롬프트나 추론 강도(reasoning effort) 설정으로 답변을 이끌어 갑니다.
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ GPT Image, Midjourney, Nano Banana, Stable Diffusion과 같은 텍스트-이미�
 />
 
 ### 전문화된 모델
-코드 생성(Codestral, OpenAI의 Codex 모델), 음악 생성(Suno, Udio), 또는 의료 진단이나 법률 문서 분석과 같은 도메인별 애플리케이션과 같은 특정 작업에 맞게 파인튜닝된 모델입니다.
+코드 생성(Mistral의 Codestral, Qwen3-Coder), 음악 생성(Suno, Udio), 또는 의료 진단이나 법률 문서 분석과 같은 도메인별 애플리케이션과 같은 특정 작업에 맞게 파인튜닝된 모델입니다. 코드 분야에서는 이 경계가 흐려지고 있습니다: 이제 여러 업체가 프로그래밍 작업에도 자사의 범용 모델을 권장합니다.
 
 ## 모델 기능과 한계
 
@@ -146,7 +146,7 @@ AI가 왜 지어낼까요?
 
 - **출처를 요청하세요**: 그런 다음 해당 출처가 실제인지 확인합니다
 - **단계별 사고를 요청하세요**: 각 단계를 확인할 수 있습니다
-- **중요한 사실은 다시 확인하세요**: Google이나 신뢰할 수 있는 웹사이트를 사용합니다
+- **중요한 사실은 다시 확인하세요**: 검색 엔진이나 신뢰할 수 있는 웹사이트를 사용합니다
 - **"확실해요?"라고 물어보세요**: AI가 불확실성을 인정할 수 있습니다
 
 </Collapsible>
@@ -254,16 +254,16 @@ AI는 틀릴 때도 자신 있게 말합니다. 중요한 것은 직접 정보�
 
 ## 적합한 AI 선택하기
 
-다양한 AI 모델은 서로 다른 것에 능숙합니다:
+다양한 AI 모델은 서로 다른 것에 능숙합니다. 아래 이름은 이 글을 쓰는 시점의 예시입니다. 모든 모델 제품군은 자주 업데이트되므로, 각 업체가 현재 무엇을 제공하는지 확인하세요:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">빠른 질문</span>
-    <span className="text-muted-foreground">GPT-6 Luna, Claude Haiku 5.5, Gemini Flash 같은 빠른 모델</span>
+    <span className="text-muted-foreground">GPT-6 Luna, Claude Haiku 5.5, Gemini Helium 같은 빠른 모델</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">어려운 문제</span>
-    <span className="text-muted-foreground">GPT-6 Astra, Claude Fable 5.1, Gemini 4 Argon 같은 더 똑똑한 모델</span>
+    <span className="text-muted-foreground">GPT-6.3 Astra, Claude Fable 5.2, Gemini Carbon 같은 더 똑똑한 모델</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">코드 작성</span>

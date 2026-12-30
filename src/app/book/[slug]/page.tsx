@@ -183,7 +183,7 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
             publisher: { "@type": "Organization", name: "prompts.chat", url: absoluteUrl("/") },
             image: absoluteUrl("/book-cover-photo.jpg"),
             isAccessibleForFree: true,
-            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+            license: "https://opensource.org/license/mit",
             isPartOf: {
               "@type": "Book",
               name: "The Interactive Book of Prompting",

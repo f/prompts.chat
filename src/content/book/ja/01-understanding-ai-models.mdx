@@ -32,7 +32,7 @@ Tokenは、AIモデルが処理するテキストの最小単位です。必ず�
 
 <ContextWindowDemo />
 
-Context windowはモデルによって異なり、初代ChatGPTの数千tokenから、現在の多くのモデルでは100万token以上へと急速に拡大してきました：
+Context windowはモデルによって異なり、初代ChatGPTの数千tokenから、現在の多くのモデルでは100万token以上へと急速に拡大してきました。執筆時点での代表的なサイズは次のとおりです：
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Context windowはモデルによって異なり、初代ChatGPTの数千tokenか
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Context windowはモデルによって異なり、初代ChatGPTの数千tokenか
 
 Context windowが大きいからといって、AIがそのすべてを同じようにうまく使えるわけではありません。コンテキストが埋まっていくにつれて、モデルは細部を見失うことがあります。だからこそ、詰め込みすぎたコンテキストよりも、焦点を絞ったコンテキストの方が今でも効果的なのです。
 
-**Temperature**: これは、AIがどれだけ創造的か、または予測可能かを制御します。低いtemperature（0.0〜0.3）は、集中した一貫性のある回答を提供します。高いtemperature（0.7〜1.0）は、より創造的で意外な回答を提供します。一部の新しい推論モデルはこの設定を自ら管理し、カスタム値を無視します。
+**Temperature**: これは、AIがどれだけ創造的か、または予測可能かを制御します。低いtemperature（0.0〜0.3）は、集中した一貫性のある回答を提供します。高いtemperature（0.7〜1.0）は、より創造的で意外な回答を提供します。現在の推論モデルの多くは、この値を自分で設定します。モデルによっては、カスタム値が無視されるか拒否されるため、代わりにプロンプトや推論の労力（reasoning effort）の設定を通じて回答を方向づけます。
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ GPT Image、Midjourney、Nano Banana、Stable Diffusionなどのテキストか�
 />
 
 ### 特化型モデル
-コード生成（Codestral、OpenAIのCodexモデル）、音楽生成（Suno、Udio）、または医療診断や法的文書分析などのドメイン固有のアプリケーション向けに微調整されています。
+コード生成（MistralのCodestral、Qwen3-Coder）、音楽生成（Suno、Udio）、または医療診断や法的文書分析などのドメイン固有のアプリケーション向けに微調整されています。ただしコードについては境界があいまいになりつつあり、いくつかのベンダーはプログラミング作業にも汎用モデルを勧めるようになっています。
 
 ## モデルの能力と制限
 
@@ -146,7 +146,7 @@ AIは時々、本当のように聞こえるが実際には正しくないこと
 
 - **出典を求める**: そしてその出典が本物かどうか確認する
 - **段階的な思考を求める**: 各ステップを確認できるように
-- **重要な事実を再確認する**: Googleや信頼できるウェブサイトを使う
+- **重要な事実を再確認する**: 検索エンジンや信頼できるウェブサイトを使う
 - **「本当ですか？」と聞く**: AIは不確実性を認めるかもしれません
 
 </Collapsible>
@@ -254,16 +254,16 @@ AIは間違っているときでも自信満々に答えます。重要なこと
 
 ## 適切なAIを選ぶ
 
-異なるAIモデルは異なることが得意です：
+異なるAIモデルは異なることが得意です。以下の名前は執筆時点での例です。どのモデルファミリーも頻繁に更新されるので、各ベンダーが現在何を提供しているかを確認してください：
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">簡単な質問</span>
-    <span className="text-muted-foreground">GPT-6 Luna、Claude Haiku 5.5、Gemini Flashなどの高速モデル</span>
+    <span className="text-muted-foreground">GPT-6 Luna、Claude Haiku 5.5、Gemini Heliumなどの高速モデル</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">難しい問題</span>
-    <span className="text-muted-foreground">GPT-6 Astra、Claude Fable 5.1、Gemini 4 Argonなどのよりスマートなモデル</span>
+    <span className="text-muted-foreground">GPT-6.3 Astra、Claude Fable 5.2、Gemini Carbonなどのよりスマートなモデル</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">コードを書く</span>

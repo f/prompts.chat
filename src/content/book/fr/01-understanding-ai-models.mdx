@@ -32,7 +32,7 @@ Un token est la plus petite unité de texte qu'un modèle d'IA traite. Ce n'est 
 
 <ContextWindowDemo />
 
-Les fenêtres de contexte varient selon les modèles et se sont rapidement agrandies, passant de quelques milliers de tokens dans la première version de ChatGPT à un million ou plus pour bon nombre des modèles actuels :
+Les fenêtres de contexte varient selon les modèles et se sont rapidement agrandies, passant de quelques milliers de tokens dans la première version de ChatGPT à un million ou plus pour bon nombre des modèles actuels. Au moment où ces lignes sont écrites, voici quelques tailles typiques :
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Les fenêtres de contexte varient selon les modèles et se sont rapidement agran
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Les fenêtres de contexte varient selon les modèles et se sont rapidement agran
 
 Une fenêtre plus grande ne signifie pas que l'IA en exploite chaque partie aussi bien. À mesure que le contexte se remplit, les modèles peuvent perdre de vue certains détails : un contexte ciblé vaut donc toujours mieux qu'un contexte surchargé.
 
-**Température** : Cela contrôle à quel point l'IA est créative ou prévisible. Une température basse (0.0-0.3) vous donne des réponses focalisées et cohérentes. Une température haute (0.7-1.0) vous donne des réponses plus créatives et surprenantes. Certains modèles de raisonnement récents gèrent eux-mêmes ce paramètre et ignorent les valeurs personnalisées.
+**Température** : Cela contrôle à quel point l'IA est créative ou prévisible. Une température basse (0.0-0.3) vous donne des réponses focalisées et cohérentes. Une température haute (0.7-1.0) vous donne des réponses plus créatives et surprenantes. Beaucoup des modèles de raisonnement actuels le règlent eux-mêmes : selon le modèle, une valeur personnalisée est soit ignorée, soit refusée, et c'est alors par votre prompt, ou par un réglage de l'effort de raisonnement, que vous orientez la réponse.
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ Les prompts vidéo doivent décrire l'action dans le temps, pas seulement une sc
 />
 
 ### Modèles Spécialisés
-Affinés pour des tâches spécifiques comme la génération de code (Codestral, les modèles Codex d'OpenAI), la génération de musique (Suno, Udio), ou des applications spécifiques à un domaine comme le diagnostic médical ou l'analyse de documents juridiques.
+Affinés pour des tâches spécifiques comme la génération de code (Codestral de Mistral, Qwen3-Coder), la génération de musique (Suno, Udio), ou des applications spécifiques à un domaine comme le diagnostic médical ou l'analyse de documents juridiques. Pour le code, la frontière s'estompe : plusieurs éditeurs recommandent désormais aussi leurs modèles généralistes pour la programmation.
 
 ## Capacités et Limites des Modèles
 
@@ -146,7 +146,7 @@ Pourquoi l'IA invente-t-elle des choses ?
 
 - **Demandez des sources** : Puis vérifiez si ces sources sont réelles
 - **Demandez un raisonnement étape par étape** : Pour pouvoir vérifier chaque étape
-- **Vérifiez les faits importants** : Utilisez Google ou des sites de confiance
+- **Vérifiez les faits importants** : Utilisez un moteur de recherche ou des sites de confiance
 - **Demandez « Es-tu sûr ? »** : L'IA pourrait admettre son incertitude
 
 </Collapsible>
@@ -254,16 +254,16 @@ Si votre prompt est très long, mettez les instructions les plus importantes au 
 
 ## Choisir la Bonne IA
 
-Différents modèles d'IA sont bons pour différentes choses :
+Différents modèles d'IA sont bons pour différentes choses. Les noms ci-dessous sont des exemples au moment de la rédaction ; chaque famille de modèles est mise à jour souvent, alors vérifiez ce que chaque éditeur propose actuellement :
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Questions rapides</span>
-    <span className="text-muted-foreground">Modèles plus rapides comme GPT-6 Luna, Claude Haiku 5.5 ou Gemini Flash</span>
+    <span className="text-muted-foreground">Modèles plus rapides comme GPT-6 Luna, Claude Haiku 5.5 ou Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Problèmes difficiles</span>
-    <span className="text-muted-foreground">Modèles plus intelligents comme GPT-6 Astra, Claude Fable 5.1 ou Gemini 4 Argon</span>
+    <span className="text-muted-foreground">Modèles plus intelligents comme GPT-6.3 Astra, Claude Fable 5.2 ou Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Écrire du code</span>
