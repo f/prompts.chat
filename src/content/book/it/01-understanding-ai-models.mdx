@@ -32,7 +32,7 @@ Un token è la più piccola unità di testo che un modello IA elabora. Non è se
 
 <ContextWindowDemo />
 
-Le finestre di contesto variano per modello e sono cresciute rapidamente, dalle poche migliaia di token della prima versione di ChatGPT al milione o più di molti modelli attuali:
+Le finestre di contesto variano per modello e sono cresciute rapidamente, dalle poche migliaia di token della prima versione di ChatGPT al milione o più di molti modelli attuali. Al momento in cui scriviamo, alcune dimensioni tipiche sono:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Le finestre di contesto variano per modello e sono cresciute rapidamente, dalle 
     <span className="text-muted-foreground">1M token</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M token</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Le finestre di contesto variano per modello e sono cresciute rapidamente, dalle 
 
 Una finestra più grande non significa che l'IA ne usi ogni parte altrettanto bene. Man mano che il contesto si riempie, i modelli possono perdere di vista i dettagli: per questo un contesto mirato funziona sempre meglio di uno sovraccarico.
 
-**Temperatura**: Questa controlla quanto l'IA è creativa o prevedibile. Temperatura bassa (0.0-0.3) ti dà risposte focalizzate e coerenti. Temperatura alta (0.7-1.0) ti dà risposte più creative e sorprendenti. Alcuni modelli di ragionamento più recenti gestiscono questa impostazione da soli e ignorano i valori personalizzati.
+**Temperatura**: Questa controlla quanto l'IA è creativa o prevedibile. Temperatura bassa (0.0-0.3) ti dà risposte focalizzate e coerenti. Temperatura alta (0.7-1.0) ti dà risposte più creative e sorprendenti. Molti degli attuali modelli di ragionamento la impostano da soli: a seconda del modello, un valore personalizzato viene ignorato oppure rifiutato, e la risposta la orienti invece con il tuo prompt, o con un'impostazione dello sforzo di ragionamento.
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ I prompt video devono descrivere azione nel tempo, non solo una scena statica. I
 />
 
 ### Modelli Specializzati
-Affinati per compiti specifici come generazione di codice (Codestral, i modelli Codex di OpenAI), generazione musicale (Suno, Udio), o applicazioni specifiche di dominio come diagnosi mediche o analisi di documenti legali.
+Affinati per compiti specifici come generazione di codice (Codestral di Mistral, Qwen3-Coder), generazione musicale (Suno, Udio), o applicazioni specifiche di dominio come diagnosi mediche o analisi di documenti legali. Per il codice, il confine si sta sfumando: diversi fornitori ora consigliano i loro modelli generalisti anche per la programmazione.
 
 ## Capacità e Limitazioni dei Modelli
 
@@ -146,7 +146,7 @@ Perché l'IA inventa cose?
 
 - **Chiedi le fonti**: Poi controlla se quelle fonti sono reali
 - **Chiedi ragionamento passo-passo**: Così puoi controllare ogni passaggio
-- **Ricontrolla i fatti importanti**: Usa Google o siti affidabili
+- **Ricontrolla i fatti importanti**: Usa un motore di ricerca o siti affidabili
 - **Chiedi "Sei sicuro?"**: L'IA potrebbe ammettere incertezza
 
 </Collapsible>
@@ -254,16 +254,16 @@ Se il tuo prompt è molto lungo, metti le istruzioni più importanti all'inizio 
 
 ## Scegliere l'IA Giusta
 
-Diversi modelli IA sono bravi in cose diverse:
+Diversi modelli IA sono bravi in cose diverse. I nomi qui sotto sono esempi validi al momento in cui scriviamo; ogni famiglia di modelli viene aggiornata spesso, quindi verifica cosa offre attualmente ciascun fornitore:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Domande veloci</span>
-    <span className="text-muted-foreground">Modelli più veloci come GPT-6 Luna, Claude Haiku 5.5 o Gemini Flash</span>
+    <span className="text-muted-foreground">Modelli più veloci come GPT-6 Luna, Claude Haiku 5.5 o Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Problemi difficili</span>
-    <span className="text-muted-foreground">Modelli più intelligenti come GPT-6 Astra, Claude Fable 5.1 o Gemini 4 Argon</span>
+    <span className="text-muted-foreground">Modelli più intelligenti come GPT-6.3 Astra, Claude Fable 5.2 o Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Scrivere codice</span>
