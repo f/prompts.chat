@@ -32,7 +32,7 @@ A token is the smallest unit of text that an AI model processes. It's not always
 
 <ContextWindowDemo />
 
-Context windows vary by model and have grown quickly, from a few thousand tokens in the first version of ChatGPT to a million or more in many of today's models:
+Context windows vary by model and have grown quickly, from a few thousand tokens in the first version of ChatGPT to a million or more in many of today's models. At the time of writing, some typical sizes are:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Context windows vary by model and have grown quickly, from a few thousand tokens
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Context windows vary by model and have grown quickly, from a few thousand tokens
 
 A bigger window doesn't mean the AI uses every part of it equally well. As the context fills up, models can lose track of details, so a focused context still beats a stuffed one.
 
-**Temperature**: This controls how creative or predictable the AI is. Low temperature (0.0-0.3) gives you focused, consistent answers. High temperature (0.7-1.0) gives you more creative, surprising responses. Some newer reasoning models manage this setting themselves and ignore custom values.
+**Temperature**: This controls how creative or predictable the AI is. Low temperature (0.0-0.3) gives you focused, consistent answers. High temperature (0.7-1.0) gives you more creative, surprising responses. Many of today's reasoning models set it for themselves: depending on the model, a custom value is either ignored or rejected, and you steer the answer through your prompt, or a reasoning effort setting, instead.
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ Video prompts need to describe action over time, not just a static scene. Includ
 />
 
 ### Specialized Models
-Fine-tuned for specific tasks like code generation (Codestral, OpenAI's Codex models), music generation (Suno, Udio), or domain-specific applications like medical diagnosis or legal document analysis.
+Fine-tuned for specific tasks like code generation (Mistral's Codestral, Qwen3-Coder), music generation (Suno, Udio), or domain-specific applications like medical diagnosis or legal document analysis. For code, the line is blurring: several vendors now recommend their general-purpose models for programming work too.
 
 ## Model Capabilities and Limitations
 
@@ -146,7 +146,7 @@ Why does AI make things up?
 
 - **Ask for sources**: Then check if those sources are real
 - **Ask for step-by-step thinking**: So you can check each step
-- **Double-check important facts**: Use Google or trusted websites
+- **Double-check important facts**: Use a search engine or trusted websites
 - **Ask "Are you sure?"**: The AI might admit uncertainty
 
 </Collapsible>
@@ -254,16 +254,16 @@ If your prompt is very long, put the most important instructions at the beginnin
 
 ## Picking the Right AI
 
-Different AI models are good at different things:
+Different AI models are good at different things. The names below are examples at the time of writing; every model family is updated often, so check what each vendor currently offers:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Quick questions</span>
-    <span className="text-muted-foreground">Faster models like GPT-6 Luna, Claude Haiku 5.5, or Gemini Flash</span>
+    <span className="text-muted-foreground">Faster models like GPT-6 Luna, Claude Haiku 5.5, or Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Hard problems</span>
-    <span className="text-muted-foreground">Smarter models like GPT-6 Astra, Claude Fable 5.1, or Gemini 4 Argon</span>
+    <span className="text-muted-foreground">Smarter models like GPT-6.3 Astra, Claude Fable 5.2, or Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Writing code</span>
