@@ -36,8 +36,8 @@ const cutOffContent = { name: "set_content", arguments: '{"content":"A very long
 
 let userCount = 0;
 
-async function chat() {
-  const response = await POST(
+function post() {
+  return POST(
     new NextRequest("http://localhost:3000/api/prompt-builder/chat", {
       method: "POST",
       body: JSON.stringify({
@@ -56,7 +56,10 @@ async function chat() {
       }),
     })
   );
-  const body = await response.text();
+}
+
+async function chat() {
+  const body = await (await post()).text();
   return body
     .split("\n")
     .filter((line) => line.startsWith("data: {"))
@@ -139,5 +142,42 @@ describe("POST /api/prompt-builder/chat", () => {
 
     expect(types(events)).toEqual(["tool_call", "state", "error"]);
     expect(events[1].state.title).toBe("New title");
+  });
+
+  it("reports an error, not success, when tool calls keep failing", async () => {
+    create.mockImplementation(async () => completion("tool_calls", "", [cutOffContent]));
+
+    expect(types(await chat())).toEqual(["error"]);
+    expect(create).toHaveBeenCalledTimes(10);
+  });
+
+  it("keeps completed changes when later tool calls keep failing", async () => {
+    create
+      .mockImplementation(async () => completion("tool_calls", "", [cutOffContent]))
+      .mockResolvedValueOnce(completion("tool_calls", "", [setTitle]));
+
+    const events = await chat();
+
+    expect(types(events)).toEqual(["tool_call", "state", "error"]);
+    expect(events[1].state.title).toBe("New title");
+  });
+
+  it("does not leave an unhandled rejection when the client disconnects", async () => {
+    const onUnhandled = vi.fn();
+    process.on("unhandledRejection", onUnhandled);
+    let failRequest = (_error: Error) => {};
+    create
+      .mockResolvedValueOnce(completion("tool_calls", "", [setTitle]))
+      .mockReturnValueOnce(new Promise((_, reject) => (failRequest = reject)));
+
+    const reader = (await post()).body!.getReader();
+    await reader.read();
+    await vi.waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+    await reader.cancel();
+    failRequest(new Error("API error"));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    process.off("unhandledRejection", onUnhandled);
+    expect(onUnhandled).not.toHaveBeenCalled();
   });
 });
