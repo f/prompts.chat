@@ -23,7 +23,7 @@ Quando você digita "A capital da França é...", a IA prevê "Paris" porque é 
 **Tokens**: A IA não lê letra por letra. Ela quebra o texto em pedaços chamados "tokens". Um token pode ser uma palavra inteira como "olá" ou parte de uma palavra como "mente". Entender tokens ajuda a explicar por que a IA às vezes comete erros de ortografia ou tem dificuldades com certas palavras.
 
 <Callout type="info" title="O Que é um Token?">
-Um token é a menor unidade de texto que um modelo de IA processa. Nem sempre é uma palavra completa—pode ser um fragmento de palavra, pontuação ou espaço em branco. Por exemplo, "inacreditável" pode se tornar 3 tokens: "in" + "acredita" + "vel". Para textos em inglês, uma regra prática comum é **1 token ≈ 4 caracteres** ou **100 tokens ≈ 75 palavras**, embora a proporção exata dependa do tokenizador do modelo e do idioma. Custos de API e limites de contexto são medidos em tokens.
+Um token é a menor unidade de texto que um modelo de IA processa. Nem sempre é uma palavra completa—pode ser um fragmento de palavra, pontuação ou espaço em branco. Por exemplo, "inacreditável" pode se tornar 3 tokens: "in" + "acredit" + "ável". Para textos em inglês, uma regra prática comum é **1 token ≈ 4 caracteres** ou **100 tokens ≈ 75 palavras**, embora a proporção exata dependa do tokenizador do modelo e do idioma. Custos de API e limites de contexto são medidos em tokens.
 </Callout>
 
 <TokenizerDemo />
@@ -32,7 +32,7 @@ Um token é a menor unidade de texto que um modelo de IA processa. Nem sempre é
 
 <ContextWindowDemo />
 
-Janelas de contexto variam conforme o modelo e cresceram rapidamente, de alguns milhares de tokens na primeira versão do ChatGPT para um milhão ou mais em muitos dos modelos atuais:
+Janelas de contexto variam conforme o modelo e cresceram rapidamente, de alguns milhares de tokens na primeira versão do ChatGPT para um milhão ou mais em muitos dos modelos atuais. No momento em que este texto foi escrito, alguns tamanhos típicos são:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Janelas de contexto variam conforme o modelo e cresceram rapidamente, de alguns 
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Janelas de contexto variam conforme o modelo e cresceram rapidamente, de alguns 
 
 Uma janela maior não significa que a IA use cada parte dela igualmente bem. À medida que o contexto se enche, os modelos podem perder detalhes de vista, então um contexto focado ainda é melhor do que um contexto abarrotado.
 
-**Temperatura**: Controla o quão criativa ou previsível a IA é. Temperatura baixa (0.0-0.3) dá respostas focadas e consistentes. Temperatura alta (0.7-1.0) dá respostas mais criativas e surpreendentes. Alguns modelos de raciocínio mais recentes gerenciam essa configuração sozinhos e ignoram valores personalizados.
+**Temperatura**: Controla o quão criativa ou previsível a IA é. Temperatura baixa (0.0-0.3) dá respostas focadas e consistentes. Temperatura alta (0.7-1.0) dá respostas mais criativas e surpreendentes. Muitos dos modelos de raciocínio atuais definem esse valor por conta própria: dependendo do modelo, um valor personalizado é ignorado ou rejeitado, e você passa a orientar a resposta pelo seu prompt ou por uma configuração de esforço de raciocínio.
 
 <TemperatureDemo />
 
@@ -102,7 +102,7 @@ Diferente de prompts de texto, em que você escreve pedidos, prompts de imagem d
 
 ### Modelos Texto-para-Vídeo
 
-Texto-para-vídeo é a fronteira mais recente. Modelos como Veo, Runway e Kling criam imagens em movimento a partir de descrições de texto. Como modelos de imagem, a qualidade do seu prompt determina diretamente a qualidade do seu resultado—engenharia de prompts é igualmente crucial aqui.
+Texto-para-vídeo é a fronteira mais recente. Modelos como Veo, Runway e Kling criam imagens em movimento a partir de descrições de texto. Assim como nos modelos de imagem, a qualidade do seu prompt determina diretamente a qualidade do seu resultado—engenharia de prompts é igualmente crucial aqui.
 
 **Como Funcionam:**
 1. **Compreensão Temporal**: Além de imagens únicas, esses modelos entendem como as coisas se movem e mudam ao longo do tempo
@@ -122,7 +122,7 @@ Prompts de vídeo precisam descrever ação ao longo do tempo, não apenas uma c
 />
 
 ### Modelos Especializados
-Ajustados para tarefas específicas como geração de código (Codestral, os modelos Codex da OpenAI), geração de música (Suno, Udio), ou aplicações de domínio específico como diagnóstico médico ou análise de documentos legais.
+Ajustados para tarefas específicas como geração de código (Codestral da Mistral, Qwen3-Coder), geração de música (Suno, Udio), ou aplicações de domínio específico como diagnóstico médico ou análise de documentos legais. No caso de código, essa fronteira está ficando difusa: vários fornecedores agora recomendam seus modelos de uso geral também para trabalhos de programação.
 
 ## Capacidades e Limitações dos Modelos
 
@@ -146,7 +146,7 @@ Por que a IA inventa coisas?
 
 - **Peça fontes**: Depois verifique se essas fontes são reais
 - **Peça raciocínio passo a passo**: Para você poder verificar cada passo
-- **Verifique fatos importantes**: Use Google ou sites confiáveis
+- **Verifique fatos importantes**: Use um mecanismo de busca ou sites confiáveis
 - **Pergunte "Você tem certeza?"**: A IA pode admitir incerteza
 
 </Collapsible>
@@ -254,16 +254,16 @@ Se seu prompt for muito longo, coloque as instruções mais importantes no iníc
 
 ## Escolhendo a IA Certa
 
-Diferentes modelos de IA são bons em coisas diferentes:
+Diferentes modelos de IA são bons em coisas diferentes. Os nomes abaixo são exemplos do momento em que este texto foi escrito; cada família de modelos é atualizada com frequência, então confira o que cada fornecedor oferece atualmente:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Perguntas rápidas</span>
-    <span className="text-muted-foreground">Modelos mais rápidos como GPT-6 Luna, Claude Haiku 5.5 ou Gemini Flash</span>
+    <span className="text-muted-foreground">Modelos mais rápidos como GPT-6 Luna, Claude Haiku 5.5 ou Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Problemas difíceis</span>
-    <span className="text-muted-foreground">Modelos mais inteligentes como GPT-6 Astra, Claude Fable 5.1 ou Gemini 4 Argon</span>
+    <span className="text-muted-foreground">Modelos mais inteligentes como GPT-6.3 Astra, Claude Fable 5.2 ou Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Escrever código</span>
