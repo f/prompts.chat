@@ -32,7 +32,7 @@ Token הוא יחידת הטקסט הקטנה ביותר שמודל בינה מ�
 
 <ContextWindowDemo />
 
-חלונות הקשר משתנים לפי מודל, והם גדלו במהירות: מכמה אלפי tokens בגרסה הראשונה של ChatGPT למיליון ויותר ברבים מהמודלים של היום:
+חלונות הקשר משתנים לפי מודל, והם גדלו במהירות: מכמה אלפי tokens בגרסה הראשונה של ChatGPT למיליון ויותר ברבים מהמודלים של היום. נכון לזמן כתיבת שורות אלה, אלה כמה גדלים אופייניים:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Token הוא יחידת הטקסט הקטנה ביותר שמודל בינה מ�
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Token הוא יחידת הטקסט הקטנה ביותר שמודל בינה מ�
 
 חלון גדול יותר לא אומר שהבינה המלאכותית מנצלת כל חלק בו באותה מידה. ככל שההקשר מתמלא, מודלים עלולים לאבד פרטים, ולכן הקשר ממוקד עדיין עדיף על הקשר עמוס לעייפה.
 
-**טמפרטורה (Temperature)**: פרמטר זה שולט עד כמה הבינה המלאכותית יצירתית או צפויה. טמפרטורה נמוכה (0.0-0.3) נותנת תשובות ממוקדות ועקביות. טמפרטורה גבוהה (0.7-1.0) נותנת תגובות יצירתיות ומפתיעות יותר. חלק ממודלי ההסקה (reasoning) החדשים מנהלים את ההגדרה הזו בעצמם ומתעלמים מערכים מותאמים אישית.
+**טמפרטורה (Temperature)**: פרמטר זה שולט עד כמה הבינה המלאכותית יצירתית או צפויה. טמפרטורה נמוכה (0.0-0.3) נותנת תשובות ממוקדות ועקביות. טמפרטורה גבוהה (0.7-1.0) נותנת תגובות יצירתיות ומפתיעות יותר. רבים ממודלי ההסקה (reasoning) של היום קובעים אותה בעצמם: בהתאם למודל, ערך מותאם אישית פשוט נשאר ללא השפעה או נדחה, ואתם מכוונים את התשובה במקום זאת באמצעות הפרומפט שלכם, או באמצעות הגדרה של מאמץ ההסקה (reasoning effort).
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ Token הוא יחידת הטקסט הקטנה ביותר שמודל בינה מ�
 />
 
 ### מודלים מתמחים
-מכווננים למשימות ספציפיות כמו יצירת קוד (Codestral, מודלי Codex של OpenAI), יצירת מוזיקה (Suno, Udio), או יישומים ספציפיים לתחום כמו אבחון רפואי או ניתוח מסמכים משפטיים.
+מכווננים למשימות ספציפיות כמו יצירת קוד (Codestral של Mistral, Qwen3-Coder), יצירת מוזיקה (Suno, Udio), או יישומים ספציפיים לתחום כמו אבחון רפואי או ניתוח מסמכים משפטיים. בתחום הקוד הגבול מיטשטש: כמה ספקים ממליצים כיום על המודלים הכלליים שלהם גם לעבודת תכנות.
 
 ## יכולות ומגבלות של מודלים
 
@@ -146,7 +146,7 @@ Token הוא יחידת הטקסט הקטנה ביותר שמודל בינה מ�
 
 - **בקשו מקורות**: ואז בדקו אם המקורות האלה אמיתיים
 - **בקשו חשיבה צעד אחר צעד**: כדי שתוכלו לבדוק כל שלב
-- **בדקו עובדות חשובות פעמיים**: השתמשו ב-Google או באתרים מהימנים
+- **בדקו עובדות חשובות פעמיים**: השתמשו במנוע חיפוש או באתרים מהימנים
 - **שאלו "האם אתה בטוח?"**: הבינה המלאכותית עשויה להודות באי-ודאות
 
 </Collapsible>
@@ -254,16 +254,16 @@ RLHF זה קיצור של "Reinforcement Learning from Human Feedback" (למיד
 
 ## בחירת הבינה המלאכותית הנכונה
 
-מודלי בינה מלאכותית שונים טובים בדברים שונים:
+מודלי בינה מלאכותית שונים טובים בדברים שונים. השמות שלהלן הם דוגמאות נכון לזמן הכתיבה; כל משפחות המודלים מתעדכנות לעיתים קרובות, אז בדקו מה כל ספק מציע כרגע:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">שאלות מהירות</span>
-    <span className="text-muted-foreground">מודלים מהירים יותר כמו GPT-6 Luna, Claude Haiku 5.5 או Gemini Flash</span>
+    <span className="text-muted-foreground">מודלים מהירים יותר כמו GPT-6 Luna, Claude Haiku 5.5 או Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">בעיות קשות</span>
-    <span className="text-muted-foreground">מודלים חכמים יותר כמו GPT-6 Astra, Claude Fable 5.1 או Gemini 4 Argon</span>
+    <span className="text-muted-foreground">מודלים חכמים יותר כמו GPT-6.3 Astra, Claude Fable 5.2 או Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">כתיבת קוד</span>
