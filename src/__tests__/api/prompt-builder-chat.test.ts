@@ -102,6 +102,7 @@ describe("POST /api/prompt-builder/chat", () => {
     const events = await chat();
 
     expect(types(events)).toEqual(["tool_call", "text", "state", "done"]);
+    expect(events[0].state.title).toBe("New title");
     expect(events[2].state.title).toBe("New title");
   });
 
@@ -165,7 +166,7 @@ describe("POST /api/prompt-builder/chat", () => {
   it("does not leave an unhandled rejection when the client disconnects", async () => {
     const onUnhandled = vi.fn();
     process.on("unhandledRejection", onUnhandled);
-    let failRequest = (_error: Error) => {};
+    let failRequest: (error: Error) => void = () => {};
     create
       .mockResolvedValueOnce(completion("tool_calls", "", [setTitle]))
       .mockReturnValueOnce(new Promise((_, reject) => (failRequest = reject)));

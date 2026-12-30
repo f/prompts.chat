@@ -96,6 +96,22 @@ describe("PromptBuilder", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("errorMessage");
   });
 
+  it("applies a completed tool call when the connection drops before the final state", async () => {
+    const toolCall = {
+      id: "call_0",
+      name: "set_content",
+      arguments: "{}",
+      result: { success: true, data: { content: newState.content } },
+    };
+    mockStream([{ type: "tool_call", toolCall, state: newState }], { drop: true });
+    await send();
+
+    expect(await screen.findByText("Set Content:")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("errorMessage");
+    expect(onStateChange).toHaveBeenCalledTimes(1);
+    expect(onStateChange).toHaveBeenCalledWith(newState);
+  });
+
   it("shows an error when the request is rejected", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 429 })));
     await send();

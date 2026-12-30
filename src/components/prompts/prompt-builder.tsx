@@ -198,6 +198,7 @@ export const PromptBuilder = forwardRef<PromptBuilderHandle, PromptBuilderProps>
                 setStreamingContent(fullContent);
               } else if (parsed.type === "tool_call") {
                 toolCalls.push(parsed.toolCall);
+                newState = parsed.state ?? newState;
                 // Extract search results
                 if (parsed.toolCall.name === "search_prompts" && 
                     parsed.toolCall.result?.success && 
