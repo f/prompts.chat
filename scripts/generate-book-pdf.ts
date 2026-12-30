@@ -15,6 +15,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import ts from 'typescript';
 import { parts, type Chapter } from '../src/lib/book/chapters';
 import { getLocaleData, type LocaleData } from '../src/components/book/elements/locales';
 
@@ -257,28 +258,6 @@ function extractCalloutContent(match: string): { type: string; title: string; co
 }
 
 /**
- * Extract InfoGrid items
- */
-function extractInfoGridItems(content: string): { label: string; description: string }[] {
-  const itemsMatch = content.match(/items=\{\[([\s\S]*?)\]\}/);
-  if (!itemsMatch) return [];
-  
-  const items: { label: string; description: string }[] = [];
-  // Handle escaped quotes inside strings: match "..." allowing \" inside
-  const itemRegex = /\{\s*label:\s*"((?:[^"\\]|\\.)*)"\s*,\s*description:\s*"((?:[^"\\]|\\.)*)"/g;
-  let match;
-  
-  while ((match = itemRegex.exec(itemsMatch[1])) !== null) {
-    // Unescape the \" back to "
-    const label = match[1].replace(/\\"/g, '"');
-    const description = match[2].replace(/\\"/g, '"');
-    items.push({ label, description });
-  }
-  
-  return items;
-}
-
-/**
  * Extract Checklist items
  */
 function extractChecklistItems(content: string): { title: string; items: string[] } {
@@ -325,6 +304,34 @@ function extractObjectStringFields(source: string): Record<string, string> {
     values[field[1]] = JSON.parse(field[2]) as string;
   }
   return values;
+}
+
+/** Read literal InfoGrid fields without executing expressions in the chapter. */
+function extractInfoGridItems(component: string): Record<string, string>[] {
+  const file = ts.createSourceFile('grid.tsx', component, ts.ScriptTarget.Latest);
+  const statement = file.statements[0];
+  if (!ts.isExpressionStatement(statement) || !ts.isJsxSelfClosingElement(statement.expression)) return [];
+
+  for (const prop of statement.expression.attributes.properties) {
+    if (!ts.isJsxAttribute(prop) || prop.name.getText(file) !== 'items') continue;
+    const value = prop.initializer;
+    if (!value || !ts.isJsxExpression(value) || !value.expression || !ts.isArrayLiteralExpression(value.expression)) continue;
+
+    const items: Record<string, string>[] = [];
+    for (const element of value.expression.elements) {
+      if (!ts.isObjectLiteralExpression(element)) continue;
+      const item: Record<string, string> = {};
+      for (const field of element.properties) {
+        if (!ts.isPropertyAssignment(field) || !ts.isStringLiteralLike(field.initializer)) continue;
+        if (ts.isIdentifier(field.name) || ts.isStringLiteral(field.name)) {
+          item[field.name.text] = field.initializer.text;
+        }
+      }
+      if (item.title || item.label || item.description) items.push(item);
+    }
+    return items;
+  }
+  return [];
 }
 
 /**
@@ -451,15 +458,22 @@ function transformMdxForPdf(content: string, locale: string, localeData?: Locale
   // ============================================================
   // InfoGrid - Static grid
   // ============================================================
-  result = result.replace(/<InfoGrid\s+([\s\S]*?)\/>/g, (match) => {
+  // A quoted example can itself contain a self-closing tag.
+  const infoGrid = /<InfoGrid\s+(?:[^"'`]|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)*?\/>/g;
+  result = result.replace(infoGrid, (match) => {
     const items = extractInfoGridItems(match);
-    if (items.length > 0) {
-      const itemsHtml = items.map(item => 
-        `<div class="info-item"><strong>${item.label}</strong>: ${item.description}</div>`
-      ).join('\n');
-      return `<div class="info-grid">\n${itemsHtml}\n</div>`;
-    }
-    return '';
+    if (!items.length) return '';
+
+    const itemsHtml = items.map(item => {
+      const title = item.title || item.label;
+      const heading = title ? `<strong>${escapeHtml(title)}</strong>: ` : '';
+      const tag = item.exampleType === 'text' ? 'em' : 'code';
+      const example = item.example
+        ? `<div class="info-example"><${tag}>${escapeHtml(item.example)}</${tag}></div>`
+        : '';
+      return `<div class="info-item">${heading}${escapeHtml(item.description || '')}${example}</div>`;
+    }).join('\n');
+    return protectCodeBlock(`<div class="info-grid">\n${itemsHtml}\n</div>`);
   });
   
   // ============================================================
@@ -2143,7 +2157,8 @@ function processChapter(locale: string, chapter: Chapter, localeData: LocaleData
     return null;
   }
   
-  const rawContent = fs.readFileSync(filePath, 'utf-8');
+  // A CRLF fence must not turn the following grid into inline code.
+  const rawContent = fs.readFileSync(filePath, 'utf-8').replace(/\r\n/g, '\n');
   const transformedContent = transformMdxForPdf(rawContent, locale, localeData, messages);
   const htmlContent = mdxToHtml(transformedContent);
   const restoredContent = restoreProtectedBlocks(htmlContent);
@@ -2801,6 +2816,12 @@ function generateHtmlDocument(chapters: ProcessedChapter[], locale: string, mess
     .info-item strong {
       font-family: var(--font-sans);
       font-size: 8.5pt;
+    }
+
+    .info-example {
+      margin-top: 0.4em;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
     }
     
     /* ========================================
