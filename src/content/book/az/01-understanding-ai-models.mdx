@@ -32,7 +32,7 @@ Token, süni intellekt modelinin işlədiyi ən kiçik mətn vahididir. Həmiş�
 
 <ContextWindowDemo />
 
-Kontekst pəncərələri modelə görə dəyişir və sürətlə böyüyüb — ChatGPT-nin ilk versiyasındakı bir neçə min tokendən bu günün bir çox modelində bir milyon və daha artıq tokenə qədər:
+Kontekst pəncərələri modelə görə dəyişir və sürətlə böyüyüb — ChatGPT-nin ilk versiyasındakı bir neçə min tokendən bu günün bir çox modelində bir milyon və daha artıq tokenə qədər. Bu sətirlər yazılarkən bəzi tipik ölçülər belədir:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Kontekst pəncərələri modelə görə dəyişir və sürətlə böyüyüb — 
     <span className="text-muted-foreground">1M token</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M token</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Kontekst pəncərələri modelə görə dəyişir və sürətlə böyüyüb — 
 
 Daha böyük pəncərə o demək deyil ki, süni intellekt onun hər hissəsindən eyni dərəcədə yaxşı istifadə edir. Kontekst dolduqca modellər detalları gözdən qaçıra bilər, ona görə də fokuslanmış kontekst hələ də həddindən artıq doldurulmuş kontekstdən üstündür.
 
-**Temperatur**: Bu, süni intellektin nə qədər yaradıcı və ya proqnozlaşdırıla bilən olduğunu idarə edir. Aşağı temperatur (0.0-0.3) fokuslanmış, ardıcıl cavablar verir. Yüksək temperatur (0.7-1.0) daha yaradıcı, gözlənilməz cavablar verir. Bəzi yeni mühakimə (reasoning) modelləri bu parametri özləri idarə edir və fərdi dəyərləri nəzərə almır.
+**Temperatur**: Bu, süni intellektin nə qədər yaradıcı və ya proqnozlaşdırıla bilən olduğunu idarə edir. Aşağı temperatur (0.0-0.3) fokuslanmış, ardıcıl cavablar verir. Yüksək temperatur (0.7-1.0) daha yaradıcı, gözlənilməz cavablar verir. Bu günün bir çox mühakimə (reasoning) modeli bu parametri özü təyin edir: modeldən asılı olaraq fərdi dəyər ya nəzərə alınmır, ya da rədd edilir, cavabı isə bunun əvəzinə promptunuzla və ya mühakimə səyi (reasoning effort) parametri ilə istiqamətləndirirsiniz.
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ Video promptları statik bir səhnə deyil, zaman içində hərəkəti təsvir e
 />
 
 ### İxtisaslaşmış Modellər
-Kod yaratma (Codestral, OpenAI-nin Codex modelləri), musiqi yaratma (Suno, Udio) kimi xüsusi tapşırıqlar və ya tibbi diaqnoz və ya hüquqi sənəd analizi kimi sahəyə xas tətbiqlər üçün incə tənzimlənmiş modellər.
+Kod yaratma (Mistral-ın Codestral modeli, Qwen3-Coder), musiqi yaratma (Suno, Udio) kimi xüsusi tapşırıqlar və ya tibbi diaqnoz və ya hüquqi sənəd analizi kimi sahəyə xas tətbiqlər üçün incə tənzimlənmiş modellər. Kod sahəsində bu sərhəd getdikcə silinir: bir neçə şirkət artıq proqramlaşdırma işləri üçün də öz ümumi təyinatlı modellərini tövsiyə edir.
 
 ## Model Qabiliyyətləri və Məhdudiyyətləri
 
@@ -146,7 +146,7 @@ Süni intellekt niyə şeylər uydurur?
 
 - **Mənbə istəyin**: Sonra bu mənbələrin həqiqi olub olmadığını yoxlayın
 - **Addım-addım düşünmə istəyin**: Hər addımı yoxlaya bilərsiniz
-- **Vacib faktları iki dəfə yoxlayın**: Google və ya etibarlı veb saytlardan istifadə edin
+- **Vacib faktları iki dəfə yoxlayın**: Axtarış sistemindən və ya etibarlı veb saytlardan istifadə edin
 - **"Əminsən?" deyə soruşun**: Süni intellekt qeyri-müəyyənliyini qəbul edə bilər
 
 </Collapsible>
@@ -254,16 +254,16 @@ Promptunuz çox uzundursa, ən vacib təlimatları əvvələ qoyun və onları s
 
 ## Doğru Süni İntellekti Seçmək
 
-Fərqli süni intellekt modelləri fərqli şeylərdə yaxşıdır:
+Fərqli süni intellekt modelləri fərqli şeylərdə yaxşıdır. Aşağıdakı adlar bu sətirlərin yazıldığı vaxta aid nümunələrdir; hər model ailəsi tez-tez yenilənir, ona görə də hər şirkətin hazırda nə təklif etdiyini yoxlayın:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Sürətli suallar</span>
-    <span className="text-muted-foreground">GPT-6 Luna, Claude Haiku 5.5 və ya Gemini Flash kimi daha sürətli modellər</span>
+    <span className="text-muted-foreground">GPT-6 Luna, Claude Haiku 5.5 və ya Gemini Helium kimi daha sürətli modellər</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Çətin problemlər</span>
-    <span className="text-muted-foreground">GPT-6 Astra, Claude Fable 5.1 və ya Gemini 4 Argon kimi daha ağıllı modellər</span>
+    <span className="text-muted-foreground">GPT-6.3 Astra, Claude Fable 5.2 və ya Gemini Carbon kimi daha ağıllı modellər</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Kod yazmaq</span>
