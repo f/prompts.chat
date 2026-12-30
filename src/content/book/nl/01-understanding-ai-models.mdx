@@ -32,7 +32,7 @@ Een token is de kleinste eenheid tekst die een AI-model verwerkt. Het is niet al
 
 <ContextWindowDemo />
 
-Context windows variëren per model en zijn snel gegroeid, van een paar duizend tokens in de eerste versie van ChatGPT tot een miljoen of meer bij veel van de huidige modellen:
+Context windows variëren per model en zijn snel gegroeid, van een paar duizend tokens in de eerste versie van ChatGPT tot een miljoen of meer bij veel van de huidige modellen. Op het moment van schrijven zijn dit enkele gangbare groottes:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Context windows variëren per model en zijn snel gegroeid, van een paar duizend 
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Context windows variëren per model en zijn snel gegroeid, van een paar duizend 
 
 Een groter window betekent niet dat de AI elk deel ervan even goed benut. Naarmate de context voller raakt, kunnen modellen details uit het oog verliezen. Een gerichte context werkt dus nog altijd beter dan een volgepropte.
 
-**Temperature**: Dit bepaalt hoe creatief of voorspelbaar de AI is. Lage temperature (0.0-0.3) geeft je gerichte, consistente antwoorden. Hoge temperature (0.7-1.0) geeft je creatievere, verrassendere antwoorden. Sommige nieuwere redeneermodellen regelen deze instelling zelf en negeren aangepaste waarden.
+**Temperature**: Dit bepaalt hoe creatief of voorspelbaar de AI is. Lage temperature (0.0-0.3) geeft je gerichte, consistente antwoorden. Hoge temperature (0.7-1.0) geeft je creatievere, verrassendere antwoorden. Veel van de huidige redeneermodellen bepalen deze instelling zelf: afhankelijk van het model wordt een aangepaste waarde genegeerd of geweigerd, en stuur je het antwoord in plaats daarvan bij via je prompt of een instelling voor de inspanning (*reasoning effort*).
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ Videoprompts moeten actie over tijd beschrijven, niet alleen een statische scèn
 />
 
 ### Gespecialiseerde Modellen
-Afgestemd op specifieke taken zoals codegeneratie (Codestral, de Codex-modellen van OpenAI), muziekgeneratie (Suno, Udio), of domeinspecifieke toepassingen zoals medische diagnose of juridische documentanalyse.
+Afgestemd op specifieke taken zoals codegeneratie (Codestral van Mistral, Qwen3-Coder), muziekgeneratie (Suno, Udio), of domeinspecifieke toepassingen zoals medische diagnose of juridische documentanalyse. Voor code vervaagt de grens: verschillende aanbieders raden hun algemene modellen nu ook aan voor programmeerwerk.
 
 ## Mogelijkheden en Beperkingen van Modellen
 
@@ -146,7 +146,7 @@ Waarom verzint AI dingen?
 
 - **Vraag om bronnen**: Controleer dan of die bronnen echt zijn
 - **Vraag om stapsgewijs denken**: Zodat je elke stap kunt controleren
-- **Dubbelcheck belangrijke feiten**: Gebruik Google of betrouwbare websites
+- **Dubbelcheck belangrijke feiten**: Gebruik een zoekmachine of betrouwbare websites
 - **Vraag "Weet je het zeker?"**: De AI geeft mogelijk onzekerheid toe
 
 </Collapsible>
@@ -254,16 +254,16 @@ Als je prompt erg lang is, zet de belangrijkste instructies dan aan het begin, e
 
 ## De Juiste AI Kiezen
 
-Verschillende AI-modellen zijn goed in verschillende dingen:
+Verschillende AI-modellen zijn goed in verschillende dingen. De namen hieronder zijn voorbeelden op het moment van schrijven; elke modelfamilie wordt vaak bijgewerkt, dus kijk wat elke aanbieder op dit moment aanbiedt:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Snelle vragen</span>
-    <span className="text-muted-foreground">Snellere modellen zoals GPT-6 Luna, Claude Haiku 5.5 of Gemini Flash</span>
+    <span className="text-muted-foreground">Snellere modellen zoals GPT-6 Luna, Claude Haiku 5.5 of Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Moeilijke problemen</span>
-    <span className="text-muted-foreground">Slimmere modellen zoals GPT-6 Astra, Claude Fable 5.1 of Gemini 4 Argon</span>
+    <span className="text-muted-foreground">Slimmere modellen zoals GPT-6.3 Astra, Claude Fable 5.2 of Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Code schrijven</span>
