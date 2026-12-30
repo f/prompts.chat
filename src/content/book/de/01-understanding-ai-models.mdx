@@ -32,38 +32,38 @@ Ein Token ist die kleinste Texteinheit, die ein KI-Modell verarbeitet. Es ist ni
 
 <ContextWindowDemo />
 
-Kontextfenster variieren je nach Modell und sind rasant gewachsen – von einigen Tausend Tokens in der ersten Version von ChatGPT auf eine Million und mehr bei vielen heutigen Modellen:
+Kontextfenster variieren je nach Modell und sind rasant gewachsen – von einigen Tausend Tokens in der ersten Version von ChatGPT auf eine Million und mehr bei vielen heutigen Modellen. Zum Zeitpunkt der Entstehung dieses Buches sind einige typische Größen:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-32">GPT-6</span>
-    <span className="text-muted-foreground">1M tokens</span>
+    <span className="text-muted-foreground">1M Tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
-    <span className="text-muted-foreground">1M tokens</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
+    <span className="text-muted-foreground">1M Tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-32">Gemini 4</span>
-    <span className="text-muted-foreground">1M tokens</span>
+    <span className="text-muted-foreground">1M Tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-32">DeepSeek V4</span>
-    <span className="text-muted-foreground">1M tokens</span>
+    <span className="text-muted-foreground">1M Tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-32">Llama 4</span>
-    <span className="text-muted-foreground">1M-10M tokens</span>
+    <span className="text-muted-foreground">1M-10M Tokens</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-32">Mistral Small 4</span>
-    <span className="text-muted-foreground">256K tokens</span>
+    <span className="text-muted-foreground">256K Tokens</span>
   </div>
 </div>
 
 Ein größeres Fenster bedeutet aber nicht, dass die KI jeden Teil davon gleich gut nutzt. Je voller der Kontext wird, desto leichter verlieren Modelle Details aus dem Blick – ein fokussierter Kontext schlägt deshalb immer noch einen vollgestopften.
 
-**Temperatur**: Dies steuert, wie kreativ oder vorhersagbar die KI ist. Niedrige Temperatur (0.0-0.3) gibt dir fokussierte, konsistente Antworten. Hohe Temperatur (0.7-1.0) gibt dir kreativere, überraschendere Antworten. Manche neueren Reasoning-Modelle regeln diese Einstellung selbst und ignorieren benutzerdefinierte Werte.
+**Temperatur**: Dies steuert, wie kreativ oder vorhersagbar die KI ist. Niedrige Temperatur (0.0-0.3) gibt dir fokussierte, konsistente Antworten. Hohe Temperatur (0.7-1.0) gibt dir kreativere, überraschendere Antworten. Viele der heutigen Reasoning-Modelle legen sie selbst fest: Je nach Modell wird ein eigener Wert entweder ignoriert oder abgelehnt, und du steuerst die Antwort stattdessen über deinen Prompt oder über eine Einstellung für den Reasoning-Aufwand (Reasoning Effort).
 
 <TemperatureDemo />
 
@@ -122,7 +122,7 @@ Video-Prompts müssen Aktion über Zeit beschreiben, nicht nur eine statische Sz
 />
 
 ### Spezialisierte Modelle
-Feinabgestimmt für spezifische Aufgaben wie Code-Generierung (Codestral, die Codex-Modelle von OpenAI), Musikgenerierung (Suno, Udio) oder domänenspezifische Anwendungen wie medizinische Diagnose oder juristische Dokumentenanalyse.
+Feinabgestimmt für spezifische Aufgaben wie Code-Generierung (Codestral von Mistral, Qwen3-Coder), Musikgenerierung (Suno, Udio) oder domänenspezifische Anwendungen wie medizinische Diagnose oder juristische Dokumentenanalyse. Beim Code verschwimmt die Grenze allerdings: Mehrere Anbieter empfehlen inzwischen auch ihre Allzweckmodelle für die Programmierarbeit.
 
 ## Modellfähigkeiten und -grenzen
 
@@ -146,7 +146,7 @@ Warum erfindet KI Dinge?
 
 - **Frag nach Quellen**: Dann prüfe, ob diese Quellen real sind
 - **Frag nach Schritt-für-Schritt-Denken**: So kannst du jeden Schritt prüfen
-- **Überprüfe wichtige Fakten doppelt**: Nutze Google oder vertrauenswürdige Websites
+- **Überprüfe wichtige Fakten doppelt**: Nutze eine Suchmaschine oder vertrauenswürdige Websites
 - **Frag „Bist du sicher?"**: Die KI gibt möglicherweise Unsicherheit zu
 
 </Collapsible>
@@ -254,16 +254,16 @@ Wenn dein Prompt sehr lang ist, setze die wichtigsten Anweisungen an den Anfang 
 
 ## Die richtige KI auswählen
 
-Verschiedene KI-Modelle haben unterschiedliche Stärken:
+Verschiedene KI-Modelle haben unterschiedliche Stärken. Die folgenden Namen sind Beispiele zum Zeitpunkt der Entstehung dieses Buches; jede Modellfamilie wird häufig aktualisiert, prüfe also, was der jeweilige Anbieter aktuell im Angebot hat:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Schnelle Fragen</span>
-    <span className="text-muted-foreground">Schnellere Modelle wie GPT-6 Luna, Claude Haiku 5.5 oder Gemini Flash</span>
+    <span className="text-muted-foreground">Schnellere Modelle wie GPT-6 Luna, Claude Haiku 5.5 oder Gemini Helium</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Schwierige Probleme</span>
-    <span className="text-muted-foreground">Intelligentere Modelle wie GPT-6 Astra, Claude Fable 5.1 oder Gemini 4 Argon</span>
+    <span className="text-muted-foreground">Intelligentere Modelle wie GPT-6.3 Astra, Claude Fable 5.2 oder Gemini Carbon</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Code schreiben</span>
