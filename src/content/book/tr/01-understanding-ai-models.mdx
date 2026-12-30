@@ -1,7 +1,7 @@
-Prompt tekniklerini öğrenmeden önce, yapay zeka dil modellerinin gerçekte nasıl çalıştığını anlamak yardımcı olur. Bu bilgi, daha iyi promptlar yazmanızı sağlayacak.
+Prompt tekniklerini öğrenmeden önce, yapay zeka dil modellerinin gerçekte nasıl çalıştığını bilmek işinizi kolaylaştırır. Bu bilgi, daha iyi promptlar yazmanızı sağlayacak.
 
 <Callout type="info" title="Bu Neden Önemli">
-Yapay zekanın nasıl çalıştığını anlamak sadece uzmanlar için değil. Doğrudan daha iyi promptlar yazmanıza yardımcı olur. Yapay zekanın bir sonraki adımda ne geleceğini tahmin ettiğini bildiğinizde, talimatlarınız da kendiliğinden netleşir.
+Yapay zekanın nasıl çalıştığını anlamak sadece uzmanlar için değil. Doğrudan daha iyi promptlar yazmanıza yardımcı olur. Yapay zekanın sırada ne geleceğini tahmin ettiğini bildiğinizde, talimatlarınız da kendiliğinden netleşir.
 </Callout>
 
 ## Büyük Dil Modelleri Nedir?
@@ -20,7 +20,7 @@ Büyük Dil Modelleri (LLM'ler), büyük miktarda metin okuyarak öğrenen yapay
 
 ### Temel Kavramlar
 
-**Tokenlar**: Yapay zeka harf harf okumaz. Metni "token" adı verilen parçalara ayırır. Bir token "merhaba" gibi tam bir kelime veya "lar" gibi bir kelimenin parçası olabilir. Tokenları anlamak, yapay zekanın neden bazen yazım hataları yaptığını ya da bazı kelimelerde neden zorlandığını açıklamaya yardımcı olur.
+**Tokenlar**: Yapay zeka harf harf okumaz. Metni "token" adı verilen parçalara ayırır. Bir token "merhaba" gibi tam bir kelime veya "lar" gibi bir kelimenin parçası olabilir. Tokenları bilmek, yapay zekanın neden bazen yazım hataları yaptığını ya da bazı kelimelerde neden zorlandığını anlamanızı sağlar.
 
 <Callout type="info" title="Token Nedir?">
 Token, bir yapay zeka modelinin işlediği en küçük metin birimidir. Her zaman tam bir kelime değildir—bir kelime parçası, noktalama işareti veya boşluk olabilir. Örneğin, "inanılmaz" 3 token olabilir: "inan" + "ıl" + "maz". İngilizce metinler için yaygın bir pratik kural **1 token ≈ 4 karakter** veya **100 token ≈ 75 kelime** şeklindedir; ancak kesin oran, modelin metni tokenlara nasıl böldüğüne ve dile göre değişir. API maliyetleri ve bağlam limitleri tokenlarla ölçülür.
@@ -32,7 +32,7 @@ Token, bir yapay zeka modelinin işlediği en küçük metin birimidir. Her zama
 
 <ContextWindowDemo />
 
-Bağlam pencereleri modelden modele değişir ve kısa sürede çok büyüdü; ChatGPT'nin ilk sürümündeki birkaç bin tokendan bugün pek çok modelde bir milyon ve üzerine çıktı:
+Bağlam pencereleri modelden modele değişir ve kısa sürede çok büyüdü; ChatGPT'nin ilk sürümündeki birkaç bin tokendan bugün pek çok modelde bir milyon ve üzerine çıktı. Bu satırların yazıldığı sırada bazı tipik boyutlar şöyle:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -40,7 +40,7 @@ Bağlam pencereleri modelden modele değişir ve kısa sürede çok büyüdü; C
     <span className="text-muted-foreground">1M token</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
-    <span className="font-semibold min-w-32">Claude Opus 5.5</span>
+    <span className="font-semibold min-w-32">Claude Opus 5.6</span>
     <span className="text-muted-foreground">1M token</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
@@ -63,7 +63,7 @@ Bağlam pencereleri modelden modele değişir ve kısa sürede çok büyüdü; C
 
 Ancak pencerenin büyümesi, yapay zekanın onun her köşesini aynı verimle kullandığını göstermez. Bağlam doldukça modeller ayrıntıları gözden kaçırabilir; bu yüzden odaklı bir bağlam, tıka basa doldurulmuş bir bağlamdan hâlâ daha iyidir.
 
-**Sıcaklık (Temperature)**: Yapay zekanın ne kadar yaratıcı ya da öngörülebilir olacağını belirler. Düşük sıcaklık (0.0-0.3) odaklı, tutarlı yanıtlar verir. Yüksek sıcaklık (0.7-1.0) daha yaratıcı, şaşırtıcı yanıtlar verir. Bazı yeni akıl yürütme modelleri bu ayarı kendileri yönetir ve sizin belirlediğiniz değerleri dikkate almaz.
+**Sıcaklık (Temperature)**: Yapay zekanın ne kadar yaratıcı ya da öngörülebilir olacağını belirler. Düşük sıcaklık (0.0-0.3) odaklı, tutarlı yanıtlar verir. Yüksek sıcaklık (0.7-1.0) daha yaratıcı, şaşırtıcı yanıtlar verir. Bugünün akıl yürütme modellerinin çoğu bu ayarı kendisi belirler: modele göre sizin verdiğiniz değer ya yok sayılır ya da reddedilir; yanıtı bunun yerine promptunuzla, bazen de bir akıl yürütme düzeyi (reasoning effort) ayarıyla yönlendirirsiniz.
 
 <TemperatureDemo />
 
@@ -102,12 +102,12 @@ Taleplerinizi yazdığınız metin promptlarının aksine, görüntü promptlar�
 
 ### Metinden Videoya Modeller
 
-Metinden video üretimi, bu alanın en yeni sınırı. Veo, Runway ve Kling gibi modeller metin açıklamalarından hareketli görüntüler oluşturur. Görüntü modellerinde olduğu gibi, promptunuzun kalitesi doğrudan çıktının kalitesini belirler—prompt mühendisliği burada da en az o kadar önemlidir.
+Metinden video üretimi, bu alanın en yeni ufku. Veo, Runway ve Kling gibi modeller metin açıklamalarından hareketli görüntüler oluşturur. Görüntü modellerinde olduğu gibi, promptunuzun kalitesi doğrudan çıktının kalitesini belirler; prompt mühendisliği burada da en az o kadar önemlidir.
 
 **Nasıl Çalışırlar:**
 1. **Zamansal Anlayış**: Tek görüntülerin ötesinde, bu modeller nesnelerin zaman içinde nasıl hareket ettiğini ve değiştiğini anlar
 2. **Fizik Simülasyonu**: Temel fiziği öğrenirler—nesnelerin nasıl düştüğünü, suyun nasıl aktığını, insanların nasıl yürüdüğünü
-3. **Kare Tutarlılığı**: Karakterleri ve sahneleri kareler boyunca tutarlı tutarlar
+3. **Kare Tutarlılığı**: Konuları ve sahneleri kareden kareye tutarlı biçimde korurlar
 4. **Zamanda Difüzyon**: Görüntü modellerine benzer, ancak tek kareler yerine tutarlı diziler üretir
 
 <TextToVideoDemo />
@@ -122,7 +122,7 @@ Video promptlarının statik bir sahne değil, zaman içindeki eylemi tanımlama
 />
 
 ### Özelleşmiş Modeller
-Kod üretimi (Codestral, OpenAI'ın Codex modelleri), müzik üretimi (Suno, Udio) ya da tıbbi tanı veya hukuki belge analizi gibi alana özgü uygulamalar için ince ayar yapılmış modellerdir.
+Kod üretimi (Mistral'in Codestral'ı, Qwen3-Coder), müzik üretimi (Suno, Udio) ya da tıbbi tanı veya hukuki belge analizi gibi alana özgü uygulamalar için ince ayar yapılmış modellerdir. Kod tarafında bu ayrım giderek bulanıklaşıyor: birçok sağlayıcı artık programlama işleri için de genel amaçlı modellerini öneriyor.
 
 ## Model Yetenekleri ve Sınırlamaları
 
@@ -139,14 +139,14 @@ Bazen yapay zeka doğru gibi görünen ama aslında doğru olmayan şeyler yazar
 Yapay zeka neden bir şeyler uydurur?
 
 1. Her zaman doğru olan metni değil, kulağa iyi gelen metni yazmaya çalışır
-2. Öğrendiği yer olan internette de hatalar var
+2. Bilgisini edindiği internette de hatalar var
 3. Kendi başına bir şeyin gerçek olup olmadığını kontrol edemez (web araması gibi araçlara bağlı değilse)
 
 <Collapsible title="Yanlış Yanıtlardan Nasıl Kaçınılır">
 
 - **Kaynak isteyin**: Sonra bu kaynakların gerçek olup olmadığını kontrol edin
 - **Adım adım düşünmesini isteyin**: Böylece her adımı kontrol edebilirsiniz
-- **Önemli bilgileri teyit edin**: Google veya güvenilir web sitelerini kullanın
+- **Önemli bilgileri teyit edin**: Bir arama motorunu veya güvenilir web sitelerini kullanın
 - **"Emin misin?" diye sorun**: Yapay zeka emin olmadığını itiraf edebilir
 
 </Collapsible>
@@ -183,7 +183,7 @@ Bu süreç aylar sürer ve en büyük modellerde on milyonlarca, hatta yüz mily
 
 Bunu görgü kuralları öğretmek gibi düşünün. Yapay zeka sadece metin tahmin etmek ile gerçekten yardımcı olmak arasındaki farkı öğrenir.
 
-<TryIt compact prompt={`Yardımsever olmaman ve kaba olman gerekiyor.`} />
+<TryIt compact prompt={`Yardımsever olmamanı ve kaba davranmanı istiyorum.`} />
 
 Yukarıdaki promptu deneyin. Yapay zekanın nasıl reddettiğini fark ettiniz mi? İşte ince ayarın etkisi bu.
 
@@ -238,8 +238,8 @@ Yapay zeka siz söylemediğiniz sürece sizin hakkınızda hiçbir şey bilmez. 
 Unutmayın: Yapay zeka yardımcı olmak için eğitildi. Bir şey isterken, yardımsever bir arkadaşınızdan ister gibi isteyin.
 
 <Compare 
-  before={{ label: "Yapay Zekayla Savaşmak", content: "Muhtemelen reddedeceksin biliyorum, ama..." }}
-  after={{ label: "Birlikte Çalışmak", content: "Bir gizem romanı yazıyorum ve beklenmedik bir olay örgüsü kırılması için yardıma ihtiyacım var. Dedektifin kötü adamı keşfetmesinin üç şaşırtıcı yolunu önerebilir misin?" }}
+  before={{ label: "Yapay Zekayla Savaşmak", content: "Muhtemelen reddedeceğini biliyorum ama..." }}
+  after={{ label: "Birlikte Çalışmak", content: "Bir polisiye roman yazıyorum ve ters köşe bir gelişme için yardıma ihtiyacım var. Dedektifin kötü adamı ortaya çıkarabileceği üç şaşırtıcı yol önerebilir misin?" }}
 />
 
 ### 4. Önemli Konularda Her Zaman Teyit Edin
@@ -254,16 +254,16 @@ Promptunuz çok uzunsa en önemli talimatları başa koyun, hatta sonda bir kez 
 
 ## Doğru Yapay Zekayı Seçmek
 
-Farklı yapay zeka modelleri farklı şeylerde iyidir:
+Farklı yapay zeka modelleri farklı şeylerde iyidir. Aşağıdaki adlar bu satırların yazıldığı sıradaki örneklerdir; model aileleri sık sık güncellendiği için her sağlayıcının o an ne sunduğuna bakın:
 
 <div className="my-4 grid gap-2">
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Hızlı sorular</span>
-    <span className="text-muted-foreground">GPT-6 Luna, Claude Haiku 5.5 veya Gemini Flash gibi daha hızlı modeller</span>
+    <span className="text-muted-foreground">GPT-6 Luna, Claude Haiku 5.5 veya Gemini Helium gibi daha hızlı modeller</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Zor problemler</span>
-    <span className="text-muted-foreground">GPT-6 Astra, Claude Fable 5.1 veya Gemini 4 Argon gibi daha akıllı modeller</span>
+    <span className="text-muted-foreground">GPT-6.3 Astra, Claude Fable 5.2 veya Gemini Carbon gibi daha akıllı modeller</span>
   </div>
   <div className="flex gap-2 p-3 bg-muted/50 rounded-lg">
     <span className="font-semibold min-w-36">Kod yazmak</span>
