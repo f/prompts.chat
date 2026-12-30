@@ -7,6 +7,9 @@ import { getConfig } from "@/lib/config";
 // Mock dependencies
 vi.mock("@/lib/db", () => ({
   db: {
+    prompt: {
+      findUnique: vi.fn(),
+    },
     comment: {
       findUnique: vi.fn(),
       update: vi.fn(),
@@ -34,6 +37,8 @@ describe("POST /api/prompts/[id]/comments/[commentId]/vote", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(getConfig).mockResolvedValue({ features: { comments: true } } as never);
+    vi.mocked(db.prompt.findUnique).mockResolvedValue({ isPrivate: false, authorId: "author1" } as never);
+    vi.mocked(db.comment.findUnique).mockResolvedValue({ id: "456", promptId: "123" } as never);
   });
 
   it("should return 403 if comments feature is disabled", async () => {
@@ -306,6 +311,8 @@ describe("DELETE /api/prompts/[id]/comments/[commentId]/vote", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(getConfig).mockResolvedValue({ features: { comments: true } } as never);
+    vi.mocked(db.prompt.findUnique).mockResolvedValue({ isPrivate: false, authorId: "author1" } as never);
+    vi.mocked(db.comment.findUnique).mockResolvedValue({ id: "456", promptId: "123" } as never);
   });
 
   it("should return 403 if comments feature is disabled", async () => {
