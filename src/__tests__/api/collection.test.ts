@@ -89,7 +89,13 @@ describe("GET /api/collection", () => {
 
     expect(db.collection.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { userId: "user1" },
+        where: {
+          userId: "user1",
+          prompt: {
+            deletedAt: null,
+            OR: [{ isPrivate: false }, { authorId: "user1" }],
+          },
+        },
         orderBy: { createdAt: "desc" },
       })
     );

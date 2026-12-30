@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getConfig } from "@/lib/config";
+import { checkPromptAccess } from "@/lib/prompt-access";
 import { z } from "zod";
 
 const voteSchema = z.object({
@@ -44,6 +45,15 @@ export async function POST(
     }
 
     const { value } = validation.data;
+
+    // Check if prompt exists and user can access it
+    const prompt = await db.prompt.findUnique({
+      where: { id: promptId, deletedAt: null },
+      select: { isPrivate: true, authorId: true },
+    });
+
+    const denied = await checkPromptAccess(prompt);
+    if (denied) return denied;
 
     // Check if comment exists
     const comment = await db.comment.findUnique({
@@ -161,7 +171,29 @@ export async function DELETE(
       );
     }
 
-    const { commentId } = await params;
+    const { id: promptId, commentId } = await params;
+
+    // Check if prompt exists and user can access it
+    const prompt = await db.prompt.findUnique({
+      where: { id: promptId, deletedAt: null },
+      select: { isPrivate: true, authorId: true },
+    });
+
+    const denied = await checkPromptAccess(prompt);
+    if (denied) return denied;
+
+    // Check if comment exists and belongs to prompt
+    const comment = await db.comment.findUnique({
+      where: { id: commentId, deletedAt: null },
+      select: { id: true, promptId: true },
+    });
+
+    if (!comment || comment.promptId !== promptId) {
+      return NextResponse.json(
+        { error: "not_found", message: "Comment not found" },
+        { status: 404 }
+      );
+    }
 
     // Delete vote
     await db.commentVote.deleteMany({

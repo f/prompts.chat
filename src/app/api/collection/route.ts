@@ -14,8 +14,15 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  const isAdmin = session.user.role === "ADMIN";
   const collections = await db.collection.findMany({
-    where: { userId: session.user.id },
+    where: {
+      userId: session.user.id,
+      prompt: {
+        deletedAt: null,
+        ...(isAdmin ? {} : { OR: [{ isPrivate: false }, { authorId: session.user.id }] }),
+      },
+    },
     orderBy: { createdAt: "desc" },
     include: {
       prompt: {
