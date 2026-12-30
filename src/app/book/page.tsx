@@ -109,7 +109,7 @@ const jsonLd = {
   isAccessibleForFree: true,
   numberOfPages: 31,
   bookFormat: "https://schema.org/EBook",
-  license: "https://creativecommons.org/publicdomain/zero/1.0/",
+  license: "https://opensource.org/license/mit",
 };
 
 export default async function BookHomePage() {
