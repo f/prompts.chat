@@ -146,6 +146,21 @@ describe("MCP server", () => {
       expect(missing.content).toContainEqual(expect.objectContaining({ type: "resource_link", uri: "prompts-chat://prompts/p-1" }));
     });
 
+    it("does not apply prompt defaults to placeholders in supplied code", async () => {
+      const content = "Explain ${snippet} in ${language:English}.";
+      vi.mocked(db.prompt.findFirst).mockResolvedValue({ ...record, content } as never);
+      await connect(null);
+
+      const tool = await client.callTool({
+        name: "get_prompt",
+        arguments: { id: record.id, variables: { snippet: "echo ${language}" } },
+      });
+      expect(tool.structuredContent).toMatchObject({
+        content: "Explain echo ${language} in English.",
+        originalContent: content,
+      });
+    });
+
     it("lets owners read their own private prompts", async () => {
       vi.mocked(db.prompt.findFirst).mockResolvedValue({ ...record, isPrivate: true } as never);
       await connect(alice);
@@ -394,6 +409,21 @@ describe("MCP server", () => {
 
       expect(result.messages).toEqual([{ role: "user", content: { type: "text", text: "To Bob, friendly" } }]);
     });
+
+    it("does not expand placeholders inside another argument", async () => {
+      vi.mocked(db.prompt.findFirst).mockResolvedValue({
+        title: "Explain code",
+        content: "Explain ${snippet} in ${language}.",
+      } as never);
+      await connect(null);
+
+      const prompt = await client.getPrompt({
+        name: "explain-code",
+        arguments: { snippet: "echo ${language}", language: "French" },
+      });
+
+      expect(prompt.messages[0].content).toEqual({ type: "text", text: "Explain echo ${language} in French." });
+    });
   });
 });
 
@@ -405,6 +435,18 @@ describe("prompt variables", () => {
   it("fills values, falls back to defaults and leaves the rest", () => {
     expect(fillVariables("${a} ${b:def} ${c}", { a: "1" })).toBe("1 def ${c}");
     expect(fillVariables("${a}", { a: "$& $1" })).toBe("$& $1");
+  });
+
+  it("only replaces placeholders in the original template, regardless of their order", () => {
+    const values = { first: "${second}", second: "${first}" };
+    expect(fillVariables("${first} / ${second}", values)).toBe("${second} / ${first}");
+    expect(fillVariables("${second} / ${first}", values)).toBe("${first} / ${second}");
+  });
+
+  it("keeps the first default for repeated names, including padded references", () => {
+    const template = "${first name:Guest} / ${ first name } / ${first name:Other}";
+    expect(fillVariables(template, {})).toBe("Guest / Guest / Guest");
+    expect(fillVariables(template, { "first name": "" })).toBe(" /  / ");
   });
 
   it("reports variables with neither a value nor a default", () => {

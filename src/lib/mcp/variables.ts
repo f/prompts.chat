@@ -4,7 +4,6 @@ export interface PromptVariable {
 }
 
 const VARIABLE_PATTERN = /\$\{([a-zA-Z_][a-zA-Z0-9_\s]*?)(?::([^}]*))?\}/g;
-const VARIABLE_NAME = /^[a-zA-Z_][a-zA-Z0-9_\s]*$/;
 
 /** Template variables written as ${name} or ${name:default}, in order of first use */
 export function extractVariables(content: string): PromptVariable[] {
@@ -24,14 +23,17 @@ export function extractVariables(content: string): PromptVariable[] {
  * written; keys that are not valid variable names are ignored.
  */
 export function fillVariables(content: string, values: Record<string, unknown>): string {
-  let filled = content;
+  const replacements = new Map<string, string>();
   for (const variable of extractVariables(content)) {
     const value = values[variable.name] ?? variable.defaultValue;
-    if (value === undefined || !VARIABLE_NAME.test(variable.name)) continue;
-    const escaped = variable.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    filled = filled.replace(new RegExp(`\\$\\{\\s*${escaped}\\s*(?::[^}]*)?\\}`, "g"), () => String(value));
+    if (value !== undefined) replacements.set(variable.name, String(value));
   }
-  return filled;
+
+  // References to a known name may be padded with spaces. Replace them in the
+  // original template only, so ${...} inside a supplied value stays literal.
+  return content.replace(/\$\{\s*([a-zA-Z_][\w\s]*)(?::[^}]*)?\}/g, (match, name: string) => {
+    return replacements.get(name.trim()) ?? match;
+  });
 }
 
 /** Variables that have no default and were not given a value */
