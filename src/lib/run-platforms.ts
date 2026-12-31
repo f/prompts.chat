@@ -130,7 +130,9 @@ export function buildUrl(platformId: string, baseUrl: string, promptText: string
           "Learn more about the instructions"
         ]
       });
-      const base64Config = btoa(config);
+      // btoa throws above U+00FF, and Goose decodes the config as UTF-8
+      const utf8 = Array.from(new TextEncoder().encode(config), (byte) => String.fromCharCode(byte));
+      const base64Config = btoa(utf8.join(""));
       return `${baseUrl}?config=${base64Config}`;
     }
     // Web platforms
