@@ -29,11 +29,21 @@ export function fillVariables(content: string, values: Record<string, unknown>):
     if (value !== undefined) replacements.set(variable.name, String(value));
   }
 
-  // References to a known name may be padded with spaces. Replace them in the
-  // original template only, so ${...} inside a supplied value stays literal.
-  return content.replace(/\$\{\s*([a-zA-Z_][\w\s]*)(?::[^}]*)?\}/g, (match, name: string) => {
-    return replacements.get(name.trim()) ?? match;
-  });
+  let filled = "";
+  let cursor = 0;
+  // Match only the name first. An unknown padded reference like
+  // ${ wrapper:${snippet}} can still contain a variable we need to fill.
+  for (const match of content.matchAll(/\$\{\s*([a-zA-Z_][\w\s]*)[:}]/g)) {
+    if (match.index < cursor) continue;
+    const value = replacements.get(match[1].trim());
+    if (value === undefined) continue;
+
+    const end = content.indexOf("}", match.index);
+    if (end === -1) break;
+    filled += content.slice(cursor, match.index) + value;
+    cursor = end + 1;
+  }
+  return filled + content.slice(cursor);
 }
 
 /** Variables that have no default and were not given a value */

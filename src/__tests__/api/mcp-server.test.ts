@@ -443,6 +443,14 @@ describe("prompt variables", () => {
     expect(fillVariables("${second} / ${first}", values)).toBe("${first} / ${second}");
   });
 
+  it("still fills a variable inside an unresolved padded reference", () => {
+    const template = "${ wrapper:${snippet}}";
+    expect(fillVariables(template, { snippet: "echo hi" })).toBe("${ wrapper:echo hi}");
+    expect(fillVariables(template + " / ${lang}", { snippet: "${lang}", lang: "en" })).toBe(
+      "${ wrapper:${lang}} / en",
+    );
+  });
+
   it("keeps the first default for repeated names, including padded references", () => {
     const template = "${first name:Guest} / ${ first name } / ${first name:Other}";
     expect(fillVariables(template, {})).toBe("Guest / Guest / Guest");
