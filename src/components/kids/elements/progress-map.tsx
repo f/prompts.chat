@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { worlds, type Level, getAllLevels } from "@/lib/kids/levels";
-import { getProgress, isLevelUnlocked, type KidsProgress } from "@/lib/kids/progress";
+import { getProgress, isLevelUnlocked, KIDS_PROGRESS_CHANGED_EVENT, type KidsProgress } from "@/lib/kids/progress";
 import { analyticsKids } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { 
@@ -33,8 +33,11 @@ export function ProgressMap() {
   const allLevels = getAllLevels();
 
   useEffect(() => {
-    setProgress(getProgress());
+    const syncProgress = () => setProgress(getProgress());
+    syncProgress();
     analyticsKids.viewMap();
+    window.addEventListener(KIDS_PROGRESS_CHANGED_EVENT, syncProgress);
+    return () => window.removeEventListener(KIDS_PROGRESS_CHANGED_EVENT, syncProgress);
   }, []);
 
   // Calculate positions for all levels in a continuous horizontal path
