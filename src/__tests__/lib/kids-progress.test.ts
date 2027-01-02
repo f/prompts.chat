@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   clearAllProgress,
+  KIDS_PROGRESS_CHANGED_EVENT,
   completeLevel,
   getCompletedLevelsCount,
   getProgress,
@@ -65,14 +66,40 @@ describe("kids progress reset", () => {
     expect(isSectionCompleted("1-1-meet-promi", 0)).toBe(false);
   });
 
-  it("returns fresh default progress after resetProgress in the same session", () => {
+  it("returns fresh default progress and notifies listeners after resetProgress in the same session", () => {
+    let events = 0;
+    const listeners = new Map<string, Set<() => void>>();
+    Object.defineProperty(globalThis, "addEventListener", {
+      value: (type: string, fn: () => void) => {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(fn);
+      },
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(globalThis, "dispatchEvent", {
+      value: (ev: Event) => {
+        listeners.get(ev.type)?.forEach((fn) => fn());
+        return true;
+      },
+      configurable: true,
+      writable: true,
+    });
+    window.addEventListener(KIDS_PROGRESS_CHANGED_EVENT, () => {
+      events += 1;
+    });
+
     completeLevel("1-1-meet-promi", 2);
+    markSectionCompleted("1-1-meet-promi", 0);
     expect(getTotalStars()).toBe(2);
+    expect(isSectionCompleted("1-1-meet-promi", 0)).toBe(true);
 
     resetProgress();
 
     expect(getTotalStars()).toBe(0);
     expect(getCompletedLevelsCount()).toBe(0);
     expect(getProgress()).toEqual({ levels: {}, totalStars: 0 });
+    expect(isSectionCompleted("1-1-meet-promi", 0)).toBe(false);
+    expect(events).toBeGreaterThanOrEqual(2);
   });
 });

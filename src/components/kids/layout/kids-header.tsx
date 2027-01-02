@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, useRef } from "react";
-import { getTotalStars, getCompletedLevelsCount } from "@/lib/kids/progress";
+import { getTotalStars, getCompletedLevelsCount, KIDS_PROGRESS_CHANGED_EVENT } from "@/lib/kids/progress";
 import { getTotalLevels, getLevelBySlug } from "@/lib/kids/levels";
 import { PixelStar, PixelRobot } from "@/components/kids/elements/pixel-art";
 import { MusicButton } from "./background-music";
@@ -24,8 +24,13 @@ export function KidsHeader() {
   const levelNumber = currentLevel ? `${currentLevel.world}.${currentLevel.levelNumber}` : null;
 
   useEffect(() => {
-    setStars(getTotalStars());
-    setCompleted(getCompletedLevelsCount());
+    const syncProgress = () => {
+      setStars(getTotalStars());
+      setCompleted(getCompletedLevelsCount());
+    };
+    syncProgress();
+    window.addEventListener(KIDS_PROGRESS_CHANGED_EVENT, syncProgress);
+    return () => window.removeEventListener(KIDS_PROGRESS_CHANGED_EVENT, syncProgress);
   }, []);
 
   // Close menu when clicking outside

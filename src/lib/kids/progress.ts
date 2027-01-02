@@ -3,6 +3,13 @@
 import { getAllLevels } from "./levels";
 
 const STORAGE_KEY = "kids-progress";
+export const KIDS_PROGRESS_CHANGED_EVENT = "kids-progress-changed";
+
+function notifyProgressChanged(): void {
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+    window.dispatchEvent(new Event(KIDS_PROGRESS_CHANGED_EVENT));
+  }
+}
 
 export interface LevelProgress {
   completed: boolean;
@@ -40,6 +47,7 @@ export function saveProgress(progress: KidsProgress): void {
   
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    notifyProgressChanged();
   } catch {
     console.error("Failed to save progress");
   }
@@ -91,8 +99,7 @@ export function getLevelProgress(slug: string): LevelProgress | undefined {
 }
 
 export function resetProgress(): void {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem(STORAGE_KEY);
+  clearAllProgress();
 }
 
 export function getCompletedLevelsCount(): number {
@@ -166,6 +173,7 @@ export function clearAllProgress(): void {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(COMPONENT_STATE_KEY);
     localStorage.removeItem(SECTION_COMPLETION_KEY);
+    notifyProgressChanged();
   } catch {
     console.error("Failed to clear all progress");
   }
